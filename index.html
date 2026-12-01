@@ -4321,7 +4321,7 @@ REWARD.wheel=function(card,finish){
 `;document.head.appendChild(st)})();
 
 /* ================= v1.9: 真人感語音包（Azure 曉臻 / Jenny 預先錄好） ================= */
-const VOICE_INDEX='index-59be229b.json';
+const VOICE_INDEX='index-3a81f58f.json';
 const VO={idx:null,files:null,packs:{},bufs:new Map(),cur:null,ready:null,fail:false};
 if(S.vo===undefined)S.vo=true;
 try{const sv=JSON.parse(localStorage.getItem('pp4')||'{}');if(sv.vo===false)S.vo=false}catch(e){}
@@ -46121,7 +46121,7 @@ function finale9(W,H){const {P,s}=sc(W,H);const g=uid('fn');let d=skyBG(W,H,g,'d
  d+=Array.from({length:18},(_,i)=>{const r=rng(590+i);const c=['#FFB8D4','#7CCC60','#FFA84A','#FFFFFF'][i%4];return `<g${A('rd4dr',r()*5,6+r()*4)}>${i%4===3?`<circle cx="${n(W*r())}" cy="${n(H*(.2+r()*.5))}" r="${n(2.6*s)}" fill="#FFFFFF"/>`:`<path d="${leafP(W*r(),H*(.2+r()*.5),5*s,r()*180)}" fill="${c}"/>`}</g>`}).join('');
  // 熱氣球（左上）、發光地球儀（右下）
  d+=T(W*(P?.62:.78),H*(P?.1:.1),s*(P?.55:.6),S51.balloonIn({noHero:1,noPet:1}));
- d+=T(W*(P?.66:.74),gy+(P?20:10)*s,s*(P?.42:.5),S51.globeIn({stand:1,lon:121,pin:1}));
+ d+=T((P?W*.66:Math.min(W*.92,W-100)),gy+(P?60:10)*s,s*(P?.42:.5),S51.globeIn({stand:1,lon:121,pin:1}));
  d+=flowers(-400,W+400,H*(P?.92:.94),s,591);
  return d}
 /* ===================== 1. 新朋友（100×100 全身；腳 y≈94、影子 y=96；表情 e＝happy 開心／talk 說話） ===================== */
@@ -47414,7 +47414,7 @@ const A9={
    <rect x="0" y="78" width="160" height="22" fill="#9FD4F2"/>${[[20,14],[70,10],[130,16]].map(([x,y])=>`<path d="M${x} ${y-5} V${y+5} M${x-5} ${y} H${x+5} M${x-3.5} ${y-3.5} l7 7 M${x+3.5} ${y-3.5} l-7 7" stroke="#fff" stroke-width="1.6"/>`).join('')}`]
  };const b=B[k]||B.grass;return `<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b[0]}</svg>`},
  mtn:(h,snow,c='#8FC98A',name='')=>{const g=uid();const top=100-h;return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>${lg(g,c,'#5E9E68')}</defs><path d="M6 100 L50 ${top} L94 100Z" fill="url(#${g})"/>${snow?`<path d="M50 ${top} L${50-h*.16} ${top+h*.3} L${50-h*.06} ${top+h*.24} L50 ${top+h*.32} L${50+h*.07} ${top+h*.24} L${50+h*.16} ${top+h*.3}Z" fill="#FFFFFF"/>`:''}${hl(40,top+h*.4,2,h*.12,30)}</svg>`},
- river:(len)=>{const g=uid();const w=20+len*76;let d=`M6 30`;for(let x=6;x<w;x+=16)d+=` q8 ${x%32?-10:10} 16 0`;return `<svg viewBox="0 0 100 60" aria-hidden="true"><defs>${lg(g,'#9FE0FF','#3E9EE8',1,0)}</defs><path d="${d}" stroke="url(#${g})" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="6" cy="30" r="5" fill="#E8F6FF"/><path d="M${w} 22 q6 8 0 16" stroke="#3E9EE8" stroke-width="3" fill="none"/></svg>`},
+ river:(len)=>{const g=uid();const w=20+len*76;let d=`M6 30`;const nW=Math.max(2,Math.round((w-6)/16)),st=(w-6)/nW;for(let k=0;k<nW;k++)d+=` q${(st/2).toFixed(2)} -10 ${st.toFixed(2)} 0`;return `<svg viewBox="0 0 100 60" aria-hidden="true"><defs>${lg(g,'#9FE0FF','#3E9EE8',1,0)}</defs><path d="${d}" stroke="url(#${g})" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="6" cy="30" r="5" fill="#E8F6FF"/><path d="M${w} 22 q6 8 0 16" stroke="#3E9EE8" stroke-width="3" fill="none"/></svg>`},
  block:()=>{const g=uid();return SV('0 0 40 40',`<defs>${lg(g,'#FFD27A','#FFB33A')}</defs><rect x="2" y="2" width="36" height="36" rx="7" fill="url(#${g})"/>${hl(12,11,3,5)}`)},
  season:(k,plain)=>{if(!plain){const b=art9('basket_'+k,()=>'');if(b)return b}const g=uid();const S0={spring:`<circle cx="50" cy="50" r="12" fill="#FFD24D"/>${[0,72,144,216,288].map(a=>`<ellipse cx="${50+20*Math.cos(a*D2R)}" cy="${50+20*Math.sin(a*D2R)}" rx="13" ry="11" fill="#FF9FC8"/>`).join('')}<circle cx="50" cy="50" r="11" fill="#FFE27A"/>`,
   summer:A9.sunBody(),autumn:`<path d="M50 14 L58 34 L76 28 L68 46 L86 52 L68 60 L74 78 L56 70 L50 88 L44 70 L26 78 L32 60 L14 52 L32 46 L24 28 L42 34Z" fill="#FF8A4A"/><path d="M50 30 V92" stroke="#B0502A" stroke-width="3"/>`,
@@ -49861,9 +49861,9 @@ const css=document.createElement('style');css.id='g22corecss';css.textContent=`
  .g22stage .g22glow{width:130px;height:130px;margin:-65px 0 0 -65px}.g22rays{width:150px;height:150px;margin:-75px 0 0 -75px}
  .card.g22card .g22tap{font-size:15px}
  .card.g22card .g22name{font-size:24px}.card.g22card .g22where{font-size:15px}.card.g22card .g22where .gi{width:30px;height:30px}.card.g22card .g22where .gi svg{width:26px;height:26px}
- .g22btns{flex-direction:row;flex-wrap:nowrap;gap:8px;margin-top:6px}.g22btns .btn{font-size:18px;padding:8px 14px}.g22btns .btn2{font-size:16px;padding:8px 12px}}
+ .g22btns{flex-direction:row;flex-wrap:nowrap;gap:8px;margin-top:6px}.g22btns .btn{font-size:18px;padding:8px 14px;min-height:44px}.g22btns .btn2{font-size:16px;padding:8px 12px;min-height:44px}}
 .card.g22card .g22keep{margin:2px 0 0;color:#CFC4F4;font-size:15px;line-height:1.4;text-align:center}
-@media (max-height:500px){.card.g22card .g22keep{font-size:13px}}
+@media (max-height:500px){.card.g22card .g22keep{font-size:14px}}
 .g22tip{position:fixed;z-index:40;max-width:min(320px,86vw);padding:8px 14px;border-radius:16px;background:#FFFDF5;color:#3B2C8E;font-size:16px;font-weight:700;line-height:1.35;box-shadow:0 0 18px rgba(255,210,110,.6);opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s;pointer-events:none}
 .g22tip::before{content:'';position:absolute;left:var(--ax,50%);top:-8px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#FFFDF5}
 .g22tip.side{transform:translateX(-6px)}
@@ -49916,8 +49916,8 @@ body.c87on #g22ret{display:none!important}
 .g22bfov{animation:g22in .35s ease-out}.g22bfov .card{animation:g22up .4s ease-out}
 .g22bfov.out{opacity:0;transition:opacity .25s}
 @keyframes g22in{from{opacity:0}}@keyframes g22up{from{transform:translateY(14px);opacity:0}}
-@media (max-width:520px){.card.g22bf{padding:14px 10px 16px!important}.g22bfrow{gap:6px;flex-wrap:nowrap}.g22bfi{width:86px}.g22bfi .pic{width:72px;height:72px;border-radius:16px}.g22bfi .pic svg{width:62px;height:62px}.g22bfi b{font-size:14px}.g22bfi small{font-size:12px;flex-direction:column;gap:1px}.card.g22bf h2{font-size:24px}}
-@media (max-height:500px){.card.g22bf{gap:4px;padding:10px 14px 12px!important}.card.g22bf h2{font-size:22px}.g22bfi .pic{width:64px;height:64px}.g22bfi .pic svg{width:56px;height:56px}.g22bf .g22ok{font-size:20px;padding:7px 30px}}
+@media (max-width:520px){.card.g22bf{padding:14px 10px 16px!important}.g22bfrow{gap:6px;flex-wrap:nowrap}.g22bfi{width:86px}.g22bfi .pic{width:72px;height:72px;border-radius:16px}.g22bfi .pic svg{width:62px;height:62px}.g22bfi b{font-size:14px}.g22bfi small{font-size:14px;flex-direction:column;gap:1px}.card.g22bf h2{font-size:24px}}
+@media (max-height:500px){.card.g22bf{gap:4px;padding:10px 14px 12px!important}.card.g22bf h2{font-size:22px}.g22bfi .pic{width:64px;height:64px}.g22bfi .pic svg{width:56px;height:56px}.g22bf .g22ok{font-size:20px;padding:7px 30px;min-height:44px}}
 @media (prefers-reduced-motion:reduce){.g22bfov,.g22bfov .card{animation:none}}
 `;document.head.appendChild(css);
 }catch(e){console.log('m9zd_g22core',e)}}).toString()+')()')})();
@@ -56573,6 +56573,8 @@ const st=document.createElement('style');st.id='ui24css';st.textContent=`
  /* ===== 房間：可以點的家具，可點範圍至少 44 ===== */
  .rscene2 .rtbowl::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
  .rscene2 .rmhit::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+ /* 12-01 IT9：佈置房間的分類名字 12→14 */
+ .p88tl{font-size:14px!important}
  /* ===== 小小攝影師：左右箭頭、閃光燈 44 以上，下面的小地圖可點範圍加高 ===== */
  .ph8arr{width:44px!important;height:56px!important;margin-top:-28px!important}
  .ph8flash{width:46px!important;height:46px!important}
@@ -56588,7 +56590,13 @@ const st=document.createElement('style');st.id='ui24css';st.textContent=`
  .g22plq .row span i{width:18px;height:18px;font-size:14px;line-height:18px;right:-8px;bottom:-6px}
  /* ===== 章節地圖：「換裝間」鈕 ===== */
  .map .maprow #toWard{min-height:40px;font-size:16px!important;padding:.3em 1em!important}
+ /* ===== 2.4 整合（ITOLD 12/01）：第 1～40 章動手玩在手機直放太小：量身高的積木 21px→約 43px、翻牌圖下的字 11→14px、拼圖號碼 13→14px ===== */
+ .h22stk{--u:clamp(30px,min(11.5vw,calc(44vh / var(--mx))),44px)!important}
+ .h22pic small{font-size:14px}
+ .h22pt i{font-size:14px}
 }
+/* 12-01 IT9：手機橫放的三選一答案卡太窄（80px），「變得很冷」「七塊，叫七大洲」會折兩三行 → 卡片最少 120 寬 */
+@media (orientation:landscape) and (max-height:500px){.stage .play .quiz>.qcard:not(.eapc):not(.eaw){min-width:120px!important;flex-shrink:0}}
 `;document.head.appendChild(st);
 }catch(e){console.log('m9zw_ui24',e)}}).toString()+')()')})();
 
@@ -56630,6 +56638,7 @@ const st=document.createElement('style');st.id='ui24css';st.textContent=`
 /* ---- m9zy_fix24.js ---- */
 // 2.4 整合小修（2026-12-01 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
 // 章節地圖禮物牌上的關卡小數字（3、6、9）：iPad 16px，手機（直放、橫放）14px。
+// FIX 12/01 加：手機橫放動手玩、教學小卡／故事小問題／窗簾鈕 44、佈置分類名字、獎狀和補送禮物的字、捷運迷宮起點終點、寵物選單換行、浴室直放置中。
 (function(){if(typeof window.__ev!=='function')return;window.__ev('('+(function(){try{
 var st=document.createElement('style');st.id='m9zy_fix24';
 st.textContent=`
@@ -56640,6 +56649,68 @@ st.textContent=`
  .g22plq .row span i{width:18px;height:18px;font-size:14px;line-height:18px;right:-8px;bottom:-6px}
 }`;
 document.head.appendChild(st);
+// ===== 2.4 收尾（FIX 12/01）：整合測試找到的小問題，只改大小、位置、換行 =====
+// 手機＝寬 ≤540 或高 ≤540（iPhone 直放、SE、手機橫放）；其他＝iPad
+var sb=document.createElement('style');sb.id='m9zy_fix24b';
+sb.textContent=`
+/* 1. 手機橫放的動手玩：量身高的積木 21→積木 36（可點 44）、翻牌卡下面的字 11→14、拼圖號碼 13→14 */
+@media (orientation:landscape) and (max-height:500px){
+ .h22stk .b7tray{display:grid;grid-template-columns:repeat(4,44px);grid-auto-rows:44px;gap:4px;max-width:none;align-self:center}
+ .h22stk .b7tray .b7t{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+ .h22stk .b7tray .b7t::before{content:'';width:36px;height:36px;box-sizing:border-box;border:2px solid #C8862A;background:#FFC86A;border-radius:5px}
+ .h22stk .b7tray .b7t:nth-child(2n)::before{background:#FFB84A}
+ .h22stk .b7fig{position:relative}
+ .h22stk .b7fig::after{content:'';position:absolute;left:-10px;right:-10px;top:-6px;bottom:-6px}
+ .h22pic small{font-size:14px}
+ .h22pic .h22pe{width:56%}
+ .h22pt i{font-size:14px}
+}
+/* 量身高的「好了」鈕：手機直放（SE）40→44 */
+.h22okrow .h22ok{min-height:44px}
+/* 6. 第 41 章捷運迷宮：「起點」9→14（iPad 16）、「終點」放到數字下面（不疊在數字上）14／16 */
+.h22mc small{font-size:16px}
+.h22mc.stone.end::after{position:static;font-size:16px;line-height:1.05;margin-top:1px}
+@media (max-width:540px),(max-height:540px){
+ .h22mc small{font-size:14px;letter-spacing:-.04em}
+ .h22mc.tokon small{padding:0 2px}
+ .h22mc:has(>small){overflow:visible}
+ .h22mc:has(>small) .h22mi{width:50%}
+ .h22mc.stone.end::after{font-size:14px}
+}
+/* 2. 換裝間、寵物小屋教學小卡：「下一步／知道了／跳過」至少 44 高 */
+.coach .crow .btn,.coach .crow .btn2{min-height:44px;box-sizing:border-box}
+.coach .crow .btn2.small{padding-left:16px;padding-right:16px}
+/* 3. 故事屋讀完的小問題：「跳過」至少 44 高 */
+.q99skip{min-height:44px;min-width:64px;padding:8px 14px;box-sizing:border-box}
+/* 4. 房間窗外風景：「拉上窗簾／打開窗簾」至少 44 高、右上角關閉鈕 44 */
+.overlay .card.win9card .win9cu{min-height:44px;box-sizing:border-box}
+.overlay .card.win9card .win9x{width:44px;height:44px}
+/* 5. 佈置房間的分類名字：iPad 16、手機 14 */
+.p88tl{font-size:16px!important}
+/* 6. 收集冊獎狀上的字：iPad 16、手機 14；補送禮物卡上的名字 iPad 16、手機 14 */
+.cbrib{font-size:16px;padding:1px 10px}
+.cbpaper b{font-size:16px}
+.g22bfi small{font-size:16px}
+@media (max-width:540px),(max-height:540px){
+ .p88tl{font-size:14px!important}
+ .cbrib{font-size:14px;padding:1px 8px;letter-spacing:.06em}
+ .cbpaper b{font-size:clamp(14px,2.9vw,15px)}
+ .g22bfi small{font-size:14px}
+}
+/* 7. iPhone 直放寵物小屋：寵物很多時換行排好，全部看得到、可以點（不用左右捲） */
+@media (orientation:portrait) and (max-width:540px){
+ .pswitch,.pswitch.p88sw2{display:grid!important;grid-template-columns:repeat(auto-fill,64px);justify-content:center!important;gap:6px!important;overflow:visible!important}
+ .pswitch>.psw{margin:0!important}
+ /* 寵物多、排成好幾排時，上面的房間不要被壓扁（維持一排時的高度），整頁往下捲看其他寵物 */
+ .park.petpark .phouse{flex:1 0 auto}
+ .park.petpark .phouse>.pscene{min-height:max(180px,calc(100vh - 475px))!important}
+}
+/* 8. iPhone 直放浴室：主畫面（和下面的按鈕）放在題目下方的空間正中間（原本只用上半部，下面空很多） */
+@media (orientation:portrait) and (max-width:540px){
+ .bt24:not(.land):not(.phl){grid-template-areas:"head" "top" "tip" "." "stage" "tools" ".";grid-template-rows:auto auto auto minmax(0,1fr) auto auto minmax(0,1fr);align-content:stretch}
+}
+`;
+document.head.appendChild(sb);
 }catch(e){console.log('m9zy_fix24',e)}}).toString()+')()')})();
 
 

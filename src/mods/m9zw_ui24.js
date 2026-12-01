@@ -173,6 +173,8 @@ const st=document.createElement('style');st.id='ui24css';st.textContent=`
  /* ===== 房間：可以點的家具，可點範圍至少 44 ===== */
  .rscene2 .rtbowl::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
  .rscene2 .rmhit::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+ /* 12-01 IT9：佈置房間的分類名字 12→14 */
+ .p88tl{font-size:14px!important}
  /* ===== 小小攝影師：左右箭頭、閃光燈 44 以上，下面的小地圖可點範圍加高 ===== */
  .ph8arr{width:44px!important;height:56px!important;margin-top:-28px!important}
  .ph8flash{width:46px!important;height:46px!important}
@@ -188,6 +190,12 @@ const st=document.createElement('style');st.id='ui24css';st.textContent=`
  .g22plq .row span i{width:18px;height:18px;font-size:14px;line-height:18px;right:-8px;bottom:-6px}
  /* ===== 章節地圖：「換裝間」鈕 ===== */
  .map .maprow #toWard{min-height:40px;font-size:16px!important;padding:.3em 1em!important}
+ /* ===== 2.4 整合（ITOLD 12/01）：第 1～40 章動手玩在手機直放太小：量身高的積木 21px→約 43px、翻牌圖下的字 11→14px、拼圖號碼 13→14px ===== */
+ .h22stk{--u:clamp(30px,min(11.5vw,calc(44vh / var(--mx))),44px)!important}
+ .h22pic small{font-size:14px}
+ .h22pt i{font-size:14px}
 }
+/* 12-01 IT9：手機橫放的三選一答案卡太窄（80px），「變得很冷」「七塊，叫七大洲」會折兩三行 → 卡片最少 120 寬 */
+@media (orientation:landscape) and (max-height:500px){.stage .play .quiz>.qcard:not(.eapc):not(.eaw){min-width:120px!important;flex-shrink:0}}
 `;document.head.appendChild(st);
 }catch(e){console.log('m9zw_ui24',e)}}).toString()+')()')})();

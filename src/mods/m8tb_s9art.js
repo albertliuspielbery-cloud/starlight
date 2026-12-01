@@ -700,7 +700,7 @@ function finale9(W,H){const {P,s}=sc(W,H);const g=uid('fn');let d=skyBG(W,H,g,'d
  d+=Array.from({length:18},(_,i)=>{const r=rng(590+i);const c=['#FFB8D4','#7CCC60','#FFA84A','#FFFFFF'][i%4];return `<g${A('rd4dr',r()*5,6+r()*4)}>${i%4===3?`<circle cx="${n(W*r())}" cy="${n(H*(.2+r()*.5))}" r="${n(2.6*s)}" fill="#FFFFFF"/>`:`<path d="${leafP(W*r(),H*(.2+r()*.5),5*s,r()*180)}" fill="${c}"/>`}</g>`}).join('');
  // 熱氣球（左上）、發光地球儀（右下）
  d+=T(W*(P?.62:.78),H*(P?.1:.1),s*(P?.55:.6),S51.balloonIn({noHero:1,noPet:1}));
- d+=T(W*(P?.66:.74),gy+(P?20:10)*s,s*(P?.42:.5),S51.globeIn({stand:1,lon:121,pin:1}));
+ d+=T((P?W*.66:Math.min(W*.92,W-100)),gy+(P?60:10)*s,s*(P?.42:.5),S51.globeIn({stand:1,lon:121,pin:1}));
  d+=flowers(-400,W+400,H*(P?.92:.94),s,591);
  return d}
 /* ===================== 1. 新朋友（100×100 全身；腳 y≈94、影子 y=96；表情 e＝happy 開心／talk 說話） ===================== */
