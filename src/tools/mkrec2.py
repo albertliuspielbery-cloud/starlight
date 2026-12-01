@@ -10,7 +10,7 @@ for f in sorted(glob.glob(H+'/lines/*ssml*.json')):
   try:SS.update(json.load(open(f,encoding='utf-8')))
   except Exception as e:print('ssml 讀不到',f,e)
 VO={'z':'zh-TW-HsiaoChenNeural','dz':'zh-TW-HsiaoYuNeural','pz':'zh-TW-YunJheNeural','e1':'en-US-JennyNeural','e0':'en-US-JennyNeural','z1':'zh-TW-HsiaoChenNeural'}
-FILES=['v22_misc','v22_giftcore','v22_giftitems','v22_hands','s8_content_keys','s8_prince','s8_learn','s8_safe','p23','h23','b23','g23','v23_chend']
+FILES=['v22_misc','v22_giftcore','v22_giftitems','v22_hands','s8_content_keys','s8_prince','s8_learn','s8_safe','p23','h23','b23','g23','v23_chend','s9_content_keys','s9_prince','s9_learn','s9_quest','s9_puzzle','s9w','bt24','h24','p24','vo24_fix']
 out=[];ids={};seen=set();skip=0;nid=set()
 def jiao(t):return t.replace('主角','主腳').replace('角色','腳色')
 for b in FILES:
@@ -20,11 +20,12 @@ for b in FILES:
     ln=ln.rstrip('\n')
     if not ln.strip() or ln.startswith('#'):continue
     p=ln.split('\t')
-    if b=='s8_content_keys':
+    if b.endswith('_content_keys'):
       i,key,voice=p[0],p[1],p[2]
     else:
       i,t=p[0],p[-1]
       if b=='s8_prince':i=i.replace('S8B_','S8BP_')
+      if b=='s9_prince':i=i.replace('S9B_','S9BP_')
       if i.startswith('e1|'):key=i;i='E1_'+re.sub(r'[^A-Za-z0-9]','_',i[3:])
       else:key='z|'+t
       voice=VO[key.split('|')[0]]

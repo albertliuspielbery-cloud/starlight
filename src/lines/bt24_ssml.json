@@ -1,0 +1,8 @@
+{
+ "BT24_night": "現在是晚上，睡<sub alias=\"叫\">覺</sub>前一定要刷牙喔！",
+ "BT24_b_spit_ok": "把泡泡<sub alias=\"土\">吐</sub>掉就好，不用馬上漱口喔。",
+ "BT24_b_spit_no": "泡泡不要吞下去，要<sub alias=\"土\">吐</sub>掉喔！",
+ "BT24_a_either": "先洗頭還是先洗身體，照爸爸媽媽<sub alias=\"交\">教</sub>的就可以。",
+ "BT24_r_spit": "<sub alias=\"土\">吐</sub>掉泡泡",
+ "BT24_r_hint": "要先「<sub alias=\"土\">吐</sub>掉泡泡」喔！"
+}
