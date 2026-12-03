@@ -1,0 +1,39 @@
+ART27 畫風 —— 給別人看的介面說明（2026-12-04 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+
+檔案：只新增 mods/n27d_look.js（由 qa/v27/art27/src/ 的 dayify.js＋cfg.js＋look.js 組成：python3 qa/v27/art27/src/build_mod.py）。
+沒有 patch、沒有台詞、沒改別人的檔。載入時只包函式、加 CSS，不呼叫別人的 n25*／n26*／n27* 物件。
+window.A27.off=1 可以整個關掉（測試「改之前」截圖用）。
+
+1. 第 1～11、15、25 章題目畫面（.stage>.rd40sbg）換白天版
+   - 做法：拿原本的夜景場景（RD40BG／CHBG）換顏色：天空換藍天、月亮換太陽、拿掉星點和暗角、深藍紫的山樹房子換成白天顏色（每章設定在 cfg.js）。
+   - window.A27BG[章](W,H) → SVG 內容字串（同 CHBG 用法），新 key RD40BG['d27_章']；同尺寸有快取（約 5ms 一次）。
+   - 只在 S.screen==='stage' 且 key＝這一章的 CHAPTERS.bg 時換；CHAPTERS[].bg 不改，所以章節地圖、故事、明信片、窗外風景照舊。
+   - 題目畫面加 .day 淡紗（跟第 21 章以後一樣），拿掉 2.5 的 .f25dim。
+2. 第 26～55 章 .day 淡紗、第 21～24 章章節地圖白紗：2.5 的 n25f_fix.js 已經做好，沒重做（驗證：第 30 章題目畫面有 .day）。
+3. 偏空場景補東西（CHBG 和 RD40BG 都包一層，所以題目畫面、故事、明信片都會看到）：
+   safety39、police47、river53、volcano55、creek38、camp40、biome54、sky51、spacebase（共 9 個）。
+   遠景放在最前面的整片底色後面（<g class="a27far">），前景接在最後（<g class="a27fg">）；畫面寬比高小 1.2 倍以下（直式手機）不加，避免位置跑掉。
+   window.A27.P3＝小零件（花、草、樹、石頭、小船、時鐘、兒童畫、防災頭套、書包…），window.A27.ADD3＝每個場景加什麼。
+4. 腳踏車小路安全帽特寫（.bk8face）：換成主角本人的臉（princess(S.look) 拿掉頭飾、手上道具、背後配件），公主／王子都可以；
+   只在 bike8 畫面用 MutationObserver 換掉；安全帽位置、左右看（頭轉）照舊。window.A27.heroFace()。
+5. 故事第 17～55 章補上的寵物（.st19comp）CSS 高度 min(32%,24cqw) → min(43%,33cqw)；寵物約主角 43～50%。
+   2.4 的 placeComp 放不下時會讓位（主角群在 iPad 從 342px 變 311px，約小 9%）。
+6. 大結局（SCREENS.finale：第 5、10 章）：城堡換成首頁新城堡（RD41.homeCastle，山丘改綠色）＋自己畫的門（.dl／.dr 照樣會打開）；
+   後面加整片背景 .a27finbg（第 5 章白天彩虹、第 10 章黃昏星光，三角旗、雲、樹、花）；標題、說明加深紫半透明圓角底。
+7. 小廚師、挖化石深紗：2.5 n25f_fix.js 已改成約 35%（VL .5／.3），沒重做。
+
+截圖、樣張：qa/v27/art27/sheet_bg_前後對照.jpg、sheet_bg_13張.jpg、sheet_大結局_前後對照.jpg、sheet_其他_前後對照.jpg
+測試腳本：qa/v27/art27/shots.js（題目畫面，OFF=1 拍改之前，VP=390x844 手機）、fin.js（大結局）、bike.js（安全帽）、probe_story.js（故事）、perf.js。
+沒有知識內容、沒有新台詞，不用查證資料。
+
+8. 浴室主角的臉（追加，mods/n27j_bathface.js）
+   - 刷牙（鏡子）、洗澡（浴缸裡的頭、洗頭泡泡帽）、擦乾／穿浴袍／吹頭髮（半身像）、洗手（鏡子）、睡前（睡衣半身像、選睡衣小卡）、梳頭髮（睡衣半身像），還有選單小圖示。
+   - 頭：princess(S.look)（拿掉頭飾、道具、背後配件、手腕）放大到舊 head() 的位置（臉中心 (0,0)、半徑 45）；閉眼、笑眼、張嘴、O 嘴用膚色蓋住再畫上去。
+     濕頭髮：只把頭髮顏色調深約 20%（不會變灰）；泡泡帽、水滴、吹蓬照原本步驟。公主的長髮在後面垂到肩膀，前面兩撮蓋在衣服上。
+   - 半身像：有肩膀、袖子、手；大毛巾＝披在肩上、雙手在胸前拉著；浴袍＝交疊領、腰帶、袖口、手；睡衣＝圓翻領、釦子、星星、袖口、手。顏色照原本步驟。
+   - 做法：m9zr 的 head()／bust() 是內部函式，外面換不到（patch 只能改 base，改不到 mods）；所以在 bath24 畫面用 MutationObserver 把畫好的舊頭、舊半身換掉
+     （從舊圖讀出：王子、眼睛、嘴巴、濕、泡泡帽層數、彩色泡泡、水滴、吹蓬、衣服種類和顏色）。外框 <g>（bt24hero、bt24bh、位置、動畫 class）不動。
+     window.N27J.head(o,u)、N27J.bust(o,c,wear,u)、N27J.fix(root)；N27J.off=1 關掉。
+   - 梳頭髮（n27g）的翹毛、馬尾、髮圈位置是照舊頭畫的，新頭一樣大，位置對得上。
+   - 測試：qa/v27/art27/bath/bath.js（公主／王子 × iPad 1180×820、iPhone 390×844；OFF=1 拍改之前）。console 沒有新錯誤。
+   - 樣張：qa/v27/art27/bath/sheet_浴室臉_前後對照_1180.jpg（iPad 前後）、sheet_浴室臉_iPhone_390.jpg（iPhone 改後）。

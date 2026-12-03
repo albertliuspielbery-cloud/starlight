@@ -9,8 +9,8 @@ SS={}
 for f in sorted(glob.glob(H+'/lines/*ssml*.json')):
   try:SS.update(json.load(open(f,encoding='utf-8')))
   except Exception as e:print('ssml 讀不到',f,e)
-VO={'z':'zh-TW-HsiaoChenNeural','dz':'zh-TW-HsiaoYuNeural','pz':'zh-TW-YunJheNeural','e1':'en-US-JennyNeural','e0':'en-US-JennyNeural','z1':'zh-TW-HsiaoChenNeural'}
-FILES=['v22_misc','v22_giftcore','v22_giftitems','v22_hands','s8_content_keys','s8_prince','s8_learn','s8_safe','p23','h23','b23','g23','v23_chend','s9_content_keys','s9_prince','s9_learn','s9_quest','s9_puzzle','s9w','bt24','h24','p24','vo24_fix','v25','V25C','H25','COL25','V26C','H26','ST26','G26']
+VO={'z':'zh-TW-HsiaoChenNeural','dz':'zh-TW-HsiaoYuNeural','pz':'zh-TW-YunJheNeural','e1':'en-US-JennyNeural','e0':'en-US-JennyNeural','z1':'zh-TW-HsiaoChenNeural','p':'zh-TW-HsiaoChenNeural'}
+FILES=['v22_misc','v22_giftcore','v22_giftitems','v22_hands','s8_content_keys','s8_prince','s8_learn','s8_safe','p23','h23','b23','g23','v23_chend','s9_content_keys','s9_prince','s9_learn','s9_quest','s9_puzzle','s9w','bt24','h24','p24','vo24_fix','v25','V25C','H25','COL25','V26C','H26','ST26','G26','V27C','H27','ST27','G27']
 out=[];ids={};seen=set();skip=0;nid=set()
 def jiao(t):return t.replace('主角','主腳').replace('角色','腳色')
 for b in FILES:
@@ -27,6 +27,7 @@ for b in FILES:
       if b=='s8_prince':i=i.replace('S8B_','S8BP_')
       if b=='s9_prince':i=i.replace('S9B_','S9BP_')
       if i.startswith('e1|'):key=i;i='E1_'+re.sub(r'[^A-Za-z0-9]','_',i[3:])
+      elif re.match(r'^(e0|e1|p|z1|dz|pz)\|',t):key=t  # 2.7：文字欄直接寫 key（G27 的 e0|、e1|、p|）
       else:key='z|'+t
       voice=VO[key.split('|')[0]]
     pre,txt=key.split('|',1)

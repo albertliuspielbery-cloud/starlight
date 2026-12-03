@@ -1,0 +1,25 @@
+STORY27 介面說明（2026-12-04 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+檔案（只新增這些，沒有改別人的檔）：
+  mods/n27f_story.js   第 26～45 章故事小事件＋結局；故事屋和第 45/47/49 章關卡的朋友換圓潤全身
+  mods/n27h_icons.js   答案卡圖示 136 個（登記進 ICONART，已經有的鍵不蓋掉）
+  patches/9u_story27.py  第 13 章「每一個國家都有自己的什麼？」答案 🚩 → i:flags27（三面不同的通用旗子，不是任何一國的國旗）
+  lines/ST27.tsv（81 句）、lines/ST27_ssml.json（9 句破音字）
+
+給別人用的：
+- window.ST27.NEW = {c(0 起算，25～44): [第3關後, 第6關後, 第9關後, 結局]}；已併進 window.ST26.NEW，所以 n26d 的 plan()／完整故事／破關小劇場那句都會用到。
+  另外包了 ST26.plan／ST26.list／ST26.avatar（新小段的畫面：主角＋說話的朋友圓潤全身＋右上一個小道具圖），
+  第 30、35、40、45 章（季末）用 story19 mode 'st27end' 在大結局前播結局頁。
+  王子版：第 26 章第一段「通訊員王子說」換成「機器人嘀嘀說」（ST27_26_s1b），其他句子兩版一樣。
+- window.ROUND27(key,pose) → '<svg viewBox="0 0 100 100">'（腳底約 y94）：cat49／peacock45／chameleon45／bearcop47。
+  有 window.G25BODY[key] 就用 VIS27 畫的，沒有才用我自己畫的；ROUND27.mine(key,pose) 一定是我畫的那張。
+  AN.cat49／peacock45／chameleon45／bearcop47 和 CH41／CH46 的 .f()／.svg() 都換成這個（故事屋 11 頁、第 45/47/49 章關卡、破關畫面一起換）。
+  window.__st27off=1 可暫時看舊圖。小橘騎車 cat49bike 沒換。
+- 故事新小段站的朋友：G25BODY[key] → ROUND27 → 別名（pigeon41→pigeon、owl42→owl、keeper44→blackbear）→ ROUND26 → 遊戲原本的頭；
+  河馬醫生 hippo43 沒有 G25BODY 時用我畫的退路（白袍、聽診器，只用在故事，不換 AN）。
+
+查證（安全內容）：
+- 第 39 章緊急包放手電筒、水、餅乾（乾糧）：新北市區公所「緊急避難包必需品」宣導 https://www.linkou.ntpc.gov.tw/userfiles/3170700/files/%E7%B7%8A%E6%80%A5%E9%81%BF%E9%9B%A3%E5%8C%85%E5%BF%85%E9%9C%80%E5%93%81%E5%8F%8A%E5%AE%A3%E5%B0%8E%E6%91%BA%E9%A0%81.pdf
+- 其他句子照 content27.md，沒有寫新的知識細節。
+
+測試腳本（qa/v27/story27/）：story_t.js（走完整故事、季末結局頁、破關小劇場那句、裝置語音計數）、prince26.js（王子版＋iPhone）、
+  lv_t.js（第 45/47/49 章關卡朋友）、sheet.js＋gen_books.js（故事屋樣張）、icons_sheet.js（答案卡樣張）。

@@ -1,0 +1,69 @@
+VIS27 小客人第 41～55 章（美術＋資料）—— 給別人看的介面說明
+2026-12-04 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
+
+檔案（新增）：mods/n27a_core.js、mods/n27b_vdata.js（dev/vdata27.py 產生，不要手改）、mods/n27c_art.js（qa/v27/vis27/src/*.part 組成）、mods/n27e_home.js（src/home27.js＋src/hook27.js 合成）、dev/vdata27.py
+台詞：lines/V27C.tsv（75 句，V27C_，客人句子）＋ V27C_ssml.json（4 句破音字）；lines/H27.tsv（20 句，H27_，手作、浴室玩具、擺飾名字）＋ H27_ssml.json（空）
+改了別人的檔：patches/9p_home26.py 兩個字（見第六節）。
+
+一、客人全身 window.G25BODY[key](pose)（n27c_art.js）
+  pose 'stand'／'wave'；<svg viewBox="0 0 100 100" class="g25body g25<key>">，腳底 y≈94，影子 cy≈96。眼睛 class="blink"。不做整體縮放動畫。
+  key：pigeon41 bookworm42 hippo43 redpanda44 peacock45 firedog46 squirrel31 otter48 cat49 bearcop47 tern dolphin drop53 camel54 tree55
+  （window.__g27bodyKeys）。這些 key 也都是遊戲 AN 的 key（tree55 的全身用 AN 的 tree55spring 春天版）。
+  畫法：第 41～55 章的角色在遊戲裡本來就有圓潤全身圖（animal()，關卡裡就是長這樣），直接用它，換右手做出站著／揮手：
+   - 一般手（河馬、孔雀、斑點狗、黑熊警察、橘貓、小貓熊）：揮手舉右手、站著放下；鴿子用翅膀。
+   - 沒有一般手的（書蟲、松鼠、海獺抱浮板、燕鷗、水滴、駱駝、大樹）：揮手＝身體輕輕歪 3～4 度＋揮手小弧線。
+   - 補造型：書書小圓眼鏡、羽羽尾羽收起來＋紅領結、松鼠阿姨斜背小包包、駱駝爺爺白眉毛、嚕嚕拿掉帽簷陰影改微笑（主對話 12/04 要求表情溫和）。
+   - 小海豚坐在裝水的小推車裡（跟 2.6 小鮭魚同一種推車，沒有腳）。
+  ★ STORY27 要的圓潤版：G25BODY.peacock45、G25BODY.bearcop47、G25BODY.cat49（還有 squirrel31、firedog46…都可以用）。
+
+二、明信片圖 window.G25PC[ch]()（第 41～55 章）→ <svg viewBox="0 0 800 400" class="g25pc">，設定在 G25PC.__cfg27。
+  背景＝遊戲章節場景（n25h 的 window.__g25chbg(key)，漸層 id 自動改唯一）＋淡白；拿不到就用淡色天空草地，不會壞。全部是白天亮的場景。
+  第 54 章用 desert54（沙漠那一段，駱駝在沙漠），第 55 章用 volcano55spring（春天）。場景裡的價格字自動拿掉（這 15 張本來就沒有）。
+  道具：41 路線圖看板＋牽手愛心、42 還書推車＋書籤、43 深呼吸雲朵＋聽診器＋勇敢貼紙、44 小導遊地圖＋腳印、45 主角的畫掛在牆上、
+  46 綠色逃生方向牌（沒有字）＋集合點小旗子＋消防帽、47 錢包＋謝謝愛心、48 哨子＋浮板＋小鴨、49 安全帽＋腳踏車籃子裡的信、
+  50 放大鏡＋提醒小貼紙＋小隊員星星、51 繞地球一圈的虛線＋信（燕鷗站在雲上）、52 海浪＋問號泡泡、53 小水滴旅行（太陽、往上的虛線、雲、雨滴）、
+  54 小仙人掌盆栽＋腳印、55 嫩芽、綠葉、紅葉、雪花（四季）。
+
+三、禮物圖 window.G25ART[id](size) → <svg viewBox="0 0 64 64">（影子 cy≈60.5、閃光 <g class="g22fx">、每次呼叫漸層 id 不同、沒有黑色描邊）
+  window.G25META[id] → {name, kind, place:'shelf'|'hang'|'tub', ch, vb}
+  房間 8：rm27_metro 捷運小列車、rm27_zoomap 動物園地圖掛畫（掛的）、rm27_easel 小畫架、rm27_bearcop 黑熊警察玩偶、rm27_bike 小腳踏車模型、
+         rm27_maprug 世界地圖地毯、rm27_cactus 小仙人掌盆栽、rm27_seasons 四季小樹燈（燈，不是火）
+  浴室 3：bt27_firetruck 消防車噴水玩具、bt27_otter 海獺浮板、bt27_drop 水滴灑水玩具；浴缸版 window.G25TUB[id](x,y,s)（原點在玩具中間、最底約 y+13，水花在 <g class="g25spray">）
+  手作 2（n27e）：cr27_bookmark 書籤、cr27_balloon 紙熱氣球；塗色頁 2（n27e）：col27_43、col27_50（禮物小圖＝塗好色的小畫紙＋蠟筆）
+  ※ content27 是 15 樣（房間 8）；contract 寫 16／房間 9，主對話 12/04 確認照 content27 做 15 樣。
+
+四、資料（n27a、n27b）
+  n27a：15 樣接進 window.G25.ITEMS（[id, kind, ch, 名稱]），名字照 content27；塗色頁兩張名字後面加「塗色頁」（看醫生不害怕塗色頁、居家小偵探塗色頁），送禮句才通順。
+        window.V25LAST=55。
+  n27b：併進 window.__v25data（ch 41～55、items、ids）。這幾章沒有「動手玩」題目，陪玩第 1 題用 n25g 預設的翻牌配對（play 不給），第 2 題照原本是該複習的注音／字母。
+        明信片 pic.bg 跟 G25PC 用同一張場景（G25PC 有就先用 G25PC）。給家長看的句子：qa/v27/vis27/postcards27.txt。
+
+五、我的家（n27e_home.js）
+  手作小工坊：bookmark27、balloon27 照 n26e 做法裝進 m9zj 的 CR／SAMPLE／ORDERC／台詞表；G25.has 才能做（靠 9p 認 cr27_）。
+  塗色本：col27_43「看醫生不害怕」17 塊（診所、主角坐著、河馬醫生拿聽診器、愛心海報；不畫打針、不畫藥）、col27_50「居家小偵探」18 塊（客廳、主角拿放大鏡、插座和櫃子上的提醒貼紙）。
+        載入時接進 window.COL25.PICS（編號接在 col26 後面，現在是 124、125）；分類「我的家禮物」、沒拿到藏起來、「新」、收集冊照 n25d。
+  浴室（包一層 window.__H25tub，只在洗澡、浴缸有水時出現）：消防車放浴缸左邊地上 (44,352)、海獺浮板浮在主角前面 (236,250)、水滴放在窗台 (76,118)。
+        點一下：冒水花（減少動態、流暢模式不冒）＋念一句。
+  帶她去看：G25SEE.bath／craft、H25.show 再包一層；bt27_／cr27_ 自己處理，rm27_ 走擺飾架、col27_ 走塗色本。window.H27 = {showBathItem, showCraftItem, BT27, T}。
+
+六、改了別人的檔（必要）：patches/9p_home26.py
+  - n25g 的 LAST 40 → 55（小客人輪到第 55 章；n25g 的 LAST 是閉包裡的常數，只能在 eval 前換字，mod 改不到）。
+  - m9zj 手作「能不能做」的判斷 /^cr2[56]_/ → /^cr2[5-7]_/（認 cr27_）。
+  舊存檔：已經進第二輪、可是第 41 章以後還沒來過而且已經破關 → 先回第一輪來新章節（9p 原本的規則，不用改）。
+
+七、內容出處
+  客人句子、禮物名、造型都照主對話寫的 content27.md 第一節，沒有自己加知識或安全細節。圖上的逃生方向牌是一般的綠色逃生指示（白色跑步小人＋箭頭，沒有字），
+  不畫真實警徽、品牌或店名。
+
+八、測試（2026-12-04，App 版 9412，qa/v27/vis27/）
+  check27.js：15 位×2 姿勢、15 張明信片、15 樣禮物、3 個浴缸版共 63 張全部畫得出來；漸層 id 圖內、跨圖都不重複，url(#) 都找得到；明信片沒有價格字；
+             黑色只在遊戲原本場景的淡影子（opacity .05～.12）；資料、V25LAST、手作、塗色頁都接上；console 沒有錯誤。
+  flow27.js CH=41 EXTRA=1 VOICE=1（公主 iPad）：明信片 → 陪玩（翻牌＋注音）→ 回信 → 送禮「捷運小列車」→ 去看看到房間擺飾架；塗色本打開 col27_43；裝置語音 0 次。
+  flow27.js CH=55 HERO=prince VP=phone OLD2=1（王子 iPhone、舊存檔已進第二輪）：先來第 55 章、送「四季小樹燈」；裝置語音 0 次。
+  tub27.js：浴缸 3 樣都點得到、點了冒水花＋念句子；手作小工坊兩樣都出現、紙熱氣球能開始做。room27.js：擺飾架放得下 rm27。
+  樣張：sheet_guests27.png、sheet_pc27.png（41/45/49/52）、sheet_pc27_more1.png、sheet_pc27_more2.png、sheet_gifts27_all.png（含 sheet_home27.png）
+
+九、原始碼和重做
+  python3 qa/v27/vis27/src/assemble27.py mods → mods/n27c_art.js（AN 圖從 src/dump.json，dump.js／dump2.js 一次性從遊戲拿）
+  bash qa/v27/vis27/mkhome.sh → mods/n27e_home.js、lines/H27.tsv，順便組 n27c；python3 dev/vdata27.py → n27b、V27C.tsv、postcards27.txt
+  樣張：cd qa/v27/vis27/src; node gsheet27.js guests|pc|gift|zoom（CHS=章,章 PCOUT=檔名）；node hsheet27.js（手作、塗色頁）

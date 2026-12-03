@@ -153,3 +153,4 @@ body.lite :is(.p23fr,.p23fr::after,.vn6mk.happy,.p23fall,.p23hs.on circle,.p23to
 @media (prefers-reduced-motion:reduce){:is(.p23fr,.p23fr::after,.vn6mk.happy,.p23fall,.p23hs.on circle,.p23tool.want,.p23zd.in,.p23bs.met,.p23ms.shake){animation:none!important}.p23it{transition:opacity .2s}}
 `;document.head.appendChild(css);
 window.__P23=Object.assign(window.__P23||{},{ver:'2026-11-28',TP,DINO,DORD,SITES,ANI:AORD,ITEMS:IORD,ART:GART,art:gSvg,sil:gSil,st:ST,openMuseum,openBook,openHouse,openPaint,dinoSVG,aniSVG,itmSVG,ico,treeHouse,bigFalls,zoneDeco,sitePic,shelfArt,addShelf,MORE,moreSVG,moreGive,chooseDino:s=>chooseDino(s)});
+try{window.__P23.x={ANI,ITM,ZFR,SORD,DGIFT,AGIFT,ZONES}}catch(e){} // 2.7 GAME27：讓 n27i_park.js 加挖掘地、雨林朋友、花葉（只讀表，不改這裡的邏輯）
