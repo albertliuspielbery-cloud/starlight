@@ -1,0 +1,69 @@
+ART25 禮物美術 —— 給別人看的介面說明（2026-12-03 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+
+檔案：mods/n25c_art.js（原始碼 qa/v25/art25/src/art25.js；組法見最下面）。沒有台詞、沒有 patch。
+樣張總表：qa/v25/art25/sheet_art25.png（第一階段交家長看；src/sheet.js 產生）
+
+== 1. 取圖方法（全部「執行時」呼叫才拿，n25c 載入時就掛好，比 n25a 晚載入也沒關係）==
+window.G25ART[id](size) → 完整 '<svg viewBox="0 0 64 64" width=size height=size …>' 字串
+  - size 省略＝不寫 width/height（給 CSS 決定大小）。
+  - 每次呼叫漸層 id 都不同（同一畫面放兩次也不會壞）。沒有黑色描邊。
+  - 影子在 cy≈60.5（跟 G22 禮物圖一樣），閃光小星星在 <g class="g22fx">（禮物卡會亮的那種）。
+window.G25META[id] → {name, kind, place, note}：建議名稱、建議放哪裡（只是建議，HOME25 決定）。
+
+== 2. id 清單 ==
+房間擺飾（kind room，放 HOME25 擺飾架）
+  rm25_rainbow     彩虹窗邊吊飾（上面有掛繩，頂端在 y≈2，可以掛窗戶或掛架子的勾子）
+  rm25_cloudlamp   雲朵小夜燈（站著的，放架上）
+  rm25_tools       小小工具架（站著的）
+  rm25_taiwan      台灣島掛畫（掛牆的小畫框，上面有掛繩；只畫島的形狀，不畫國旗）
+  rm25_suitcase    旅行小皮箱（站著的）
+  rm25_moodpot     心情小花盆（站著的）
+  rm25_starmobile  星星吊飾（上面有掛繩）
+  rm25_pool48      第 48 章大獎「泳池小鴨水晶球」（站著的擺飾，kind room；FIX25 送）
+浴室玩具（kind bath，HOME25 接浴室）
+  bt25_dino        恐龍噴水玩具
+  bt25_boat        小船玩具
+  另外浴缸裡用：window.G25TUB[id](x,y,s) → '<g …>'，跟 m9zr 的 duck(u,x,y,s) 同一種用法、同大小
+    （原點在玩具身體中間，水面線大約 y＋10，s=1 時寬約 64）。每次呼叫 id 不同。
+明信片盒（V25 用）
+  pc25_box         明信片盒（64×64；G25ART.pc25_box(size, n) 的 n＝盒裡張數，0 張蓋著、1 張以上會露出卡片）
+門框（V25 用，遊樂園「我的家」卡上客人探頭）
+  door25           門框完整圖（樣張、退路用）
+  door25_back(size)  門裡面（暗暖色的房間＋地板），放最底層
+  door25_front(size) 門框＋打開的門板，放最上層
+    三層疊法：back → 客人（animal() 或角色頭）→ front；三張同一個 viewBox="0 0 60 80"。
+    門洞範圍 x 12～48、y 10～76（客人頭放在門洞右邊，從門框左側往右探出來時，被 front 的門框邊擋住一半）。
+答案卡
+  ICONART['🐼']    熊貓（排隊、分餅乾題）。照 m9zu 做法用 getter，每次讀 id 都不同；已經有人登記就不蓋掉。
+  也可以用 window.G25ART.ans_panda(size)。
+
+== 3. 給 HOME25 ==
+- 擺飾架上建議顯示大小：48～64px（圖在 64×64 裡已經留 4px 邊）。
+- 掛的東西（rm25_rainbow、rm25_starmobile、rm25_taiwan）頂端有掛繩，也可以放架子（架子上方要有掛鉤或空間）。
+- 浴缸玩具：G25TUB.bt25_dino(x,y,1)／G25TUB.bt25_boat(x,y,1)，放法照 sceneTub 裡的 duck。
+
+== 4. 原始碼、組法 ==
+- 原始碼 qa/v25/art25/src/art25.js（純畫圖，(function(G){…})(window)）＋ src/panda_reg.js（ICONART 登記，__ev 外殼）。
+- 組：python3 qa/v25/art25/src/assemble.py → mods/n25c_art.js；樣張：node qa/v25/art25/src/sheet.js（rsvg-convert，不開瀏覽器）。
+
+== 5. 尺寸與建議位置（每一樣都是 viewBox 64×64，門框 60×80，熊貓 100×100）==
+id               名稱             建議位置（HOME25／V25 決定）                         建議顯示大小
+rm25_rainbow     彩虹窗邊吊飾     掛窗戶（窗玻璃 586–678 × 58–170）或擺飾架掛勾           48～56px
+rm25_cloudlamp   雲朵小夜燈       擺飾架                                               48px
+rm25_tools       小小工具架       擺飾架                                               48px
+rm25_taiwan      台灣島掛畫       擺飾架上方牆面（掛的）或擺飾架                         48～56px
+rm25_suitcase    旅行小皮箱       擺飾架／地上                                         48px
+rm25_moodpot     心情小花盆       擺飾架                                               48px
+rm25_starmobile  星星吊飾         掛（天花板或擺飾架上方）                              48～56px
+rm25_pool48      泳池小鴨水晶球   擺飾架（第 48 章大獎，kind room）                      48px
+bt25_dino        恐龍噴水玩具     浴缸水面：G25TUB.bt25_dino(x,y,1)（噴水在 <g class="g25spray">，可以另外做動畫或拿掉） 跟浴缸小鴨同大
+bt25_boat        小船玩具         浴缸水面：G25TUB.bt25_boat(x,y,1)                     跟浴缸小鴨同大
+pc25_box         明信片盒         房間書架層板（70–197 × 81–133，高度只有約 50，建議 44～48px）或收集畫面標題   44～120px
+door25_back/front 門框            遊樂園「我的家」卡的房子門口（卡上的門約 50×80px，可以直接蓋在門上） 60×80 等比例
+ans_panda／ICONART['🐼'] 熊貓     答案卡（排隊、分餅乾）                                 照答案卡原本大小
+- G25TUB 的玩具水面線就是原點下方約 10，不畫水波（浴缸自己有水）；64×64 圖示版有一條水波線。
+- 第 48 章大獎名稱我定為「泳池小鴨水晶球」：小水晶球裡有游泳池、梯子、小鴨坐在游泳圈上，放在房間擺飾架。
+
+== 6. 測試（2026-12-03）==
+- qa/v25/art25/check.js：在複本 9232 App 版開遊戲（公主 iPad、王子 iPhone），15 個圖都畫得出來，ICONART['🐼'] 登記成功（art('🐼') 拿到新圖），console 沒有錯誤。
+- 漸層 id：每個圖連續呼叫兩次 id 都不一樣、同一張圖內不重複、url(#) 都找得到；沒有黑色。

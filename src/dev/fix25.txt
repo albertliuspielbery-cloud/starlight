@@ -1,0 +1,18 @@
+FIX25 畫面與小修 —— 說明（2026-12-03 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+
+檔案：mods/n25f_fix.js、patches/9n_fix25.py。沒有新台詞（沒有 lines/F25.tsv）。
+測試：qa/v25/fix25/（shots.js 前後對照、test25.js 功能、loop55.js 第 1～55 章、games.js 小遊戲、compose.py 總表）。
+
+給別人：
+1. 第 48 章大獎：過第 48 章按「太棒了！」後呼叫 G25.give('rm25_pool48')（出 V25 的禮物卡，卡關掉才繼續）。
+   已經過第 48 章的存檔：進遊樂園時 G25.give('rm25_pool48',{quiet:true}) 悄悄補進去。沒有 G25 時什麼都不做。
+2. 題目畫面暗紗：只動 .rd40sbg 的 class（.f25dim＝第 1～11、15 章的夜景 30%；.day 加上第 26～55 章白天場景，月球、天文台、夜市、第 25 章夜晚小鎮除外）。
+   不改 CHBG 本身，地圖、明信片、窗外風景拿 CHBG[k](W,H) 不受影響。
+3. 遊樂園背景（遊戲外框 background-image）：存錢小豬 .pg5→home31、世界大拼圖 .pz9→map52pole、英文動一動 .eact→sports、
+   手作小工坊 .cr23→museum45kids；小廚師、挖化石紗改約 35%。外框重畫時會自動補。window.F25.addBg(screen) 可強制重畫。
+   HOME25 如果把手作小工坊的外框 class 改掉，背景就不會出現（不會壞）。
+4. ICONART 新增：❤️ ❤ ♥️ 🖤（2.4 💛 改色）、🦕（animal('dino')）、🦄（unicorn()）、🥽（第八季蛙鏡）、🩳（新畫短褲）；
+   第 46 章大冒險 🙈 🧸 經 S46.QI 用畫的。已經有人登記的鍵不蓋掉。
+   排隊、分餅乾：有 ICONART['🐼']（ART25）才會出熊貓，沒有就不出。
+5. window.__f25low() → 學過的小寫（依完成章節，第 43 章起 a、b…第 54 章到 s）；window.__f25abLabel(大寫陣列) → 選單小字。
+   腳踏車小路、火箭飛行用這個。

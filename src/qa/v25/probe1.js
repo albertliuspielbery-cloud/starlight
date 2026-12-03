@@ -1,0 +1,10 @@
+const L=require('../s7/lib');const fs=require('fs');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const sv=L.save40('princess',{chDone:55,ch:54,progs:Array(55).fill(10),wallet:500,tutWard:1});
+ const {page}=await L.open(b,{ver:'app',owned:['full'],errs,save:sv});
+ const r=await page.evaluate(()=>__ev(`(()=>{const o={};o.n=CHAPTERS.length;o.keys=Object.keys(CHAPTERS[0]);o.lkeys=Object.keys(CHAPTERS[0].levels[0]);
+ o.k50=Object.keys(CHAPTERS[50]);o.lk50=Object.keys(CHAPTERS[50].levels[0]);
+ o.globals=Object.keys(window).filter(k=>/^[A-Z_0-9]{2,}$/.test(k)).slice(0,200);
+ return o})()`));
+ console.log(JSON.stringify(r,null,1));console.log(errs.slice(0,5));
+ await b.close()})();

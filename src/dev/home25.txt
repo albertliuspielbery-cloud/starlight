@@ -1,0 +1,46 @@
+HOME25 我的家 —— 給別人看的介面說明（2026-12-03 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+
+檔案：mods/n25e_home.js、patches/9m_home25.py、lines/H25.tsv（H25_）、lines/H25_ssml.json、dev/home25.txt、qa/v25/home25/*
+（沒有改別人的檔案。patches/9m 在 window.__ev 加一層：m9zj、m9zr 交給 eval 前插掛鉤，找不到就照原本跑。）
+
+== 1. 給 V25：送禮後「帶她去看」（執行時呼叫，回傳 true＝有帶過去；false＝沒有這個 id 或還沒拿到）==
+window.H25.show(id)              依 id 開頭自動選下面其中一個
+window.G25SEE={room,bath,craft,color,show}   跟下面同一組函式（V25 說明用的名字，兩個都可以）
+window.H25.showRoomItem(id)      rm25_*：進房間、捲到擺飾架、那一樣發亮跳一下，念「新的擺飾放在擺飾架上了！」；
+                                 架子滿了 → 打開「佈置房間 → 擺飾架」分類、那一張卡發亮，念「擺飾架滿了，新的擺飾收在…」
+window.H25.showBathItem(id)      bt25_*：進浴室、選好「洗澡」（標「新！」），念「浴缸裡多了…洗澡的時候點點看！」
+window.H25.showCraftItem(id)     cr25_*：進手作小工坊、先選好那一種（標「新！」），念「手作小工坊有新的作品可以做了！」＋作品名
+window.H25.showColorPage(id)     col25_*：進塗色本、切到那張圖的分類、那張卡發亮，念「塗色本多了一張新的圖！」
+   找圖的方法：PICS 裡 p.g25===id（或 p.id／p.g22／p.key）。COL25 請在 PICS 每張加 g25:'col25_1' 這種欄位，分類放 cat47。
+- 都會先關掉畫面上的 overlay 再 go()。呼叫前 G25.give(id) 要先記好（has 為真）。
+- 房間另外每次進去都會自己同步：拿到新的 room 禮物（不管誰送的，例如 FIX25 的 rm25_pool48）有空位就自動放上架。
+
+== 2. 房間擺飾架 ==
+- 架子滿了、又來新的 room 禮物：先換下架上最早放的「玩具」（玩具還在「玩具」分類）；5 樣都是禮物才收進「擺飾架」分類。
+- 位置（房間 800×400）：床尾前面的地上，矮木櫃 x186–310、y259–398（上面 3 格、下面 2 個小格子）。在地毯左邊一點，
+  不碰床、檯燈櫃、主角、球、玩具格、節慶地上佈置（x≤200 的聖誕樹禮物只碰到一點邊）。window.H25.shelf.ZONE。
+- 只有架上有東西才畫櫃子（新存檔＝房間跟以前一樣）。舊存檔第一次進房間：先擺 3 樣最近拿到的玩具（玩具格那一樣除外）。
+- 可以放：G25 room 類禮物（G25.ITEMS kind:'room'，加上 rm25_ 那 8 個）＋擁有的房間玩具（ROOMITEMS.toy）。玩具格（S.room.toy）完全照舊，
+  正在玩具格的那一樣不會同時出現在架上。
+- 圖：room 禮物用 window.G25ART[id]()（沒有就用 G25.art，再沒有用星星佔位）；玩具用房間自己的 roomSVG().toy。id 全部換新，不會跟別的圖衝突。
+- 存檔：V2.shelf25={on:[架上，最多 5],k:{已經處理過的禮物 id:1},seed:1}。玩具 id 寫成 'toy:train'。
+- 「佈置房間」多一個分類「擺飾架」（在「玩具」後面）：點卡片放上去／拿下來；滿 5 樣再放會換下最早放的。點房間裡的櫃子也會打開這裡。
+- 圖層：.rscene2 > svg.h25sh（緊接在 svg.bg 後面，z-index 2，整層 pointer-events:none，只有東西和櫃子可以點）。
+- window.H25.shelf：{list(),all(),set(id,on),sync(),MAX,ZONE,SLOTS,CAB}
+
+== 3. 我的畫冊 ==
+塗色的畫（原本的，加一個標題）下面三排：手作作品（V2.craft23）、我的恐龍（挖化石塗好的，V2.p23.fm）、我拍的照片（小小攝影師，這台裝置的相簿）。
+每排左右滑；點一張看大圖。沒有東西的排顯示一句提示（手作有「去手作小工坊」按鈕）。不另外存資料。
+
+== 4. 手作小工坊 4 種 ==
+crown25 紙皇冠（cr25_crown）、jelly25 紙盤水母（cr25_jelly）、snow25 剪紙雪花（cr25_snow）、candy25 紙糖果串（cr25_candy）。
+G25.has(id) 才出現在選單；做法、作品櫃、放進房間全部照 m9zj（作品 k 是 crown25 這種）。禮物圖 G25ART.cr25_*(size)（64×64）。
+注意：G25 不存在或沒拿到 → 選單跟以前一樣。
+
+== 5. 浴室 ==
+bt25_dino、bt25_boat：G25.has 才出現；洗澡（浴缸有水時）浮在浴缸裡（恐龍在浴缸左邊、小船在主角和小鴨中間），點一下：小鴨那種跳一下＋
+恐龍噴水／小船搖、念一句。圖用 ART25 的 window.G25TUB[id](x,y,s)，沒有就用 G25ART 縮小。
+
+== 6. 台詞 ==
+lines/H25.tsv（H25_）、lines/H25_ssml.json。產生：python3 dev/lines_h25.py（從 mod 裡 /*H25LINES*/ 表）。
+如果 C25 把 rm25 的名字改了，念名字那句要跟著改（n25e 的 T 表＋重新產生 tsv）。

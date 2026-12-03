@@ -1,0 +1,25 @@
+C25 小客人內容（第 1～20 章）—— 給別人看的介面說明
+2026-12-03 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
+
+檔案
+- mods/n25b_vdata.js：window.__v25data（由 dev/vdata25.py 產生，不要手改；改內容改 vdata25.py 再跑 `python3 dev/vdata25.py`）
+- lines/V25C.tsv（102 句）、lines/V25C_ssml.json（5 句破音字：數→署、教→交、長→掌）
+- qa/v25/vdata/postcards.txt：給家長看的客人名單和明信片文字
+- 挑圖時的截圖和亮度：qa/v25/c25/（sheet_bg.png、sheet_bg2.png、sheet_books1～3.png、pics/）
+
+格式：完全照 /home/claude/w/s7_visit/dev/visit25.txt 第二節。
+window.__v25data = {ver:1, ch:{1..20:{who,name,come,card,[cardB],pic,play,gift,give,reply}}, items:{禮物id:{name}}, ids:{章:{come,card,[cardB],give,reply 的台詞 id}}, pic(ch), guest(ch)}
+- who：animal() 的 key（20 章都不同）：squirrel duck kitten hedgehog frog turtle bird snowman mouse elephant dog blackbear giraffe deer star dino pig hen bunny bear
+- card：每個字串是一個錄音單位。cardB 只有第 3 章（舞會→典禮）、第 8 章（雪人公主→雪人王子）。其他章兩版一樣，句子裡沒有主角稱呼。
+- pic：都挑亮的（平均亮度 150 以上，第 9 章糖果王國例外，加 bright:0.3）。
+  {book:'carrot',pg:4}（第 1 章）、{book:'snow',pg:1}（第 8 章）＝ART99.page；其他是 CHBG key：
+  river53lake party34 museum45 garden p24beach sky51rise candy spacebase fire46out taiwan world13 mood14 sky51 dino traffic17 farm festival19 sports
+  第 1～11 章自己的場景都是夜景，所以借別章亮的場景或繪本內頁；第 12～20 章用自己那一章的場景（第 15 章 school15 是夜景，改 sky51）。
+- 小工具（執行時才呼叫）：__v25data.pic(ch) 回傳整張 <svg viewBox="0 0 800 400">（含 bright 白紗），找不到回 ''；__v25data.guest(ch) 回傳 animal(who)。
+- play：每章挑跟客人／故事最搭的一關動手題（都在那一章 CHAPTERS[ch-1].levels[].qs 裡）。
+- give：「這是給你家的〇〇！」；手作類寫「〇〇材料包」，浴室類寫「給你家浴室的〇〇」。名字照 contract 表，沒改。
+- 沒給 thanks、back（用 V25 共用句）。
+
+台詞 id
+- V25C_cNN 進門句（come）、V25C_kNNa／b 明信片、V25C_k03aB、V25C_k08bB 王子版、V25C_gNN 送禮、V25C_rNN 回信提示。NN＝兩位數章。
+- 相同文字只錄一次（第 3 章第二句、第 8 章第一句公主王子共用）。
