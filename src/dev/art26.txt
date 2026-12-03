@@ -1,0 +1,42 @@
+ART26 小客人美術（第 21～40 章）—— 給別人看的介面說明（2026-12-03 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+
+檔案：mods/n26c_art.js（只新增這個；原始碼 qa/v26/art26/src/*.part，組法見第 5 節）。沒有台詞、沒有 patch、沒改別人的檔。
+載入時只掛函式、不呼叫別人；n26c 排在 n25h 後面，跟 2.5 同一套全域物件（不會蓋掉 2.5 的東西）。
+
+== 1. 客人全身 ==
+window.G25BODY[key](pose) → '<svg viewBox="0 0 100 100" class="g25body g25<key>">'，pose 'stand'／'wave'；腳底 y≈94，影子 cy≈95（同 2.5）。
+key（＝content26 的 AN key）：cow owl bee penguin pigeon robot rover flyingsquirrel pangolin polarbear dongdong leopardcat sheep bunny43 dogcorgi sloth ladybug salmon dogshiba monkey
+- 頭在 <g class="g25head">，揮手小弧線在 <g class="g25wv">，眼睛 class="blink"（同 2.5）。不做整體縮放動畫。
+- 頭用遊戲 animal() 的圖（組檔時存進 AN26，執行時每次把漸層 id 改成唯一，需要時用 clipPath 只取頭）；咚咚、瓢蟲、小鮭魚直接用遊戲原圖放進身體／推車。
+- 兔兔（bunny43）是奶油粉色＋派對帽＋點點裙，跟第 19 章白色小兔子分得出來。小鮭魚坐在裝水小推車裡（沒有腳）。
+- window.__g26bodyKeys＝上面 20 個 key。
+
+== 2. 明信片圖 ==
+window.G25PC[ch]() 第 21～40 章 → '<svg viewBox="0 0 800 400" class="g25pc">'（同 2.5 用法）。設定在 G25PC.__cfg26。
+- 背景：遊戲章節場景（執行時用 n25h 登記的 window.__g25chbg(key)，漸層 id 自動改唯一）＋淡白。拿不到就用淡色天空草地，不會壞。
+- 場景裡原有的價格字（「5元」「16元」「特價」等 <text>）在明信片裡自動拿掉（第 21 章超市）。
+- 第 25 章：遊戲的社區場景是夜景 → 改用自己畫的白天社區；第 35 章市集同樣改畫白天版；第 39 章窗外原本是颱風雨 → 蓋一扇晴天彩虹窗。
+- 第 27 月球、28 星星天文台、40 露營維持原本的夜空／黃昏（主題就是看星星）。
+- 道具：21 購物袋籃、22 彩虹瓶＋護目鏡、23 開花＋澆水壺、24 三色回收桶、25 飛舞的信、26 電腦存檔＋日誌、27 巡邏車痕＋腳印、28 流星、29 拼好的恐龍骨頭、30 企鵝＋信、31 存錢幣＋做好事的想法泡泡、32 購物清單＋鉛筆筒、33 碗筷＋洗菜盆、34 禮物＋氣球、35 燈串＋禮物袋、36 爬到樹頂的大樹、37 放大鏡＋花、38 小鮭魚家人＋救生圈、39 緊急包＋手電筒＋水、40 星星＋營燈。場景裡沒有方塊身體動物。
+
+== 3. 禮物圖 ==
+window.G25ART[id](size) → '<svg viewBox="0 0 64 64" class="g25art">'；影子 cy≈60.5；閃光在 <g class="g22fx">；每次呼叫漸層 id 不同；沒有黑色描邊。
+window.G25META[id] → {name, kind:'room'|'bath', place:'shelf'|'hang'|'tub', ch, vb}
+房間（擺飾架，建議 48～64px）：rm26_cart 迷你購物車、rm26_rainbowjar 彩虹實驗瓶、rm26_bins 三色回收小桶、rm26_lamp 社區小路燈、rm26_moonpillow 月亮抱枕、rm26_penguin 企鵝玩偶、rm26_kitchen 小廚房玩具、rm26_lights 市集小燈串（掛的）、rm26_sloth 樹懶吊床玩偶、rm26_campfire 營火小夜燈（燈，不是真的火）
+浴室：bt26_watercan 小澆水壺花灑、bt26_rocket 火箭噴水玩具、bt26_egg 恐龍蛋泡澡球、bt26_pigsponge 小豬海綿、bt26_salmon 小鮭魚水槍
+浴缸版：window.G25TUB[id](x,y,s) → '<g class="g25tub">'，跟 2.5 的 G25TUB.bt25_* 一樣：原點在玩具身體中間，水面線約 y+10，玩具最底約 y+13（s=1 時寬約 50～64）。
+  噴水／泡泡在 <g class="g25spray">（可做動畫或拿掉）。
+  ※ HOME26 說明寫「(x,y)＝物品底部中心」：如果要當底部用，y 請先減 13×s（差約 8px，不減也不會壞，只是低一點）。
+cr26_*、col26_* 不是我畫的（HOME26 自己畫）。
+
+== 4. 測試（2026-12-03）==
+qa/v26/art26/check.js（App 版 9312、公主 iPad 1180×820）：20 位客人×2 姿勢、20 張明信片、15 樣禮物、5 個浴缸版共 80 張全部畫得出來；
+漸層 id 圖內不重複、跨圖不重複、url(#) 都找得到；明信片沒有價格字；2.5 的客人／明信片／禮物照常；console 沒有新錯誤（只有離線拿不到 promo.json）。
+黑色檢查：只有遊戲原本的圖裡的淡影子（fill="#000" 低透明度，頭的部分已用 clipPath 切掉）和場景原有的東西，不是新畫的。
+截圖：qa/v26/art26/shot_app_ipad.jpg
+
+== 5. 原始碼、組法、樣張 ==
+- qa/v26/art26/dump.js：一次性，從遊戲拿 animal() 圖和第 21～40 章場景存成 src/dump.json（給不開瀏覽器的樣張用）。
+- 組：python3 qa/v26/art26/src/assemble.py mods → mods/n26c_art.js（不加 mods 只產生 src/guests26.js 給樣張用）。
+- 樣張：cd qa/v26/art26/src; node gsheet.js guests|pc|gift（CHS=章,章 PCOUT=檔名 可選章節；rsvg-convert）。
+- 樣張檔：qa/v26/art26/sheet_guests26.png、sheet_pc26.png（21/28/34/38）、sheet_pc26_more1.png、sheet_pc26_more2.png（其餘 16 張）、sheet_gifts26.png

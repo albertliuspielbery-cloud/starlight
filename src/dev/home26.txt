@@ -1,0 +1,38 @@
+HOME26 小客人資料與我的家 —— 給別人看的介面說明
+2026-12-03 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
+
+檔案：mods/n26a_core.js、mods/n26b_vdata.js（dev/vdata26.py 產生，不要手改）、mods/n26e_home.js、patches/9p_home26.py、dev/vdata26.py
+台詞：lines/V26C.tsv（V26C_，客人句子）、lines/H26.tsv（H26_，我的家：手作、浴室玩具、擺飾名字）＋ 各自的 _ssml.json
+
+一、G25 禮物表（n26a_core.js，載入時 push 進 window.G25.ITEMS，不改 n25a）
+  20 樣，id／名稱照 content26.md 第一節：
+  room：rm26_cart rm26_rainbowjar rm26_bins rm26_lamp rm26_moonpillow rm26_penguin rm26_kitchen rm26_lights rm26_sloth rm26_campfire
+  bath：bt26_watercan bt26_rocket bt26_egg bt26_pigsponge bt26_salmon
+  craft：cr26_stars cr26_hat cr26_butterfly（手作小工坊作品 k：stars26、hat26、butterfly26）
+  color：col26_32 col26_39（塗色本 PICS 接在 col25 那 9 張後面）
+  G25.forCh(21..40) 會回這些 id。window.V25LAST=40。
+
+二、小客人輪到第 40 章（patches/9p_home26.py）
+  9p 在 window.__ev 再包一層（跟 9m 同一招）：n25g 的 `const LAST=20;` 改成 40；
+  舊 2.5 存檔已經進第二輪（round=2）但還有第 21 章以後沒來過、而且她已經破關 → 先回第一輪來新章節，40 章都來過才回第二輪（接著原本的 r2）。
+
+三、美術（ART26 提供；沒有就用佔位，不會壞）
+  window.G25ART[id](size)：20 樣禮物圖（64×64）。cr26_* 和 col26_* 的禮物圖我自己畫（如果 ART26 也畫了，以先掛上的為準：我只在沒有的時候補）。
+  window.G25TUB[id](x,y,s)：bt26_* 浴缸裡的樣子（照 ART26：原點在玩具中間，我呼叫時傳 y−13×s，讓 BT26 表的 y＝底部）。沒有就用 G25ART 縮小。
+  浴缸位置（浴室 500×400 座標，n26e 的 BT26 表）：小鮭魚 158、小豬海綿 212、恐龍蛋 260、小火箭 394 浮在水面（y≈246）；
+  花灑壺放在浴缸右邊地上（448,342）。只在洗澡、浴缸有水時出現（跟小鴨一樣）。點一下：跳一下＋噴水或冒泡泡、念一句。
+  房間：rm26_* 走 n25e 的擺飾架（roomIds 會讀 G25.ITEMS 的 room 類），圖用 G25ART[id]()。
+
+四、帶她去看（G25SEE）
+  n26e 把 G25SEE.bath／craft 包一層：bt26_*、cr26_* 自己處理，其他照原本（n25e）。room／color 原本就支援新 id。
+
+五、陪玩題、明信片圖：照 vdata25 的做法，見 dev/vdata26.py 每章的註解。
+
+六、手作、塗色（n26e 第一段 window.H26ART，原始碼 qa/v26/home26/src/art26.js＋hook26.js，合成：bash qa/v26/home26/mkmod.sh）
+  手作 k：stars26 星座吊飾（掛）、hat26 生日派對帽（站，不放蠟燭）、butterfly26 紙蝴蝶（掛）。G25.has 才出現在選單。
+  塗色：col26_32 小小文具店（19 塊）、col26_39 防災小隊（18 塊）。載入時接進 window.COL25.PICS，n25d 的 setup 一起處理
+  （分類「我的家禮物」、沒拿到藏起來、「新」、收集冊、G25SEE.color）。PICS 編號 122、123。每塊都量過放得進直徑 20 的圓（an26.py）。
+
+七、已知行為
+  - 第 1～40 章都來過才進第二輪。還有沒來過的章、可是她還沒破那一章 → 那天沒有客人（照 2.5「沒有客人的日子」：小任務照原本）。
+  - 救難犬小柴的「難」要念 ㄋㄢˋ，找不到同音字可以 alias，錄音時請注意。

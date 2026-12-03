@@ -1,0 +1,93 @@
+GAME26 給別人看的介面說明（2026-12-03 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+複本 /home/claude/w/s7_game26（App 9342）。檔案：mods/n26g_game.js（浴室新流程、小小廚師新點心、地球儀國旗、去看看小修）、mods/n26h_icons.js（答案卡＋口訣卡圖示）、patches/9r_game26.py（只有必要才有）、lines/G26.tsv、lines/G26_ssml.json、qa/v26/game26/。
+
+1. 答案卡圖示：照 m9zu 的做法登記進 ICONART（emoji 當鍵，已經有的不蓋掉；FE0F 兩種寫法都登記）。別人不用呼叫，art(e)／ICONART[e] 自動拿到。清單：window.__g26icons.keys。
+2. 浴室：在 bath24 開始卡多兩個選項「洗手」「睡前準備」（不改 m9zr，n26g 包一層）。HOME26 的浴室禮物（showBathItem）照舊，不衝突。存檔 V2.bath26={n:{wash:次數,bed:次數}}。
+3. 小小廚師：chef5 開始卡「做什麼」多三樣：剉冰、飯糰、生日蛋糕（不改 base，n26g 包一層，在同一個畫面裡玩）。
+4. 地球儀：點國家跳出的小卡，名字旁邊加國旗（n26g 看 #gl8card 的變化補上，不改 m8_globe）。window.__g26flag(code) 回傳國旗 <svg>（code 照 m8_globe 的 CT：tw、jp…、阿根廷 ar2）。
+5. 去看看小修：n25e 的 showRoomItem 帶到房間時，「房間有新東西！」卡不蓋住擺飾架的發亮（n26g 處理，不改 n25e）。
+台詞前綴 G26_。
+
+
+GAME26 說明檔（2026-12-03 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+複本 /home/claude/w/s7_game26（App 9342）。
+
+一、檔案
+- mods/n26g_game.js：浴室新流程、小小廚師新點心、地球儀國旗、去看看小修（由 qa/v26/game26/src/assemble.py 組出，原始碼 src/game_src.js、chef_part.js、globe_part.js、visit_part.js、extra.css、flags26.js、lines26.py）
+- mods/n26h_icons.js：答案卡＋口訣卡圖示（原始碼 src/icons26.js）
+- lines/G26.tsv（94 句）、lines/G26_ssml.json（7 句破音字：覺→叫、數一數→署）
+- 沒有 patch，沒改別人的檔。重做：cd qa/v26/game26/src && node icons26.js && node flags26.js && python3 assemble.py
+- 樣張：qa/v26/game26/icons_sheet.png、flags_sheet.png、bath_wash.jpg、bath_bed_night.jpg（另有 bath_bed_pj/tidy、chef_*.jpg、globe_*.jpg、ph_*.jpg、visit_glow.jpg）
+- 測試：t_bath.js、t_chef.js、t_globe.js、t_icons.js、t_visit.js、t_phone.js（都要 flock /tmp/pw.lock）
+
+二、給別人的介面
+- 圖示：登記進 ICONART（已經有的鍵不蓋掉，🐼 2.5 已有所以沒用我的，換畫 🏫）。window.__g26icons。
+- 浴室：包 SCREENS.bath24，開始卡多「洗手」「睡前準備」。存檔 V2.bath26={n:{wash,bed},last}。寶石用 bt24Day（跟浴室同一個每日上限）。用 window.__BT24.art 的圖（head、bust、sceneSink、sceneBust、towel、stepIcon）。
+  睡前準備的「去刷牙」直接呼叫原本的刷牙（__BT24.G().start('brush')），刷完的結束卡被攔下來，接著做上廁所。
+- 小小廚師：包 SCREENS.chef5，「做什麼」多三樣，在同一個畫面玩。V2.chef26last 記上次選的。window.__CH26（mk、icon、state、place）。
+- 地球儀：包 SCREENS.globe8，看 #gl8card 變化，在名字旁加國旗。window.__g26flag(code)。
+- 去看看：包主程式 overlay()：只有「房間有新東西！」卡、而且擺飾架正在發亮（.h25glow）時，卡片連同彩帶和語音延到發亮結束才出現（實測約 6.5 秒後出現）；其他時候完全照舊。
+
+三、玩法（家長看得懂）
+洗手（5 步）：點水龍頭開水 → 按住小手放到水下沖濕 → 按肥皂 → 手指在小手上搓，七個字「內、外、夾、弓、大、立、完」一個一個亮（每個至少約 3 秒，加起來約 20 秒，不倒數）→ 按住沖乾淨 → 按「把手合起來捧水」再點水龍頭沖一沖 → 點水龍頭關水 → 拿毛巾擦乾。結束提醒「吃東西前、上完廁所，都要記得洗手」。
+睡前準備（5 步）：挑一件睡衣（半身像）→ 刷牙（可以去玩原本的刷牙，或按「已經刷好了」）→ 上廁所（只畫馬桶，點沖水，再洗手）→ 整理玩具（收進玩具箱）或整理書包（隨機）→ 點爸爸、媽媽（有寵物就加寵物）說晚安 → 關燈。結束提醒「幼兒園的小朋友，晚上九點以前就要上床睡覺」。臥室牆色、床色照她房間的設定。
+小小廚師：水果剉冰（點配料放到冰上，數幾樣配料；水果請大人先切好）、手捏飯糰（保鮮膜→白飯→餡料→白飯→捏一捏→海苔，最後問「飯糰是什麼形狀」三角形；開始先說要洗手）、生日蛋糕裝飾（草莓、藍莓、巧克力片、奶油花、彩色糖珠，中等是規律，高難度聽數量；不放蠟燭）。難度照原本三級，做錯彈回、第二次發亮。
+
+四、查證（2026-12-03 上網）
+洗手：
+- 衛福部〈5月5日世界手部衛生日，指揮中心教導正確洗手〉2020-05-05 https://www.mohw.gov.tw/cp-2704-53072-1.html ：五步驟「濕、搓、沖、捧、擦」、七字訣「內、外、夾、弓、大、立、完」、洗手時機（吃東西前、擤鼻涕後、上廁所後、看病前後）。
+- 疾管署網站上的〈正確洗手步驟〉（台灣感染管制學會，2016）https://www.cdc.gov.tw/Uploads/files/201703/b2be5ccc-194b-4a48-b24c-4af80ea4a3a7.pdf ：濕＝清水把雙手弄濕；搓＝抹肥皂，手心手背手指搓至少 20 秒；沖＝清水沖乾淨；捧＝用水把水龍頭沖乾淨、記得關水；擦＝紙巾或烘手機擦乾。
+- 七字訣每個字的意思（手心、手背、指縫、指背、大拇指、指尖、手腕）是常見說法，衛福部頁面只列七個字沒有解釋，遊戲照常見說法。
+睡前：
+- 衛福部〈孩子睡眠不足 近視風險增9倍〉2018-09-26 https://mohw.gov.tw/cp-16-44097-1.html ：3～5 歲建議睡 10～13 小時；幼兒園孩子晚上九點前、學齡孩子十點前就寢。遊戲只說「九點以前上床」，不寫時數。
+- 睡前刷牙沿用 bath24 已查的衛福部〈刷了再睡、從齒健康〉https://www.mohw.gov.tw/fp-3211-23569-1.html 。
+- 換睡衣、上廁所、整理書包、說晚安是一般生活作息，沒有找到官方固定順序，遊戲不考順序。
+國旗：
+- 中華民國國旗國徽法第 4 條 https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020020 ：3:2、青天佔全旗 1/4、白日半徑＝青天橫長 1/8、青圈寬＝白日直徑 1/15、12 道光芒頂角 30 度、上下左右正對（照這個用程式算出圖形）。
+- FOTW 國旗比例頁 https://crwflags.com/fotw/flags/xf-rati.html （英、澳、加 1:2，德 3:5，美 10:19，芬 11:18 等）。
+- 其他各國比例和樣式照各國國旗條目（維基百科，條目內引各國國旗法），網址如下（代碼、名稱和比例 高:寬、出處）：
+  tw　中華民國（台灣） 2:3　https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020020
+  jp　日本 2:3　https://zh.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E5%9C%8B%E6%97%97
+  kr　韓國 2:3　https://zh.wikipedia.org/wiki/%E5%A4%A7%E9%9F%93%E6%B0%91%E5%9C%8B%E5%9C%8B%E6%97%97
+  th　泰國 2:3　https://zh.wikipedia.org/wiki/%E6%B3%B0%E5%9C%8B%E5%9C%8B%E6%97%97
+  vn　越南 2:3　https://zh.wikipedia.org/wiki/%E8%B6%8A%E5%8D%97%E5%9C%8B%E6%97%97
+  sg　新加坡 2:3　https://zh.wikipedia.org/wiki/%E6%96%B0%E5%8A%A0%E5%9D%A1%E5%9C%8B%E6%97%97
+  my　馬來西亞 1:2　https://zh.wikipedia.org/wiki/%E9%A6%AC%E4%BE%86%E8%A5%BF%E4%BA%9E%E5%9C%8B%E6%97%97
+  id　印尼 2:3　https://zh.wikipedia.org/wiki/%E5%8D%B0%E5%BA%A6%E5%B0%BC%E8%A5%BF%E4%BA%9E%E5%9C%8B%E6%97%97
+  ph　菲律賓 1:2　https://zh.wikipedia.org/wiki/%E8%8F%B2%E5%BE%8B%E8%B3%93%E5%9C%8B%E6%97%97
+  in　印度 2:3　https://zh.wikipedia.org/wiki/%E5%8D%B0%E5%BA%A6%E5%9C%8B%E6%97%97
+  gb　英國 1:2　https://zh.wikipedia.org/wiki/%E8%8B%B1%E5%9C%8B%E5%9C%8B%E6%97%97
+  fr　法國 2:3　https://zh.wikipedia.org/wiki/%E6%B3%95%E5%9C%8B%E5%9C%8B%E6%97%97
+  de　德國 3:5　https://zh.wikipedia.org/wiki/%E5%BE%B7%E5%9C%8B%E5%9C%8B%E6%97%97
+  it　義大利 2:3　https://zh.wikipedia.org/wiki/%E7%BE%A9%E5%A4%A7%E5%88%A9%E5%9C%8B%E6%97%97
+  es　西班牙 2:3　https://zh.wikipedia.org/wiki/%E8%A5%BF%E7%8F%AD%E7%89%99%E5%9C%8B%E6%97%97
+  nl　荷蘭 2:3　https://zh.wikipedia.org/wiki/%E8%8D%B7%E8%98%AD%E5%9C%8B%E6%97%97
+  ch　瑞士 1:1　https://zh.wikipedia.org/wiki/%E7%91%9E%E5%A3%AB%E5%9C%8B%E6%97%97
+  gr　希臘 2:3　https://zh.wikipedia.org/wiki/%E5%B8%8C%E8%87%98%E5%9C%8B%E6%97%97
+  is　冰島 18:25　https://zh.wikipedia.org/wiki/%E5%86%B0%E5%B3%B6%E5%9C%8B%E6%97%97
+  us　美國 10:19　https://zh.wikipedia.org/wiki/%E7%BE%8E%E5%9C%8B%E5%9C%8B%E6%97%97
+  ca　加拿大 1:2　https://zh.wikipedia.org/wiki/%E5%8A%A0%E6%8B%BF%E5%A4%A7%E5%9C%8B%E6%97%97
+  mx　墨西哥 4:7　https://zh.wikipedia.org/wiki/%E5%A2%A8%E8%A5%BF%E5%93%A5%E5%9C%8B%E6%97%97
+  br　巴西 7:10　https://zh.wikipedia.org/wiki/%E5%B7%B4%E8%A5%BF%E5%9C%8B%E6%97%97
+  ar2　阿根廷 9:14　https://zh.wikipedia.org/wiki/%E9%98%BF%E6%A0%B9%E5%BB%B7%E5%9C%8B%E6%97%97
+  pe　秘魯 2:3　https://zh.wikipedia.org/wiki/%E7%A7%98%E9%AD%AF%E5%9C%8B%E6%97%97
+  eg　埃及 2:3　https://zh.wikipedia.org/wiki/%E5%9F%83%E5%8F%8A%E5%9C%8B%E6%97%97
+  ke　肯亞 2:3　https://zh.wikipedia.org/wiki/%E8%82%AF%E4%BA%9E%E5%9C%8B%E6%97%97
+  za　南非 2:3　https://zh.wikipedia.org/wiki/%E5%8D%97%E9%9D%9E%E5%9C%8B%E6%97%97
+  ma　摩洛哥 2:3　https://zh.wikipedia.org/wiki/%E6%91%A9%E6%B4%9B%E5%93%A5%E5%9C%8B%E6%97%97
+  au　澳洲 1:2　https://zh.wikipedia.org/wiki/%E6%BE%B3%E5%A4%A7%E5%88%A9%E4%BA%9E%E5%9C%8B%E6%97%97
+  nz　紐西蘭 1:2　https://zh.wikipedia.org/wiki/%E7%B4%90%E8%A5%BF%E8%98%AD%E5%9C%8B%E6%97%97
+  cn　中國 2:3　https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9C%8B%E5%9C%8B%E6%97%97
+  ru　俄羅斯 2:3　https://zh.wikipedia.org/wiki/%E4%BF%84%E7%BE%85%E6%96%AF%E5%9C%8B%E6%97%97
+  fi　芬蘭 11:18　https://zh.wikipedia.org/wiki/%E8%8A%AC%E8%98%AD%E5%9C%8B%E6%97%97
+  tr　土耳其 2:3　https://zh.wikipedia.org/wiki/%E5%9C%9F%E8%80%B3%E5%85%B6%E5%9C%8B%E6%97%97
+  ae　阿聯酋 1:2　https://zh.wikipedia.org/wiki/%E9%98%BF%E6%8B%89%E4%BC%AF%E8%81%AF%E5%90%88%E5%A4%A7%E5%85%AC%E5%9C%8B%E5%9C%8B%E6%97%97
+  tz　坦尚尼亞 2:3　https://zh.wikipedia.org/wiki/%E5%9D%A6%E5%B0%9A%E5%B0%BC%E4%BA%9E%E5%9C%8B%E6%97%97
+  mn　蒙古 1:2　https://zh.wikipedia.org/wiki/%E8%92%99%E5%8F%A4%E5%9C%8B%E5%9C%8B%E6%97%97
+- 國徽類簡化：西班牙國徽、墨西哥國徽、埃及薩拉丁之鷹、肯亞盾牌長矛、蒙古索永布、阿根廷五月太陽、巴西星空（27 顆星位置近似）、菲律賓太陽、紐西蘭四顆星位置近似。顏色用各國公布的色值附近。
+- 查不到：wikipedia 比例總表頁沒有拿到（權限沒回應），所以比例是照上面各國條目和 FOTW。
+
+五、圖示清單
+答案卡 50：😆哈哈大笑 😊笑咪咪 😱大聲尖叫 😮嚇一跳 😎戴太陽眼鏡 🙃倒過來看 😬咬著牙 😁露出牙齒笑 😡很生氣 😢難過哭了 😒不喜歡 🤔想一想 🙄不理他 😄開心 😷戴口罩 💪變強壯 🤗給他一個抱抱 👊拳頭 🤷沒關係 🙆可以 🤏一點點 👐兩手張開 🤚手背舉起來 👍讚 👆往上指 ✊握拳 👉指那邊 ☝️一根手指 ✍️寫字 👣腳印 👮警察 👴爺爺 👫男生和女生 🧑照顧你的大人 🧑‍🚀太空人 🧑‍💼店員 👨‍🍳廚師 🦵腳 🏫學校 🥄湯匙 🪵木頭 🪟窗戶 🧣圍巾 🥁鼓 🚰水龍頭和杯子 🍰蛋糕 🍫巧克力 🎀蝴蝶結 🎤麥克風 🙉摀住耳朵
+口訣卡 15：👨爸爸 👩媽媽 👦弟弟 👵奶奶 🧒小朋友（哥哥） 👩‍🦰阿姨 🐥小雞 🍚白飯 🌭熱狗 🦢白鵝 🥥椰子 👸女王（皇后） 🎻小提琴 🪀溜溜球 🦓斑馬
+（題庫＋畫面盤點順序挑，人物、表情、手勢 38 個優先，其他是畫面最常見的。😀 類表情畫成小朋友的臉，照 2.2。🦢 照口訣「白鵝」畫成白鵝；👸 照字母卡 queen 畫成戴王冠的大人，不像主角。）

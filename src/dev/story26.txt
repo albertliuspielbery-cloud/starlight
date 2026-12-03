@@ -1,0 +1,21 @@
+STORY26 介面說明（2026-12-03 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+檔案：mods/n26d_story.js（故事拆段、16～25 章新小段與結局、公主寵物小插曲、41/45 章她的畫、50 章她的房間）
+      mods/n26f_books.js（故事屋：第九季兩本 18 頁插畫、舊繪本動物改圓潤全身）
+      patches/9q_story26.py（只在 base 的 st19 plan()/story19 畫面、ART99 crit()/fbAt()/owlDoc/nurse 加掛勾，沒有掛勾時照舊）
+      lines/ST26.tsv、lines/ST26_ssml.json（台詞前綴 ST26_）
+給別人用的：
+- window.ST26 = { segs(c) 這章新的小段資料, PETLINE[ch1based] 寵物插曲文字, roomOK() 有沒有佈置過房間 }
+- window.ROUND26(key,pose,opt) → '<svg viewBox="0 0 100 100">' 圓潤全身動物（腳底 y≈94；pose: down/up/hold/wave/point/hug/hip/mic）。
+  key 在 window.G25BODY 的會照 n25h 的毛色畫；另外補了 lion、owl、dogshiba、dogcorgi、dogfu、sheep。
+- 不改別人的 n25*/n26* 檔。
+
+== 完成內容（12/03 晚） ==
+1. 拆段：ST26.plan() 把原本的小段（分組、錄音不變）集中放第 1～3 關後；第 16～25 章新小段放第 3、6、9 關後；
+   第 16～19、21～24 章破關小劇場那句換成結局（TH93.T93[c].line）；第 20、25 章（季末大結局）過最後一關先播結局頁（story19 mode 'st26end'）再進大結局。
+   故事屋「完整故事」：公主版同樣換寵物頁，第 16～25 章後面接 3 段＋結局。王子版 16～25 章也有新小段（文字沒有公主／王子字眼）。
+2. 公主寵物小插曲：每章第一個以「王子」開頭的頁換掉（28 章）；第 27、29 章本來就是寵物頁不動；第 26 章那頁有探險日誌說明，保留並把寵物頁接在後面。
+3. 第 41／45 章：BG41／CHBG 的 home41、museum45* 包一層，金框（kidArt 7 主角的畫、展覽廳金框 kidArt 5）換成她塗過的畫（V2.wallPic7，沒有就最後塗的那張；沒塗過照原本）。
+4. 第 50 章 home50r：S.room 有設定時，背景換成 roomSVG().bg（上下補邊），加書桌、逃生圖、樓梯口；7 個點擊點重新對位（原本的壞／好圖整個平移）。沒佈置照原圖。
+5. 故事屋：舊書 17 本裡 crit()／fbAt()／owlDoc／nurse 的動物都改圓潤全身（window.__st26off=1 可暫時看舊圖）；第九季兩本 18 頁插畫。
+台詞：lines/ST26.tsv 68 句（第 16～25 章 40 句、寵物 28 句），破音字 5 句在 ST26_ssml.json。
+測試腳本：qa/v26/story26/walk.js（走故事＋關卡）、books.js（翻書）、d50.js（第 50 章）、sheet.js（樣張）。
