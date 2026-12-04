@@ -1,0 +1,32 @@
+HOME28 首頁優化美化 —— 給別人看的介面說明（2026-12-05 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+
+檔案：mods/n28d_home.js（全部功能）。沒有用 patches/9x_home28.py，也沒有改 base 或別人的檔案。沒有新台詞（彩蛋不念話），所以沒有 lines/H28_*.tsv。
+
+一、時段
+- window.H28.phase() → 'day'（6～16 點）／'dusk'（16～18 點）／'night'（其他時間），用手機本機時間。
+- 測試用：window.__H28H = 小時（0～23），再呼叫 H28.check()，或重新進首頁。
+- 待在首頁時每分鐘檢查一次；App 從背景回來（visibilitychange）也會馬上檢查。時段換了就重畫天空和城堡。
+- .title 會加上 class h28 和 data-ph="day|dusk|night"，別的 mod 想跟著時段換樣子，可以用 .title.h28[data-ph=day] 來寫 CSS。
+
+二、怎麼接
+- RD41.homeSky(W,H,mode)：只有 mode==='title' 才換；大地圖（mode 'world'）照舊。
+  白天、黃昏是整張新畫的天空（svg.h28sky.h28day／.h28dusk）；晚上用原本的星空，再加十字星光和淡淡的星河（g.h28night），橫放時月亮往右移，不壓到家長專區。
+- SCREENS.title：包在最外層。進首頁時，城堡（svg.castleback.rd41c）會照時段換顏色，加上尖塔頂的小星星（g.h28spire）；白天、黃昏還會加上托著城堡的雲（g.h28cb 在城堡後面、g.h28cf 在前面）。
+- 點天空的彩蛋：#h28tap（固定在畫面最上層、pointer-events:none），在 document 上監聽 pointerdown（passive），只有點到 .title 裡沒有東西的地方才會觸發；按鈕、主角（.pr）、寵物（.petw）、標題、那句話都不會觸發，有 .overlay 開著時也不會。
+
+三、給寵物（PET28A/B）
+- 首頁的寵物還是放在 .title .art > span.petw，我沒有動寵物的 SVG，也沒有動它的 transform。我只改了直放時 .petw 的高度（50%）和 margin-right（-6%）。
+- 腳下的地面是 .glowstage（橢圓的影子），顏色跟著時段換。
+
+四、動畫規則
+- 星光一閃一閃、太陽光芒轉動、雲飄動、星塵飄下、尖塔星輪流亮，都是 CSS 動畫。body.lite 和 prefers-reduced-motion 時全部停掉。
+- 彩虹流星用 SMIL；流暢模式或減少動態時根本不產生。
+- 點天空的星星：減少動態或流暢模式時，只淡入淡出，不會飛。
+- 主角、寵物沒有加任何動畫。
+- 漸層 id 每次產生都不一樣（uid 加亂數）。
+
+五、測試（qa/v28/home28/）
+- shot.js：截首頁。用法：node shot.js 前綴 小時 主角 尺寸。
+- test_h28.js：時段切換、大地圖不受影響、id 不重複、減少動態、流暢模式；5 種尺寸 × 白天、晚上：按鈕不超出畫面、不重疊、至少 44、下排三顆同大小；選主角畫面。
+- fx_h28.js：尖塔星、彩虹流星、星塵、點一下冒一顆星、連點 5 下變愛心、散開後清乾淨、點按鈕不冒星星、繼續冒險照常能進去。
+- ov_h28.js：選主角畫面、家長專區疊在新首頁上的截圖。

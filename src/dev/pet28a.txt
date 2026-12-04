@@ -1,0 +1,40 @@
+星光小冒險 2.8 PET28A 寵物走路／轉身系統＋9 隻 —— 2026-12-05 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
+
+檔案
+- mods/n28a_petrig.js：系統（部位包裝、走路步態、轉身、接畫面）。介面說明 dev/pet28api.txt（PET28B 照它做）。
+- mods/n28b_pets9.js：puppy kitty unicorn fox moonrabbit owlet penguin swan dolphin 的部位定義；unicorn fox moonrabbit swan dolphin 各新畫一張「正面那一格」，
+  puppy kitty 用 PET28.quad 畫站起來走路的身體。
+- 沒有 patches（不需要改 base）、沒有新台詞。
+
+一、盤點（12/04 用 qa/v28/peta/probe.js、t_screens.js 看過）
+  會移動的寵物：
+   - 房間 .rpet：平常 rmwalk 來回走（原本整張平移＋走到一半整張 scaleX(-1) 瞬間翻面、整張上下晃）；點寵物、飯碗、地毯腳印、r99 舞台時用 left/bottom 跑過去（整張滑）。
+   - 關卡地圖 #token：寵物跟主角一起沿路走 2 秒（原本整張滑、不轉向）。
+  原本用整張翻面的「轉圈」：首頁／寵物小屋 .pk6w 的 pk6spin、pk6chase（狐狸）、pk6glide（天鵝）；答對題目 #pet 的 x91spin；pk-spin。
+  其他畫面（換裝間、浴室選寵物、小屋切換鈕、小屋大寵物、首頁）寵物不移動，只有 2.7 的眨眼搖尾巴。
+
+二、接上去的做法（全部在 n28a，看得到 svg.p8r 才作用，沒定義的寵物照舊）
+  - 房間：PET28.follow(.rpet)，看位置變化自動走路、往移動方向轉身，停 0.25 秒站好（坐姿寵物回坐姿）；rmpace 換成只平移不翻面，整張上下晃關掉（走路時由部位做）。
+    位置用 .rscene2 當基準，捲動房間不會被當成走路。
+  - 地圖：follow(token 裡的寵物 svg)，以 .mapsvg 當基準。
+  - 轉圈反應：CSS 拿掉 scaleX，只留上下跳／平移；JS 用系統轉身轉過去再轉回來（chase 三次）。
+  - 被追蹤的寵物（房間、地圖，最多 2 隻）一定有走路動畫；其他照 n27k 只讓畫面上最大 8 隻動。
+  - reduced-motion、body.lite：不走路動畫、轉身直接換方向，位置照樣移動。
+
+三、測試（qa/v28/peta）
+  - strip.js：連拍（站、走 4 格、轉身 5 格、新方向）→ sheet_pet28a_9.png（九隻）、sheet_walk_puppy_kitty_unicorn.png、sheet_neck_puppy_kitty_piggy.png
+  - t_screens.js（PET=寵物、VPW=_iphone、RM=1）：房間來回走＋點寵物跑、地圖沿路走、首頁轉圈；檢查走路／轉身狀態都出現、上層完全沒有整張翻面、沒有錯誤。
+    跑過：iPad puppy、unicorn；iPhone 390×844 kitty；reduced-motion fox（只換方向、不走路動畫）。截圖 room_walk_unicorn.jpg、room_walk_kitty_iphone.jpg。
+  - 注意：測試機 CPU 少，遊戲會自動開 body.lite（省電），測試前要 S.lite=false、拿掉 body.lite 才看得到動畫。
+
+四、已知
+  - 首頁／小屋其他舊反應（pk6hop、pk6stretch、pk6hug、pk6roar、pk6fluff、pk6pounce…）仍有整隻壓扁放大的 scale 動畫（2.x 留下來的），這次沒動。
+  - front 坐姿寵物（puppy kitty owlet penguin）不鏡像，用頭和五官看向前方表示方向；轉圈反應時是臉轉過去再轉回來。
+
+五、追加（12/04）首頁／寵物小屋舊反應改用部位：mods/n28f_petreact.js（新檔，沒改 n28a）
+  - .pk6w 加上 pk6hop／pk6bunny／pk6frog／pk6pounce／pk6five／pk6stretch／pk6hug／pk6roar／pk6fluff 時，svg 加 p8x-名稱，時間到自動拿掉。
+  - 跳：蹲（身體下 2.6、腳往上 2.6＝看起來彎）→騰空（前腳往前、後腳往後蹬、尾巴翹、頭抬）→落地再蹲；伸懶腰：前腳往前、身體壓低前傾、頭低、尾巴翹；
+    抱抱：頭歪、前腳收到胸前；吼：頭往前上、嘴張（要 def.mouth，B 的恐龍／小龍／星星龍還沒給，沒給就只有頭動）；蓬毛：尾巴、耳朵抖；撲：蹲→前腳伸、後腳蹬；擊掌：一隻前腳舉高。
+  - 外層 .pk6w 的 scale 早在 m9zc 拿掉，只剩平移／輕轉（已量：外層縮放 1.00/1.00）。
+  - 測試：qa/v28/peta/t_react.js（首頁 9 種反應，kitty、fox：都有部位動畫、時間到拿掉、沒有錯誤）；樣張 sheet_react.png（12 隻×7 種×3 格，含 B 的 6 隻）。
+  - 寵物配件跟著頭：照主對話更正由 FX28 的 n28e_fx.js 做，n28a 沒有重複包。

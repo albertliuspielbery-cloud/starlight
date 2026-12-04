@@ -1,0 +1,100 @@
+星光小冒險 2.8 寵物走路／轉身系統 介面說明（PET28A 寫給 PET28B）—— 2026-12-05 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
+程式：/home/claude/w/s7_peta/mods/n28a_petrig.js（系統）、n28b_pets9.js（PET28A 的 9 隻定義，可當範例）
+PET28B 的 17 隻寫在 mods/n28c_pets17.js；測試時把 n28a_petrig.js 複製到你的複本（檔名 n28a 在 n27k 之後、n28c 之前，順序一定要這樣）。
+
+一、原理（一句話）
+  petSVG(kind) 產生的 SVG 字串，在最外層（n27k 之後）再加工一次：照你寫的「部位定義」把原圖的元素包成 <g class="p8…">，
+  CSS／JS 只轉、移這些部位（不改圖案、整隻不放大縮小）。沒有定義的寵物照舊（只有 2.7 的眨眼搖尾巴），不會壞。
+  包好之後的結構：
+    <svg class="g7pm p8r p8v-side|p8v-front p8g-<步態>" data-p8k="kind">
+      [<defs>…原樣不動]
+      <g class="p8bob">                ← 走路時整隻上下 2～3px（不是縮放）
+        <g class="p8mir">…原圖（部位已包好）…</g>   ← 鏡像（只在轉身中間那一格、看不出來時切換）
+        <g class="p8front">…正面那一格…</g>        ← 選填，平常隱藏
+      </g></svg>
+
+二、寫定義：PET28.def(kind, D)
+  window.PET28.def('unicorn',{
+    view:'side',        // 'side' 側面圖、'front' 正面（坐姿 pb 類多半是 front）
+    face:'R',           // 原圖朝哪邊：'R' 右、'L' 左（front 圖填 'R'）
+    gait:'walk4',       // 步態，見第三節
+    cx:58, ground:104,  // cx＝身體中線 x（鏡像軸、轉身時腳收往這裡）；ground＝腳底 y（上下晃的基準）
+    mirror:true,        // 轉身要不要鏡像；side 預設 true、front 預設 false（front 用「頭和五官往那邊看」表示方向）
+    look:3,             // 只有 front：面向左右時五官（face）水平位移幾單位（原圖座標），頭（head）位移一半＋歪 4°
+    wrap:[              // 依序執行；每一項：[角色, 起點, 支點x, 支點y]
+      ['legA','<path d="M34 76 Q31',38,80],                       // 起點是字串：包「從這個字串開始的 1 個元素」
+      ['legB',['<path d="M47 80 Q45','<rect x="46.5" y="97"'],50,82], // 起點是陣列：每個字串各抓 1 個元素，搬到第一個的位置一起包（腿＋蹄不相連時用）
+      ['legA','<path d="M60 80 Q59',2,64,82],                      // 第 3 欄是數字＋第 4、5 欄：['角色',起點,連續幾個元素,支點x,支點y]
+      ['tail','.tail'],                                         // 起點以 . 開頭＝用原圖已有的 class（.tail .nod .blink .pbwag .pbhead .pbflap .pbflap2 .g7tl .g7hd .g7wg .g7wl .g7wr …）
+      ['head','.p19hd'],                                        //   這時不用給支點（沿用原本的 transform-origin，沒有的話用 cx, ground-40）
+    ],
+    pre:PET28.PB.pre,   // 選填：包裝前先對 SVG 字串做小修改（只拆、不改圖案），例如 PB.pre 把坐姿 pb 類兩隻前掌共用的腳趾線拆成兩條；可自己寫 s=>s.replace(…)
+    mouth:[x,y,rx,ry],  // 選填：「吼」反應時張開的嘴（深色橢圓，原圖座標，會畫在頭群組裡跟著頭動），恐龍、小龍、星星龍這類用
+    lift:5, bob:2.5,    // 選填：抬腳高度、上下晃（以「寬 100」計，系統會照 viewBox 寬自動換算）；家長要明顯，抬腳 4～6
+    walk:PET28.quad({c:'#F0D2A8',c2:'#f9eede',sh:'#DDB98C',tail:'curl'}),  // 坐姿正面的寵物「一定要」給：走路時換成站起來的身體（見第七節）
+    front:(u)=>'<g>…</g>'   // 選填（side 才需要）：轉身中間那一格的「正面全身」，原圖座標、畫在 cx 附近；u＝唯一 id 前綴，漸層 id 一律寫 `${u}xx`
+  });
+  起點字串要能在「最後的 petSVG 輸出」裡找到（含 n27k 包過的 g7 class）；建議直接在瀏覽器 __ev('petSVG("kind","")') 抄。
+  找不到的那一項會略過（console 印 'p8 miss kind 角色'），不會壞圖。用 PET28.check(kind) 看哪幾項沒抓到。
+
+  角色（class 會變成 p8-<角色>）：
+   legA / legB   兩組交替的腳（四腳：前近＋後遠＝A、前遠＋後近＝B；兩腳：左＝A、右＝B；坐姿正面：左前掌＝A、右前掌＝B）
+                 支點放在「腳和身體接的地方」（髖／肩）；坐姿正面的前掌支點放掌心
+   head          頭（走路時輕點頭；轉身第一格頭先轉）。front 圖通常是 .pbhead 外面那層 .g7hd
+   face          只有 front：眼睛、鼻子、嘴巴、腮紅（面向左右時一起往那邊挪 look 單位）。可多項同角色
+   tail          尾巴（走路時搖得比站著快一點）
+   earL / earR   耳朵（走路時跟著晃）
+   wingL / wingR 翅膀／鰭（fly、swim、waddle 步態會拍）
+   body          選填：身體（swim 會微微擺動；其他步態不用包）
+   sit           坐姿身體（.pbbody）：有 walk 時，走路中會藏起來、換成站起來的身體；停下來才回坐姿
+
+三、步態 gait（每種的動作，都只轉／移部位，整隻只有上下晃）
+   walk4   四腳對角交替：legA、legB 各在支點前後擺 ±18°，向前擺時抬 lift（預設 5）；整隻上下 2px；頭輕點、尾巴快搖
+   walk2   兩腳搖擺走（鳥、恐龍站姿）：legA/legB 交替抬 3px＋擺 ±10°；整隻左右搖 ±3°（以腳底為軸）
+   step    坐姿／正面寵物原地踏步走：legA/legB 交替抬 3.5px；整隻上下 2px、輕搖 ±2°
+   waddle  企鵝式：整隻左右搖 ±6°（腳底為軸）、腳交替抬、翅膀張開一點
+   hop     兔子式：一步一跳，整隻往上 5px 弧線（不壓扁），legA（前腳）往前伸、legB（後腳）往後蹬
+   swim    魚類／海豚／天鵝：tail 擺 ±12°、wing（鰭）划、整隻上下 2px＋前後俯仰 ±3°
+   fly     會飛的：wingL/wingR 快速拍 ±25°、整隻離地 4px 上下飄；腳（legA/legB）收起來不踏步
+   週期 0.56 秒一步（兩腳各一次）。站著不動時自動回到 2.7 的眨眼、搖尾巴（n27k 照舊）。
+
+四、轉身（系統做，定義只要給 head／cx／front）
+   從朝右轉朝左（約 0.4 秒，4 格）：
+    1. 頭先轉：head 往身體中線轉 8°、挪 3 單位（front 圖：五官從那邊滑回正中）
+    2. 身體跟上：腳收往 cx（legA、legB 往中線轉）、尾巴往下收
+    3. 中間一格：有 front 就換成正面全身那一格；沒有 front 時是「頭朝鏡頭、腳收攏」的斜側格。這一格時才切換鏡像（看不出來）
+    4. 新方向：頭先出來、身體再展開
+   不是整張 scaleX 瞬間翻面；整隻不放大縮小；不會轉到看見後腦勺。
+   reduced-motion／body.lite：直接換方向、不走路動畫（位置照樣移動）。
+
+五、在畫面上用（PET28A 負責接到各畫面；PET28B 測試時也可以用）
+   PET28.walk(el, true|false)   el＝寵物的 svg 或包著它的元素；走／停
+   PET28.face(el, 'L'|'R')      轉向（已經是那個方向就不做事）；會自動播轉身
+   PET28.follow(el)             自動模式：每格看 el 在畫面上的 x 位置，有移動就走路、往移動方向轉身，停 0.25 秒就站好
+   PET28.demo(kind, dir, frame) 測試用：回傳某一格的 svg 字串（frame：'stand','walk0'～'walk3','turn1'～'turn5'；turn3 起是新方向），拍連拍樣張用
+   坐姿 pb 類共用：PET28.PB.pre（把兩隻前掌的腳趾線拆開）、PET28.PB.legs（兩隻前掌＝legA/legB），用法看 n28b 的 puppy。
+   拍連拍：qa/v28/peta/strip.js（node strip.js 輸出.png kind1 kind2 …）。
+   同時很多隻只讓最大的 8 隻有走路動畫（沿用 n27k 的 g7on 判斷），其他停在站姿、位置照樣移動。
+
+七、坐姿正面寵物走路要「站起來」（主對話 12/04 要求：腳要伸出來、明顯交替，不是坐著滑）
+   def 加 walk:(u)=>'svg字串'：走路時顯示的身體（頭在走路時會往前 walkHx（預設 8）、往下 walkHy（預設 7）接上身體，quad 已畫好一小段同色脖子；front 寵物朝右畫，系統只在 front（不鏡像）時依方向鏡像這一層；side 寵物的 walk 照原圖朝向畫，由整體鏡像處理（12/04 修正：側面不會再被鏡像兩次）；頭沿用原圖、會往前探 8 單位＋看向前方）。
+   裡面的腳自己加 class：<g class="p8p p8-legA p8lf" style="transform-origin:x y">（前半 x>=cx 用 p8lf、後半用 p8lb），會用 walk4 的擺腳動作。
+   最省事：用 PET28.quad(o) 產生（100×100 的 pb 坐姿類直接可用）：
+     o.c 身體色、o.c2 肚子／腳掌色、o.sh 暗面（遠側腳）色、o.tail 'curl'|'long'|'puff'|'none'|自己的 svg 字串、o.deco 身體花紋 svg、o.y 身體中心 y（預設 73）、o.foot 腳掌色
+     四隻腳：x=30、70 近側（legA、legB），38、62 遠側（legB、legA，暗色畫在身體後面）；尾巴包好 p8-tail。
+   同時 wrap 加 ['sit','.pbbody'] 讓坐姿身體走路時藏起來。範例：n28b 的 puppy、kitty。
+   注意：測試環境 body 會有 lite（省電）class，會把動畫全關；拍連拍前先 document.body.classList.remove('lite')、S.lite=false（strip.js 已經做）。
+
+六、檢查清單（每隻做完自己看）
+   1. PET28.check(kind) 全部項目都抓到（沒有 miss）
+   2. 連拍：站、走 4 格、轉身 4 格，腳不會飛出身體、不露出原本被身體蓋住的怪東西
+   3. 漸層 id 用 u 前綴，唯一
+   4. 支點對：腳擺的時候和身體接的地方不會開縫
+
+八、首頁／寵物小屋反應改用部位（mods/n28f_petreact.js，12/04 追加）
+   .pk6w 加上 pk6hop／pk6bunny／pk6frog／pk6pounce／pk6five／pk6stretch／pk6hug／pk6roar／pk6fluff 時，裡面的 svg 會加 p8x-<名稱>，用部位做：
+   跳＝蹲（身體下、腳縮）→騰空（前腳往前、後腳往後、尾巴翹）→落地蹲；伸懶腰＝前腳往前、身體壓低、頭低、尾巴翹；抱抱＝頭歪、前腳收到胸前；
+   吼＝頭往前上、嘴張（要 def.mouth）；蓬毛＝尾巴、耳朵（earL/earR）抖；撲＝蹲→前腳往前伸、後腳蹬；擊掌＝一隻前腳舉高。
+   用到的角色：legA/legB（側面看 p8lf 前腳、p8lb 後腳；正面看左右前掌）、head、tail、earL/earR。外層 .pk6w 只剩平移、輕轉（m9zc 已拿掉 scale）。
+   測試：PET28.react(包著寵物的元素, 'hop')；連拍 qa/v28/peta/react.js。
+   寵物配件跟著頭動由 FX28 的 n28e_fx.js 處理（n28a 不重複包）。

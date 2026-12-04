@@ -1,0 +1,20 @@
+PET28B 說明檔（2026-12-05 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+負責：另外 17 隻寵物的走路／轉身部位定義。檔案：mods/n28c_pets17.js（只用 PET28A 的 n28a_petrig.js 介面，見 s7_peta/dev/pet28api.txt）。
+順序：n27k → n28a（系統）→ n28b（A 的 9 隻）→ n28c（這 17 隻）。沒有 n28a 時 n28c 直接不做事，不會壞。
+
+== 17 隻（程式列出：ITEMS slot==='pet' 共 26 隻，扣掉 PET28A 的 9 隻）與做法 ==
+坐姿正面，走路時站起來四腳對角走（def.walk 站姿身體＋['sit',…] 藏坐姿）：
+  piggy fawn teddy pupshiba leopardcat（用 PET28.quad，身體中心 y:69 讓頭壓住身體）
+  frogprince（自畫側面青蛙：大後腿＋前腳交替）
+  sloth36 redpanda44 spotdog46（自畫側面站姿 quad2，120 寬，加脖子圓接頭）
+  停下來回原坐姿；面向用五官往左右看（view:'front'）；轉身中間格＝正面頭＋走路身體鏡像。
+camel9：趴著，走路時站起來四條長腿（自畫）；頭在右邊脖子上，所以用側面整隻鏡像（view:'side'），轉身中間格是新畫的正面全身。
+側面四腳／兩腳：dino（walk4）、pigeon（walk2 搖擺走，頭會點）、squirrel31（hop 一跳一跳）。
+會飛：dragon、bluebird（側面，翅膀拍）、cloudy、stardrake（正面，左右翅膀拍）。
+側面 6 隻（dino dragon bluebird pigeon squirrel31 camel9）都有新畫的「轉身中間正面全身格」（front，漸層 id 用 u 前綴）。
+
+== 技術備註 ==
+- 原圖一條 path 畫兩隻腳的（青鳥、鴿子、樹懶、貓熊、斑點狗、pb 腳趾線）在 pre 拆成兩條，只拆不改形。
+- 坐姿下半身若不是單一元素（貓熊、斑點狗、駱駝、樹懶），pre 用 sitG 把那一段包成 .q8s1／.q8s2，再 ['sit','.q8s1']。
+- 錨點只用 d=／cx= 固定字串，不用 id（多數漸層 id 每次不同）。PET28.check 17 隻全部 0 miss；配上配件（pbow）也一樣。
+- 連拍腳本 qa/v28/petb/strip.js（從 A 的複製，多加：demo 的 svg 拿掉 g7pm，避免 n27k 每 2.5 秒只留 8 隻 g7on 讓後面格子不動）。

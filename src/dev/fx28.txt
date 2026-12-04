@@ -1,0 +1,46 @@
+FX28 主角配件小效果 —— 給別人看的介面說明（2026-12-05 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）
+
+檔案：mods/n28e_fx.js（全部程式）、patches/9y_fx28.py（只在畫主角的兩個函式裡加掛勾）。沒有台詞、沒改別人的檔。
+window.FX8.off=1 整個關掉（拍「改之前」用）。
+
+一、接在哪裡（一處接，所有畫主角的畫面都套到）
+  patches/9y_fx28.py 三處：
+   1. princess()：`if(look.__wantPR)return PR;` 前面 → FX8.g(look,vb,{head:HW,neck:NECK,ear:EAR,clip:CLIP,prop:PR,back:BACK,wrist:WR})
+      把「這次要畫的那一格」配件字串換成包好的 <g class="fx8 fx8-<格>" data-fx8="<id>">…</g>（配件表是 const 物件，只改那一格內容）。
+   2. princess() 的鞋子：`shoe(52)+shoe(66)` 後面接 FX8.shoe(look,vb,fy,'g')（左右腳各一組 <g class="fx8 fx8-shoe">）。
+   3. boySVG()：return 前 → FX8.b(look,vb,{head:hat,prop,back,neck:badge}) 與 legs+=FX8.shoe(...,'b')。
+  RIG.girl／RIG.boy（跳舞、走路的關節版）是 eval 原始碼做的，掛勾一起帶過去；RIG 用的錨點字串一個都沒動。
+  關節版裡：手上道具跟著手、頭飾跟著頭、鞋子的亮點各跟各的腳（左右分開包，手環也是左右分開）。
+  換裝間格子縮圖（viewBox 是 VB.* 裁切）不加效果；效果元素平常 opacity 0，所以縮圖 PNG、靜止時看不到多餘的東西。
+
+二、各類效果（只動配件那一塊，主角整體不放大縮小、不轉）
+  頭飾：每 3.8～5 秒「閃一次」——反光從左掃到右（用配件自己的形狀當遮罩，只亮在配件上；金屬／寶石／珍珠類才有：FX8.SHINE），
+        接著 2～3 顆十字小星光依序亮起。布做的、毛毛的頭飾只有星光。
+  耳環、髮夾、手環、王子徽章：偶爾一顆小星光（左右各一）。
+  背後：翅膀慢慢拍（3.6 秒一次，scaleX 到 .82，取代原本 2.2 秒的 .pwing）；披風下襬左右擺（7 秒，skewX ±3°，肩膀不動）。
+  手上道具（FX8.PTYPE）：魔法棒類尖端冒小星星往上飄、泡泡棒冒泡泡、氣球／風箏飄、花束花籃洋傘風車輕搖、燈籠輕搖；其他道具輕搖＋小星光。
+  鞋子：亮面鞋（玻璃鞋、金鞋、星星靴…）鞋尖偶爾閃；主角走路（RIG 走路 rjm-w_walk，WALK99.walk）時每一步腳下冒 3 顆小亮點。
+  寵物配件：小星光；寵物小披風輕擺。2.8 寵物走路（PET28，n28a）時，頭上的配件（皇冠、帽子、蝴蝶結、花圈…，FX8.PA 的 y<30）
+        如果原本畫在頭那一組外面，就搬進 .p8-head 裡（用矩陣換算，原位不變，已量過 26 隻 × 3 件位置差 0px）→ 點頭、轉頭時跟著頭動。
+        項圈類留在身上。沒有 PET28 時照舊。
+  換裝間預覽（#pv，svg.fx8big）：週期縮短約一半、剛換上的那一件冒一圈小星光（一次）。
+
+三、跟舊的「特別衣服小特效」（m99zx51，window.__ofxMap）分工，不重疊
+  __ofxMap 裡已有星光的配件（魔法棒、水晶權杖、提燈、寶石頭飾、星星項鍊、翅膀、亮面鞋…）：這裡只加動作／反光，不再疊星光。
+  其他配件才加星光。兩套都只在看得到的大主角上動。
+
+四、效能、安全
+  同時只有畫面上最大的 3 個主角會動（svg[data-fx8h].fx8on）；答題畫面（S.screen==='stage'）不動。
+  只用 CSS 的 opacity／transform 動畫；星光一次循環 ≥3 秒、不閃爍刺眼。
+  body.lite、prefers-reduced-motion：全部停掉（效果元素 opacity 0，看不到）。
+  每次產生的遮罩、漸層 id 都是唯一的（fx8m＋流水號）。
+  一開始首頁、房間的主角是在 n28e 載入前畫的：載入後換成有效果的版本（FX8.refresh，跟晚上換睡衣同一種換法）。
+  晚上首頁／房間主角換睡衣（不戴配件）→ 沒有效果，這是對的。
+
+五、沒做的
+  2.4 以後另外畫上去的頭飾和背包（beret43、firehat46、helmet49、explorerhat9、earmuff9、bag41）是生活用品，不加效果。
+
+六、測試、樣張（qa/v28/fx28/）
+  zoom.js（放大連拍，SETS／H 環境變數）、ward.js（換裝間實拍）、walk.js（走路腳下亮點）、petz.js（寵物戴配件走路、轉身）、pacc2.js（搬家前後位置比對）
+  check.js（關節動作、reduced-motion、lite、iPhone）。
+  樣張：sheet_fx28_樣張.jpg
