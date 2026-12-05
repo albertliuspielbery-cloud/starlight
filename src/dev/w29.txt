@@ -1,0 +1,37 @@
+W29 說明（2.9 描描寫寫修正＋舊問題）—— 2026-12-05 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
+
+檔案（只新增這些，沒有改別人的檔）：
+  patches/9z_w29.py   寫字模組 m99x 加 4 個掛勾（沒有 n29a 時照舊）
+  mods/n29a_write.js  描描寫寫：先選注音／英文、一輪 5 個不同的字、字卡收集品
+  mods/n29f_fix.js    第 33 章媽媽、第 44 章保育員阿森、手機橫放明信片、答案卡圖示補畫 195 個
+  lines/W29.tsv       3 句（W29_001～003），沒有破音字
+
+一、描描寫寫
+原因：自由練習最後都走 m99x 的 wrBuild → bP → learned()，只從寫字紀錄 BAG.w 亂挑；
+  被標「需要再練」(back) 的字六成機率又被挑到，還會在下一題插入同一個字的虛線題 → 家長看到一直是 ㄚ（qa/v29/w29/before.log）。
+現在：
+- 點「描描寫寫」先出選單（深紫卡、兩張白色大卡「注音」「英文」，選中金框）；點外面關掉。
+- 一輪 5 個不同的字（學過的字不到 5 個時就出幾題），注音、英文不混。
+- 只出學過的：第四～六季照原本 __s4/5/6Learned 的規則，第七～九季照章節完成（或正在玩到第 9 關），再加上真的寫過的字（BAG.w）。
+- 最近五章學的、寫不穩的（需要再練、需要陪寫）機會多一點；上一輪出過的少一點（V2.w29.last）。
+- 寫完就換下一個字，不插入重複題（patch 只在自由練習生效，章節裡的複習照舊）。
+- 綜合練習（注音類／英文類）抽到寫字題，也照分類出、同一輪不重複。
+- 寫完一個字：window.KEEP29.add('write', id, {name, svg})，id＝zy_3105／up_41／lo_61（注音／大寫／小寫＋字碼），
+  name「注音字卡 ㄅ」「英文字卡 大寫 A」；第一次拿到在完成卡右上角出現「新字卡！」。沒有 KEEP29 時不做。
+- window.__w29 = {pool(kind), pickRound(kind,n), cardSVG(字), cardId(字), chooser(), start(k,kind), list, kind, on}
+- 新存檔欄位：V2.w29 = {last:{zy:[…],en:[…]}, kind}（每個小朋友一份；舊存檔沒有就當空的）。
+
+二、舊問題
+1. 第 33 章故事小段（媽媽說湯快好了）：補畫媽媽（大人比例、低馬尾、圍裙，圓潤，比主角高約 1.3 倍），頭像也是媽媽。
+   window.W29ART.momSVG(pose)／momHead()；G25BODY.mom29。做法：包 ST26.plan／list／avatar（在 n27f 之後），只動第 33 章那 4 段。
+2. 保育員阿森：故事小段在第 44 章（ST27.NEW 的 43），原本沒有 G25BODY.keeper44 → 退回一般黑熊（沒帽子、沒制服）。
+   補 G25BODY.keeper44：黑熊圓潤全身＋卡其圓邊帽、短袖制服、綠色名牌。第 45 章沒有出現阿森。
+3. 手機橫放（高 ≤500）：小客人明信片正面圖框 2:1 整張顯示（object-fit:contain），文字在右邊。只補 CSS。
+4. 答案卡圖示：題庫裡還是手機 emoji 的（qa/v29/w29/emo_missing.json，208 項，扣掉 #數字（本來就是字）、c:色塊（本來就是色塊））
+   補畫 195 個（臉、人、手、符號、東西、數字鍵帽統一樣式），照 n27h 登記進 ICONART（已有的不蓋、FE0F 兩種寫法、每次讀換唯一 id）。
+   window.__w29icons = {keys, added, kept}。救護／醫生不用十字。
+   🚸 照台灣警告標誌（正三角形、紅邊白底、黑色圖案）：道路交通標誌標線號誌設置規則 https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014
+
+三、測試（qa/v29/w29，跑法：flock -w 3000 /tmp/pw.lock timeout 240 node xxx.js）
+  repro.js（修正前重現）、test_write.js（挑字 200 輪＋App 實玩兩輪）、shots.js（選單、寫完、VP=phone／land）、
+  story33.js（第 33／44 章故事頁）、pc_land.js（橫放明信片）、sheet.js（美術樣張）、icons_sheet.js（圖示總表＋檢查）、emo_missing.js（盤點）。

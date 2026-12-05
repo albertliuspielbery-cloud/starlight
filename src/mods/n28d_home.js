@@ -12,7 +12,8 @@ const f=n=>Math.round(n*10)/10;
 const rng=s=>{let x=s;return()=>{x=(x*9301+49297)%233280;return x/233280}};
 const isLite=()=>{try{return !!S.lite||document.body.classList.contains('lite')}catch(e){return false}};
 const hour=()=>{const h=window.__H28H;return (typeof h==='number'&&h>=0&&h<24)?h:new Date().getHours()};
-H28.phase=()=>{const h=hour();return h>=6&&h<16?'day':h>=16&&h<18?'dusk':'night'};
+// 2.9：家長說首頁還是晚上版就好（白天不習慣），固定晚上；測試仍可用 window.__H28H 看白天黃昏。
+H28.phase=()=>{const h=window.__H28H;if(typeof h!=='number')return 'night';return h>=6&&h<16?'day':h>=16&&h<18?'dusk':'night'};
 const stops=st=>st.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}"${a!=null?` stop-opacity="${a}"`:''}/>`).join('');
 const lgU=(id,st,y1,y2)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${f(y1)}" x2="0" y2="${f(y2)}">${stops(st)}</linearGradient>`;
 const lg=(id,st,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops(st)}</linearGradient>`;
