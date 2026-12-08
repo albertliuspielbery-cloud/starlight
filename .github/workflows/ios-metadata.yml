@@ -31,7 +31,7 @@ jobs:
           fastlane deliver \
             --api_key_path "$RUNNER_TEMP/asc.json" \
             --app_identifier tw.starlight.adventure \
-            --app_version 2.9 --platform ios \
+            --app_version 3.0 --platform ios \
             --metadata_path appstore/metadata \
             --screenshots_path appstore/screenshots \
             --skip_binary_upload true --skip_app_version_update false \
@@ -48,7 +48,9 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           python3 -m pip install -q pyjwt cryptography
-          python3 app/ci_appreview.py 2.9 none  # 舊影片有「免費」字樣、只到第 25 章，1.6 先不放影片（Apple 2.3.7）
+          # 3.0：新的宣傳影片（全部是 App 實際畫面錄影），中文頁和英文頁各一支
+          python3 app/ci_appreview.py 3.0 appstore/preview/preview_zh.mp4 00:00:03:05 zh-Hant
+          for L in en-US en-GB en-AU en-CA; do python3 app/ci_appreview.py 3.0 appstore/preview/preview_en.mp4 00:00:03:05 $L; done
       - name: 檢查 App Store Connect 上的截圖
         if: always()
         env:

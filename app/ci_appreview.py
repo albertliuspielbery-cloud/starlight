@@ -1,6 +1,6 @@
 # 雲端用：把宣傳影片（App 預覽）傳到指定版本的繁體中文頁面（6.9 吋 iPhone）
 # 同一格原本的影片會先刪掉再傳新的
-# 用法：python3 ci_appreview.py <版本 例如 1.2> <影片.mp4｜none> [封面時間碼 例如 00:00:01:12]（none＝只刪掉、不放影片）
+# 用法：python3 ci_appreview.py <版本 例如 1.2> <影片.mp4｜none> [封面時間碼 例如 00:00:01:12] [語言 預設 zh-Hant，例如 en-US]（none＝只刪掉、不放影片）
 # 需要環境變數：ASC_KEY_ID、ASC_ISSUER_ID、ASC_KEY_P8
 import os, sys, json, time, hashlib, urllib.request, urllib.error
 import jwt
@@ -8,6 +8,7 @@ import jwt
 BUNDLE = 'tw.starlight.adventure'
 VER, VIDEO = sys.argv[1], sys.argv[2]
 TC = sys.argv[3] if len(sys.argv) > 3 else '00:00:01:12'
+LOC = sys.argv[4] if len(sys.argv) > 4 else 'zh-Hant'
 OUT = os.environ.get('GITHUB_STEP_SUMMARY')
 API = 'https://api.appstoreconnect.apple.com'
 OUT = os.environ.get('GITHUB_STEP_SUMMARY')
@@ -64,9 +65,9 @@ if not vers:
 v = vers[0]
 print('版本', VER, v['attributes'].get('appStoreState') or v['attributes'].get('appVersionState'))
 locs = all_pages(f'/v1/appStoreVersions/{v["id"]}/appStoreVersionLocalizations?limit=50')
-loc = next((l for l in locs if l['attributes']['locale'] == 'zh-Hant'), None)
+loc = next((l for l in locs if l['attributes']['locale'] == LOC), None)
 if not loc:
-    print('::error::找不到繁體中文頁面'); raise SystemExit(1)
+    print(f'::error::找不到 {LOC} 語言頁面'); raise SystemExit(1)
 sets = all_pages(f'/v1/appStoreVersionLocalizations/{loc["id"]}/appPreviewSets?limit=50')
 ps = next((x for x in sets if x['attributes']['previewType'] == 'IPHONE_67'), None)
 if not ps:
@@ -75,7 +76,7 @@ if not ps:
 for old in all_pages(f'/v1/appPreviewSets/{ps["id"]}/appPreviews?limit=10'):
     print('刪掉舊的影片', old['id']); call('DELETE', f'/v1/appPreviews/{old["id"]}')
 if VIDEO == 'none':
-    say(f'## {VER} 版的宣傳影片已拿掉（不放影片）'); print('removed'); raise SystemExit(0)
+    say(f'## {VER} 版 {LOC} 的宣傳影片已拿掉（不放影片）'); print('removed'); raise SystemExit(0)
 b = open(VIDEO, 'rb').read()
 r = call('POST', '/v1/appPreviews', {'data': {'type': 'appPreviews',
          'attributes': {'fileName': os.path.basename(VIDEO), 'fileSize': len(b), 'mimeType': 'video/mp4', 'previewFrameTimeCode': TC},
@@ -94,4 +95,4 @@ for k in range(40):
     time.sleep(15)
 if st.get('state') == 'FAILED':
     print('::error::Apple 處理影片失敗：' + json.dumps(st.get('errors'), ensure_ascii=False)[:800]); raise SystemExit(1)
-say(f'## 宣傳影片已上傳到 {VER} 版（6.9 吋 iPhone，繁體中文），狀態 {st.get("state")}')
+say(f'## 宣傳影片已上傳到 {VER} 版（6.9 吋 iPhone，{LOC}），狀態 {st.get("state")}')

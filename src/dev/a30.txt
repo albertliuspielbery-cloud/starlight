@@ -1,0 +1,76 @@
+A30 第十季「章節和學習」介面說明（給 B30 和主對話）—— 2026-12-08 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
+A30 寫。第 3 版 UTC 09:10（第 2 輪）：結合韻改成上下兩格、遊樂園禮物、星光舞台點歌、腳踏車小路新事件、收藏櫃和小超市的注音名牌、A30＋B30 合在一起建置（第 6 節）。第 2 版 UTC 08:00：加題目背景輪流用場景、注音名牌 n30c、寫字 ㄣ ㄥ 照教育部手冊 1 畫（主對話確認）、台詞檔。第 1 版 UTC 06:40。
+
+檔案（A30 只新增這些）：
+  dev/s10_data.py → dev/gen_s10.py → mods/n30a0_s10data.js（資料，不要手改）、dev/levels10.md（關卡表、題庫、出處）
+  mods/n30a1_s10logic.js   第十季接進遊戲（照 m8tc：章節、大地圖第十二段、獎品、獎狀、季完結、注音字母小達人）
+  mods/n30a2_types.js      新題型 flag30 hello30 pass30 pin30 ear30 shape30 same30 chart30 quest30、你好錄音播放、PASS30
+  mods/n30a3_write10.js    寫字 ㄢ ㄣ ㄤ ㄥ ㄦ、結合韻 ㄧㄠ ㄨㄛ ㄩㄝ（一個符號占一格：上格寫完自動接下格）、小寫 t～z
+  mods/n30b_passport.js    遊樂園「護照蓋章」（P2，畫面 pass30，卡片在遊樂園「大自然」頁）
+  mods/n30d_oldgames.js    舊遊戲（P3）：挖化石挖完有時候會挖到「完整的恐龍蛋」（點三片蛋殼拼回去→晃一晃、裂開一點點→不孵出來→收藏櫃 fossil／egg30_star|dot|stripe）
+  mods/n30c_zyname.js      注音名牌（P3：房間的東西點了出現國字＋直式注音；收藏櫃看大圖貼名牌並念；小超市收銀台中等／困難在場景左上角排名牌板；家長專區可關 V2.zn30off）
+  mods/m8sfz_a30bike.js    腳踏車小路新事件（小鴨過馬路、球滾到路邊按鈴請大人撿）。檔名故意排在 m8sg_bike8.js 前面：先包住 window.__ev，
+                           m8sg 載入時在它的程式字串上做 3 個字串取代（找不到就不加，照原本跑）。不改 m8sg 的檔。合併時這個檔要一起放。
+  patches/9za_a30.py       王子舞會節拍掛勾（__DN30）、星光舞台點歌掛勾（IST30：和弦、鼓、旋律）
+  dev/lines_s10.py         台詞抽取（→ lines/S10_content.tsv、S10_types.tsv、S10_hello.tsv、PS30_pass.tsv、ZN30_name.tsv、OG30_old.tsv、S10_keys.tsv、S10_ssml.json、PS30_ssml.json）
+  lines/S10_*.tsv、PS30_*.tsv（台詞），同名 _ssml.json（破音字）
+
+★ 載入順序：mods 照檔名排，n30a* 會排在 n30e（B30）前面。A30 讀 ART30／S56／BG56／CH56／PET56 一律「用到的那一刻才讀」，不在載入時讀，所以順序不影響。
+
+== 1. A30 用到的 B30 介面（照 dev/art30_api.txt；沒有就用 A30 的退路圖，不會壞） ==
+- 國旗 ART30.flag(c)（退路：n26g 已上架的 38 國國旗，抄進 n30a0 的 FLAGFB）、地方 ART30.land(c)、食物 ART30.food(c)、章 ART30.stamp(c)、物件 ART30.obj(k)。
+- 朋友 elephant56 owl57 beaver58 meerkat59 platypus60：AN[k]（給 animal(k)）＝ CH56[k].f() 或 ART30.friend(k)；都沒有才畫 A30 的圓圓暫代圖。
+- 場景：章節背景 BG56_CH（market56 square57 falls58 savanna59 beach60）、開場 BG56_OPEN、拆段 BG56_STORY、季末 BG56_FIN。大冒險關每一步也用這些場景當底圖。
+- 獎品 id（照 art30_api 第 2 節）：第 56 章衣服 traveler30／b_traveler30（S56.DRESS／S56.BOY）、第 57 章房間 worldmap30、第 58 章房間 shelf30（S56.ROOM；房間新分類「世界角落」slot world30）、
+  第 59 章寵物 kiwi30（PET56.kiwi30(a,acc,st)，照 PET51.camel9）、第 60 章衣服 fest30／b_fest30。B30 沒做好時 A30 用退路（借現有衣服、簡單奇異鳥、簡單地圖牆和架子）。
+  S56.roomPlace(id[,x,y,w])、S56.roomThumb(id)、S56.ROOMPOS 照第九季 S51 的寫法；A30 會呼叫 S56.hook()（有的話）。
+- 題目卡上的圖：ICONART['i:fl30_xx']（國旗）、['i:ld30_xx']（地方）、['i:fd30_xx']（食物）、['i:pass30']（護照）、['i:s10arc']（大地圖第十二段）、['i:s10c56'～'i:s10c60']（章節圓章）
+  —— A30 在 n30a1 用 getter 登記：B30 有 ART30 就用 B30 的，沒有用退路。B30 想自己畫圓章就定義 ART30.chic(ch) 或 ICONART['i:s10c56']…（A30 不蓋掉已經有的）。
+
+== 2. A30 提供給別人用的 ==
+- 你好的錄音：window.HW30
+  HW30.key(code) → 'hw|th|สวัสดีค่ะ'（台灣是 'z|你好！'；加拿大 HW30.key('ca',2) 是 Bonjour 那一句）
+  HW30.part(code[,n]) → 可以直接放進 say([...]) 的一段：{hw:key}。say() 遇到 {hw:key}：有錄音就播，沒有就安靜停一下（只出字幕），不會走到裝置語音。
+  HW30.cap(code) → 字幕「泰國：薩瓦迪卡（สวัสดีค่ะ）」。HW30.say(code) → 念一次（回傳 Promise）。
+  台詞在 lines/S10_hello.tsv（id<TAB>key），B30 的故事屋要用就用同一批 key（不要另錄）。
+- 護照：window.PASS30={has(code),add(code),list(),count()}（存 V2.pass30＝{s:{代碼:蓋章日期},n:次數}）。
+  add() 第一次蓋才記；同時呼叫 KEEP29.add('stamp30',code,{name:'越南的護照章',svg:ART30.stamp(code) 或退路})。關卡的 pass30 題、大冒險關、遊樂園護照都用它。
+  事件：蓋章後 window.dispatchEvent(new CustomEvent('pass30',{detail:{code}}))（世界地圖牆可以聽這個重畫）。
+- 第 60 章獎盃：破關頒「注音字母小達人」時呼叫 window.H30&&H30.addTrophy&&H30.addTrophy('zy60')（V2.zy60_<hero> 記日期）。
+- 國家資料：window.__s10data.COUNTRY[code]＝{n 國名, c 洲, hw 錄音 key, say 擬音, orig 原文, land 地方, food 食物, same 說一樣你好的國家}。
+- 第十季開了沒：window.__s10Open(章 index)、window.__s10on===1；第十季 helper／背景 id 見 dev/levels10.md。
+
+== 3. 新題型參數（關卡表直接寫） ==
+- flag30:<代碼|代碼>（看國旗選國名）、flag30:n:<代碼|…>（聽國名選國旗）、flag30:diff:au-nz（兩面很像的國旗哪裡不一樣）、flag30:auto
+- hello30:<代碼|…>（聽一句你好，選是哪一國的朋友；選項不會同時出現說一樣你好的國家）、hello30:auto
+- pass30:<代碼>（護照一頁：答 2～3 題國旗／你好／地方／食物，最後把章拖到護照上蓋章）
+- pin30:ㄧㄚ|ㄨㄚ（結合韻讀：兩張卡合起來）、pin30:ㄒㄧㄠˇ|ㄏㄨㄚ|ㄒㄧㄤˋ（三拼）、pin30:sp:ㄧㄠ|ㄨㄛ|ㄩㄝ（聽字、挑對的符號拼出來）
+- ear30:ㄣㄥ（聽字，選是ㄣ還是ㄥ；也有 ear30:ㄢㄤ）
+- shape30:<代碼|…>（國旗上有什麼形狀、數條紋）、same30:auto（左右一樣的國旗、城堡，只觀察）、same30:heavy（翹翹板比輕重，只看哪邊低）
+- chart30:post（明信片圖示圖表：哪一站最多、多幾張）、chart30:cont（大會來了幾位朋友）
+- quest30:56～60（第 10 關大冒險，5 步，一定開心結束，不進錯題本）
+
+== 4. 題目畫面的背景（第 2 版） ==
+- 題目畫面（.stage 後面的 RD40BG 背景）每一關輪流用這一章的場景：56 market56→bay56→taj56→airport56、57 square57→gears57→castle57→train57、
+  58 falls58→market58→rain58→maple58、59 savanna59→boat59→desert59、60 beach60→party60→ship60（第 i 關用第 i%張）。BG56 沒有那一張就用主場景。
+  大冒險關每一步的場景卡也照這個順序換。window.__s10scene(章, 關) 回傳那一關用的場景名。
+- 第 60 章大結局背景用 BG56_FIN（fin60）。季末五位筆友排在畫面上方（.fin10 .gparade）。
+
+== 5. 給主對話（錄音） ==
+- lines/S10_hello.tsv：19＋1 句（加拿大有兩句）各國你好，id<TAB>錄音 key；key 就是遊戲裡找錄音用的 key（hw|語言|原文），請用各國語音錄成這個 key。
+- 寫字整句「還記得怎麼寫ㄢ嗎？」「你會寫ㄢ了！」在 lines/S10_types.tsv（12 個字×2＋結合韻 3 句「你會寫ㄧㄠ了！」）；結合韻的念法用 ssml（ㄧㄠ→腰、ㄨㄛ→窩、ㄩㄝ→約）。
+- 單字（鴨、蛙、我、葉、月、小、花、象、腰、窩、約、耶、央…）錄單字，拼音題念「ㄒ、ㄧ、ㄠ、小」時用。
+
+== 6. 第 2 輪（UTC 09:10） ==
+- 結合韻 ㄧㄠ ㄨㄛ ㄩㄝ：直式上下兩格（上格 ㄧ／ㄨ／ㄩ，下格 ㄠ／ㄛ／ㄝ）。示範、描寫、自己寫都分兩格；上格寫完自動接下格（上格留著寫好的字），
+  下格寫完才念「你會寫ㄧㄠ了！」換題。題目字幕整個結合韻都出現，正在寫的那一格亮、另一格淡；語音念正在寫的符號（原本的整句錄音）。
+  筆順總表重出：qa/v30/a30/wr/strokes10.png（結合韻那一排畫成兩格）。
+- 遊樂園禮物：第 56～60 章第 3、6、9 關各一張「護照貼紙」（15 張，表在 dev/levels10.md），照 G22 的做法（G22.ITEMS、ART、SIL、SCR、GAMENAME.pass30='護照蓋章'）。
+  貼紙圖用 B30 的 ART30.land／food／obj 放進圓形貼紙；護照書多一頁「我的貼紙」，出發頁會隨機放一張已經有的貼紙。
+  第 55 章破關以後（第 56 章還沒破），禮物卡的「去遊樂園試試看」會打開護照的「看一看」模式（各洲都還鎖著、說「完成第五十六章，就會打開喔！」，可以看護照書）。
+- 星光舞台：開始選單多一排「點一首歌」：星光小步舞曲（原本）、跳跳糖（快）、月光搖籃曲（慢），全部原創；window.IST30={song,SONGS,...}。
+- 腳踏車小路：簡單每趟 1 個事件，中等／困難 2 個（騎過第 2、第 3 段沒有斑馬線、沒有走路的人的路時），window.__BK30。沒有輸、不倒數、按鈴沒按 8 秒後再提醒一次。
+- 注音名牌詞表：收藏櫃和小超市的東西名（只收辭典讀音確定的詞；「一束花」只標「花」避開「一」的變調；葡萄用正讀 ㄆㄨˊ ㄊㄠˊ）。
+- 房間「世界角落」位置照 B30 第 2 輪：worldmap30 [108,28,72]、shelf30 [748,128,48]（n30a1 的 RPOS 退路同一組數字）。
+- A30＋B30 一起建置：bash qa/v30/a30/tools/mix.sh（複製到 qa/v30/a30/mix，放 B30 全部 mods／patches／lines 再加 A30 的 m8sfz、n30a～d、9za_a30.py、lines；用 9612）。
+  注意：B30 自己的 tools/mix.sh 沒有複製 m8sfz_a30bike.js（只抄 n30a～d），用 B30 的做法合併時要多抄這一個檔。

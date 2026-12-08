@@ -1,0 +1,51 @@
+B30「美術和我的家」說明（給 A30、主對話）—— 2026-12-08 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室；圖全部由 Claude 用程式畫，原創）
+
+★ 第 2 輪（UTC 08:40）給 A30：房間「世界角落」的位置改了（S56.ROOMPOS，S56.roomPlace(id) 不給座標時就用這個）：
+   worldmap30 [108,28,72]（書架上面的空牆，不蓋城堡畫、時鐘、窗戶；公主、王子房間都看過）
+   shelf30    [748,128,48]（右邊窗簾外面的空牆）
+   A30 的 n30a1 呼叫 A.roomPlace(id) 就會拿到新位置；請把 n30a1 裡的 RPOS 退路也改成這兩個數字（worldmap30:[108,28,72], shelf30:[748,128,48]），兩邊才一致。
+   其他第 2 輪改動：bay56 taj56 train57 castle57 maple58 rain58 boat59 desert59 ship60 beach60 十張場景重畫加料（多一層遠景、地面紋理和陰影、小船划槳、猴子、鸚鵡、羊、牛、天鵝、商隊駱駝、河馬、浪花、海鷗、螃蟹、海豚）；
+   鴨嘴獸扁扁重畫（寬扁淡灰藍鴨嘴、扁尾巴、有蹼的腳、深棕色圓身體）；奇異鳥寵物毛茸茸、眼睛大一點、嘴尖圓圓的、兩腳分開看得到。介面名字都沒改。
+
+一、檔案（只新增這些，沒有改別人的檔）
+  mods/n30e_art.js     ART30 美術（原始碼 qa/v30/b30/src/*.js，python3 qa/v30/b30/tools/asm.py 組成，不要直接改）；介面見 dev/art30_api.txt
+  mods/n30f_guests.js  小客人第 56～60 章（G25 禮物 5 樣、__v25data、明信片、禮物圖、浴缸玩具、手作小護照、塗色頁）＋故事事件（第 3、6、9 關後＋結局）
+  mods/n30g_clock.js   房間時鐘 CLOCK30（4 款、念時間、整點咕咕、換款式、版本禮物、存錢小豬目標）
+  mods/n30h_home.js    H30.addTrophy（第 60 章獎盃放房間書架）、奇異鳥接上 2.8 走路系統
+  mods/n30i_books.js   故事屋新書《五種你好》（第 56 章打開）、《行李箱裡的禮物》（第 59 章打開）
+  patches/9zb_b30.py   ①房間點時鐘改念 CLOCK30.speak ②n25g 小客人 LAST 55→60、手作也認 cr30_ ③收藏櫃加「護照章」分類（stamp30）
+  lines/G30_v.tsv（25）、G30_st.tsv（23）、C30.tsv（66）、H30_home.tsv（6）、B30_books.tsv（49）＋各自 _ssml.json（台詞產生：python3 qa/v30/b30/tools/lines.py）
+
+二、給別人的介面
+  ART30／S56／BG56／CH56／PET56：dev/art30_api.txt。
+  CLOCK30={ids,NAME,owned(),own(id),current(),set(id),svg(id,date),speak(date),text(date)}；存 V2.clk30={own,cur,day,first,gift,rc}。
+  H30={addTrophy(id),trophies(),svg()}；存 V2.h30tro。
+  ST30.NEW：第 56～60 章故事事件文字（章 0 起算 55～59）；畫面文字「主角」換成公主／王子（兩版各一句錄音，G30_st.tsv 的 a／b）。
+  G25 新 kind 'clock'：G25SEE.clock(id) 帶去房間、時鐘發亮；G25.PUT.clock='掛到房間的牆上了！'。
+  G25BODY／G25PC／G25ART／G25TUB：elephant56 owl57 beaver58 meerkat59 platypus60；明信片 56～60；禮物 bt30_elephant cr30_passport col30_59 rm30_friends clk30_cuckoo clk30_starmoon。
+
+三、房間時鐘（P1，女兒指名）
+  - 星星月亮鐘：打開 3.0 第一次進遊樂園，畫面空下來（沒有卡片、沒有「跳過」導覽）才送（禮物卡＋「星光王國送你一個禮物…」），去看看→房間。每位小朋友都有。
+  - 咕咕鐘：第 57 章小客人咕咕送（G25 kind 'clock'）；房間開著、整點那一分鐘，小鳥從小門跳出來叫幾點下（合成音效 tone，不是語音）；點時鐘小鳥跳一下。
+  - 小熊擺鐘（20）、雲朵鬧鐘（30）：放進存錢小豬目標（window.PIGGY_GOALS，照原本家長確認流程），換到就掛上。
+  - 掛在牆上取代原本的牆上時鐘（rtClockSVG），主角走過去指著那段照舊；點時鐘念時間（只念 C30 錄音句：0～4 分「現在是三點。」、5～24「三點多」、25～34「三點半」、35～49「三點半多」、50～59「快要四點了。」），
+    再補時段句（早餐、午餐、晚餐、睡覺；同一時段一天一次）。念完旁邊出現換款式小選單（已經有的＋原本的時鐘，7 秒後收起來）；在「佈置房間」換原本的時鐘款式，就改回顯示原本的。
+  - 指針照裝置時間；秒針只有星星月亮鐘；lite／reduced-motion 秒針不動、咕咕鳥不跳、擺錘不擺。
+
+四、小客人、故事、故事屋
+  - 第 56～60 章客人文字照 content30 第三節。塗色頁禮物名寫「大草原搬家塗色頁」（跟 2.6／2.7 一樣，送禮句才通順）。
+  - 浴缸：小象噴水壺放在浴缸右邊地上（洗澡、有水時出現，點了搖一下、念一句）。
+  - 故事事件：第 60 章結局頁放在大結局前（照 n27f 的 st27end，模式 st30end）；第 60 章第 9 關後那段五位筆友一起站。
+  - 故事屋 2 本：不提主角；題目選項照 S9B 錄三種念法（X、是X、還是X？）。
+
+五、查證
+  - 國旗顏色、比例照維基百科各國國旗頁（例 https://en.wikipedia.org/wiki/Flag_of_the_Republic_of_China 、https://en.wikipedia.org/wiki/Flag_of_Canada 、https://en.wikipedia.org/wiki/Flag_of_Australia 、https://en.wikipedia.org/wiki/Flag_of_New_Zealand 、https://en.wikipedia.org/wiki/Flag_of_the_United_States ）。
+    簡化：西班牙用沒有國徽的民用旗；墨西哥、埃及、肯亞、巴西的國徽／盾牌／球面畫簡化（巴西球面沒有字）。
+  - 錢幣顏色照台灣現行硬幣（1 元銅色、5 元和 10 元銀色、50 元金色），沒有字。
+  - 國家知識的題目和出處在 A30 的 dev/levels10.md；B30 的台詞照 content30，沒有寫新的知識細節。
+
+六、測試（qa/v30/b30/，瀏覽器一律 flock）
+  t_load.js（載入、資料都在）、t_room.js（房間時鐘 4 款、念時間、換款式）、t_mix.js（和 A30 一起建置：第 56 章小客人）、t_story.js（第 56 章第 3 關後的故事事件）、
+  t_books.js（故事屋、獎盃）、t_p2.js（衣服、寵物、世界角落）、t_final.js（iPhone 王子：遊樂園送鐘、咕咕鐘、換款式）。
+  mix 建置：bash qa/v30/b30/tools/mix.sh（複製一份到 qa/v30/b30/mix 再加 A30 的 n30a*／n30b*，不動 A30 的複本；伺服器同樣用 9622）。
+  樣張：qa/v30/b30/ART30_國家包樣張總表_1208.png、ART30_場景樣張_1208.png、ART30_場景樣張_直放_1208.png、G30_小客人樣張_1208.png、B30_時鐘寵物衣服房間樣張_1208.png。

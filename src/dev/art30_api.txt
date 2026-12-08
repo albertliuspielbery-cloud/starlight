@@ -1,0 +1,65 @@
+ART30 第十季美術介面（給 A30 和其他人）—— 2026-12-08 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室；圖全部由 Claude 用程式畫，原創）
+B30 寫。第 1 版 UTC 06:45（先定介面，圖陸續補）。有改會在最上面加一行。
+第 3 版 UTC 08:40：S56.ROOMPOS 改成 worldmap30 [108,28,72]（書架上面）、shelf30 [748,128,48]（窗簾右邊），不再蓋住城堡畫；10 張場景加料、扁扁和奇異鳥重畫，名字和介面不變。
+第 2 版 UTC 07:15：全部圖都畫好了（國旗、地方、食物、護照章、小物件、筆友、19 張場景、寵物、衣服、房間佈置、章節圓章）。名字照第 1 版，沒有改。
+  新增：ART30.chic(ch) 章節圓章（56～60，64×64）；ART30.friend 多了 kiwi30 奇奇、gull30 海鷗姊姊、bunny30 小兔妮妮、granny30 兔奶奶（故事屋用）；
+  PET56.kiwi30／pose／preview／anchor／p19／rig（rig 是 2.8 走路系統的定義，n30h 會自己 PET28.def）；S56.DRESS／BOY／DRESS_NAME（衣服畫法掛進第九季 S51 的 JK／PAT／BOOT／BJ／BS 表）；
+  S56.ROOM／ROOM_NAME／ROOMPOS（第 3 版改成 worldmap30 [108,28,72]、shelf30 [748,128,48]）／roomPlace(id[,x,y,w])／roomThumb(id)；
+  世界地圖牆讀 PASS30.list() 把蓋過章的國家畫成發亮的星星；紀念品架放第 56～60 章小客人送的東西（G25.has）和前 3 個護照章。
+  場景裡的朋友：falls58 有木木、savanna59 有望望、gears57 有咕咕、fin60 五位一起；設 window.__a30noFr=1 可以不畫（明信片用）。
+
+檔案：mods/n30e_art.js（原始碼 qa/v30/b30/src/，組成一個檔）。純美術：載入時只把東西掛在 window 上，不改遊戲、不呼叫別人。
+n30e 排在 n30a（A30）前面，A30 載入時就讀得到。全部函式每次呼叫漸層 id 都不同，可以放心重複用；沒有黑描邊（德國、肯亞、埃及國旗本身的黑色除外）。
+開關：S56.LIVE===true（預設開）；window.S10ART=false 可以整個換回 A30 的退路圖（照 m8tc 的 ART_ON 寫法）。
+
+A30 呼叫一律：window.ART30&&ART30.flag?ART30.flag(c):退路（不存在的代碼回傳 ''，A30 用退路）。
+
+== 1. ART30（契約介面）==
+國家代碼（ISO 兩碼小寫，19 個）：tw vn th in jp gb de es fr it ca mx br us ke ma eg au nz
+- ART30.flag(code)  → 完整 '<svg viewBox="0 0 120 80" class="a30xflag">'。國旗照正確顏色和長寬比畫在中間（寬的旗子如英國 1:2 會比較扁），
+                       圓角、淡淡亮光、底下一點點影子。ART30.flagIn(code) → 同上不含 <svg> 外框（座標 120×80）。
+                       ART30.FLAG_RATIO[code]＝高/寬（例 tw 2/3、gb 1/2、us 10/19）。
+- ART30.land(code)  → 完整 '<svg viewBox="0 0 120 100" class="a30xland">' 有名的地方（小風景卡，圓角底色，沒有字）：
+                       tw 高高的大樓、vn 下龍灣（海上一座座石頭小山）、th 大皇宮（金色尖屋頂）、in 泰姬瑪哈陵（白色圓頂）、jp 富士山、
+                       gb 大鐘塔、de 山上的白色城堡、es 有很多尖塔的大教堂、fr 鐵塔、it 斜斜的塔、ca 大瀑布、mx 古老的石頭神廟、
+                       br 大雨林和大河、us 大峽谷、ke 動物大搬家的大草原、ma 大沙漠、eg 大河（兩岸椰子樹、小帆船）、au 白色貝殼屋頂的歌劇院、nz 綿羊很多的大草原。
+                       另外 ART30.land('au_reef') 大片珊瑚礁。
+- ART30.food(code)  → 完整 '<svg viewBox="0 0 100 100" class="a30xfood">'：
+                       tw 珍珠奶茶、vn 河粉、th 芒果糯米飯、in 咖哩配烤餅、jp 飯糰、gb 炸魚薯條、de 香腸和扭結麵包、es 海鮮燉飯、fr 可頌、
+                       it 義大利麵、ca 楓糖漿鬆餅、mx 玉米餅、br 起司麵包球、us 漢堡、ke 玉米糕、ma 尖帽子鍋、eg 口袋餅、au 肉派、nz 奇異果。
+- ART30.friend(id,pose) → 完整 '<svg viewBox="0 0 100 100" class="a30xfr a30x-<id>">'，圓潤全身（不是 fullBody），腳底 y≈94、影子 y≈96。
+                       id：elephant56 小象嘟嘟、owl57 鐘塔貓頭鷹咕咕、beaver58 河狸木木、meerkat59 狐獴望望、platypus60 鴨嘴獸扁扁（P2 再加 kiwi30 奇異鳥奇奇）。
+                       pose：'stand'（預設）、'wave' 揮手、'talk' 說話（張嘴）、'happy' 笑眼、'namaste'（雙手合十；每一位都可以用）。
+                       會動的部位（CSS 在 n30e，lite／reduced-motion 停）：頭輕晃 .a30xhd、揮手 .a30xarm、眨眼 .blink、尾巴 .a30xtl、嘟嘟的鼻子 .a30xtk。
+- ART30.scene(name,W,H) → 完整 '<svg viewBox="0 0 W H" preserveAspectRatio="xMidYMid slice">'（預設 800×450）。同 BG56[name](W,H) 外面包一層。
+- ART30.stamp(code) → 完整 '<svg viewBox="0 0 100 100" class="a30xstamp">' 護照章（圓形印章，那一國的顏色＋地方小圖，邊緣有一點點蓋印的斑駁；沒有字）。
+                       ART30.stamp('done') 全部完成的大星星章。給 PASS30／KEEP29.add('stamp30',code,{name,svg:ART30.stamp(code)}) 用。
+- ART30.obj(k) → 完整 '<svg viewBox="0 0 64 64">' 小物件：passport 星光護照、letter 信封、postcard 明信片、ship 星光飛船、plane 飛機、train 火車、
+                       boat 小船、jeep 吉普車、suitcase 行李箱、ticket 車票、coin1/coin5/coin10/coin50（錢幣，沒有字，用大小顏色分，數字由題型自己寫）、
+                       maple 楓葉、gear 齒輪、hello 對話泡泡（空的）。
+- ART30.list() → {codes:[19 個],flags:[…],land:[…],food:[…],friends:[…],scenes:[…],stamps:[…],obj:[…]}（只列已經畫好的）。
+- 名字：ART30.NAME[code]（台灣、越南…）、ART30.LAND_NAME[code]、ART30.FOOD_NAME[code]、ART30.FRIEND_NAME[id]、ART30.OBJ_NAME[k]。
+
+== 2. 照第九季的介面（給照 m8tc 寫 n30a 的人：artNS 用 'S56'）==
+- window.S56 = {LIVE:true, hook(), …}：hook() 現在什麼都不做（衣服、寵物做好以後才在 hook 裡登記，照 S51.hook）。
+- 場景 BG56[key](W,H) → SVG 內容字串（不含 <svg> 外框），同 BG51：左右各多畫 400 給寬螢幕；H>W 直放重排；上方中間留題目卡（淡）、中間留答案卡、右下留主角；沒有文字。
+  | 章 | 主場景 BG56_CH | 開場圖 BG56_OPEN | 拆段故事 BG56_STORY |
+  | 56 | market56 亞洲的市集（燈籠、攤子、遠處古蹟） | airport56 機場大窗戶，星光飛船在外面 | bay56 下龍灣、market56、taj56 白色圓頂古蹟 |
+  | 57 | square57 歐洲廣場和大鐘塔 | train57 火車開進小鎮 | square57、gears57 鐘塔裡的大齒輪、castle57 山上的白色城堡 |
+  | 58 | falls58 大瀑布（欄杆、水花、彩虹） | maple58 北美洲楓葉林，飛船降落 | falls58、market58 中美洲的彩色市集、rain58 大河和雨林 |
+  | 59 | savanna59 大草原（吉普車、金合歡樹、遠處動物排隊搬家） | boat59 大河上的小船 | boat59、savanna59、desert59 沙漠市集 |
+  | 60 | beach60 大洋洲夏天的海邊 | ship60 星光飛船降落在海邊 | beach60、party60 世界朋友大會會場（彩旗）、ship60 |
+  - window.BG56_CH={56:'market56',57:'square57',58:'falls58',59:'savanna59',60:'beach60'}
+  - window.BG56_OPEN={56:'airport56',57:'train57',58:'maple58',59:'boat59',60:'ship60'}
+  - window.BG56_STORY={56:['bay56','market56','taj56'],57:['square57','gears57','castle57'],58:['falls58','market58','rain58'],59:['boat59','savanna59','desert59'],60:['beach60','party60','ship60']}
+  - window.BG56_FIN='fin60'（季末：海邊大會，五位筆友＋彩旗＋煙火般的星星，主角站右下）。
+  - 暫代背景建議（還沒有圖時）：{market56:'farm',square57:'farm',falls58:'farm',savanna59:'farm',beach60:'farm'}。
+- 朋友 CH56[k].f(e) → SVG 內容（100×100，不含外框）、CH56[k].svg(a,e) → 完整 svg；e＝'happy'（預設）／'talk'。k 同 ART30.friend 的 id。
+  window.CH56_NAME={elephant56:'嘟嘟',owl57:'咕咕',beaver58:'木木',meerkat59:'望望',platypus60:'扁扁'}。
+  （n30f 也會把這 5 位登記成 G25BODY，小客人、故事、AN 一起用同一張圖。）
+- 寵物、衣服、房間佈置（P2，做好再補這一節）：PET56.kiwi30、S56.DRESS.traveler30／S56.BOY.b_traveler30、S56.DRESS.fest30／b_fest30、
+  S56.ROOM.worldmap30 世界地圖牆、S56.ROOM.shelf30 紀念品架。名字先定好，A30 的獎品表可以先寫，B30 沒做完時 A30 照 m8tc 的退路。
+
+== 3. B30 自己接的（A30 不用管）==
+- 房間時鐘 CLOCK30（mods/n30g_clock.js）：window.CLOCK30={owned(),own(id),current(),set(id)}，id：starmoon cuckoo bear cloud。
+- 小客人第 56～60 章、故事事件、故事屋 2 本、收藏櫃「護照章」分類名、H30.addTrophy(id)（第 60 章獎盃放書架）。
