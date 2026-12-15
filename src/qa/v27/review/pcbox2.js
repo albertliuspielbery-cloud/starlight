@@ -1,0 +1,14 @@
+const L=require('../../s7/lib.js');
+const ph=process.env.VP==='phone';const vp=ph?{width:390,height:844}:{width:1180,height:820};
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const g25={got:{},fresh:{},visit:{ch:55,round:1,day:'2026-1-1'},box:[21,45,49,50].map(c=>({ch:c,day:'2026-12-4',r:{s:[[1,'10,10 50,60 90,20']]}}))};
+ const {page}=await L.open(b,{ver:'app',hero:'princess',owned:['full'],errs,save:L.save40('princess',{chDone:55,ch:54}),v2:{gateTour:1,parkSeen:{},g25},vp});
+ const ev=s=>page.evaluate(x=>__ev(x),s);
+ await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));
+ await ev(`go('pcbox25')`);await page.waitForTimeout(2000);
+ await page.screenshot({path:`${__dirname}/pcbox${ph?'_ph':''}.jpg`,type:'jpeg',quality:70});
+ if(process.env.NOFIX)await page.evaluate(()=>{const s=document.getElementById('n27zpc');if(s)s.remove()});await page.click('.pcb25 button[data-i="2"]');await page.waitForTimeout(1500);
+ console.log(await page.evaluate(()=>{const R=e=>{const b=e.getBoundingClientRect();return [b.x|0,b.y|0,b.width|0,b.height|0]};return JSON.stringify([...document.querySelectorAll('.v25big .v25pc,.v25big .v25pci')].map(R))}));
+ await page.screenshot({path:`${__dirname}/pcbox_big${ph?'_ph':''}.jpg`,type:'jpeg',quality:70});
+ console.log('errs',errs.filter(e=>!/promo.json/.test(e)));
+ await b.close()})();

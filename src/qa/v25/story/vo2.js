@@ -1,0 +1,11 @@
+const L=require('../../s7/lib');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const sv=L.save40('prince',{chDone:55,ch:54,progs:Array(55).fill(10),wallet:500,tutWard:1});
+ const {page,ctx}=await L.open(b,{ver:'app',owned:['full'],errs,save:sv,hero:'prince'});
+ await page.waitForTimeout(2500);
+ const r=await page.evaluate(()=>__ev(`(()=>{const t='火花好想飛上月亮！嘀嘀說：探險隊員每到一個地方，都要在探險日誌寫下新學會的字喔。';const u=voiceT(heroT(t));
+  const ks=Object.keys(VO.idx).filter(k=>/火花好想飛上月亮|探險日誌寫下新學會/.test(k)).slice(0,10);
+  const kd=Object.keys(VO.idx).filter(k=>/好冷喔/.test(k)).slice(0,10);
+  return {u,full:voHas('z|'+u),ck:voHas('z|'+voCk(u)),ks,kd}})()`));
+ console.log(JSON.stringify(r,null,1));
+ await ctx.close();await b.close()})();

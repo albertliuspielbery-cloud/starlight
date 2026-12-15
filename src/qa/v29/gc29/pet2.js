@@ -1,0 +1,12 @@
+const L=require('../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const {page}=await L.open(b,{ver:'app',owned:['full'],vp:{width:1180,height:820}});
+await page.evaluate(()=>{document.body.classList.remove('lite');try{__ev('S.lite=false')}catch(e){}});await page.evaluate(()=>__ev(`(()=>{const R=['dino','dragon','stardrake'],F=['dino','dragon','unicorn','swan','dolphin','fox'];
+ const cell=(t,s,id)=>'<div style="width:186px;height:200px;position:relative;border:1px solid #ddd;border-radius:10px;font:14px sans-serif;color:#3A2A55;background:#FFFDF6"><div style="padding:2px 6px">'+t+'</div><div class="pk6w" id="'+(id||'')+'" style="position:absolute;inset:22px 4px 4px">'+s.replace('<svg','<svg style="width:100%;height:100%"')+'</div></div>';
+ let h='<div id=pv style="position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:flex-start"><div style="width:100%;font:18px sans-serif">吼（張嘴）：平常 → 吼</div>';
+ R.forEach(k=>{h+=cell(k+' 平常',petSVG(k,''))+cell(k+' 吼',petSVG(k,''),'r_'+k)});
+ h+='<div style="width:100%;font:18px sans-serif">轉身中間格（正面）：側面 → 正面</div>';
+ F.forEach(k=>{h+=cell(k+' 側面',PET28.demo(k,'R','stand'))+cell(k+' 正面格',PET28.demo(k,'R','turn3'))});
+ document.body.insertAdjacentHTML('beforeend',h+'</div>');
+ R.forEach(k=>PET28.react(document.getElementById('r_'+k),'roar'))})()`));
+await page.waitForTimeout(560);await page.evaluate(()=>document.querySelectorAll('#pv *').forEach(e=>{e.getAnimations&&e.getAnimations().forEach(a=>a.pause())}));
+await page.screenshot({path:__dirname+'/s_pets.jpg',type:'jpeg',quality:80});await b.close()})();

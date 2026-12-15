@@ -1,0 +1,15 @@
+const L=require('../../s7/lib');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page,ctx}=await L.open(b,{ver:'app',hero:'princess',owned:['full'],errs});
+ const ev=s=>page.evaluate(x=>__ev(x),s);
+ const r=await ev(`(()=>{const o={};
+  o.books=STORYBOOK.map((B,i)=>[i,B.id,B.t,B.g,B.p.length,B.p.map((p,k)=>window.ART99&&ART99.has(B.id,k)?1:0).join(''),B.p.map(p=>p[0]).join(',')]);
+  const ks=['squirrel','duck','kitten','hedgehog','frog','turtle','bird','snowman','mouse','elephant','dog','blackbear','giraffe','deer','star','dino','pig','hen','bunny','bear','owl','cow','swan'];
+  o.animal=ks.map(k=>{let s='';try{s=animal(k)}catch(e){s='ERR '+e.message}return [k,String(s).length,String(s).slice(0,80)]});
+  o.chbg=typeof CHBG!=='undefined'?Object.keys(CHBG):'none';
+  o.rd=typeof RD40BG!=='undefined'?Object.keys(RD40BG):'none';
+  o.fns=['animal','sceneURL','scene','sbg','actor','princess','myPet'].map(n=>[n,typeof window[n]!=='undefined'?typeof window[n]:(()=>{try{return typeof eval(n)}catch(e){return 'x'}})()]);
+  return o})()`);
+ console.log(JSON.stringify(r,null,0).replace(/\],\[/g,'],\n['));
+ console.error(JSON.stringify(errs.slice(0,5)));
+ await ctx.close();await b.close()})();

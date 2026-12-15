@@ -1,0 +1,10 @@
+const L=require('../../store27/lib');
+(async()=>{const b=await L.chromium.launch();const p=await L.open(b,{dev:'iphone',save:L.save55('princess',{name:'小美'})});
+ await L.clean(p);await L.ev(p,`homeHub()`);await p.waitForTimeout(900);
+ await p.screenshot({path:__dirname+'/hub_a.jpg',type:'jpeg',quality:55});const pr=await p.$('.hrow[data-k="pig5"]');if(pr)await pr.screenshot({path:__dirname+'/hub_pig.jpg',type:'jpeg',quality:60});
+ console.log(await p.evaluate(()=>{const s=document.querySelector('.hrow[data-k="pig5"] .hic svg');if(!s)return 'nosvg';const r=s.getBoundingClientRect();return JSON.stringify([r.width,r.height,getComputedStyle(s).display])}));
+ const ks=await p.evaluate(()=>[...document.querySelectorAll('.hrow')].map(x=>x.dataset.k+':'+x.textContent.trim().slice(0,6)));console.log(ks.join(' | '));
+ await p.evaluate(()=>{const r=[...document.querySelectorAll('.hrow')].find(x=>/遊戲設定/.test(x.textContent));r&&r.click()});await p.waitForTimeout(1200);
+ await p.screenshot({path:__dirname+'/hub_b.jpg',type:'jpeg',quality:55});
+ console.log(await p.evaluate(()=>[...document.querySelectorAll('.s8row')].slice(0,3).map(r=>{const q=r.getBoundingClientRect();const big=[...r.querySelectorAll('*')].map(e=>[e.tagName+'.'+(e.getAttribute('class')||''),Math.round(e.getBoundingClientRect().height)]).filter(x=>x[1]>90);return Math.round(q.height)+' '+JSON.stringify(big.slice(0,4))}).join('\n')));
+ console.log(p.errs);await b.close()})();

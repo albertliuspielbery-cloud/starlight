@@ -1,0 +1,10 @@
+const L=require('../../s7/lib.js');const fs=require('fs');
+const LAB=JSON.parse(fs.readFileSync(__dirname+'/labels.json','utf8'));
+(async()=>{const b=await L.chromium.launch();const {page,errs}=await L.open(b,{ver:'app',vp:{width:1180,height:820}});
+ const n=await page.evaluate((LAB)=>{const ks=window.__st27icons.keys;const d=document.createElement('div');d.id='sheet27';
+  d.style.cssText='position:fixed;left:0;top:0;width:1180px;background:#FFF8FC;z-index:99999;padding:10px;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-size:12px;color:#5A4A7A';
+  d.innerHTML='<div style="grid-column:1/-1;font-size:18px;font-weight:bold">2.7 答案卡新圖示（'+ks.length+' 個）— 星光工作室 2026-12-04</div>'+ks.map(k=>`<div style="text-align:center;background:#fff;border-radius:10px;padding:3px"><div style="width:64px;height:64px;margin:auto">${__ev('ICONART')[k]}</div><div>${k.startsWith('i:')?'':k} ${(LAB[k]||'').slice(0,7)}</div></div>`).join('');
+  document.body.appendChild(d);return ks.length},LAB);
+ await page.waitForTimeout(500);
+ const el=await page.$('#sheet27');await el.screenshot({path:__dirname+'/sheet_icons27.png',type:'png'});
+ console.log(n,errs.slice(0,5));await b.close()})();

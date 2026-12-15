@@ -1,0 +1,13 @@
+const L=require('../../s7/lib');const fs=require('fs');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const sv=L.save40('princess',{chDone:55,ch:54,progs:Array(55).fill(10),wallet:500,tutWard:1});
+ const {page}=await L.open(b,{ver:'app',owned:['full'],errs,save:sv});
+ const r=await page.evaluate(()=>__ev(`(()=>{const o={};
+  o.quizType=typeof QUIZ; o.quizKeys=typeof QUIZ!=='undefined'?Object.keys(QUIZ).slice(0,400):null;
+  const k0=o.quizKeys&&o.quizKeys[0]; o.sample=k0?JSON.stringify(QUIZ[k0]).slice(0,800):null;
+  o.sample2=JSON.stringify(QUIZ['超市']||'').slice(0,800);
+  o.iconart=Object.keys(ICONART).length;
+  o.gens=typeof QGEN!=='undefined'?Object.keys(QGEN):null;
+  return o})()`));
+ fs.writeFileSync('p1.json',JSON.stringify(r,null,1));console.log(JSON.stringify(r).slice(0,3000));console.log(errs.slice(0,5));
+ await b.close()})();

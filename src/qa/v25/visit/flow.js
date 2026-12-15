@@ -1,0 +1,44 @@
+// 小客人流程：第 1 天第 1 章（截圖 jpeg，iPad 1180×820）
+const L=require('../../s7/lib.js');
+const SHOT=process.env.SHOT!=='0';
+(async()=>{const b=await L.chromium.launch();const errs=[];
+const hero=process.env.HERO||'princess';
+const sv=L.save40(hero,{chDone:20,ch:19});
+const vp=process.env.VP==='phone'?{width:390,height:844}:{width:1180,height:820};
+const {page}=await L.open(b,{ver:'app',hero,owned:['full'],errs,save:sv,v2:{gateTour:1,parkSeen:{}},vp});
+const ev=s=>page.evaluate(x=>__ev(x),s);
+await ev(`(()=>{window.__said=[];const _s=say;say=function(p,o){try{window.__said.push((Array.isArray(p)?p:[p]).map(x=>typeof x==='string'?x:x&&x.pause?'|':JSON.stringify(x)).join(''))}catch(e){}return _s.apply(this,arguments)}})()`);
+const shot=async n=>{if(SHOT)await page.screenshot({path:n+(vp.width<500?'_ph':'')+(hero==='prince'?'_pr':'')+'.jpg',type:'jpeg',quality:80})};
+const said=async()=>{const s=await page.evaluate(()=>{const a=window.__said;window.__said=[];return a});console.log('  said:',JSON.stringify(s))};
+await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));
+console.log('title quest:',await ev(`(()=>{const q=document.querySelector('#quest');return q?q.className+' / '+q.textContent:'none'})()`));
+await shot('v1_title');
+await ev(`go('park')`);await page.waitForTimeout(2500);
+console.log('park: rv181 popup?',await page.evaluate(()=>!!document.querySelector('#rv181')),'peek',await page.evaluate(()=>!!document.querySelector('.gzt .v25dg')));await said();
+await shot('v2_park');
+await ev(`go('visit25')`);await page.waitForTimeout(2600);await said();
+await shot('v3_card');
+await page.click('#v25play');await page.waitForTimeout(3000);
+console.log('stage',await ev(`JSON.stringify({scr:S.screen,pm:S.pmode,qs:S.qs,ch:S.ch})`));
+await page.evaluate(()=>{const o=document.querySelector('.stage .overlay .btn,.stage .overlay button');if(o)o.click()});await page.waitForTimeout(1500);
+await shot('v4_stage');
+// 2 題直接過（測流程用）
+await ev(`levelDone()`);await page.waitForTimeout(2500);
+console.log('after play',await ev(`JSON.stringify({scr:S.screen,pm:S.pmode,ch:S.ch,g:V2.g25,rv:window.__rv181.D().d.done})`));await said();
+// 回信：畫一筆＋貼一張
+const box=await page.locator('svg.v25draw').boundingBox();
+await page.mouse.move(box.x+60,box.y+80);await page.mouse.down();for(let i=0;i<12;i++)await page.mouse.move(box.x+60+i*12,box.y+80+Math.sin(i)*20);await page.mouse.up();
+await page.click('.v25tools button[data-t="heart"]');await page.mouse.click(box.x+box.width*.75,box.y+box.height*.7);
+await page.click('.v25tools button[data-t="star"]');await page.mouse.click(box.x+box.width*.6,box.y+box.height*.4);
+await shot('v5_reply');
+await page.click('#v25send');await page.waitForTimeout(2600);await said();
+await page.click('#v25gift');await page.waitForTimeout(1600);await said();
+await shot('v6_gift');
+await page.click('.g25ok');await page.waitForTimeout(1200);
+await shot('v7_done');
+console.log('end',await ev(`JSON.stringify({scr:S.screen,ch:S.ch,g:V2.g25,qret:V2.qret})`));
+await ev(`go('pcbox25')`);await page.waitForTimeout(1500);await page.click('.pcb25 button');await page.waitForTimeout(800);await shot('v8_box');
+await ev(`go('title')`);await page.waitForTimeout(1500);
+console.log('title after:',await ev(`(()=>{const q=document.querySelector('#quest');return q?q.className+' / '+q.textContent:'none'})()`),await ev(`JSON.stringify({qt:questToday(),sos:sosToday()})`));
+console.log('errs',errs.filter(e=>!/promo.json/.test(e)));
+await b.close()})();

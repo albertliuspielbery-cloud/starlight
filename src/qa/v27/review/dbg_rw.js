@@ -1,0 +1,11 @@
+const L=require('../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page}=await L.open(b,{ver:'app',hero:'princess',owned:['full'],errs,save:L.save40('princess',{chDone:55,ch:54,progs:Array(55).fill(10),tutWard:1}),v2:{gateTour:1,parkSeen:{}}});
+ const ev=s=>page.evaluate(x=>__ev(x),s);const w=ms=>page.waitForTimeout(ms);
+ await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));
+ await ev(`(()=>{setCh(25);S.prog=2;save();go('map')})()`);await w(2000);await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));
+ await ev('startLevel(2)');await w(2000);await page.evaluate(()=>{const o=document.querySelector('.stage .overlay .btn,.stage .overlay button');if(o)o.click()});await w(800);
+ await ev('levelDone()');await w(5000);
+ console.log(await page.evaluate(()=>{const c=document.querySelector('.ld21card');return c.innerHTML.replace(/<svg[\s\S]*?<\/svg>/g,'[svg]').replace(/<defs>[\s\S]*?<\/defs>/g,'').slice(0,2500)}));
+ await page.screenshot({path:__dirname+'/dbg_rw.jpg',type:'jpeg',quality:60});
+ await b.close()})();

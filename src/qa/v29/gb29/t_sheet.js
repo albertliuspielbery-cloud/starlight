@@ -1,0 +1,14 @@
+const L=require('../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page}=await L.open(b,{ver:'app',hero:'princess',owned:['full'],errs,vp:{width:1180,height:820},save:L.save40('princess',{chDone:56,progs:Array(55).fill(10),ch:54,lite:false,liteUser:true})});
+ await page.evaluate(()=>{const G=__GB29,A=G.art,u=A.uid;const cell=(svg,n,w=120)=>`<div style="display:inline-flex;flex-direction:column;align-items:center;margin:6px;width:${w}px;vertical-align:top"><div style="width:${w}px;height:${w}px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center">${svg.replace('<svg ','<svg style="width:100%;height:100%" ')}</div><div style="font:15px sans-serif;color:#fff;margin-top:3px;text-align:center">${n}</div></div>`;
+  let h=`<div id="sheet" style="position:fixed;inset:0;z-index:9999;background:#2A1E66;overflow:auto;padding:10px;box-sizing:border-box"><div style="font:20px sans-serif;color:#FFE27A;margin:2px 6px">2.9 GB29 新美術樣張（2026-12-05 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室）</div>`;
+  h+=`<div style="display:flex;gap:10px;margin:6px"><div style="width:520px;height:322px;border-radius:14px;overflow:hidden">${G.kitchenSVG().replace('<svg ','<svg style="width:100%;height:100%" ')}</div><div style="width:300px;height:200px;position:relative;background:#F4F8FF;border-radius:14px"><div style="position:absolute;inset:0">${G.tank.back()}</div><div style="position:absolute;inset:0">${G.tank.front()}</div></div></div>`;
+  h+=G.fs.items.map(x=>cell(`<svg viewBox="0 0 64 64">${A.fsa[x[4]](u('s'))}</svg>`,x[1]+(x[2]?'（浮）':'（沉）'),92)).join('');
+  h+=Object.entries(A.help).map(([k,x])=>cell(`<svg viewBox="0 0 64 64">${x.a(u('h'))}</svg>`,x.n+(x.ok?'':'（不行）'),92)).join('');
+  h+=A.drops.map(x=>cell(`<svg viewBox="0 0 64 64">${x[2](u('d'))}</svg>`,'掉了：'+x[1],92)).join('');
+  h+=['fruit','bakery','book','toy','g27candy','g27flower'].map(k=>cell(`<div style="width:100%;height:100%">${__ev('0')||''}</div>`.replace('<div style="width:100%;height:100%"></div>',G.storeSVG(k)),k,92)).join('');
+  h+=cell(A.menu.guess(),'猜一猜',92)+cell(A.menu.lift(),'讓它浮起來',92);
+  document.body.insertAdjacentHTML('beforeend',h+'</div>')});
+ await page.waitForTimeout(800);await page.screenshot({path:'sheet_art.png'});
+ console.log('errs',errs.filter(e=>!/promo.json/.test(e)));await b.close()})();

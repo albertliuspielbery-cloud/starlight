@@ -1,0 +1,10 @@
+const L=require('../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const hero='princess';const errs=[];
+ const {page}=await L.open(b,{ver:'app',hero,owned:['full'],errs,save:L.save40(hero,{chDone:56,progs:Array(55).fill(10),ch:54})});
+ await page.evaluate(()=>__ev(`go('chef5')`));await page.waitForTimeout(2500);
+ console.log(await page.evaluate(()=>{const r=document.querySelector('.ch5');const o=[...r.children].map(c=>c.tagName+'.'+c.className+' '+c.getBoundingClientRect().height|0);return o.join('\n')+'\nBODY:'+document.body.className+' scr '+document.body.dataset.scr+'\nbgEls:'+[...document.querySelectorAll('#screen svg')].filter(s=>s.getBoundingClientRect().width>800).map(s=>(s.getAttribute('class')||'')+'<'+(s.parentNode.className||s.parentNode.id)).join(',')}));
+ await page.evaluate(()=>__ev(`go('floatsink')`));await page.waitForTimeout(16000);
+ await page.screenshot({path:'base_fs_late.jpg',type:'jpeg',quality:60});
+ console.log(await page.evaluate(()=>__ev('FS_ITEMS.length+" n="+FS_N+" m97="+((window.__m97&&__m97.FS_NEW)||[]).length')));
+ console.log(await page.evaluate(()=>__ev('Object.keys(window.__P24.CA24.shop).join(",")+" guests "+Object.keys(window.__P24.CA24.guest).length')));
+ console.log('errs',errs.filter(e=>!/promo.json/.test(e)));await b.close()})();

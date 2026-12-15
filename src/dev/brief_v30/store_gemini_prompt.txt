@@ -1,0 +1,170 @@
+給 Gemini 的潤飾指令（M30 準備，2026-12-08 星光工作室 Starlight Studio）
+用法：家長電腦上線後，把「第一段」整段貼給 Gemini，拿回來的中文版交給主對話檢查；再開一個新對話貼「第二段」（英文）。
+Gemini 改完的文字，主對話要再跑一次 /home/claude/w/present/v30/store/check.py（字數、注音字元、價格字樣），也要確認沒有多出遊戲裡沒有的功能。
+
+==================== 第一段（中文商店頁） ====================
+你是台灣的 App Store 文案編輯，熟悉台灣爸媽怎麼挑兒童學習 App。請潤飾下面這款兒童學習遊戲「星光小冒險」的繁體中文商店文字。
+
+目標讀者：台灣和海外台灣家庭的爸媽，孩子 4～6 歲（幼兒園中大班、準備上小一），在找學注音的 App。
+爸媽最在意的事：怕孩子沉迷、怕廣告和誘導購買、怕只是玩不是學、幼小銜接的注音、發音要清楚、筆順要正確、孩子玩兩天就膩。
+
+請遵守：
+1. 只能潤飾語句，讓它更順、更打動爸媽；不可以新增原文沒有的功能、數字或保證（例如不可以寫「真人配音」「專家設計」「保證學會」「效果提升幾倍」）。原文的每一個功能都是遊戲裡真的有的，事實不要改。
+2. 用台灣用語、白話、口語自然，不要有 AI 腔、不要用誇張的形容詞堆疊，不要用驚嘆號連發；描述前三行最重要（展開「更多」之前只看得到這三行），要讓爸媽一看就知道：給誰、學什麼、他們擔心的事都處理好了。
+3. 不寫價格、不寫「免費」；不寫任何其他 App 或品牌的名字，也不要和別的 App 比較或貶低別人。
+4. 描述和關鍵字裡不可以出現注音符號字元（像 ㄅㄆㄇ 這種字），也不要用表情符號。
+5. 出品寫「星光工作室 Starlight Studio」；不要加任何人名。
+6. 長度限制：副標題 30 字內、宣傳文字 170 字內、描述 4000 字內、關鍵字 100 位元組內（一個中文字算 3 位元組，用半形逗號分隔、不加空白，不要重複副標題已經有的詞）。
+7. 保留原本的段落標題結構（【】），可以調整順序和句子。
+8. 請照原本的格式回覆：【副標題】【宣傳文字】【描述】【關鍵字】【3.0 版本說明】各一段，最後另外列出你改了哪些地方、為什麼（條列，簡短）。
+
+以下是原文：
+
+【副標題（30 字內）】
+4～6歲學注音、英文和數學
+
+【宣傳文字（170 字內）】
+第十季「星光世界之旅」：坐星光飛船拜訪五大洲，認國旗、學各國的「你好」、在星光護照蓋章！第 60 章學完全部注音和英文字母，拿到「注音字母小達人」證書。房間還多了會報時的時鐘。
+
+【描述（4000 字內）】
+給 4～6 歲孩子的注音、英文、數學闖關遊戲。每一題都念給孩子聽，注音筆順照教育部手冊。
+沒有廣告、不用帳號、可以離線玩；每天玩多久由爸媽決定，學了什麼，學習報告一看就知道。
+選小公主或小王子當主角，帶著寵物一章一章去冒險，孩子玩得開心，也真的學得到東西。
+
+【爸媽最在意的，我們先做好】
+・真的學得到：60 章照順序教，學完 37 個注音符號、26 個大寫和 26 個小寫英文字母，還有數數到 100、二十以內加減、看時鐘、認識錢幣、量長短。
+・發音清楚：題目、故事和提示都有事先錄好的台灣國語和英文語音，還不識字的孩子也能自己玩。
+・筆順正確：注音的筆順和筆畫照教育部《國語注音符號手冊》，英文照台灣國小常見的教法。先看示範，再描實線、描虛線，最後自己寫；寫錯方向或順序會提醒。用左手寫字也可以設定。
+・不怕玩太久：可以設休息提醒，也可以設每天最多玩 20、30、45 或 60 分鐘，時間到就先停，明天再玩。
+・沒有廣告、不誘導購買：不收集個人資料。購買只在家長專區（要先答一題算術題）；孩子點到還沒打開的章節，只會聽到「爸爸媽媽可以幫你打開新的冒險喔！」，不會跳出購買畫面。
+・不會挫折：沒有輸、不扣分、不倒數。答錯就再試一次，會給提示；寵物也會幫忙拿走一個錯的答案，讓孩子自己再找找看。
+
+【家長看得到，也能自己安排】
+・學習報告：這週來了幾天、玩了幾分鐘、新學會哪些注音字母和數字、哪些題目還在練習，還有下一步可以怎麼陪孩子。可以存成圖片傳給家人；報告只存在這台裝置。
+・指定加強練習：勾幾個想加強的注音或字母，孩子在自由練習第一張卡就會練到，學會了自動換下一批。
+・出一份考卷：選範圍和題數，跟孩子約定通過後的小獎勵，記在「約定簿」裡。
+・三種難度、先聽完題目再作答、每關多一題、寫字寬鬆度都可以調。
+・一台裝置可以有好幾個小朋友，各自有自己的進度和設定。
+
+【孩子為什麼會一直想玩】
+・每一章都是一個故事：森林、海底、雲朵城、恐龍谷、太空、雨林、城市、世界各國，每一章認識新朋友，故事會念給孩子聽。
+・自己的家：房間、浴室、寵物小屋、收藏櫃都能自己佈置；在浴室學刷牙、洗澡、梳頭髮。
+・寵物會慢慢長大，會走路、會撒嬌；寵物只會開心，不會因為沒來玩而難過或離開。
+・很多小遊戲，每一局都不一樣：塗色本、手作小工坊、挖化石、小小廚師、火箭飛行、世界大拼圖、腳踏車小路……玩完拿收藏品放進收藏櫃。
+・今天的小客人：每天有一位老朋友帶明信片來家裡作客，陪他玩兩題、畫畫回信，還會送禮物佈置你的家。
+・換裝間：衣服、髮型、眼睛、嘴巴都能換，換衣服有魔法動畫。
+
+【第十季「星光世界之旅」（3.0 新內容）】
+坐星光飛船拜訪亞洲、歐洲、美洲、非洲和大洋洲：認國旗、聽各國的「你好」、看有名的地方，每到一國就在星光護照蓋一個章。第 60 章學完全部注音和字母，拿到「注音字母小達人」獎盃和證書，證書可以存成圖片列印。房間多了會報時的時鐘，點一下就告訴你現在幾點；還有新寵物奇異鳥和小旅行家風衣。
+
+【學習內容】
+・注音：37 個符號、口訣、描寫、聽音找符號、拼讀、四聲、結合韻
+・英文：大寫、小寫、大小寫配對、字母口訣（A is for apple）、常用單字
+・數學：數到 100、五個五個數、十個十個數、比多少、二十以內加減、看時鐘、錢幣和湊錢、量長短、比輕重、看圖表、找規律
+・生活常識：禮貌、過馬路、刷牙洗手、健康飲食、認識心情、身體界線、存錢和想要需要、廚房和玩水安全、颱風和地震、火災逃生、走散了怎麼辦、認識地球和世界各國
+
+【在海外學中文的孩子也適合】
+全部是繁體中文和注音，語音是台灣國語。週末上中文學校的孩子，平常在家每天玩一下，學過的注音就不會忘。
+
+【購買方式】
+・第 1～5 章可以直接玩。喜歡的話，由家長在家長專區買「完整版」，第 6 章以後全部打開，之後新增的章節也包含。
+・一次購買、不是訂閱。寶石、衣服、寵物都是玩遊戲得到的，沒有其他要付錢的東西。
+・可以家人共享；換手機或重新安裝後，按「恢復購買」就會回來。
+
+星光工作室 Starlight Studio 出品
+
+【關鍵字（100 位元組內，逗號分隔，不加空白）】
+注音符號,幼小銜接,筆順,寫字,英文字母,ABC,幼兒,學齡前,拼音,公主,王子
+
+【3.0 版本說明】
+・第十季「星光世界之旅」第 56～60 章：坐星光飛船拜訪亞洲、歐洲、美洲、非洲、大洋洲，認國旗、聽各國的「你好」、看有名的地方
+・學完最後幾個韻母和結合韻，小寫字母 26 個到齊
+・第 60 章拿到「注音字母小達人」獎盃和證書（證書可以存成圖片列印），還有「我會的字」大表，點一個字就念給你聽
+・新小遊戲「護照蓋章」：每到一國答幾題，就在星光護照蓋一個章
+・房間時鐘：點一下就告訴你現在幾點。打開 3.0 就送星星月亮時鐘，咕咕鐘、小熊擺鐘、雲朵鬧鐘可以慢慢收集
+・新寵物奇異鳥，新衣服小旅行家風衣和世界朋友慶典服；房間多了世界地圖牆和紀念品架
+・今天的小客人第 56～60 章：五位世界各地的筆友來作客
+・故事屋新書：《五種你好》《行李箱裡的禮物》
+・房間的東西點一下，會跳出國字和注音的小名牌，念給你聽（完成第 46 章以後）
+・舊遊戲新玩法：挖化石有時會挖到完整的恐龍蛋，王子舞會會換快慢節奏，星光舞台可以點歌，腳踏車小路有小鴨過馬路
+
+==================== 第二段（英文商店頁） ====================
+You are a native English copywriter who writes App Store product pages for children's educational apps. Please polish the English (U.S.) App Store copy below for "Starlight Adventure: Zhuyin."
+
+Audience: Taiwanese families living abroad (U.S., Canada, U.K., Australia) and weekend Chinese schools that teach Zhuyin (Bopomofo) and Traditional Chinese. Children are 4–6.
+Most important: parents must understand that the game itself is in Traditional Chinese with Mandarin voices (English appears only in the alphabet lessons). Do not make it sound like the interface is in English.
+
+Rules:
+1. Polish wording only. Do not add features, numbers, awards, testimonials or promises that are not in the original (for example, do not say "native-speaker voice actors," "designed by experts," or "guaranteed results"). Every feature listed really exists in the game; keep the facts.
+2. Sound natural, warm and confident, like a native speaker, not like marketing filler or AI-generated text. Avoid hype words and exclamation marks.
+3. The first three lines of the description matter most (shown before "more"): who it's for, what they learn, and that parents' concerns (ads, screen time, real learning) are handled.
+4. Do not mention any price or the word "free." Do not name or compare with other apps or brands.
+5. Limits: name 30 characters, subtitle 30 characters, promotional text 170 characters, description 4000 characters, keywords 100 bytes (comma-separated, no spaces, don't repeat words already in the name or subtitle).
+6. Keep "Made by Starlight Studio." Do not add any personal names.
+7. Reply in the same format: [App name] [Subtitle] [Promotional text] [Description] [Keywords] [What's New in 3.0], then a short bullet list of what you changed and why.
+8. Also give two alternative app names (max 30 characters each) in case "Starlight Adventure: Zhuyin" is already taken on the App Store.
+
+Original copy:
+
+[App name, max 30 characters]
+Starlight Adventure: Zhuyin
+
+[Subtitle, max 30 characters]
+Bopomofo, ABC & Math, Ages 4-6
+
+[Promotional text, max 170 characters]
+New: a trip around the world! Fly to five continents, match flags, hear "hello" in other languages and stamp your Starlight Passport. Chapter 60 completes all of Zhuyin.
+
+[Description, max 4000 characters]
+A Traditional Chinese learning adventure for ages 4–6. Kids learn Zhuyin (Bopomofo), the ABCs and early math, with every question read aloud in clear Taiwanese Mandarin.
+No ads, no accounts, works offline. You decide how long they play, and a learning report shows what they've learned.
+Please note: the game is in Traditional Chinese. Menus, stories and voices are in Mandarin; English appears in the alphabet lessons. It's made for kids learning Chinese the Taiwanese way, in Taiwan or at a weekend Chinese school overseas.
+
+WHY PARENTS CHOOSE IT
+• Real learning, step by step: 60 chapters cover all 37 Zhuyin symbols, tones and blending, all 26 letters in upper and lower case, counting to 100, adding and subtracting within 20, clocks, money and measuring.
+• Read aloud: every question, story and hint has pre-recorded Mandarin or English audio, so kids who can't read yet can play on their own.
+• Correct stroke order: Zhuyin follows the handbook from Taiwan's Ministry of Education. Kids watch, trace, then write by themselves, with a gentle reminder if a stroke goes the wrong way. Left-handed mode included.
+• Practice between classes: if your child has Chinese school once a week, a few minutes a day keeps Zhuyin fresh.
+• Healthy screen time: break reminders and a daily limit of 20, 30, 45 or 60 minutes.
+• No ads, no pressure to buy: no personal data collected. Purchases sit behind a parent gate. A child who taps a locked chapter just hears "Mom or Dad can open new adventures for you!" (in Chinese). No store screen pops up.
+• No losing: no points taken away, no timers, no game over. A wrong answer gets another try with a hint, and their pet can remove one wrong choice.
+
+FOR PARENTS
+• Learning report: days played, minutes, newly mastered symbols, letters and numbers, what still needs work, and tips for what to do next. Save it as an image to share. It stays on your device.
+• Choose what to practice: pick the symbols or letters your child finds tricky. They come up first and drop off once mastered.
+• Set a quiz and agree on a small reward together.
+• Three difficulty levels, "listen before answering" and relaxed handwriting checks.
+• Separate profiles for each child on one device.
+
+WHY KIDS KEEP COMING BACK
+• A story in every chapter: forests, the sea, dinosaurs, outer space, the rainforest and countries around the world.
+• A home of their own: decorate the bedroom, bathroom and pet house; learn to brush teeth, bathe and comb hair.
+• Pets that grow up, walk and cuddle. They're always happy and never get sad or leave.
+• Mini-games that change every round: coloring, crafts, fossil dig, little chef, rocket flight, world puzzle and more.
+• A daily visitor brings a postcard and a gift for the house.
+• Dress-up with a magic sparkle.
+
+NEW IN 3.0: AROUND THE WORLD
+Fly the Starlight airship to five continents. Match flags, hear "hello" in other languages and collect stamps in the Starlight Passport. Chapter 60 completes every Zhuyin symbol and letter and awards a printable certificate. Plus a bedroom clock that tells the time when tapped, and a new kiwi bird pet.
+
+HOW TO BUY
+• Chapters 1–5 are ready to play. A parent can buy the Full Version in the Parents' Area to open chapter 6 onward, including future chapters.
+• One-time purchase, not a subscription. Gems, outfits and pets are earned by playing; there's nothing else to buy.
+• Family Sharing supported. After reinstalling, tap "Restore Purchases."
+
+Made by Starlight Studio.
+
+[Keywords, max 100 bytes, comma-separated, no spaces after commas]
+traditional chinese,mandarin,taiwan,chinese school,phonics,preschool,kindergarten,handwriting,kids
+
+[What's New in 3.0]
+• Season 10, "Around the World" (chapters 56–60): fly to Asia, Europe, the Americas, Africa and Oceania, match flags, hear "hello" in other languages and visit famous places
+• The last Zhuyin finals and combined finals, and all 26 lowercase letters
+• Chapter 60 awards a Zhuyin & ABC trophy and a certificate you can save and print, plus a big chart of every symbol and letter that reads each one aloud when tapped
+• New mini-game "Passport Stamps": answer a few questions in each country to earn a stamp
+• A bedroom clock that tells the time when tapped. Everyone gets the Star & Moon clock; collect a cuckoo clock, a bear pendulum clock and a cloud alarm clock along the way
+• New kiwi bird pet, a little traveler's coat and a world friends festival outfit; a world map wall and a souvenir shelf for the bedroom
+• Five new pen pals from around the world come to visit
+• Two new storybooks in the Story House
+• Tap things in the bedroom to see their names in Chinese with Zhuyin, read aloud (after chapter 46)
+• Old favorites, new surprises: a whole dinosaur egg in the fossil dig, fast and slow beats at the ball, song picks on the Starlight Stage, and ducklings crossing the bike path

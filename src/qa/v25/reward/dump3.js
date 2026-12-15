@@ -1,0 +1,15 @@
+const L=require('../../s7/lib');const fs=require('fs');
+const hero=process.argv[2]||'princess';
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const sv=L.save40(hero,{chDone:1,ch:1,progs:[10,0].concat(Array(53).fill(0)),wallet:0,tutWard:1});
+ const {page}=await L.open(b,{ver:'app',owned:['full'],errs,save:sv,hero});
+ const r=await page.evaluate(()=>__ev(`(()=>{const o={};const ro=S.roomOwned.slice();S.roomOwned=[];
+  o.roomLeft=roomLeft().map(x=>x.join(':'));S.roomOwned=ro;
+  o.RMPRIZE=RMPRIZE.map(x=>x.join(':'));
+  o.rwAvail=Object.keys(RW_W).map(t=>t+':'+rwAvail(t));
+  o.owned=S.owned.slice();o.roomOwned=S.roomOwned.slice();o.chDone=S.chDone;o.wallet=S.wallet;
+  o.parkCost=V2.parkCost;
+  o.pool={pick:ITEMS.filter(i=>i.reward&&!owns(i.id)).map(i=>i.slot+':'+i.name),box:ITEMS.filter(i=>(i.box||i.reward)&&!owns(i.id)).length,petgift:ITEMS.filter(i=>i.petgift&&!owns(i.id)).length};
+  return o})()`));
+ fs.writeFileSync('dump3_'+hero+'.json',JSON.stringify(r,null,1));console.log(JSON.stringify(r).slice(0,3000));
+ await b.close()})();

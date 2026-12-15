@@ -1,0 +1,6 @@
+const L=require('../../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const {page}=await L.open(b,{ver:'app',owned:['full'],save:L.save40('princess',{chDone:56,progs:Array(55).fill(10),ch:54,look:{dress:'basic',pet:'pupshiba'}})});
+ await page.evaluate(()=>__ev(`go('pethouse')`));await page.waitForTimeout(3500);await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));await page.waitForTimeout(3000);console.log(await page.evaluate(()=>[document.querySelectorAll('svg.g7pm').length,document.querySelectorAll('svg.g7on').length,document.body.className]));
+ const n=()=>page.evaluate(()=>[...document.querySelectorAll('svg.g7pm *')].map(e=>getComputedStyle(e).animationName).filter(a=>/^g7/.test(a)).length);
+ await page.evaluate(()=>document.body.classList.remove('lite'));await page.waitForTimeout(300);console.log('normal(no lite)',await n());await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(300);console.log('reduced',await n());
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.evaluate(()=>document.body.classList.add('lite'));await page.waitForTimeout(300);console.log('lite',await n());await b.close()})();

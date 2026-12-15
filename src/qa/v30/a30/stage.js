@@ -1,0 +1,10 @@
+const L=require('../../s7/lib.js');const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const errs=[];const {page}=await L.open(b,{vp:process.env.VP==='phone'?{width:390,height:844}:{width:1180,height:820},ver:'app',owned:['full'],errs,save:L.save40('princess',{chDone:60,ch:55,progs:Array(60).fill(10),sound:true})});
+const ev=s=>page.evaluate(s=>__ev(s),s);
+await ev(`S.from='park';go('idolstage')`);await page.waitForTimeout(2000);
+console.log('row:',await ev(`document.querySelectorAll('.og30so').length`));await page.screenshot({path:'shots/p3_stagemenu'+(process.env.VP==='phone'?'_ph':'')+'.jpg',type:'jpeg',quality:75});
+await ev(`document.querySelector('.og30so[data-s="candy"]').click()`);await page.waitForTimeout(600);await ev(`document.querySelector('#gc9go').click()`);await page.waitForTimeout(6000);
+console.log('playing:',await ev(`JSON.stringify({scr:S.screen,bpm:IST.BPM,song:IST30.song,scene:!!document.getElementById('iscene')})`));
+await page.waitForTimeout(4000);await page.screenshot({path:'shots/p3_stageplay'+(process.env.VP==='phone'?'_ph':'')+'.jpg',type:'jpeg',quality:75});
+await ev(`go('park')`);await page.waitForTimeout(800);await ev(`go('idolstage')`);await page.waitForTimeout(1500);console.log('back to menu bpm:',await ev(`IST.BPM+' '+IST30.song`));
+console.log('ERRS',errs.filter(e=>!/promo.json/.test(e)).slice(0,5));await b.close()})();

@@ -1,0 +1,25 @@
+// 陪玩做到一半離開、第二輪收回信（不送禮）
+const L=require('../../s7/lib.js');
+const ok=(c,m)=>console.log((c?'PASS ':'FAIL ')+m);
+(async()=>{const b=await L.chromium.launch();const errs=[];
+let {page,ctx}=await L.open(b,{ver:'app',owned:['full'],errs,save:L.save40('princess',{chDone:20,ch:19}),v2:{gateTour:1}});
+let ev=s=>page.evaluate(x=>__ev(x),s);
+await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));
+const ch0=await ev('S.ch');
+await ev(`go('visit25')`);await page.waitForTimeout(2600);await page.click('#v25play');await page.waitForTimeout(2500);
+await ev(`go('map')`);await page.waitForTimeout(2000);
+ok(await ev(`S.ch===${ch0}&&!S.pmode&&V2.qret==null`),'陪玩中途回地圖：章節換回來 '+await ev('S.ch'));
+ok(await ev(`__v25.guestToday().step===0`),'沒做完：還是同一位、從頭開始');
+await ctx.close();
+({page,ctx}=await L.open(b,{ver:'app',owned:['full'],errs,save:L.save40('princess',{chDone:20,ch:19}),v2:{gateTour:1,g25:{visit:{ch:20,round:1,r2:0},box:[{ch:1,day:'2026-11-1',r:{s:[],t:[['star',50,50]]}}]}}}));
+ev=s=>page.evaluate(x=>__ev(x),s);
+await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));
+await ev(`go('visit25')`);await page.waitForTimeout(2600);
+ok(await page.evaluate(()=>/又來了/.test(document.querySelector('.v25pc').textContent)),'第二輪：明信片說收回信');
+await page.click('#v25play');await page.waitForTimeout(2500);await ev('levelDone()');await page.waitForTimeout(2500);
+await page.click('.v25tools button[data-t="sun"]');const bx=await page.locator('svg.v25draw').boundingBox();await page.mouse.click(bx.x+100,bx.y+100);
+await page.click('#v25send');await page.waitForTimeout(2800);
+ok(await page.evaluate(()=>!document.querySelector('#v25gift')&&!!document.querySelector('#v25bx')),'第二輪不送禮，直接結束');
+ok(await ev(`V2.g25.box.length===1&&V2.g25.box[0].r.t[0][0]==='sun'&&V2.g25.visit.r2===1&&Object.keys(V2.g25.got).length===0`),'明信片盒換成新回信、r2=1');
+await ctx.close();
+console.log('errs',errs.filter(e=>!/promo.json/.test(e)));await b.close()})();

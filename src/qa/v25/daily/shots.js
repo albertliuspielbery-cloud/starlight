@@ -1,0 +1,12 @@
+const L=require('../../s7/lib');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const sv=L.save40('princess',{chDone:55,ch:54,progs:Array(55).fill(10),wallet:500,tutWard:1});
+ const {page}=await L.open(b,{ver:'app',owned:['full'],errs,save:sv});
+ const shot=async(n,cmd)=>{if(cmd)await page.evaluate(c=>__ev(c),cmd);await page.waitForTimeout(2200);await page.evaluate(()=>{document.querySelectorAll('.overlay').forEach(o=>o.remove())});await page.screenshot({path:__dirname+'/'+n+'.png'})};
+ await shot('title',"go('title')");
+ await shot('room',"go('room')");
+ await shot('storyhouse',"go('storyhouse')");
+ await shot('world',"go('world')");
+ const info=await page.evaluate(()=>__ev(`JSON.stringify({quest:typeof questToday==='function'?questToday():null,rv:Object.keys(V2).filter(k=>/rv|quest|sos|p19|daily|once/i.test(k)),storyDay:S.storyDay})`));
+ console.log(info,errs.slice(0,3));
+ await b.close()})();

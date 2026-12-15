@@ -1,0 +1,10 @@
+const L=require('../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];const logs=[];
+ const {page}=await L.open(b,{ver:'app',owned:['full'],errs});page.on('console',m=>logs.push(m.text()));
+ const ev=s=>page.evaluate(x=>__ev(x),s);
+ await ev(`(()=>{S.chDone=Math.max(S.chDone,60);setCh(59);S.prog=0;save();go('map')})()`);await page.waitForTimeout(1500);
+ console.log(await ev('"ch="+S.ch+" NL="+NL+" t0="+JSON.stringify(LEVELS[0]).slice(0,200)'));
+ await ev(`(()=>{try{startLevel(0)}catch(e){console.log('start err '+e)}})()`);await page.waitForTimeout(2000);
+ console.log(await ev('S.screen+" lvl="+S.level'));
+ await page.screenshot({path:'qa/v30/main/smoke60.jpg',quality:60});
+ console.log('errs',errs.slice(0,6),logs.filter(t=>/err|start/i.test(t)).slice(0,6));await b.close()})();

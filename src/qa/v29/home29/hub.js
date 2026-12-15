@@ -1,0 +1,24 @@
+const L=require('../../s7/lib.js');const {chromium}=require('playwright');
+const sz=process.argv[2]||'pad';const VP={pad:{width:1180,height:820},ph:{width:390,height:844},land:{width:844,height:390},se:{width:375,height:667}}[sz];
+(async()=>{const b=await chromium.launch();
+const {page,errs}=await L.open(b,{ver:'app',owned:['full'],vp:VP,save:L.save40('princess',{chDone:55,progs:Array(55).fill(10),ch:54})});
+await page.evaluate(()=>{__ev("S.lite=false");document.body.classList.remove('lite')});
+await page.evaluate(()=>__ev("go('park')"));await page.waitForTimeout(1500);
+const card=await page.evaluate(()=>!!document.querySelector('.pcard[data-k="home29"]'));
+await page.evaluate(()=>__ev("go('home29')"));await page.waitForTimeout(1800);
+const sh=async n=>page.screenshot({path:`hub_${sz}_${n}.jpg`,type:'jpeg',quality:70});
+await sh(1);
+// 點地板走路
+await page.evaluate(()=>{const w=document.querySelector('.h29w');const r=w.getBoundingClientRect();});
+await page.click('.h29hit[data-k="bath24"]');await page.waitForTimeout(400);await sh(2);
+await page.waitForFunction(()=>__ev('S.screen')==='bath24',null,{timeout:8000});await page.waitForTimeout(1500);
+const lbl=await page.evaluate(()=>document.querySelector('#screen .p88back').textContent);
+await page.evaluate(()=>document.querySelector('#screen .p88back').click());await page.waitForTimeout(1600);
+const back=await page.evaluate(()=>__ev('S.screen'));await sh(3);
+await page.click('.h29gor');await page.waitForTimeout(1200);await sh(4);await page.waitForTimeout(2000);await sh(5);
+await page.click('.h29hit[data-k="pethouse"]');await page.waitForFunction(()=>__ev('S.screen')==='pethouse',null,{timeout:8000}).catch(()=>{});await page.waitForTimeout(1200);
+await page.evaluate(()=>{const b=document.querySelector('#screen .p88back');b&&b.click()});await page.waitForTimeout(1600);
+const back2=await page.evaluate(()=>__ev('S.screen'));
+await page.evaluate(()=>__ev("window.KEEP29.add('fossil','tri',{name:'三角龍化石',svg:'<svg viewBox=\"0 0 60 60\"><circle cx=\"30\" cy=\"30\" r=\"24\" fill=\"#E0B07A\"/></svg>'})"));
+await page.click('.h29gol');await page.waitForTimeout(3600);await page.click('.h29hit[data-k="cab"]');await page.waitForTimeout(3500);await sh(6);
+console.log({card,lbl,back,back2},errs.filter(e=>!/promo/.test(e)).slice(0,5));await b.close()})();

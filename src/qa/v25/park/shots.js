@@ -1,0 +1,31 @@
+const L=require('../../s7/lib');const fs=require('fs');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const sv=L.save40('princess',{chDone:55,ch:54,progs:Array(55).fill(10),wallet:500,tutWard:1});
+ const {page}=await L.open(b,{ver:'app',owned:['full'],errs,save:sv});
+ const info={};
+ // own all gifts
+ info.g22=await page.evaluate(()=>__ev(`(()=>{try{const st=G22.st();G22.ITEMS.forEach(x=>{if(Array.isArray(st.own)){if(!st.own.includes(x.id))st.own.push(x.id)}else{st.own=st.own||{};st.own[x.id]=1}});save2();return JSON.stringify(Object.keys(st)).slice(0,100)+' has cr_leaf '+G22.has('cr_leaf')}catch(e){return e.message}})()`));
+ const shot=async(name,scr,prep)=>{try{await page.evaluate(s=>{document.querySelectorAll('.overlay').forEach(o=>o.remove());__ev(`go('${s}')`)},scr);await page.waitForTimeout(2200);
+   if(prep)await prep();
+   await page.evaluate(()=>{document.querySelectorAll('.toast').forEach(o=>o.remove())});
+   await page.screenshot({path:__dirname+'/'+name,type:'jpeg',quality:72});info[name]='ok'}catch(e){info[name]='ERR '+e.message}};
+ await shot('s1_coloring.jpg','coloring');
+ info.coloring=await page.evaluate(()=>({tabs:[...document.querySelectorAll('.c47tab')].map(t=>t.textContent.trim()),cards:document.querySelectorAll('.ccard').length,locked:document.querySelectorAll('.ccard.c47lock').length}));
+ await shot('s2_craft.jpg','craft23');
+ info.craft=await page.evaluate(()=>[...document.querySelectorAll('button')].map(b=>b.textContent.trim()).filter(t=>t&&t.length<12).slice(0,40));
+ await shot('s3_bath.jpg','bath24');
+ info.bath=await page.evaluate(()=>[...document.querySelectorAll('button')].map(b=>b.textContent.trim()).filter(t=>t&&t.length<14).slice(0,20));
+ await shot('s4_chef.jpg','chef5');
+ info.chef=await page.evaluate(()=>[...document.querySelectorAll('button')].map(b=>b.textContent.trim()).filter(t=>t&&t.length<14).slice(0,20));
+ await shot('s5_eact.jpg','eact');
+ info.eact=await page.evaluate(()=>[...document.querySelectorAll('button')].map(b=>b.textContent.trim()).filter(t=>t&&t.length<20).slice(0,20));
+ await shot('s6_rocket.jpg','rocket26');
+ info.rocket=await page.evaluate(()=>({zy:(document.querySelector('#r26pzy')||{}).textContent,ab:(document.querySelector('#r26pab')||{}).textContent}));
+ await shot('s7_pethouse.jpg','pethouse');
+ info.pet=await page.evaluate(()=>[...document.querySelectorAll('button')].map(b=>b.textContent.trim()).filter(t=>t&&t.length<14).slice(0,30));
+ // room decorate panel
+ await shot('s8_room.jpg','room',async()=>{const ok=await page.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>/佈置/.test(x.textContent));if(b){b.click();return b.textContent.trim()}return 'none'});info.roombtn=ok;await page.waitForTimeout(1500);
+   info.roomtabs=await page.evaluate(()=>[...document.querySelectorAll('.overlay button, .rmpanel button')].map(b=>b.textContent.trim()).filter(t=>t&&t.length<10).slice(0,40))});
+ fs.writeFileSync(__dirname+'/shots_info.json',JSON.stringify(info,null,1));
+ console.log(JSON.stringify(info,null,1));console.log(errs.filter(e=>!/promo/.test(e)).slice(0,8));
+ await b.close()})();

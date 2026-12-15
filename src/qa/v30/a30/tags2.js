@@ -1,0 +1,15 @@
+const L=require('../../s7/lib.js');const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const errs=[];const {page}=await L.open(b,{vp:process.env.VP==='phone'?{width:390,height:844}:{width:1180,height:820},ver:'app',owned:['full'],errs,save:L.save40('princess',{chDone:60,ch:55,progs:Array(60).fill(10),diff:'mid'})});
+const ev=s=>page.evaluate(s=>__ev(s),s);
+await ev(`S.from='park';go('cashier')`);await page.waitForTimeout(2000);
+await ev(`(()=>{const o=[...document.querySelectorAll('button')].find(x=>/店\s*$/.test(x.textContent));if(o)o.click();setTimeout(()=>{const g=[...document.querySelectorAll('button')].find(x=>/^\s*開始/.test(x.textContent));if(g)g.click()},400)})()`);for(let i=0;i<20;i++){await page.waitForTimeout(1000);if(await ev(`document.querySelectorAll('.citem .ce').length`))break}await page.waitForTimeout(1500);console.log('diff',await ev('S.diff+" "+S.screen'));
+console.log('cashier tags:',await ev(`[...document.querySelectorAll('#zn30cash .zn30tag')].map(t=>t.textContent).join(' | ')`),'items:',await ev(`[...document.querySelectorAll('.citem .ce')].map(e=>e.getAttribute('aria-label')).join(',')`));
+await page.screenshot({path:'shots/p3_cashier'+(process.env.VP==='phone'?'_ph':'')+'.jpg',type:'jpeg',quality:75});
+await ev(`go('park')`);await page.waitForTimeout(800);
+await ev(`(()=>{try{KEEP29.add('fossil','egg30_star',{name:'完整的恐龍蛋（星星花紋）',svg:window.OG30&&OG30.eggSVG?OG30.eggSVG('star'):''})}catch(e){console.log('k',e)}document.querySelectorAll('.overlay').forEach(o=>o.remove());go('home29')})()`);await page.waitForTimeout(2500);
+await ev(`(()=>{document.querySelectorAll('.overlay').forEach(o=>o.remove());const h=document.querySelector('.h29hit[data-k="cab"]');if(h)h.click()})()`);await page.waitForTimeout(4500);
+await ev(`(()=>{const t=[...document.querySelectorAll('.h29cab .h29tabs button')].find(b=>/化石|恐龍/.test(b.textContent));if(t)t.click()})()`);await page.waitForTimeout(800);
+await ev(`(()=>{const it=[...document.querySelectorAll('.h29cab .h29it')].find(b=>/恐龍蛋/.test(b.textContent))||document.querySelector('.h29cab .h29it');if(it)it.click()})()`);await page.waitForTimeout(1500);
+await page.screenshot({path:'shots/p3_cabinet'+(process.env.VP==='phone'?'_ph':'')+'.jpg',type:'jpeg',quality:75});
+console.log('cab tag:',await ev(`(document.querySelector('.h29big .zn30tag')||{}).textContent||'none'`));
+console.log('ERRS',errs.filter(e=>!/promo.json/.test(e)).slice(0,5));await b.close()})();

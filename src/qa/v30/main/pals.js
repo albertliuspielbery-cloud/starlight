@@ -1,0 +1,14 @@
+const L=require('../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page}=await L.open(b,{ver:'app',owned:['full'],vp:{width:1180,height:820},errs,save:L.save40('princess',{chDone:55,ch:55})});
+ page.on('pageerror',e=>errs.push(e.message));
+ await page.evaluate(()=>__ev(`(()=>{const ps=ITEMS.filter(x=>x.slot==='pet').map(x=>x.id);S.owned=Array.from(new Set((S.owned||[]).concat(ps)));go('pethouse')})()`));
+ await page.waitForTimeout(1500);await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));
+ await page.click('.ph30slot[data-i="0"]');await page.waitForTimeout(500);
+ await page.screenshot({path:'qa/v30/main/pals_pick.jpg',type:'jpeg',quality:70});
+ await page.click('.ph30pick button[data-k="penguin"]');await page.waitForTimeout(1500);
+ await page.click('.ph30slot[data-i="1"]');await page.waitForTimeout(400);await page.click('.ph30pick button[data-k="teddy"]');await page.waitForTimeout(1500);
+ await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));
+ console.log(await page.evaluate(()=>__ev('JSON.stringify([V2.pals30,[...document.querySelectorAll(".p19pal")].map(e=>e.dataset.k)])')),errs);
+ await page.screenshot({path:'qa/v30/main/pals_after.jpg',type:'jpeg',quality:70});
+ await b.close()})();

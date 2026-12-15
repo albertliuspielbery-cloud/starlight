@@ -1,0 +1,18 @@
+const L=require('../../s7/lib.js');
+const ph=process.env.VP==='phone';const vp=ph?{width:390,height:844}:{width:1180,height:820};const hero=process.env.HERO||'princess';
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page}=await L.open(b,{ver:'app',hero,owned:['full'],errs,vp,save:L.save40(hero,{chDone:55,progs:Array(55).fill(10),ch:54})});
+ const ev=s=>page.evaluate(x=>__ev(x),s);const w=ms=>page.waitForTimeout(ms);const tag=hero+(ph?'_ph':'');
+ const ovf=()=>page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&e.offsetParent&&(r.right>innerWidth+2||r.left<-2)&&getComputedStyle(e).position!=='fixed'}).slice(0,4).map(e=>e.className&&e.className.baseVal==null?String(e.className).slice(0,30):e.tagName));
+ await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));
+ await ev('homeHub()');await w(1500);
+ console.log('hub rows',await page.evaluate(()=>[...document.querySelectorAll('.hrow')].map(r=>r.dataset.k+(r.querySelector('.hic svg')?'':'(空圖)')).join(' ')),'ovf',JSON.stringify(await ovf()));
+ await page.screenshot({path:`${__dirname}/hub_${tag}.jpg`,type:'jpeg',quality:70});
+ const clicked=await page.evaluate(()=>{const r=[...document.querySelectorAll('.overlay button,.overlay .hrow')].find(x=>/遊戲設定|設定/.test(x.textContent));if(r){r.click();return r.textContent.trim().slice(0,12)}return ''});await w(1500);
+ console.log('clicked',clicked,'s8rows',await page.evaluate(()=>[...document.querySelectorAll('.s8row')].map(r=>Math.round(r.getBoundingClientRect().height)).join(',')),'ovf',JSON.stringify(await ovf()));
+ await page.screenshot({path:`${__dirname}/hub_set_${tag}.jpg`,type:'jpeg',quality:70});
+ await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));
+ await ev(`go('pethouse')`);await w(2500);await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));await w(600);
+ console.log('pet anims',await page.evaluate(()=>{const a=document.getAnimations().filter(x=>x.animationName&&/^g7/.test(x.animationName));const bad=document.getAnimations().filter(x=>{try{return x.effect.getKeyframes().some(k=>/scale\((?!1\))/.test(k.transform||'')&&x.effect.target.closest('.pet,svg'))}catch(e){return false}}).map(x=>x.animationName);return a.length+' g7 / scale動畫:'+JSON.stringify([...new Set(bad)].slice(0,6))}),'ovf',JSON.stringify(await ovf()));
+ await page.screenshot({path:`${__dirname}/pet_${tag}.jpg`,type:'jpeg',quality:70});
+ console.log('errs',errs.filter(e=>!/promo.json/.test(e)));await b.close()})();

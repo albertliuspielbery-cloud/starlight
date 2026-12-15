@@ -1,0 +1,12 @@
+const L=require('../../s7/lib');const fs=require('fs');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const sv=L.save40('prince',{chDone:55,ch:54,progs:Array(55).fill(10),wallet:500,tutWard:1,name:'小美'});
+ const {page,ctx}=await L.open(b,{ver:'app',owned:['full'],errs,save:sv,hero:'prince'});
+ await page.waitForTimeout(2500);
+ const ev=s=>page.evaluate(x=>__ev(x),s);
+ const r=await ev(`(()=>{const o=[];for(const c of [25,29,40,45,50,54]){const P=__st19.capture(c);P.forEach((p,i)=>{if(!__st19.rec(p.t))o.push({c:c+1,i,t:heroT(p.t),say:JSON.stringify(p.say).slice(0,300)})})}return o})()`);
+ console.log(JSON.stringify(r,null,1));
+ await ev(`(()=>{hush();try{TH93.TH.adv=1}catch(e){}go('storyhouse')})()`);await page.waitForTimeout(3500);
+ const n=await ev(`document.querySelectorAll('.advgrid .adv93').length`);console.log('adv items',n);
+ await page.screenshot({path:'storyhouse_adv.png'});
+ await ctx.close();await b.close()})();

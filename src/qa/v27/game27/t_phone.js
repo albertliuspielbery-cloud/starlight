@@ -1,0 +1,11 @@
+const L=require('../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page}=await L.open(b,{ver:'app',hero:'prince',owned:['full'],errs,vp:{width:390,height:844},save:L.save40('prince',{chDone:56,progs:Array(55).fill(10),ch:54})});
+ await page.evaluate(()=>__ev(`go('eact')`));await page.waitForTimeout(1200);
+ console.log('lv4 shown (未錄音應為 0):',await page.evaluate(()=>document.querySelectorAll('.eacard[data-lv="4"]').length));
+ await page.evaluate(()=>{window.__ca24shop='g27flower';__ev(`go('cashier')`)});await page.waitForTimeout(3500);await page.screenshot({path:'ph_cashier.jpg',type:'jpeg',quality:70});
+ await page.evaluate(()=>__ev(`go('bath24')`));await page.waitForTimeout(1200);await page.screenshot({path:'ph_bathmenu.jpg',type:'jpeg',quality:70});
+ await page.click('.g27o');await page.click('#bt24go');await page.waitForTimeout(1200);await page.screenshot({path:'ph_hair.jpg',type:'jpeg',quality:70});
+ const ov=await page.evaluate(()=>{const r=[];document.querySelectorAll('#bt24tools button,#bt24stage svg').forEach(e=>{const b=e.getBoundingClientRect();if(b.right>392||b.bottom>846)r.push(e.className.baseVal||e.className)});return r});console.log('outside',ov);
+ await page.evaluate(()=>{window.__g27ppForce='zy';__ev(`(S.diff='hard',go('postgame'))`)});await page.waitForTimeout(4000);await page.screenshot({path:'ph_post.jpg',type:'jpeg',quality:70});
+ console.log('errs',errs.filter(e=>!/promo.json/.test(e)));await b.close()})();

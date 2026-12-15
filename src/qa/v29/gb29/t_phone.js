@@ -1,0 +1,16 @@
+const L=require('../../s7/lib.js');
+const VP=process.env.VP==='land'?{width:844,height:390}:process.env.VP==='se'?{width:375,height:667}:{width:390,height:844};const tag=process.env.VP||'ip';
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page}=await L.open(b,{ver:'app',hero:process.env.HERO||'princess',owned:['full'],errs,vp:VP,save:L.save40('princess',{chDone:56,progs:Array(55).fill(10),ch:54,lite:false,liteUser:true})});
+ const shot=async n=>page.screenshot({path:`ph_${n}_${tag}.jpg`,type:'jpeg',quality:70});
+ const over=async n=>console.log(n,await page.evaluate(()=>{const W=innerWidth,H=innerHeight;const bad=[];document.querySelectorAll('#screen button, .gb9card, .gb9hb').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.right>W+1||r.bottom>H+1||r.left<-1))bad.push((e.id||e.className).slice(0,20)+':'+[r.left,r.top,r.right,r.bottom].map(Math.round));if(r.width&&r.height&&(r.width<40||r.height<40)&&getComputedStyle(e).visibility!=='hidden')bad.push('small '+(e.id||e.className).slice(0,20)+' '+Math.round(r.width)+'x'+Math.round(r.height))});return bad.join(' ; ')}));
+ await page.evaluate(()=>__ev(`go('chef5')`));await page.waitForTimeout(1200);await shot('chefmenu');await over('chefmenu');
+ await page.evaluate(()=>document.querySelector('#ch5go').click());await page.waitForTimeout(1800);
+ await page.evaluate(async()=>{const s=__CH5.state();for(let i=0;i<s.seq.length-1;i++){__CH5.place(s.seq[i]);await new Promise(r=>setTimeout(r,150))}});await page.waitForTimeout(500);await shot('chef');await over('chef');
+ await page.evaluate(()=>__ev(`go('cashier')`));await page.waitForTimeout(1200);await shot('camenu');await over('camenu');
+ await page.evaluate(()=>{document.querySelector('.gb9card').click();document.querySelector('.gb9go').click()});
+ await page.waitForFunction(()=>document.querySelector('#cq .dbub'),null,{timeout:20000}).catch(()=>{});await page.evaluate(()=>__GB29.ca.drop());await page.waitForTimeout(1200);await shot('ca');await over('ca');
+ await page.evaluate(()=>__ev(`go('floatsink')`));await page.waitForTimeout(1200);await shot('fsmenu');await over('fsmenu');
+ await page.evaluate(()=>{document.querySelector('.gb9card[data-k="lift"]').click();document.querySelector('.gb9go').click()});
+ await page.waitForFunction(()=>document.querySelector('.gb9hb'),null,{timeout:20000}).catch(()=>{});await page.waitForTimeout(500);await shot('lift');await over('lift');
+ console.log('errs',errs.filter(e=>!/promo.json/.test(e)));await b.close()})();

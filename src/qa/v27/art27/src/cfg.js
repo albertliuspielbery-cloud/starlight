@@ -1,0 +1,15 @@
+module.exports={
+1:{sky:'r4fo1s',tint:130,lift:.5,sun:'r4fo\\d+mf'},
+2:{sky:'r4lk3s',tint:[150,205],lift:.5,sun:'r4lk\\d+mf'},
+3:{sky:'r4ha5s',grad:{'r4ha\\d+wn':['#9ED8F6','#D8F0FF']},tint:[300,345],ts:[.28,.48],lift:.62},
+4:{sky:'r4mu7s',tint:[30,50],ts:[.3,.5],lift:.66,top:.9},
+5:{sky:'r4rb9s',tint:[120,200],lift:.5},
+6:{sky:'r4se11s',lift:.4,skyStops:[['0','#7FD8F0'],['.5','#5CC0E6'],['1','#3EA6D6']]},
+7:{sky:'r4cl13s',tint:[195,235],lift:.55,sun:'r4cl\\d+mf'},
+8:{sky:'r4ic15s',tint:[195,215],lift:.55,sun:'r4ic\\d+mf'},
+9:{sky:'r4ca17s',tint:[310,350],lift:.55},
+10:{sky:'r4sp19s',dots:1,tint:[230,280],ts:[.3,.5],lift:.55,skyStops:[['0','#A8C8F8'],['.5','#C9D6FA'],['.8','#EAD8F6'],['1','#FFE6EE']]},
+11:{sky:'r41ast1s',drop:[/<[a-z]+ [^>]*fill="url\(#r41ast\d+fr\)"[^>]*\/>/g],cmap:{'#9A80D0':'#FFFFFF','#6A4A98':'#FFE2C8','#553E88':'#F6CDAE','#4E3E8E':'#FFD3DC','#3C3278':'#F2B8C6','#3A3080':'#CFE2F2','#2C266A':'#B4CDE6','#5A4A9E':'#FFF0C0','#463C8A':'#F5DC9C','#7A4E8E':'#FFC8D8','#5E3C7E':'#F0AABF','#3E5A9A':'#C4EAD8','#30488A':'#A6D8C0','#6E5A9E':'#E2D6F6','#544684':'#C9B8EA'},tint:[28,40],ts:[.16,.3],lift:.62,skyStops:[['0','#6EC2F2'],['.45','#A8DCF8'],['.78','#FFF2DC'],['1','#FFE0BC']]},
+15:{sky:'zc5s1sk',tint:[120,200],lift:.5},
+25:{sky:'tnsky',cmap:{'#3A4482':'#E8F2FC','#4A5596':'#FFFFFF','#7C86C2':'#FFFFFF'},tint:[25,45],ts:[.3,.5],lift:.45,full:[/<circle cx="([-\d.]+)" cy="([-\d.]+)" r="([\d.]+)" fill="#fff3c4"\/>/i],drop:[/<circle cx="[-\d.]+" cy="[-\d.]+" r="[\d.]+" fill="#F2E2A8"\/>/g,/<rect x="-400" y="0" width="\d+" height="\d+" fill="#141(?:B3D|C4A)" opacity="\.\d+"\/>/g]},
+};

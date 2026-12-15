@@ -5,7 +5,8 @@ S=${SRC:-/home/claude/w/s7}; D=/home/claude/w/repo/src
 mkdir -p $D
 rm -rf $D/*; cd $S
 for x in base mods patches lines tools font dev ref cfg.json build.py qa/art7/src; do mkdir -p $D/$(dirname $x); cp -a $x $D/$x; done
-find qa -maxdepth 2 \( -name '*.js' -o -name '*.py' -o -name '*.sh' \) -size -300k | while read f; do mkdir -p $D/$(dirname $f); cp -a $f $D/$f; done
+# 測試腳本、美術原始檔（各層都收，pdb＝私人存檔測試資料不收）
+find qa -type d -name pdb -prune -o -type f \( -name '*.js' -o -name '*.py' -o -name '*.sh' \) -size -300k -print | while read f; do mkdir -p $D/$(dirname $f); cp -a $f $D/$f; done
 cp -a qa/globe/geo.json $D/qa/globe/
 rm -f $D/font/hun.woff2 $D/font/tw-*.woff2
 cat > $D/README.md <<'R'

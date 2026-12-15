@@ -1,0 +1,12 @@
+const L=require('../../store27/lib');
+(async()=>{const b=await L.chromium.launch();
+ const p=await L.open(b,{dev:'iphone',save:L.save55('princess',{})});
+ const N=+(process.env.N||26);
+ await L.ev(p,`(()=>{ITEMS.filter(x=>x.slot==='pet').slice(0,${N}).forEach(x=>{if(!S.owned.includes(x.id))S.owned.push(x.id)})})()`);
+ await L.clean(p);await L.ev(p,`(()=>{S.from='park';go('bath24')})()`);await p.waitForTimeout(1200);
+ await p.evaluate(()=>{const o=document.querySelector('.overlay button');o&&o.click()});await p.waitForTimeout(400);
+ await p.screenshot({path:__dirname+'/menu_a.jpg',type:'jpeg',quality:50});
+ await p.evaluate(()=>{const b=[...document.querySelectorAll('.bt24opt')].find(x=>x.dataset.k==='pet');b&&b.click()});await p.waitForTimeout(800);
+ const r=await p.evaluate(()=>{const m=document.getElementById('bt24menu');const c=m.querySelector('.bt24mc').getBoundingClientRect();const pr=document.querySelector('.bt24prow');window.__mc=[c.left,c.top,c.width,c.height,pr?pr.scrollWidth:0,m.scrollWidth,m.scrollLeft];const rr=m.getBoundingClientRect();return {disp:m.style.display,top:rr.top,h:rr.height,tr:window.__mc,scr:document.querySelector('#screen').scrollHeight}});
+ console.log(JSON.stringify(r),p.errs);
+ await p.screenshot({path:__dirname+'/menu_b.jpg',type:'jpeg',quality:50});await b.close()})();

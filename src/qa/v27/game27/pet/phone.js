@@ -1,0 +1,12 @@
+const L=require('../../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page}=await L.open(b,{ver:'app',owned:['full'],errs,vp:{width:390,height:844},save:L.save40('princess',{chDone:56,progs:Array(55).fill(10),ch:54,look:{dress:'basic',pet:'pupshiba'}})});
+ const info=async n=>console.log(n,JSON.stringify(await page.evaluate(()=>({pm:document.querySelectorAll('svg.g7pm').length,on:document.querySelectorAll('svg.g7pm.g7on').length,anim:[...document.querySelectorAll('svg.g7pm.g7on *')].map(e=>getComputedStyle(e).animationName).filter(a=>/^g7/.test(a))}))));
+ await page.evaluate(()=>__ev(`go('pethouse')`));await page.waitForTimeout(3200);await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));await page.waitForTimeout(2700);
+ await info('pethouse');await page.screenshot({path:'ph_pethouse.jpg',type:'jpeg',quality:72});
+ await page.evaluate(()=>__ev(`go('room')`));await page.waitForTimeout(3000);await info('room');
+ await page.evaluate(()=>__ev(`go('wardrobe')`));await page.waitForTimeout(1500);await page.evaluate(()=>{const t=[...document.querySelectorAll('button')].find(b=>/寵物/.test(b.textContent));if(t)t.click()});await page.waitForTimeout(3000);await info('wardrobe');
+ await page.evaluate(()=>__ev(`(S.ch=0,go('stage'))`));await page.waitForTimeout(4000);await info('stage');
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(500);
+ console.log('reduced',await page.evaluate(()=>[...document.querySelectorAll('svg.g7pm *')].map(e=>getComputedStyle(e).animationName).filter(a=>/^g7/.test(a)).length));
+ console.log('errs',errs.filter(e=>!/promo.json/.test(e)));await b.close()})();

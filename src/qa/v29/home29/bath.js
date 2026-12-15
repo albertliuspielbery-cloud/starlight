@@ -1,0 +1,10 @@
+const L=require('../../s7/lib.js');const {chromium}=require('playwright');
+const sz=process.argv[2]||'ph';const VP={pad:{width:1180,height:820},ph:{width:390,height:844},se:{width:375,height:667}}[sz];
+(async()=>{const b=await chromium.launch();
+const {page,errs}=await L.open(b,{ver:'app',owned:['full'],vp:VP,save:L.save40('princess',{chDone:55,progs:Array(55).fill(10),ch:54})});
+await page.evaluate(()=>__ev("S.from='park';go('bath24')"));await page.waitForTimeout(2000);
+await page.screenshot({path:`bath_${sz}_${process.argv[3]||'a'}0.jpg`,type:'jpeg',quality:60});
+await page.evaluate(()=>{const c=[...document.querySelectorAll('#screen button')].find(b=>/開始/.test(b.textContent));c&&c.click()});await page.waitForTimeout(2500);
+await page.screenshot({path:`bath_${sz}_${process.argv[3]||'a'}1.jpg`,type:'jpeg',quality:60});
+const info=await page.evaluate(()=>{const r=[];document.querySelectorAll('#screen .bt24>*').forEach(e=>{const b=e.getBoundingClientRect();r.push(e.className+':'+Math.round(b.top)+'-'+Math.round(b.bottom))});return r.join(' | ')+' H='+innerHeight+' scr='+Math.round(document.querySelector('#screen').getBoundingClientRect().bottom)});
+console.log(info,errs.filter(e=>!/promo/.test(e)).slice(0,3));await b.close()})();

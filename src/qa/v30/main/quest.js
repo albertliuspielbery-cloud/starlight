@@ -1,0 +1,13 @@
+const L=require('../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page}=await L.open(b,{ver:'app',owned:['full'],errs});
+ const ev=s=>page.evaluate(x=>__ev(x),s);
+ await ev(`(()=>{S.chDone=Math.max(S.chDone,55);for(let i=0;i<55;i++)S.progs[i]=10;S.progs[41]=5;setCh(54);S.prog=10;save();V2.quest={day:today(),ch:41,lv:2,done:0};save2();go('title')})()`);
+ await page.waitForTimeout(1500);
+ console.log('start',await ev('"ch="+S.ch+" prog="+S.prog+" cont="+cont()'));
+ await ev(`questCard(V2.quest)`);await page.waitForTimeout(500);
+ await page.click('#qgo');await page.waitForTimeout(1500);
+ console.log('quest',await ev('S.screen+" ch="+S.ch+" level="+S.level+" qret="+V2.qret'));
+ await ev(`go('map')`);await page.waitForTimeout(1200);
+ console.log('after map',await ev('S.screen+" ch="+S.ch+" prog="+S.prog+" qret="+V2.qret'));
+ console.log('errs',errs.filter(e=>!/promo.json/.test(e)).slice(0,5));await b.close()})();
