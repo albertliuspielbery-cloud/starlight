@@ -2,7 +2,7 @@
 // 2026-12-01 星光工作室 Starlight Studio
 const fs=require('fs'),path=require('path');const {chromium}=require('playwright');
 const MOCK=fs.readFileSync(path.join(__dirname,'../../iapmock.js'),'utf8');
-const URL=process.env.APPURL||'http://127.0.0.1:9632/index.html';
+const URL=process.env.APPURL||'http://127.0.0.1:8982/index.html';
 // iPhone 6.9 吋 440x956@3＝1320x2868；iPad 13 吋 1032x1376@2＝2064x2752（跟 1.3 起的商店截圖一樣）
 const DEV={iphone:{viewport:{width:440,height:956},deviceScaleFactor:3,isMobile:true},ipad:{viewport:{width:1032,height:1376},deviceScaleFactor:2,isMobile:false},
  iap:{viewport:{width:430,height:932},deviceScaleFactor:3,isMobile:true},

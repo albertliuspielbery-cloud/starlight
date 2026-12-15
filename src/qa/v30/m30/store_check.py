@@ -1,6 +1,6 @@
 # 商店文字檢查（M30，2026-12-08 星光工作室 Starlight Studio）：長度、注音字元、價格／免費、家人名字
 import os,re,sys
-D=os.path.dirname(os.path.abspath(__file__))
+D=os.environ.get('META','/home/claude/w/repo/appstore/metadata')  # 商店文字資料夾（含 zh-Hant、en-US…）
 LIM={'name.txt':30,'subtitle.txt':30,'promotional_text.txt':170,'description.txt':4000,'release_notes.txt':4000}
 ZY=re.compile('[ㄅ-ㄯㆠ-ㆿˇˊˋ˙]')
 BAD=re.compile(r'免費|free|NT\$|\$|價格|price|蜜寶|Albert|劉|星光少女|星光樂團|星光樂園',re.I)

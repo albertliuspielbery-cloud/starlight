@@ -1,0 +1,32 @@
+星光小冒險 3.0 商店截圖和 App 預覽影片：分鏡（M30，2026-12-08 星光工作室 Starlight Studio，著作權屬星光工作室）
+
+一、截圖（iPhone 6.9 吋 1320×2868、iPad 13 吋 2064×2752 各 8 張；中文、英文各一套）——第 2 輪（12/08 審查意見）
+標題文字以審查員改好的 cap30.py 為準；截圖不出現任何購買字樣。
+張 | 內容
+1 | 故事冒險＋注音、英文、數學三張學習小卡（iPad 只取故事圖到下緣，小卡不蓋字幕）
+2 | 注音筆順照教育部手冊（ㄊ 示範）
+3 | 家長看得到：學習報告、指定加強練習、使用時間三張小卡（原第 6 張）
+4 | 環遊世界：第 59 章聽你好選國旗＋「我的護照」小卡（原第 3 張）
+5 | 小遊戲拼貼（盪藤蔓、小廚師、小攝影師）
+6 | 每一題都念給孩子聽，答錯寵物幫忙
+7 | 寵物小屋
+8 | 自己的家，自己佈置／A home they decorate themselves：佈置過的房間全景（世界地圖牆、獎盃、咕咕鐘、衣櫃、泰迪熊、擺飾架）＋走近看（公主、咕咕鐘）。不再用走廊畫面，所以沒有「存錢小豬」名牌壓到「後院」按鈕的問題。
+
+二、App 預覽影片（第 2 輪：29.2 秒，886×1920，30 fps，H.264 High 4.0，約 11 Mbps，-preset veryfast；中英各一支）
+版面：最上面一條不透明字幕帶（240px，字 84px，約原本 1.45 倍，最多兩行），整支影片都在、換段時不消失；App 畫面裁掉最上面的狀態列，縮放放在字幕帶下面，左右補深色。
+聲音：立體聲 AAC，-b:a 256k、48kHz；內容是無聲，AAC 編碼器實際只用約 2 kbps（無聲怎麼壓都是這樣）。
+秒 | 畫面（真實錄影，7.0.0） | 中文字幕 | 英文字幕
+0.0–1.8 | 首頁公主、獨角獸、城堡 | 給 4～6 歲的學習冒險 | Learn Zhuyin and / Traditional Chinese
+1.8–4.2 | 注音氣球答對、口訣卡 | 邊玩邊學 / 注音、英文、數學 | Plus ABCs & math, / all through play
+4.2–9.5 | ㄊ 筆順示範 | 注音筆順 / 照教育部手冊 | Zhuyin stroke order, / step by step
+9.5–14.7 | 答錯，獨角獸拿走一個錯的 | 答錯沒關係 / 寵物會幫忙 | No losing. / Their pet helps.
+14.7–17.1 | 點日本國旗、綠框那一格開始，停在綠框（不放彩虹蓋國旗） | 環遊世界 / 聽各國的「你好」 | Travel the world, / say hello
+17.1–19.4 | 護照蓋章（放大約 1.2 倍） | 每到一國 / 護照蓋一個章 | A passport stamp / for every country
+19.4–22.4 | 寵物小屋 | 寵物陪孩子一起玩 | Pets to play with / every day
+22.4–25.8 | 學習報告往下捲 | 家長看得到學習報告 | A learning report / for parents
+25.8–29.2 | 我的家，疊上結尾卡：星光小冒險／沒有廣告・可以離線玩／給 4～6 歲的注音、英文、數學冒險／部分章節需由家長購買完整版 | 一起去冒險吧！ | Let's go on / an adventure!（卡片：Starlight Adventure: Zhuyin／No ads. Works offline.／In Traditional Chinese, for ages 4–6／Some chapters require the full version, purchased by a parent）
+封面（poster frame）建議：00:00:03:05。
+
+三、上傳注意
+- repo 的 app/ci_appreview.py 只傳到繁體中文（zh-Hant）那一頁的 6.9 吋 iPhone 格（IPHONE_67，886×1920 可以）。英文那支要傳到 en-US 頁，要改這支腳本的語言（我沒有改 repo），或在 App Store Connect 網頁手動上傳。
+- 英文商店頁要先在 App Store Connect 新增 English (U.S.)／(U.K.)／(Australia)／(Canada) 語言，名稱「Starlight Adventure: Zhuyin」要等送出時才知道有沒有被別的 App 用掉。

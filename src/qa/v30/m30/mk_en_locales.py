@@ -1,6 +1,6 @@
 # en-US → en-GB／en-AU／en-CA（拼字在地化）。M30 2026-12-08 星光工作室 Starlight Studio
 import os,shutil,re
-D=os.path.dirname(os.path.abspath(__file__));src=D+'/en-US'
+D=os.environ.get('META','/home/claude/w/repo/appstore/metadata')  # 商店文字資料夾（含 zh-Hant、en-US…）;src=D+'/en-US'
 # R30（交叉審查 2026-12-08）：副標題改成 Bopomofo & Traditional Chinese（不用改）；加 favourites；Early math；加拿大引號標點照美式
 COMMON=[('coloring','colouring'),('Coloring','Colouring'),('traveler','traveller'),('Choose what to practice','Choose what to practise'),('Old favorites','Old favourites'),('customize','customise'),('and practice everyday habits','and practise everyday habits')]
 GBAU=COMMON+[('Mom or Dad','Mum or Dad'),('Early math','Early maths'),('early math,','early maths,'),('ABC & Math,','ABC, Maths,'),('(a quick math question)','(a quick maths question)'),('tap "Restore Purchases."','tap "Restore Purchases".')]

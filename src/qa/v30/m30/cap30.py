@@ -1,12 +1,12 @@
 # 3.0 商店截圖排版（R30 交叉審查 12-08 改：第 1、2、4、5 張英文字、第 3 張中文小字、第 6 張「每天玩多久」裁切框；M30，2026-12-08 星光工作室 Starlight Studio，著作權屬星光工作室）
 # 每張：上面「爸媽在意的好處」大標（{ } 裡的字用強調色）＋一行小字＋真實遊戲畫面（raw/<dev>-<key>.png）；需要時最下面加內購說明小字。
-# 用法：python3 cap30.py [張號,張號…]   輸出 /home/claude/w/present/v30/store/shots/<lang>/<dev>-<n>.png ＋ 總表
+# 用法：python3 cap30.py [張號,張號…]   輸出 $OUT（預設 /home/claude/w/store/shots）/<lang>/<dev>-<n>.png ＋ 總表
 # 字型：源泉圓體 TW。機器上只有 M（中）字重，標題用同色描邊加粗（仿粗體）；有 B 字重檔時把 FONT_B 指過去就好。
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os,re,sys
 D=os.path.dirname(os.path.abspath(__file__));RAW=D+'/raw'
-OUT='/home/claude/w/present/v30/store/shots'
-FONT_M='/home/claude/w/s7_m30/font/GenSenRounded2TW-M.otf'
+OUT=os.environ.get('OUT','/home/claude/w/store/shots')
+FONT_M=os.environ.get('FONT','/home/claude/w/s7/font/GenSenRounded2TW-M.otf')
 FONT_B=os.environ.get('FONT_B','')  # 真的粗體檔（有的話）
 FAUX=not (FONT_B and os.path.exists(FONT_B))
 FT=FONT_B if not FAUX else FONT_M

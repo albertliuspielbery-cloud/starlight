@@ -22,7 +22,7 @@ const SEED=fs.readFileSync(__dirname+'/shots30.js','utf8').match(/const SEED=`([
   window.setTimeout=(f,d,...a)=>oST(f,(+d||0)*K,...a);window.setInterval=(f,d,...a)=>oSI(f,(+d||0)*K,...a);
   window.requestAnimationFrame=cb=>oRAF(()=>cb(performance.now()))},SLOW);
  top.on('pageerror',e=>top.errs.push('pageerror: '+e.message));
- await top.goto((E.APPBASE||'http://127.0.0.1:9632')+'/__wrap30.html');
+ await top.goto((E.APPBASE||'http://127.0.0.1:8982')+'/__wrap30.html');
  let fr=null;for(let i=0;i<200&&!fr;i++){await top.waitForTimeout(300);fr=top.frames().find(f=>/index\.html/.test(f.url()))}
  await fr.waitForFunction(()=>typeof window.__ev==='function'&&document.querySelector('#screen'),null,{timeout:90000});await top.waitForTimeout(3000);
  // p＝App 的 iframe（evaluate 都在裡面跑）；滑鼠座標要乘 2

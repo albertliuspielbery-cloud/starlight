@@ -1,3 +1,4 @@
+import os
 # 3.0 App 預覽影片組裝（M30，2026-12-08 星光工作室 Starlight Studio，著作權屬星光工作室）第 2 輪
 # 真實 App 錄影（vid/<scene>/f_*.jpg＋times.json）→ 每段一個 mp4（30fps、886x1920、H.264 High 4.0、veryfast）→ concat → 加立體聲 AAC 256k 音軌
 # 版面：最上面一條不透明字幕帶（整支影片都在，240px，字 84px，最多兩行）；App 畫面裁掉最上面一條狀態列，縮放放在字幕帶下面，左右補深色。
@@ -5,11 +6,11 @@
 import json,os,subprocess,sys
 from PIL import Image,ImageDraw,ImageFont
 D=os.path.dirname(os.path.abspath(__file__));V=D+'/vid';TMP=D+'/vtmp'
-OUT='/home/claude/w/present/v30/store/video'
-FONT='/home/claude/w/s7_m30/font/GenSenRounded2TW-M.otf'
+OUT=os.environ.get('OUT','/home/claude/w/store/video')
+FONT=os.environ.get('FONT','/home/claude/w/s7/font/GenSenRounded2TW-M.otf')
 W,H,FPS=886,1920,30
 BAND=240;BG='0x1C1440'
-ENC=['-c:v','libx264','-preset','veryfast','-profile:v','high','-level','4.0','-pix_fmt','yuv420p','-b:v','11M','-minrate','11M','-maxrate','11M','-bufsize','11M','-x264-params','nal-hrd=cbr','-r',str(FPS)]
+ENC=['-c:v','libx264','-preset','veryfast','-profile:v','high','-level','4.0','-pix_fmt','yuv420p','-b:v','9M','-minrate','9M','-maxrate','9M','-bufsize','9M','-x264-params','nal-hrd=cbr','-r',str(FPS)]
 # 段落：資料夾、開始（App 秒）、長度、中文字幕、英文字幕、選項（te＝剪到這裡，後面停在最後一格；crop＝放大區域 x,y,w,h（錄影像素））
 SCENES=[
  ('title',0.20,1.8,'給 4～6 歲的學習冒險','Learn Zhuyin and\nTraditional Chinese',{}),
@@ -72,7 +73,7 @@ def scene(lang,k,st,dur,cap,opt,i):
     if 'crop' in opt:x,y,w,h=opt['crop'];pre=f'crop={w}:{h}:{x}:{y},'
     else:pre='crop=886:1820:0:100,'
     fo='' if opt.get('end') else f',fade=out:st={dur-0.2:.2f}:d=0.2:color={BG}'
-    vf=f'{pre}scale={cw}:{ch}:flags=lanczos,pad={W}:{H}:34:{BAND}:color={BG},fps={FPS},format=yuv420p,fade=in:st=0:d=0.2:color={BG}{fo}'
+    vf=f'{pre}scale={cw}:{ch}:flags=lanczos,pad={W}:{H}:34:{BAND}:color={BG},fps={FPS},format=yuv420p,setsar=1,fade=in:st=0:d=0.2:color={BG}{fo}'
     cp=f'{TMP}/cap_{lang}_{k}.png'
     if opt.get('end'):
         end_png(lang,cp,cap);bp=f'{TMP}/band_{lang}.png';caption_png(cap,bp)
