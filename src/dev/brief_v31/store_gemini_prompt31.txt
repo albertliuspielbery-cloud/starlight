@@ -1,0 +1,66 @@
+給 Gemini 的潤飾指令（3.1，主對話準備，2026-12-15 星光工作室 Starlight Studio）
+用法：商店頁其他部分 3.0 已潤飾過，這次只潤飾 3.1 新增的三段。把「第一段」整段貼給 Gemini，再開一個新對話貼「第二段」。
+拿回來後主對話跑 qa/v30/m30/store_check.py（長度、注音字元、價格字樣），並確認沒有多出遊戲裡沒有的功能。
+
+==================== 第一段（中文） ====================
+你是台灣的 App Store 文案編輯，熟悉台灣爸媽怎麼挑兒童學習 App。請潤飾兒童學習遊戲「星光小冒險」3.1 版新增的三段繁體中文商店文字。
+目標讀者：台灣和海外台灣家庭的爸媽，孩子 4～6 歲。爸媽在意：怕沉迷、怕廣告和誘導購買、怕只是玩不是學、孩子玩兩天就膩。
+請遵守：
+1. 只能潤飾語句；不可以新增原文沒有的功能、數字或保證（例如不可以寫「真人配音」「專家設計」「保證學會」）。事實不要改。
+2. 台灣用語、白話自然，不要 AI 腔、不要堆形容詞、不要驚嘆號連發。
+3. 不寫價格、不寫「免費」，不提其他 App 或品牌；不可以出現注音符號字元和表情符號。
+4. 長度：宣傳文字 170 字內；版本說明 4000 字內；描述段落盡量不要比原文長。
+5. 照原本格式回覆：【宣傳文字】【描述新段落】【3.1 版本說明】，最後條列你改了哪裡、為什麼。
+
+【宣傳文字（170 字內）】
+3.1 更新：第十一季「星光藝術節」，認識樂器、打拍子、畫佈景、上台演戲；新遊戲跳格子、會飛的小蜜蜂，用大寶石換新東西，重玩舊章節也找得到寶物。沒有廣告、可以離線玩，每天玩多久由爸媽決定。
+
+【描述新段落】
+【第十一季「星光藝術節」（3.1 新內容）】
+幼兒園要上台表演了：認識敲的、吹的、拉的、彈的樂器，學打拍子，畫舞台佈景，上台演一齣小戲，最後在大舞台跳舞謝幕，拿到「星光小藝術家」獎狀。新的學習有拼音小火車、英文字母的發音、用十條和一塊認識十位和個位。還有新遊戲跳格子、新寵物小倉鼠；存錢小豬把 20 顆寶石變成 1 顆大寶石，可以換會飛的小蜜蜂、樂器和家具。重玩破過的章節，也找得到那一章的寶物徽章。
+
+【3.1 版本說明】
+・第十一季「星光藝術節」第 61～65 章：認識樂器、學打拍子、畫舞台佈景、上台演一齣小戲，最後在大舞台跳舞謝幕，拿到「星光小藝術家」獎狀
+・新的學習：拼音小火車、英文字母的發音和把音合起來（s、a、t、p、n……）、用十條和一塊認識十位和個位、找規律「接下去」
+・新小遊戲「跳格子」
+・新寵物小倉鼠豆豆；還可以用大寶石換會飛的小蜜蜂嗡嗡
+・存錢小豬咚咚：餵 20 顆寶石變成 1 顆大寶石，可以換樂器、點心、家具和新的塗色本
+・過關的寶石雨，每次掉的數量不一樣
+・重玩破過的章節，可以找到那一章的寶物徽章
+・今天的小客人每天換一位；老朋友第二次來，會帶新的明信片和一顆大寶石
+・我的家變大了，還多了獎狀牆，拿到的獎狀都掛在上面
+・第 51 章以後的場景重新畫過，答題畫面更亮
+・故事屋新書：《教室裡的小倉鼠》《安靜的小鈴鐺》
+・小遊戲變好玩：小小廚師的飯糰可以自己選形狀，盪藤蔓、挖化石、火箭、世界大拼圖、農場也有新變化
+・答案卡的圖重新畫過
+
+==================== 第二段（英文） ====================
+You are a native English copywriter for children's educational App Store pages. Please polish only the three new 3.1 pieces below for "Starlight Adventure: Zhuyin" (the game itself is in Traditional Chinese with Mandarin voices; English appears only in the alphabet lessons; ages 4–6; audience: Taiwanese families abroad and weekend Chinese schools).
+Rules:
+1. Polish wording only. Do not add features, numbers, awards or promises that are not in the original.
+2. Natural, warm, confident; no hype words, no exclamation marks.
+3. No price, no word "free", no other apps or brands.
+4. Limits: promotional text 170 characters; the description paragraph must not be longer than the original (the whole description is already near the 4000-character limit).
+5. Reply in the same format: [Promotional text] [New description paragraph] [What's New in 3.1], then a short bullet list of what you changed and why.
+
+[Promotional text, max 170 characters]
+All 37 Zhuyin symbols, read aloud in Taiwan Mandarin. New in 3.1: an arts festival with instruments, rhythm, painting and a stage play, plus hopscotch and a flying bee.
+
+[New description paragraph]
+NEW IN 3.1: STARLIGHT ARTS FESTIVAL
+Get ready for a kindergarten show: meet instruments, keep the beat, paint scenery, act in a little play and take a bow on the big stage. New lessons cover Zhuyin blending, English letter sounds, and tens and ones. Plus hopscotch, a hamster pet, and a piggy bank that turns 20 gems into a big gem to trade for a flying bee or furniture. Replaying a chapter now reveals its treasure badge.
+
+[What's New in 3.1]
+• Season 11, "Starlight Arts Festival" (chapters 61–65): meet instruments you hit, blow, bow and pluck, learn to keep the beat, paint stage scenery, act in a little play, then dance and take a bow on the big stage to earn the Little Artist certificate
+• New lessons: the Zhuyin blending train, letter sounds and blending in English (s, a, t, p, n…), tens and ones with rods and cubes, and "what comes next" patterns
+• New mini-game: Hopscotch
+• New pets: Doudou the hamster, plus a flying bee you can trade big gems for
+• Dongdong the piggy bank turns 20 gems into 1 big gem for instruments, snacks, furniture and new coloring books
+• The gem shower after each level now drops a different amount every time
+• Replay a finished chapter to find that chapter's treasure badge
+• A different visitor comes every day; old friends who visit again bring a new postcard and a big gem
+• A bigger home with a certificate wall
+• Brighter, more detailed scenes from chapter 51 on
+• Two new storybooks in the Story House
+• Mini-game updates: choose your own rice ball shape in Little Chef, plus new twists in the vine swing, fossil dig, rocket, world puzzle and farm
+• Redrawn picture cards

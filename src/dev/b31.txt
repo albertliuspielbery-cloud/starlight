@@ -1,0 +1,64 @@
+B31「美術、寵物、故事」說明（給 A31、主對話）—— 2026-12-15 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室；圖全部由 Claude 用程式畫，原創）
+
+第十一季場景升級（12/15 晚）：新檔 mods/n31d4_scene11.js（只寫 SCN31 設定，不改 A31 的 n31d3_scene.js）。16 張 BG61 場景都升級。
+  n31e 也改了：BG61[k] 畫完呼叫 window.__b31scan（n31d4 數最上層元素找地面、遠山、第一個角色、站在地上的大道具）；同一張場景顏色一樣的漸層、剪裁只定義一次（SHR31，id 少很多，升級比較快）；
+    windowV 在升級開著、不是 lite 時，窗外加遠山和房子。
+  對照 qa/v31/b31/cmp_scene11_ipad.jpg、cmp_scene11_iphone.jpg（每章主場景，整張＋闖關畫面，前／後）；16 張升級後在 shots/scn/；效能 t_scnperf.js → shots/scn/perf.json。
+  第二版（主對話意見）：強度拉到 river53——室內布幕框景和戶外樹枝畫在 iPad 整張畫面看得到的地方、左下角這一章的大東西（避開角色）、木地板有透視的板縫、草地草叢 240＋最前面大草叢、
+    沙地有近大遠小的小石子、戶外地平線有山脊和小鎮（從小山上面露出來）、室內有窗光光束和地上的窗格光斑；光束、近景、生活小東西都放在第一個角色前面（＝所有角色後面）；
+    白紙、畫布、白板、樂譜這類有大塊淺色的東西不加明暗。角色顏色檢查 shots/scn/kidcolor_check.txt（升級前後角色身上取樣，中位數 0）。
+    設定只用圖層名字（sky／far／gnd／kids／objs），層號由 __b31scan 數；之後工具能吃切好的圖層時只改 __b31scan 那一段。
+  第三版（A31 新版 n31d3）：__b31scan 在第一個角色前面放 <g/>＋<!--scn31-->（16 張都用），角色和後面畫的東西不解析；BG61 包裝改成用 __b31scan 回傳的字串（n31e y_export）。
+    打光遮罩不用在有 class 的東西（動畫、角色）上；scorder.js 16 張 ok（800×400、1084×740、366×700）。第一次畫 3.3～8.8ms（concert61 7.4、seats64 7.0、stage65 7.7）。
+
+3.1 整合審查後修正（12/15 晚）：
+  故事屋小倉鼠第 4、6 頁 cat→kitten（書頁角色不在 AN 會換成小兔，不再印英文）；p3 加「摸完了，也要洗手喔」；小鈴鐺 q4 選項改「每個聲音都很重要／聲音小就不重要」。
+  答案卡（n31e1_icons）：🔴🟠🟡🟢🔵🟣🟤⚫⚪ 一律換成純色圓點（紅綠燈題也用色點＋文字）；人物 20 個改圓潤全身（女孩、機長、畫家、歌手、工人、醫生×3、農夫×3、廚師×3、老師、警察、消防員、修車師傅、太空人×2）；
+    🐵🐒 猴子、🐮 小牛、🐰 小兔子改全身；🤒 改黃色臉＋額頭冰袋＋體溫計；💊 白色那半邊看得見。window.__b31icons.forced 列出換掉的鍵。
+  注音看圖（A31 的 __s11data.ZY，n31i 在執行時換圖，A31 改資料後就不做事）：鼓棒 🥁→i:b31_sticks（新畫的鼓棒）；貓🐈、馬🐎、虎🐅、鼠🐀、熊 i:b31_bear、獅 i:b31_lion 用全身的圖。
+  闖關畫面框景（n31d4）：在闖關畫面（S.screen==='stage' 或大小＝SCN31.lastStage）上方框景整組往下移 150px，避開題目列和幫手頭像；布幕短一點。第 61 章左下角的包包水瓶縮小（2.2→1.4）。
+  故事頁場景（BG61_OPEN／BG61_STORY）照每一頁文字重配；故事事件 ST31 的場景也重配；台詞 G31_s61_0／s62_3／s65_0／k63a／r65 改寫，s61_1「彈」加 alias「談」。
+  客廳獎狀牆 4×2（第 10～60 章 6 張＋第 60 章獎盃＋第 65 章「星光小藝術家」彩虹徽章 LIVF.star65），彩旗往上、不壓畫框和獎狀。寵物小屋蜜蜂格子改 64px（iPhone 不會被切掉）。
+  phonics 圖卡 pat 改成小女孩拍小狗（MK 新動作 pose:'pat'）。測試 qa/v31/b31/r4/（t_fix.js、run_tests.sh、tests.log）。
+  故事事件 ST31（n31f NEW31）五章重寫：接在開場故事後面（第 3、6、9 關後是小事件，最後一段照舊收在結局），場景、道具跟著改；lines/G31_st.tsv 29 句（有主角／〈伴〉的分 a 公主版、b 王子版）。
+  小羊駝姊姊蹦蹦（c_friends2 drumSide）陣列沒 join 多出「,,,」文字：已修；全部角色、場景、圖卡、圖示、小東西掃過一次，沒有別的。截圖總表 qa/v31/b31/r4/B31_fix_board.jpg。
+
+第三輪（UTC 06:20）：樣張 qa/v31/b31/sheet4.png。做完 1～5，第 6 項（答案卡 50 種 emoji）只盤點、還沒重畫（見下）。
+  新檔 mods/n31h_home.js（客廳、書房、大寶石登記、我的家二樓窗戶／後院遊戲區）；patches/9zzd_b31.py 加 h29 那段（鏡頭拉遠、客廳門、PLACES、盆栽、後院鏡頭）；
+  n31e 新原始碼 g_items3.js（塗色圖集我的家／我的寵物 12 張）、h_living.js（家具、客廳／書房背景）、c_mom.js（第 33 章媽媽、保育員新帽子）；n31f 尾巴換 W29 的媽媽和阿森帽子。
+  台詞 lines/H31_home.tsv 加客廳、書房、兌換的句子（H31_l*）。測試 t_home.js（我的家 iPad／iPhone、客廳、書房、圖卡、蜜蜂停花）、t_alb.js、t_mk.js、t_story33.js（第 33、44 章故事頁）、t_emo.js（emoji 盤點）。
+  答案卡 emoji（第四輪，UTC 07:00）：盤點 t_emo2.js → tmp/emo_rank.txt。會退回手機 emoji 的共 81 種（QUIZ 題庫 0 種）；畫了 53 種（mods/n31e1_icons.js，畫風照 W29／ICONART），
+    女醫生、男醫生、兩種農夫 4 種借用已有的圖；剩 12 種各只出現 1 次沒畫；另 12 種在各季換圖對照表或程式裡，不用畫。圖示總表 tmp/icons31.png。
+  我的家第四輪：主角和寵物跟著鏡頭一起畫小一點（公主約門高八成五），patch 拿掉 k0；客廳、書房沒有主角和寵物。
+  第六輪（家長意見：頭像一顆球放在衣服上、人怪怪的、變色龍和老鼠沒有眼睛）：MK 重寫——頭和身體用同一個 userSpaceOnUse 漸層、肩膀接到頭下面、
+    身體是毛色／膚色、衣服改成背心（大人短袖＋長褲）從胸口開始；'back' 改成斜側面；human 加 5 種髮型輪流（短髮、捲短髮、馬尾、雙辮、妹妹頭），o.adult 大人比例；
+    開心也睜眼；新增 o.faceX（臉的底色在眼睛下面）、o.noEyes、o.backX。ROUND31：變色龍側邊大圓眼＋頭冠背鰭一路接下去、海豹頭身同漸層、貓頭鷹／哈士奇／柴犬／柯基／臘腸的臉色改到眼睛下面。
+    對照 qa/v31/b31/cmp_body.png、cmp_app2.png；sheet4 的 ⑦ 換成這一版。
+  第五輪（家長意見：圖卡頭和身體分離）：MK（e_mini.js，圖卡、場景小朋友、觀眾、ROUND31 動物都用它）身體肩膀往上包到 y≈47、加短脖子，頭壓在肩膀上不再有縫；
+    答案卡 🫂 加脖子。對照 qa/v31/b31/cmp_neck.png（圖）、cmp_app.png（App iPad 修前／修後）；sheet4 加 ⑦。FR 五位角色、媽媽、塗色線稿、person 人物圖示本來就連著，沒改。
+第二階段 ②（UTC 05:45，部分完成）：樣張 qa/v31/b31/sheet3.png；新檔 mods/n31f_guests.js、n31i_books.js、patches/9zzd_b31.py；n31e 新原始碼 e_scenes3.js、e_round.js、f_room.js、g_items.js、g_items2.js；
+  台詞 lines/G31_v.tsv（25）、G31_st.tsv（23）、H31_home.tsv（5）、B31_books.tsv（46）＋_ssml.json；測試 t_r2.js（客人、明信片、故事事件資料、故事屋、房間、蜜蜂換的格子）。
+第二輪樣張（UTC 05:25，星光藝術節）：qa/v31/b31/sheet2.png、shots/fest_*.jpg（iPad）。家長看過再做 ②。
+  新增原始碼：src/c_friends2.js（藝術節道具版角色）、e_mini.js（場景裡的圓潤全身小朋友 MK／kidM：7 種動物、穿衣服、站／揮手／拍手／演奏／畫畫／坐／背面）、
+  e_props2.js（樂器、譜架、畫架、佈景板、後台、戶外舞台、光束、木地板）、e_scenes2.js（8 張藝術節場景，直放另外構圖）、f_hero2.js（指揮家禮服、舞衣）。
+  學校版全部留著（角色 *_school、場景 *91、運動服、通學帽）。
+第一階段「樣張」（UTC 03:55 交）：學校版。介面見 dev/art31_api.txt。
+
+一、檔案（只新增這些，沒有改別人的檔）
+  mods/n31e_art.js   ART31 美術（原始碼 qa/v31/b31/src/*.js，python3 qa/v31/b31/tools/asm.py 組成，不要直接改）
+                     a_lib／b_help／b_css／c0_frhelp 是照 B30 的小幫手（id 前綴 a31、class 前綴 a31x，不靠 n30e）；
+                     c_friends 五位角色、d_pets 兩隻寵物、e_props 場景小物件、e_scenes 五張主場景、f_hero 運動服和帽子、y_export 掛到 window。
+  mods/n31g_pets.js  寵物接 2.8 走路系統：蜜蜂新步態 buzz（飛）、倉鼠站起來走；petSVG 認得新寵物；呼叫 S61.hook()。
+  dev/art31_api.txt、dev/b31.txt
+  測試、樣張：qa/v31/b31/（t_bee.js 連拍、t_house.js 寵物小屋、tools/sheet.js 靜態樣張、tools/hero_svg.js 公主王子、tools/sheet_all.js 樣張總表）
+
+二、蜜蜂「飛」怎麼做的（2.8 系統沒改，只是多一種步態）
+  PET28.def('bee31',{gait:'buzz',…})：系統照舊處理轉身（頭先轉→中間一格換鏡像→新方向）和 follow（畫面上移動就「走」）。
+  n31g 的 CSS：平常翅膀 0.14 秒快拍、身體上下飄 4px、觸角晃；「走」＝往前飛：身體往前傾 4～7°、飄高、翅膀更快；轉彎時身體傾斜 13°；
+  .b31landed（停在花上）翅膀收起、偶爾拍兩下。影子不跟著飄。全部只轉／移部位，整隻不放大縮小。lite／reduced-motion：翅膀慢拍，其他停。
+  寵物小屋現有的 h29roam（主寵物自己走來走去）會帶動蜜蜂飛、轉彎，已實測。
+
+三、測試（瀏覽器一律 flock）
+  t_bee.js：PET28.check 兩隻都沒有 miss；連拍 shots/bee_fly_strip.jpg。
+  t_house.js：寵物小屋（iPad 1180×820）蜜蜂當主寵物、豆豆當一起玩的朋友：shots/house_fly1_princess.jpg（往右飛、豆豆站起來走）、house_fly2_princess.jpg（轉彎往左飛）。console 沒有錯誤。
+  tools/hero_svg.js：公主、王子穿 gym31／b_gym31＋cap31 能畫（S61.hook 生效）。

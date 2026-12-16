@@ -1,0 +1,130 @@
+A31 第十一季「章節和學習」介面說明（給 B31 和主對話）—— 2026-12-15 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
+A31 寫。第 2 版 UTC 04:45（第一階段做完）：已照 art31_api 第 1 版接 B31（alpaca61、fox64、S61.hook、PET61、BG61）。第 1 版 UTC 03:50。
+★ 第 3 版 UTC（第二階段 b，12/15 家長定案：第十一季改「星光藝術節」、存錢小豬、大寶石清單、小遊戲、圓潤全身）——給 B31／主對話。下面第 1、2 版的學校內容（上學角落、新生名牌、cap31、gym31、campus61…）已經不用了。
+ 1. 第十一季藝術節（n31a0～n31a2、dev/s11_data.py → gen_s11.py）：
+   場景名字照 B31 第 4 版：章主場景 61 music61、62 rehearsal62、63 garden63、64 theater64、65 stage65；每關輪流 SCN11＝61 music61 bands61 concert61、62 rehearsal62 stomp62 rest62、
+     63 garden63 studio63 chalk63、64 theater64 backstage64 seats64、65 stage65 warmup65 bow65；開場 BG61_OPEN、拆段 BG61_STORY、季末 BG61_FIN（bow65）有就用。沒有 B31 時退路：library42kids／stationery32／party34／garden／museum45sculpt／hall。
+   獎品：61 cond31／b_cond31 小指揮家禮服、62 房間「藝術角落」art31＝drum31 小木鼓樂器角、63 dance31／b_dance31 舞衣、64 hamster31、65 stage31 小舞台背景（兩樣都有可選 art31both）＋獎狀「星光小藝術家」；不頒新生名牌。
+     房間圖：S61.roomPlace(id[,x,y,w])／roomThumb(id)／ROOMPOS（drum31、stage31）有就用；小木鼓點了「咚咚！」（svg class s11rm-drum31）。
+   新題型 pat31（接下去：beat 咚咚拍、rest 有休息的一拍、shape 顏色形狀；先聽後看）、seat31:form（排好隊形：幾排、每排幾個）。學校版資料在 dev/school91_draft.py（不進遊戲）。
+   小客人 61～65 退路資料（B31 的 n31f 有就用 B31 的）：卡片、回信照 content31 第三節；禮物 id rm31_bells cr31_shaker col31_63 bt31_sponge rm31_poster。V31.R1GEM=true（第一輪做完也送 1 顆）。
+ 2. 存錢小豬咚咚＝做大寶石的地方（mods/n31c1_piggy.js）：寶石一顆一顆餵（BIG31.feedOne），滿 20 顆兩排亮、數十、二十，吐出 1 顆大寶石（BIG31.spit，算每天 5 顆）。
+   舊存款第一次打開咚咚時換成大寶石（每 20 元 1 顆，零頭變回寶石，不算每天 5 顆；家長關掉小豬的，進遊戲就換）。__PIGGY.addCoins→寶石放進咚咚肚子（BIG31.addFed）。
+   家長專區「存錢小豬」、遊戲設定都改成大寶石版：拿出來＝把咚咚肚子裡的寶石還給孩子；關掉小豬＝在寶石袋直接做大寶石（BIG31.openMerge）。咚咚開著時，寶石袋的「做大寶石」帶去找咚咚（BIG31.toPig）。
+   原本 20 顆以上要用小豬換的大東西（市集小老闆裝、禮物和氣球擺飾、生日大蛋糕擺飾）改成大寶石換（20 顆＝1 顆，四捨五入），在寶石袋「以前的大東西」。
+ 3. 大寶石兌換（BIG31.SHOP，總共 75 顆；資料 SHOP31）：bee31 10、alb31_fest 4、mk31_guitar 3、mk31_tambo 3、ck31_palette 3（第十一季）、ck31_pancake／ck31_yogurt／ck31_jelly 各 3、
+   mk31_fan／mk31_frog／mk31_flower 各 3、alb31_home／alb31_pet 各 4、clk30_bear 1、clk30_cloud 2；B31 自己登記 sofa31 toybox31 tent31 piano31 2、frame31_1～3 1、study31 12（V2.liv31）。
+   換到了：BIG31.has(id)（存 V2.big31.own）。B31 要換 A31 項目的圖：window.SHOP31ART[id]=()=>svg（有就用）。寶石袋分組 grp：new／home／chef／craft／col／old。
+   塗色本：B31 的 ALB31.fest／home／pet 接在塗色本最後面（setTimeout 0；順序 n25d → A31 塗色本三集 → A31 恐龍頁），新分類「寶石畫冊」（alb31）；
+     換到那一集才出現（petKind 藏卡片），沒換到在分類裡放封面＋大寶石 ×4；PICS[i].alb31＝那一集的兌換 id，塗的時候不扣寶石（包 payPark），卡片上不顯示寶石數。
+ 4. 小小廚師 4 樣新點心（n31c3_chef.js，window.__CH31）、手作小工坊 5 件新作品（n31c4_craft.js，window.__CRAFT31；作品 k：guitar31 tambo31 fan31 frog31 flower31，gift mk31_…）。
+   樣張總表 qa/v31/a31/shots/sheet_v31b.png。客廳手作展示可以直接畫 __H23 作品（新作品的 CR 已登記到 __H23.art.CR）。
+ 5. 小遊戲（patches/9zzc_a31.py 換字＋mods/n31d1_minigames.js）：盪藤蔓 6 根、點對馬上盪；王子舞會 6 題；挖化石刷子變大、簡單級不問數一數；火箭 42 秒；
+   世界大拼圖簡單級輪流 5 組大洲（window.__pz31set）；農場 3 盆（cur、cur2、cur3）；地球儀護照蓋過章的國家插小國旗（台灣不插）；挖到的恐龍變塗色頁（「動物朋友」分類）。
+   ★ 給 B31：雨林摘的水果 window.FRUIT31.list() → [{k,n,name}]（k：banana mango papaya starfruit，最多 8 個），FRUIT31.icon(k,size) 有圖可以直接用；有變化時發 'fruit31' 事件。客廳水果盤請讀這個。
+ 6. 圓潤全身（n31d2_round.js）：window.roundBody(k,pose[,o])：ROUND31.body → G25BODY → ''；roundBody.has(k[,pose])、roundBody.pushers()。
+   base 的自動換身體先用 roundBody（原本的位置沒有圓潤全身照舊）；新加位置：.ifan／.ipal（星光舞台觀眾、伴舞）、.gc9walk（2.9 背景走路）、.gc9gb（2.9 小客人）、.gb9wb（收銀台推車客人，pose push）。
+ ★ 全域名稱：A31 原本的 window.__MK31 跟 B31 的 G.__MK31 撞名，A31 改成 window.__CRAFT31。
+
+
+檔案（A31 只新增這些）：
+  dev/s11_data.py → dev/gen_s11.py → mods/n31a0_s11data.js（資料，不要手改）、dev/levels11.md（關卡表、題庫、phonics 圖卡字、注音字詞、出處）、lines/S11_*.tsv、lines/HS31_hop.tsv
+  mods/n31a1_s11logic.js   第十一季接進遊戲（照 n30a1：章節、大地圖第十三段、獎品、獎狀、季完結、新生名牌、遊樂園禮物「粉筆畫」、設 window.__s11on=1）
+  mods/n31a2_types.js      新題型（第 3 節）、字母發音和拼讀錄音播放 PH31
+  mods/n31b_hop.js         遊樂園「跳格子」（畫面 hop31，台詞 HS31_）
+  沒有 patch，沒有改別人的檔。
+
+★ 載入順序：n31a* 排在 B31 的 n31e*、n31g* 前面。A31 讀 ART31／S61／BG61／CH61／PET61 一律「用到的那一刻才讀」。
+
+== 1. A31 用到的 B31 介面（沒有就用 A31 的退路，不會壞；B31 不在時也測過） ==
+- 場景：先用 BG61[name](W,H)，再用 ART31.scene(name,W,H)，都沒有用現有背景（school15、sports、hall）。
+  題目背景每關輪流：61 campus61→gate61→clinic61、62 desk62→bag62、63 playground63→corridor63、64 lunch64→classroom64、65 hall65（B31 沒畫的就跳過）。window.__s11scene(章,關)。
+  開場頁 BG61_OPEN[章]、拆段故事 BG61_STORY[章]、季末 BG61_FIN（場景名）有就用。
+- 角色：AN[id] getter → CH61[id].f() → ART31.friend(id,'stand') → A31 圓圓全身暫代。id：owl_teacher alpaca61 raccoon62 zebra63 fox64。聽開頭的音、把音合起來用 ART31.friend('owl_teacher','card')。
+- phonics 圖卡：ART31.card(word)（17 個字，levels11.md「phonics 圖卡」）；沒有用 ICONART 退路；sit、mat 沒有退路圖，題目先不出這兩個字（B31 畫好就會出）。
+- 獎品：61 gym31／b_gym31（dress）、63 cap31（head，公主王子同 id）、64 hamster31（pet）——ITEMS 由 A31 推，畫法 B31 的 S61.hook()／PET61。
+  沒有 S61 時：衣服借 dress37／b_tee，帽子 A31 畫簡單黃帽（王子借 b_cap 改黃色），小倉鼠 A31 畫圓圓的。
+- 房間：新的兩格「上學角落」school31（none／desk31（62）／badge31（65）／school31both）、「名字貼紙」sticker31（none／sticker31（65））。
+  A31 呼叫 S61.roomPlace(id[,x,y,w])、S61.roomThumb(id)、S61.ROOMPOS[id] 有就用；退路位置 desk31 [596,190,124]、badge31 [150,22,56]、sticker31 整張 800×400。
+  名牌點了念「一年一班，新同學的名牌！」（S11FIN.badge_tap），名字寫 S.name（暱稱），沒有寫「新同學」。
+- 季末獎狀：S61.certHTML(o)、S61.BADGE(a)、S61.MINI(k) 有就用。新生名牌大圖：ART31.item('badge31')，沒有用 A31 的。
+- 遊樂園禮物圖（粉筆畫 hp31_*）：ART31.item(id) 有就用，沒有用 A31 的（window.__S11GIFT.svg(id)）。
+
+== 2. A31 提供給別人用的 ==
+- 字母發音、拼讀的錄音：window.PH31
+  錄音 key：字母的音 `ph|s`（9 個：s a t p n m d i g）、單字 `pw|sat`（17 個，levels11.md）。清單：lines/S11_phonics.tsv（id<TAB>文字，key＝ph|文字、pw|文字，見 S11_keys.tsv）。
+  ★ 錄音請錄「字母的音」（s 是 /s/ 嘶的氣音、a 是 /æ/、t 是 /t/…），不是字母名（ess、ay、tee）；單字用一般英文念法。
+  PH31.snd('s') → {ph:'ph|s'}；PH31.word('sat') → {ph:'pw|sat'}；PH31.blend('sat') → [s,a,t 的音, 停一下, sat]。可以直接放進 say([...])。
+  say() 遇到 {ph:key}：有錄音就播；沒有就安靜停一下（字母 0.6 秒、單字 0.9 秒），不會走到裝置語音。PH31.cap(key) → 字幕字串。
+- 注音拼讀沿用現有 key：符號 {zh:ZREAD[符號],slow:1}、字 z1|字／z|字（ZW），兩個字的詞錄 z|書包（S11_types.tsv）。
+- 數字片段（新）：p|請坐到第 p|排 p|第 p|個 p|條十條和 p|條十條 p|個一塊 p|就是 p|加 p|等於 p|現在是 p|點 p|分 p|多 p|一共 p|支 p|跳到 p|沙包落在 p|號（數字用現有 n|）。
+- 第十一季開了沒：window.__s11Open(章 index)、window.__s11on===1（關於頁用）。window.__s11（SZ、D11、grandFinale11、certShow11、badgeShow、PH 退路圖）。
+- 跳格子：window.__HOP31G.gate()、window.__HOP31BAG.svg(i)；收藏櫃 KEEP29.add('bag31',id,{name,svg})（bg_straw bg_star bg_stripe bg_dot bg_heart bg_flower bg_rainbow bg_check bg_moon bg_bear）。B31 請在收藏櫃加分類名「沙包」。
+- 遊樂園禮物：第 61～65 章第 3、6、9 關各一張「粉筆畫」（15 張，levels11.md），G22.GAMENAME.hop31='跳格子'；有了會畫在跳格子的操場地上。
+
+== 3. 新題型參數（關卡表直接寫） ==
+- train31:<音節|…>  拼音小火車：聲母（橘）、介音（綠）、韻母（藍）車廂照順序接到火車頭後面，再插聲調旗（一聲不插），火車開動念整列，再選圖。
+                     例 train31:ㄇㄠ|ㄕㄨ、train31:ㄒㄧㄝˊ、train31:auto（這一章的字）。一聲四聲成對的字（書／樹、貓／帽、八／爸）會互相當干擾圖。
+- zpic31:<字詞|…>   看注音找圖（直式，聲調在最後一個符號右邊，輕聲點在最上面）；zpic31:tone:魚|雨（聲調不一樣的兩個字）；zpic31:r:口罩（看圖找對的注音卡）。
+- ph31:<字母|…>     聽開頭的音找字母；ph31:snd:a|i（聽一個音找字母，a、i 用這個）。只放字母音，不念字母名。
+- blend31:<字|…>    把音合起來：點三顆音泡泡聽音 → 合起來 → 選圖。
+- pv31:build:34 ／ pv31:read ／ pv31:ten   十條和一塊（拼出數、數積木選數、一塊放滿十個變一條十條）。一塊放到第十個會自動變一條十條。
+- ten31:9+3          湊十（十格框，一枚一枚往上數，再選答案）；ten31:auto（62 九＋幾、63 八七＋幾）。
+- tally31:desk|bag|hall   點一點東西，用正字一筆一筆畫下來，問哪一樣最多（困難再問多幾個）。
+- seat31:2-3 ／ seat31:who   第幾排第幾個（黑板在前面，排從前面數、個從左邊數）。
+- clk31:10           下課十分鐘：點長針往前走兩大格；困難級再問幾點幾分。
+- bag31:sched|heavy|name   照課表放進書包（玩具、課表上沒有的會彈回）／重的放靠背＋兩邊肩帶／剪刀收進筆盒＋貼名字貼紙。
+- ok31:61～65        可以／不可以情境卡（舉手、搖頭），一題 3～4 張。
+- order31:recess|lunch|cross|hall   先做什麼、再做什麼。
+- num31:<起始數>     置物格號碼 1～100 的順序，把不見的號碼卡放回去。
+- quest31:61～65     第 10 關大冒險（5 步，一定開心結束，不進錯題本）。
+- 沿用：quiz:<tag>、tone8:ㄇㄚ。
+
+== 4. 測試 ==
+qa/v31/a31/types.js（CODES=… SHOT=… B31=1 VP=phone）、flow.js（第 60 章接第十一季→第 61、63、64 章破關禮物→第 65 章典禮、獎狀、新生名牌→房間→遊樂園禮物）、hop.js（跳格子三種玩法）、sheet.js（樣張總表）。
+都包 timeout 300 flock -w 3600 /tmp/pw.lock。
+
+== 5. 第二階段 a（UTC 05:40） ==
+檔案：patches/9zzc_a31.py（寶石雨；小客人 n25g 的 __ev 包一層）、mods/n31c_gems.js（大寶石）、mods/n31d_treasure.js（寶物徽章）、mods/n31d_visit.js（小客人每天換）、
+      lines/GM31_gems.tsv、TR31_treasure.tsv（＋_ssml.json）。n31a2：看圖找注音卡中等級改 2 張（只差聲調的 3 張只在困難級）。
+- 寶石雨：每次掉 12～24 顆（隨機），間隔 7000÷總數，接幾顆拿幾顆，上限＝那次的總數，至少 1 顆（window.__rain31＝這次的總數）。
+- 大寶石 window.BIG31（存 V2.big31={n,d,m}，d＝台北日期、m＝今天合成幾顆）：
+  n()、add(k,why)、spend(k)、mergeLeft()、canMerge()、merge()（20 顆寶石→1 顆，每天最多 5 顆）、openMerge(host,{onClose})、openBag()、buy(id,{host,onDone})、art(size)、SHOP。
+  事件：window 'big31'（detail {n,add,why}）。畫面上方寶石數字旁多一格大寶石（0 的時候淡淡的），點寶石數字打開「寶石袋」（合成、兌換）。
+  兌換：BIG31.SHOP[id]={id,cost,name,kind,art(),sil(),owned(),give(),need,ask,yay}，BIG31.buy(id) 走共用流程（不夠→「收集…就可以換…」；夠→「要用…換…嗎？」→ 換！→ 慶祝）。
+  ★ B31：蜜蜂 bee31 已登記（cost 10）。寵物小屋的剪影＋換的按鈕請呼叫 BIG31.buy('bee31',{host,onDone})；圖用 PET61.preview／bee31／sil，沒有時 A31 畫簡單小蜜蜂。
+    give() 會把 bee31 放進 ITEMS（slot pet）和 S.owned；B31 自己有 ITEMS 登記就用 B31 的。
+- 寶物徽章 window.TR31={has(c),count(),badge(c),sil(),list()}（存 V2.tr31={章:日期}）。重玩破過的章、那章還沒拿過時，過關卡右下角多一個小寶箱；寶箱不給寶石。
+  圖鑑「寶物收藏」最後一排「寶物徽章」65 格（收集冊徽章頁自動帶進去）。房間 slot tr31board「徽章展示板」（10 個出現、每 10 個升一級，最多 6 級）：
+  ★ B31：S61.tr31Board(level,徽章章號陣列) 回傳房間座標的 svg（有就用）、S61.ROOMPOS.tr31board；退路在 [214,118,100]。
+- 小客人每天換（n25g 不改檔，用 __ev 包一層換字）：LAST→65；guestToday 交給 window.__v31q.next；第二輪起明信片用 window.__v31r2（主對話 n31y_round2.js），
+  進門句 again、送 1 顆大寶石（V31.gem2，說 __v31r2.gem）。window.V31.R1GEM＝false（第一輪送不送大寶石，家長決定後改 true 就好）。
+  ★ B31：第 61～65 章客人資料請直接設定 window.__v25data.ch[61]＝{…}（不要寫「沒有才設定」），A31 的退路只在 B31 沒資料時才放。
+
+=== 場景「往上一個等級」工具（3.1，2026-12-15 定標準後）mods/n31d3_scene.js ===
+- 家長定的標準：強度照 market56／river53 樣張；上方框景保留（不擋題目、按鈕、角色）；生活小東西數量照樣張、跟那一章主題有關、每章不同一組；第 51 章以後闖關畫面暗紗調淡。
+- 不改 m8tb_s9art.js／n30e_art.js／n31e_art.js：包住 BG51／BG56／BG61[k] 和 CHBG[k]。哪一個先被叫到就由它升級，裡面再被叫到的照原樣回傳（不會升級兩次）。
+- 做法：原圖字串放進一個看不見的小 iframe（沒有遊戲的 CSS、沒有動畫）用 innerHTML 解析、量每個最上層元素的範圍 → 新圖層用字串插在元素前後（不再一層一層解析）
+  → id 一次掃過換成記號存成樣板（key＋大小＋lite＋原圖指紋；原圖跟著進度變會重做）→ 每次拿出來換一組新的 id。
+- 設定 SCN31.CFG[key]（兩種寫法可以混用，格式跟樣張版相容）：
+  一、照層號：n、alt、sky、horizon、light、glowR、far、ground{idx,tex,tufts,persp}、objs、shadows、beams、near、water、details[{at,anchor,before,f}]、frame[f]
+      新選項：objShadow:false（所有 objs 只要亮暗面、不要接地陰影）；objs 裡某一組寫 {i:[層號…],shadow:false}（只有那一組不要陰影）。
+  二、auto:1（第九、十季用）：天空、地面、地平線、水（看最上面那一層是不是水）、角色（眨眼 blink／走路 class）、要打光的物體（最多 4 組；很白的紙、畫布、白板、雪不打光）、太陽都自動找。
+      只寫 tex（grass／flowers／leaves／sand／snow／dirt／paving／wood／tile）、texC、sil（ridge／hills／trees／city／asia／dunes／ice）、light、indoor、night、hy、haze:false、hazeA、
+      sheen（大片板子的反光）、wall／wallTex、maxObjs、noShade、det（[名字,fx,fy,{alt,k,flip,c}]）、fr（'名字@tl|tr|bl|br'，band 類橫跨上緣）。
+  - det 會自動找空地：不放水上、不疊到角色和大東西、題目卡（上方中間）和主角（右下）那兩塊留空，找不到就不放；小東西放在比它近的元素前面（前後關係對）。
+  - fr 會避開站在地上的角色，擋到就往角落移，還擋就不畫。小東西庫 SCN31.LIB（約 90 種）、框景庫 SCN31.FR（約 25 種）。
+- 霧（空氣感）、柔光、光束一律放在第一個角色前面＝角色顏色不會變淡；遮罩打光只用在不會動的東西上（qa/v31/a31/scorder.js 檢查 49 張全部通過）。
+- 第二輪補強（12/15 晚）：LIB 加「整片的效果」（fx:1，det 寫 [名字,0,0,{…}]，自己算位置、放在指定的層，都在角色後面）：
+  sunring 太陽光圈、glints 水面閃光、waves 小浪紋、snowglints 雪地閃光、boardshadow 板子影子、mapsea 地圖海面（浪紋、波光、小船、鯨魚，不畫在陸地上）、
+  steam 溫泉冒煙、rocklight 石頭亮暗面、mist 瀑布水霧、flowlines 水流亮線、mossrocks 長青苔的石頭、heat 熱空氣、shore 浪打上沙灘的白邊和濕沙反光、
+  treebird 樹上的小鳥、panelfx 四格場景每格自己的近景和光（heat、ripples、trees、tufts、beams、leaves、glints、haze）；一般小東西加 isle 小島、wetrock、shellset。
+  框景加 cloudbig 大朵柔雲、fernhang 垂下來的蕨類、maple2／palm2／tallgrass2／clouds2（放大版）；左下角框景先試畫面寬 22% 的位置（iPad 整張畫面看得到），
+  框景不蓋飄動的雲、不蓋大的東西一大半（over:1 的可以，例如大草叢）。剪影加 acacia（草原的樹和動物）。CFG 格式和 SCN31 介面沒有改。
+- 大場景變快：原圖裡放 <!--scn31-->，記號後面（角色、前景）不解析、不量，原樣接在升級好的背景後面（框景前面），每次用原函式新畫的；也可以讓原函式回傳 [背景,上層] 或 {bg,top}（包起來一律回字串，關掉 SCN31 時也是）。n、層號只算記號前面那段。
+- lite（body.lite／S.lite／減少動態）：只留空氣感、接地陰影、小東西、框景；不畫柔光、剪影、明暗遮罩、光束、地面筆觸、水面反光。
+- 第 51 章以後（S.ch>=50）闖關畫面：.rd40sbg 加 scn31v，暗紗中間 .07（原本白天 .26、夜景 .5）；key 有 night 的留 .18。SCN31.veil=false 可以關掉（比對用）。
+- 先做好：地圖畫面（第 51 章以後）、進闖關畫面以後，閒的時候把這一章會用到的場景先做好（SCN31.prewarm）。
+- 量／測：scshot.js、scch.js（每章前後：整張＋闖關，VP=phone）、scperf2.js（49 張第一次畫的時間）、scperf.js（瀏覽器追蹤記錄真正的繪製）、scgrid.js（總表）、scdbg2.js（每張找到什麼、小東西放哪）、
+  scorder.js（霧光在角色後面）、sccut.js（切好的圖層、不要陰影選項）、scmap.js（地圖→闖關，換背景時間）、scbig.js（大場景）、scsmoke.js。
+- 拿掉某一層比較：SCN31.skip=['glow'|'far'|'ground'|'tex'|'water'|'objs'|'mask'|'beams'|'near'|'details'|'frame']；SCN31.on=false 整個關掉。

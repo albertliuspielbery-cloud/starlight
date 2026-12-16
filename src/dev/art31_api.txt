@@ -1,0 +1,91 @@
+ART31 第十一季美術介面（給 A31 和主對話）—— 2026-12-15 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室；圖全部由 Claude 用程式畫，原創）
+B31 寫。
+★ 第 5 版（12/15 晚，場景升級）：mods/n31d4_scene11.js 用 SCN31（n31d3）升級 BG61 全部 16 張；SCN31.on=false 回到升級前。BG61[k](W,H) 介面不變；
+  BG61 現在每次畫完會呼叫 window.__b31scan（沒有 n31d4 就不做事；有 n31d4 時字串裡第一個角色前面會有 <g/><!--scn31-->，經過 SCN31 包裝的一律拿掉）。ART31.scene 不經過升級工具（客廳、書房、樣張用的還是原圖，只多了窗外遠景）。
+★ 第 4 版 UTC 06:20（第三輪：phonics 圖卡、蜜蜂停花、我的家第 5 點、塗色圖集 2 集、第 33 章媽媽、第 44 章保育員帽子）——給 A31／主對話：
+  - phonics 圖卡：ART31.card(字) → 100×100 svg（17 個：sat pat tap nap pan man mat map dad sad pin pig dig sit tin sip tag；人物都是圓潤全身；字不畫在圖上）。ART31.list().cards 列出全部。
+  - 蜜蜂停在花上：寵物小屋（#pbig）裡蜜蜂不飛的時候，花慢慢出現、蜜蜂降落、翅膀收起來（n31g beePerch；減少動態／lite 時直接停好不動）。
+  - 我的家（mods/n31h_home.js＋patches/9zzd_b31.py 的 h29 那段，只在看到 n29e 程式時換字，找不到就照原本）：
+    鏡頭拉遠（橫放 ×0.74、直放 ×0.72；主角和寵物跟著鏡頭一起畫小一點（公主約門高八成五），不做縮放動畫）、手作小工坊右邊多一扇「客廳」門（PL 加 living31，x 1356；原本的盆栽藏起來＝搬進客廳）、
+    PLACES 加 living31／study31（回上一頁會回我的家）、後院鏡頭往右一點（看得到遊戲區空地，x 約 2600～2850）、直放手機二樓 3 扇窗戶剪影（.h29.tall 才顯示）。
+  - 客廳 SCREENS.living31（免費）：畫廊牆 3 框（她最近 3 張塗色作品 ADB）、獎狀牆（免費：每 10 章一張、第 60 章獎盃 H30、第 65 章星光小藝術家）、手作展示 6 格（__H23.works 最近 6 個）、
+    玩具角 3 格（房間玩具已有的最近 3 個）、花瓶／水果盤、家具 4 樣；書房 SCREENS.study31（書桌、書架、小黑板、地球儀會轉）。
+  - 大寶石兌換（照 A31 BIG31.SHOP 格式登記，grp:'home'）：sofa31 沙發、toybox31 玩具箱、tent31 小帳篷、piano31 小鋼琴 各 2；frame31_1～3 畫框 各 1；study31 書房 12。
+    存檔 V2.liv31={own:{id:1}}（每個小朋友一份；舊存檔沒有＝都還沒換）。window.LIV31S={own,certs,toys,SHOP,reg}。圖 window.LIV31.F（家具 100×100；frame 100×80；studyDoor 100×200）、LIV31.sil。
+    BIG31 不在 B31 這份（A31 的），測試用假的 BIG31 確認點沒換的東西會呼叫 BIG31.buy(id,{host,onDone})；換到以後 onDone 重畫客廳。
+  - 塗色圖集：ALB31.home（我的家 6 張：ah31_sofa 客廳沙發、ah31_bed 晚安小床、ah31_bath 洗澎澎、ah31_study 書房看書、ah31_house 我的家、ah31_farm 小小農場）、
+    ALB31.pet（我的寵物 6 張：ap31_bee、ap31_ham、ap31_pup、ap31_cat、ap31_bun、ap31_hut）。格式同 ALB31.fest（alb:'home31'／'pet31'、ch:0、lv47:3、lw43:5）；ALB31.NAME 有集名。
+    怎麼放進塗色本（大寶石換一集、塗的時候不用寶石）由 A31／主對話接。
+  - 第 33 章媽媽：window.B31MK.mom(pose)（stand talk wave hold happy，100×100）、momHead()；n31f 把 W29ART.momSVG／momHead、G25BODY.mom29 換成新的，第 33 章故事頁的媽媽和頭像跟著換（W29 的 ST26 包裝照舊）。
+  - 第 44 章保育員阿森：帽子換成大一點的圓邊探險帽、帽沿蓋住耳朵（B31MK.kfix 改 W29 keeper 的帽子那段；W29ART.keeperSVG、G25BODY.keeper44 已換）。阿森只出現在第 44 章，第 45 章沒有他；如果家長指的是別的地方請告訴我。
+  - 第 4 版補二（第六輪）：小人物 MK（圖卡、場景小朋友、觀眾、ROUND31 都用）改成頭身一體、背心從胸口開始、沒有純背面（'back' 會畫成斜側面）、人物有頭髮、開心也睜眼；
+    window.__MK31(kind,{pose,cl,adult,hairS:'boy'|'boy2'|'pony'|'twin'|'bob',hc,look,happy}) 介面沒變，只多了選項。
+  - 第 4 版補（UTC 07:00）：答案卡圖示 mods/n31e1_icons.js 補 53 種會退回手機 emoji 的（照出現次數；已有的鍵不蓋、FE0F 兩種寫法都登記、每次讀換唯一 id），
+    👩‍⚕️ 👨‍⚕️ 👨‍🌾 👩‍🌾 借用已有的圖；window.__b31icons={keys,alias,added,kept}。清單 qa/v31/b31/tmp/emo_rank.txt。
+★ 第 3 版 UTC 05:45（第二階段 ②，部分）——給 A31／主對話：
+  - 場景再加 8 張：stomp62 身體也是樂器（院子）、rest62 休息的那一拍、studio63 佈景工作室、chalk63 院子裡的粉筆畫（跳格子背景可以用這張）、backstage64 後台、seats64 觀眾席、warmup65 跳舞前暖身、bow65 謝幕。
+    BG61_OPEN={61:'class61',62:'stomp62',63:'chalk63',64:'backstage64',65:'warmup65'}；BG61_STORY 每章 3～4 張；BG61_FIN='bow65'。
+  - 小客人 61～65（mods/n31f_guests.js）：直接設定 __v25data.ch[61～65]、G25.ITEMS 5 樣（rm31_bells、cr31_shaker、col31_63、bt31_sponge、rm31_poster）、明信片 G25PC、禮物圖 G25ART、
+    手作沙鈴（手作小工坊 shaker31）、小獅子海綿（浴缸）、小鈴鐺串點了叮鈴響；故事事件 window.ST31（第 3、6、9 關後＋結局，第 65 章結局頁在季完結前，模式 st31end）。台詞 lines/G31_v.tsv、G31_st.tsv、H31_home.tsv。
+  - 故事屋 2 本（mods/n31i_books.js）：hamster31《教室裡的小倉鼠》（g:61）、bell31《安靜的小鈴鐺》（g:64）。台詞 lines/B31_books.tsv。
+  - 房間：S61.ROOM.drum31／stage31、S61.ROOMPOS（drum31 [612,258,112]、stage31 [392,16,112]、tr31board [214,118,100]）、S61.roomPlace(id[,x,y,w])（svg 有 class s11rm s11rm-<id>，A31 的點鼓照用）、S61.roomThumb(id)、S61.tr31Board(lv,list)。
+  - 蜜蜂：寵物小屋選寵物那排最後一格「剪影＋大寶石×10」→ BIG31.buy('bee31',{host,onDone})；換到以後重開遊戲 ITEMS 也會有 bee31（n31g）。豆豆第 64 章由 A31 頒（圖、走路都已接好）。
+  - ROUND31（n31e）：ROUND31.has(k)、ROUND31.body(k,pose,{item})→100×100 圓潤全身 svg。k：lion、dog*/pup*（shiba corgi poodle dach husky fu）、seal、croc43、owl42、chameleon45，
+    另外 kiwi30 gull30 bunny30 granny30 owl_teacher alpaca61 raccoon62 zebra63 fox64。pose：stand、wave、clap、push（推推車，兩手往前握把手）、hold（拿東西，item＝SVG 內容，原點在兩手中間）。
+  - 塗色圖集「藝術節」6 張：window.ALB31.fest（格式同 COL25 的 PICS：id、n、r、deco43；alb:'fest31'），ALB31.thumb(P) 小圖。「我的家」「我的寵物」兩集還沒畫。
+  - 收藏櫃「沙包」分類（patches/9zzd_b31.py）。
+★ 第 2 版 UTC 05:25（第十一季改「星光藝術節」，第二輪樣張）——A31 請看這一段，下面第 1 版的學校場景名字已經換掉：
+  - 場景（ART31.scene／BG61）：class61 星星班教室（收到邀請卡）、music61 樂器教室（主場景）、bands61 四個小樂隊（敲吹拉彈地墊＋樂器櫃）、concert61 小小音樂會、
+    rehearsal62 排練教室、garden63 寫生花園和佈景工作室、theater64 小劇場和後台、stage65 藝術節大舞台。
+    BG61_CH={61:'music61',62:'rehearsal62',63:'garden63',64:'theater64',65:'stage65'}；BG61_OPEN={61:'class61'}；BG61_STORY={61:['class61','music61','bands61','concert61']}（62～65 章的其他場景下一階段補）。
+    學校版改名留給第 91～100 章（不在 list() 裡）：campus91 desk91 playground91 lunch91 hall91；舊名 campus61 等現在回傳 ''（A31 會走退路）。
+  - 角色 id 不變（owl_teacher、alpaca61、raccoon62、zebra63、fox64），道具換成藝術節：蹦蹦揹小鼓（顏色加深）、收收兩個沙鈴、條條畫筆調色盤、毛毛小獅子頭套；
+    博博新增 pose 'conduct'（拿指揮棒指揮）。學校版保留成 alpaca61_school、raccoon62_school、zebra63_school、fox64_school（ART31.friend 可以叫，list() 不列）。
+  - 衣服（S61.hook() 會登記）：cond31／b_cond31 小指揮家禮服（附指揮棒，第 61 章）、dance31／b_dance31 舞衣（第 63 章）；S61.DRESS_NAME 有名字。
+    學校版 gym31／b_gym31、cap31 留著（第 91～100 章用；王子運動服改成短袖短褲，跟公主同一套）。
+  - 蜜蜂停在花上：花變大（PET61.land、pose 'sleep'）。
+  - 房間佈置 62 小木鼓樂器角、65 小舞台背景，下一階段畫（名字到時候補在這裡）。
+
+---- 以下是第 1 版（學校，已改名，留著參考） ----
+第 1 版 UTC 03:55（樣張階段：介面先定好，已經畫好的圖都能用；還沒畫的回傳 ''，A31 用退路）。有改會在最上面加一行。
+12/15 主對話更正已照做：第 61 章小鹿 → 小羊駝姊姊蹦蹦 alpaca61；第 64 章小熊貓 → 小狐狸毛毛 fox64（舊 id deer61、redpanda64 仍可用，會自動換成新角色）。
+
+檔案：mods/n31e_art.js（原始碼 qa/v31/b31/src/*.js，python3 qa/v31/b31/tools/asm.py 組成，不要直接改）。純美術：載入時只把東西掛在 window。
+     mods/n31g_pets.js（寵物接 2.8 走路系統、蜜蜂「飛」、petSVG 認得新寵物、呼叫 S61.hook() 登記運動服和帽子）。
+n31e 排在 n31a（A31）後面：A31 一律「用到的那一刻」才讀：window.ART31&&ART31.scene?ART31.scene(n):退路。
+全部函式每次呼叫漸層 id 都不同；沒有黑描邊、沒有文字、沒有真實學校／品牌／校徽（國旗是臺灣國旗）。動畫 class 前綴 a31x（CSS 在 n31e 自己帶）；lite／reduced-motion 停。
+
+== 1. ART31（契約介面）==
+- ART31.scene(name,W,H) → 完整 '<svg viewBox="0 0 W H" preserveAspectRatio="xMidYMid slice" class="a31xscene">'（預設 800×450）。左右各多畫 400 給寬螢幕；H>W 直放重排；
+    上方中間留題目卡、中間答案卡、右下留主角。
+    已畫好（主場景，每章 1 張）：campus61 小學校園、desk62 家裡書桌（上學前一晚）、playground63 操場和走廊、lunch64 教室午餐、hall65 學校禮堂（開學典禮）。
+    下一階段會補（名字先定好，現在回傳 ''）：gate61 校門口、clinic61 保健室、bag62 書包特寫、corridor63 走廊樓梯、classroom64 教室，另外每章再 1～2 張（名字到時候補在這裡）。
+- ART31.friend(id,pose) → 完整 '<svg viewBox="0 0 100 100" class="a31xfr a31x-<id>">'，圓潤全身（不是 fullBody），腳底 y≈94、影子 y≈96。
+    id：owl_teacher 貓頭鷹老師博博（別名 owl65、owl61、bobo）、alpaca61 小羊駝姊姊蹦蹦、raccoon62 小浣熊收收、zebra63 小斑馬條條、fox64 小狐狸毛毛。
+    pose：'stand'（預設）、'wave' 揮手、'happy' 笑眼、'talk' 說話（張嘴）；owl_teacher 另有 'card'（右手舉一張空白圖卡，A31 可以在上面疊 ART31.card 的圖）。
+    會動的部位：頭輕晃 .a31xhd、揮手 .a31xwv、眨眼 .blink、尾巴 .a31xtl、條條的鬃毛 .a31xtk、蹦蹦的小黃旗 .a31xfl。
+    ART31.friendIn(id,pose) → 同上不含 <svg> 外框（100×100 座標）。
+- ART31.item(id) → 完整 svg 小圖（100×100，寵物 120／100）：cap31 黃色通學帽、gym31／b_gym31 運動服、bag 書包、pencilcase 鉛筆盒、beanbag 沙包、timetable 課表（圖示）、
+    sticker 名字貼紙、honey 蜂蜜罐、hamster31、bee31。不存在的回傳 ''。下一階段補：desk31 小書桌和課表、sticker31 名字貼紙（房間）、badge31 新生名牌、遊樂園禮物圖。
+- ART31.card(word) → phonics 圖卡（sat pig map…）。下一階段畫（照 A31 在 levels11.md 列的字）；現在回傳 ''，A31 用 ICONART 退路或字卡，不可以用手機 emoji。
+- ART31.list() → {scenes,friends,poses,items,cards,pets}（只列已經畫好的）。
+- 名字：ART31.FRIEND_NAME[id]、ART31.SCENE_NAME[name]、ART31.ALIAS（別名對照）。
+
+== 2. 照第十季的掛法（artNS 'S61'）==
+- 場景 BG61[name](W,H) → SVG 內容字串（不含外框），同 BG56。window.BG61_CH={61:'campus61',62:'desk62',63:'playground63',64:'lunch64',65:'hall65'}。
+  （開場圖 BG61_OPEN、拆段故事 BG61_STORY、季末 BG61_FIN 下一階段補；沒有時 A31 用 BG61_CH 那一張。）
+- 角色 CH61[k].f(e)／CH61[k].svg(a,e)（e＝'happy' 預設／'talk'），k 同 ART31.friend 的 id。window.CH61_NAME={owl_teacher:'博博老師',alpaca61:'蹦蹦',raccoon62:'收收',zebra63:'條條',fox64:'毛毛'}。
+- 寵物 PET61（掛法照 PET56.kiwi30，但一個物件放兩隻）：
+    PET61.bee31(a,acc,st)、PET61.hamster31(a,acc,st) → 完整 svg（bee31 viewBox 0 0 120 120、朝右；hamster31 viewBox 0 0 100 100、正面坐著）。
+    PET61.pose(kind,act,a)：act＝sleep／eat／play／bath／brush；蜜蜂另有 'land'（停在花上）。PET61.land(a)＝蜜蜂停在花上。PET61.preview(kind,a)。
+    PET61.sil(kind,a,顏色)＝剪影（紫色、沒有五官；寵物小屋「還沒換到蜜蜂」用）。
+    PET61.anchor[kind]（配件錨點 h／n／s）、PET61.p19[kind]（成長系統）、PET61.NAME、PET61.rig[kind]（2.8 走路系統定義，n31g 已經 PET28.def）。
+    window.PET61_NAME={bee31:'小蜜蜂嗡嗡',hamster31:'小倉鼠豆豆'}。
+  n31g 已做：petSVG('bee31'／'hamster31') 能畫（ICONPET 登記 'i:p31_'+id；A31 先登記了就不重複）、ACCANCH、__p19.K、PET28.def。
+  A31 第 64 章頒豆豆：照 n30a1 頒 kiwi30 的做法 ITEMS.push({id:'hamster31',slot:'pet',name:'小倉鼠豆豆',price:0,chapter:64})；圖、走路都不用另外接。
+  蜜蜂 bee31 的 ITEMS、換的流程（10 顆大寶石）由 B31 下一階段做（等寶石系統的介面）。
+- 衣服、帽子 S61（掛法照第九季 S51：JK／PAT／BOOT／BJ／BS 表）：
+    S61.DRESS.gym31（公主）、S61.BOY.b_gym31（王子；另有別名 S61.BOY.gym31）、S61.DRESS_NAME、S61.HEAD.cap31={c,name:'黃色通學帽'}、S61.HAT.cap31(dy)、S61.ICON.cap31（小圖 svg）。
+    S61.hook()：把 gym31 登記進 DRESS、b_gym31 登記進 BFIT、畫法加進 S51 的表；look.head==='cap31' 時把帽子畫在公主／王子頭上。n31g 載入時已經呼叫，A31 再呼叫也可以（不會重複包）。
+    A31 第 61 章頒衣服：ITEMS.push({id:ISBOY?'b_gym31':'gym31',slot:'dress',...})；第 63 章帽子：ITEMS.push({id:'cap31',slot:'head',name:'黃色通學帽',...})（衣櫃頭飾格的小圖由 B31 下一階段接，照 S51）。
+- 房間佈置 desk31、sticker31、badge31：名字先定好，下一階段畫（S61.ROOM／ROOM_NAME／roomPlace，照 S56）。

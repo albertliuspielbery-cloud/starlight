@@ -1,0 +1,21 @@
+// 第二輪樣張總表（藝術節）：node tools/sheet2.js out.png（先跑 tools/hero_svg2.js）
+const fs=require('fs'),cp=require('child_process');const H='/home/claude/w/s7_b31',T='/home/claude/w/s7_b31/qa/v31/b31/tmp/';
+global.window={};eval(fs.readFileSync(H+'/mods/n31e_art.js','utf8'));const A=window.ART31,PT=window.PET61;
+const out=process.argv[2]||H+'/qa/v31/b31/sheet2.png';
+const inner=s=>{const m=s.match(/^<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>\s*$/);return m?{vb:m[1],c:m[2]}:null};
+const F='font-family="Noto Sans CJK TC"';let o='',y=20;const W=1840;
+const head=(t,sub)=>{o+=`<rect x="20" y="${y}" width="${W-40}" height="40" rx="10" fill="#8C7CE6"/><text x="36" y="${y+28}" ${F} font-size="22" font-weight="bold" fill="#FFFFFF">${t}</text>`+(sub?`<text x="${W-36}" y="${y+27}" ${F} font-size="15" fill="#F0ECFF" text-anchor="end">${sub}</text>`:'');y+=52};
+const cell=(x,yy,w,h,svg,lab,bg='#F4F0FA')=>{const p=inner(svg);if(!p){console.log('miss',lab);return}o+=`<rect x="${x}" y="${yy}" width="${w}" height="${h}" rx="10" fill="${bg}"/><svg x="${x+4}" y="${yy+4}" width="${w-8}" height="${h-8}" viewBox="${p.vb}" preserveAspectRatio="xMidYMid meet">${p.c}</svg>`+(lab?`<text x="${x+w/2}" y="${yy+h+20}" ${F} font-size="16" text-anchor="middle" fill="#3A2A5A">${lab}</text>`:'')};
+o+=`<text x="20" y="${y+30}" ${F} font-size="30" font-weight="bold" fill="#3A2A5A">星光小冒險 3.1 第十一季「星光藝術節」美術樣張總表（第二輪）</text><text x="20" y="${y+58}" ${F} font-size="16" fill="#6A5A8A">2026-12-15　星光工作室 Starlight Studio（全部原創，著作權與 IP 屬於星光工作室；圖由 Claude 用程式繪製）</text>`;y+=78;
+head('① 第 61 章全部場景（4 張）＋第 62～65 章主場景','前中後景、窗光和舞台燈光、木地板紋理、小道具；會動：鳥、落葉、彩帶、燈光閃、小朋友拍手揮手、節拍器、沙鈴');
+const SC=['class61','music61','bands61','concert61','rehearsal62','garden63','theater64','stage65'];const LB=['61 星星班教室（邀請卡）','61 樂器教室（主場景）','61 四個小樂隊','61 小小音樂會','62 排練教室','63 寫生花園和佈景工作室','64 小劇場和後台','65 藝術節大舞台'];
+SC.forEach((k,i)=>cell(20+(i%4)*452,y+Math.floor(i/4)*290,444,252,A.scene(k,800,450),LB[i],'#FFFFFF'));y+=590;
+SC.forEach((k,i)=>cell(20+i*226,y,218,392,A.scene(k,390,700),''));o+=`<text x="${W/2}" y="${y+416}" ${F} font-size="16" text-anchor="middle" fill="#3A2A5A">手機直放：每張重新構圖（主角在下方）</text>`;y+=436;
+head('② 五位角色換道具（學校版的道具留著，第 91～100 章用）','小羊駝顏色加深；博博老師新增「指揮」動作');
+const fr=[['owl_teacher',['stand','conduct','card'],'博博老師：指揮棒'],['alpaca61',['stand','wave','happy'],'蹦蹦：揹小鼓'],['raccoon62',['stand','wave','happy'],'收收：兩個沙鈴'],['zebra63',['stand','wave','happy'],'條條：畫筆、調色盤'],['fox64',['stand','wave','happy'],'毛毛：小獅子頭套']];
+let x=20;fr.forEach(([k,ps,l])=>{ps.forEach((p,j)=>cell(x+j*114,y,110,130,A.friend(k,p),''));o+=`<text x="${x+ps.length*57}" y="${y+152}" ${F} font-size="17" text-anchor="middle" fill="#3A2A5A">${l}</text>`;x+=ps.length*114+16});y+=176;
+head('③ 新衣服：小指揮家禮服（附指揮棒）、舞衣——公主王子同一套','cond31／b_cond31（第 61 章）、dance31／b_dance31（第 63 章）');
+[['pc','公主 小指揮家禮服'],['bc','王子 小指揮家禮服'],['pd','公主 舞衣'],['bd','王子 舞衣']].forEach(([k,l],i)=>{const s=fs.readFileSync(T+'h2_'+k+'.svg','utf8');cell(20+i*200,y,190,250,s,l,'#EAF6FF')});
+cell(840,y,230,250,PT.land(''),'蜜蜂停在花上（花變大）','#FFF8EC');cell(1090,y,230,250,PT.pose('bee31','sleep'),'在花上睡覺','#FFF8EC');cell(1340,y,230,250,PT.bee31(''),'嗡嗡 飛','#FFF8EC');cell(1590,y,230,250,PT.hamster31(''),'豆豆','#FFF8EC');y+=290;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y}" viewBox="0 0 ${W} ${y}"><rect width="100%" height="100%" fill="#FFFFFF"/>${o}</svg>`;
+fs.writeFileSync('/tmp/a31s2.svg',svg);cp.execSync(`rsvg-convert /tmp/a31s2.svg -o "${out}"`);console.log(out,W,y);

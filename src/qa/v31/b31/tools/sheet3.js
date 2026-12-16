@@ -1,0 +1,27 @@
+// 第二階段 ② 樣張總表：node tools/sheet3.js out.png
+const fs=require('fs'),cp=require('child_process');const H='/home/claude/w/s7_b31';
+global.window={};eval(fs.readFileSync(H+'/mods/n31e_art.js','utf8'));const A=window.ART31,S=window.S61,R=window.ROUND31,G3=window.G31ART,AL=window.ALB31;
+window.TR31={badge:c=>`<svg viewBox="0 0 100 110"><circle cx="50" cy="50" r="42" fill="${['#FFCB4D','#FF9AB8','#7EC6F0','#8ED27A'][c%4]}"/><path d="M50 22 l8 17 18 3 -13 12 3 18 -16 -9 -16 9 3 -18 -13 -12 18 -3Z" fill="#FFFFFF"/></svg>`};
+const out=process.argv[2]||H+'/qa/v31/b31/sheet3.png';
+const inner=s=>{const m=String(s).match(/^\s*<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>\s*$/);return m?{vb:m[1],c:m[2]}:null};
+const F='font-family="Noto Sans CJK TC"';let o='',y=20;const W=1840;
+const head=(t,sub)=>{o+=`<rect x="20" y="${y}" width="${W-40}" height="40" rx="10" fill="#8C7CE6"/><text x="36" y="${y+28}" ${F} font-size="22" font-weight="bold" fill="#FFFFFF">${t}</text>`+(sub?`<text x="${W-36}" y="${y+27}" ${F} font-size="15" fill="#F0ECFF" text-anchor="end">${sub}</text>`:'');y+=52};
+const cell=(x,yy,w,h,svg,lab,bg='#F4F0FA')=>{const p=inner(svg);if(!p){console.log('miss',lab);return}o+=`<rect x="${x}" y="${yy}" width="${w}" height="${h}" rx="10" fill="${bg}"/><svg x="${x+4}" y="${yy+4}" width="${w-8}" height="${h-8}" viewBox="${p.vb}" preserveAspectRatio="xMidYMid meet">${p.c}</svg>`+(lab?`<text x="${x+w/2}" y="${yy+h+20}" ${F} font-size="15" text-anchor="middle" fill="#3A2A5A">${lab}</text>`:'')};
+o+=`<text x="20" y="${y+30}" ${F} font-size="30" font-weight="bold" fill="#3A2A5A">星光小冒險 3.1「星光藝術節」第二階段美術樣張總表</text><text x="20" y="${y+58}" ${F} font-size="16" fill="#6A5A8A">2026-12-15　星光工作室 Starlight Studio（全部原創，著作權與 IP 屬於星光工作室；圖由 Claude 用程式繪製）</text>`;y+=78;
+head('① 家長要求修改：觀眾改斜側面看得到臉、後面加大人氣球布條；牆面加小朋友的畫、音符彩旗、海報、照片框、掛勾架；大舞台背板加花樣','');
+['concert61','class61','rehearsal62','stage65'].forEach((k,i)=>cell(20+i*452,y,444,252,A.scene(k,800,450),A.SCENE_NAME[k],'#FFFFFF'));y+=290;
+head('② 第 62～65 章其他場景（每章現在 3 張；第 61 章 4 張）','故事事件的背景也用這些');
+['stomp62','rest62','studio63','chalk63','backstage64','seats64','warmup65','bow65'].forEach((k,i)=>cell(20+(i%4)*452,y+Math.floor(i/4)*290,444,252,A.scene(k,800,450),A.SCENE_NAME[k],'#FFFFFF'));y+=590;
+head('③ 小客人禮物、房間佈置、徽章展示板','禮物：小鈴鐺串、手作沙鈴、塗色頁、小獅子海綿、藝術節海報；房間：小木鼓樂器角、小舞台背景');
+['rm31_bells','cr31_shaker','col31_63','bt31_sponge','rm31_poster'].forEach((k,i)=>cell(20+i*170,y,160,160,G3[k](),['小鈴鐺串','手作沙鈴','院子裡的粉筆畫','小獅子洗澡海綿','藝術節海報'][i],'#FFF8EC'));
+cell(880,y,200,160,S.roomThumb('drum31'),'小木鼓樂器角','#FFF8EC');cell(1100,y,200,160,S.roomThumb('stage31'),'小舞台背景','#FFF8EC');
+cell(1320,y,240,160,S.tr31Board(3,Array.from({length:24},(_,i)=>i+1)).replace(/ x="[\d.]+" y="[\d.]+" width="[\d.]+" height="[\d.]+"/,''),'徽章展示板（第 3 級）','#FFF8EC');
+cell(1580,y,240,160,S.tr31Board(6,Array.from({length:30},(_,i)=>i+1)).replace(/ x="[\d.]+" y="[\d.]+" width="[\d.]+" height="[\d.]+"/,''),'徽章展示板（第 6 級）','#FFF8EC');y+=196;
+head('④ 補的圓潤全身動物（ROUND31）＋「推推車」「拿東西」動作','獅子、柴犬、柯基、貴賓、臘腸、哈士奇、福犬（大狗和小狗）、海豹、鱷魚、貓頭鷹、變色龍');
+const basket=`<path d="M-12 -4 H12 L9 8 H-9Z" fill="#E8B87A"/><path d="M-9 -4 Q0 -14 9 -4" stroke="#C8925A" stroke-width="1.6" fill="none"/><circle cx="-4" cy="-6" r="3" fill="#FF6A5A"/><circle cx="3" cy="-6" r="3" fill="#FFCB4D"/>`;
+['lion','dogshiba','pupshiba','dogcorgi','dogpoodle','dogdach','doghusky','dogfu','seal','croc43','owl42','chameleon45'].forEach((k,i)=>cell(20+i*150,y,142,150,R.body(k,['stand','wave','push','hold'][i%4],{item:basket}),k+' '+['站','揮手','推','拿'][i%4]));y+=186;
+head('⑤ 塗色圖集「藝術節」6 張線稿（大寶石換）＋手作沙鈴、故事屋 2 本用的小道具','線稿只有線，小朋友自己塗；下面是塗好的樣子');
+AL.fest.forEach((P,i)=>cell(20+i*190,y,180,180,AL.thumb(P),P.n,'#FFFFFF'));
+['bell','drum','trumpet','wheel','water','chart','nest','heart'].forEach((k,i)=>cell(1180+(i%4)*162,y+(i>3?96:0),78,78,A.item(k),''));y+=220;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y}" viewBox="0 0 ${W} ${y}"><rect width="100%" height="100%" fill="#FFFFFF"/>${o}</svg>`;
+fs.writeFileSync('/tmp/a31s3.svg',svg);cp.execSync(`rsvg-convert /tmp/a31s3.svg -o "${out}"`);console.log(out,W,y);

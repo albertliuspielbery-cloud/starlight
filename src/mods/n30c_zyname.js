@@ -29,13 +29,13 @@ const RM=()=>{try{return !!reduced||!!S.lite||document.body.classList.contains('
 const zyV=z=>{const lt=z.startsWith('˙');if(lt)z=z.slice(1);const t=/[ˊˇˋ]$/.test(z)?z.slice(-1):'';const b=t?z.slice(0,-1):z;return `<span class="zn30zy">${lt?'<i class="lt">˙</i>':''}${[...b].map((c,i,a)=>`<i>${c}${i===a.length-1&&t?`<em>${t}</em>`:''}</i>`).join('')}</span>`};
 const tagHTML=nm=>`<span class="zn30tag" role="note" aria-label="${nm}">${W[nm].map(([c,z])=>`<span class="zn30c"><b>${c}</b>${zyV(z)}</span>`).join('')}</span>`;
 let tmr=0;
-function showTag(el,nm){try{document.querySelectorAll('.zn30tag').forEach(x=>x.remove());const host=document.getElementById('screen');if(!host)return;
+function showTag(el,nm,quiet){try{document.querySelectorAll('.zn30tag').forEach(x=>x.remove());const host=document.getElementById('screen');if(!host)return;
  const r=el.getBoundingClientRect(),h=host.getBoundingClientRect();const d=document.createElement('div');d.innerHTML=tagHTML(nm);const t=d.firstElementChild;host.appendChild(t);
  const tw=t.offsetWidth,th=t.offsetHeight;let x=r.left-h.left+r.width/2-tw/2,y=r.top-h.top-th-6;if(y<56)y=r.bottom-h.top+6;x=Math.max(6,Math.min(h.width-tw-6,x));y=Math.max(56,Math.min(h.height-th-6,y));
  t.style.left=x+'px';t.style.top=y+'px';clearTimeout(tmr);tmr=setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),400)},3600);
- setTimeout(()=>{try{say([ZW(nm)])}catch(e){}},450)}catch(e){console.log('zn30',e)}}
+ if(!quiet)setTimeout(()=>{try{say([ZW(nm)])}catch(e){}},450)}catch(e){console.log('zn30',e)}}
 document.addEventListener('click',e=>{try{if(S.screen!=='room'||!on())return;const el=e.target.closest&&e.target.closest('.rmhit,.rtclock,.rmball,.r99pot');if(!el)return;
- const lab=(el.getAttribute('aria-label')||'').trim();const m=MAP.find(([re])=>re.test(lab));if(!m||!canShow(m[1]))return;showTag(el,m[1])}catch(_){}},true);
+ const lab=(el.getAttribute('aria-label')||'').trim();const m=MAP.find(([re])=>re.test(lab));if(!m||!canShow(m[1]))return;showTag(el,m[1],el.classList.contains('rtclock'))}catch(_){}},true);
 // 收藏櫃：點寶貝看大圖時，名字裡有認得的詞就在下面貼名牌（念一次）
 // 小超市收銀台（中等、困難）：客人的東西在場景左上角排成「名牌板」（不念，免得蓋過題目；不擋價錢和硬幣）
 const tagInline=(nm,cls)=>{const t=document.createElement('span');t.className='zn30tag zn30in '+(cls||'');t.innerHTML=tagHTML(nm).replace(/^<span class="zn30tag"[^>]*>/,'').replace(/<\/span>$/,'');return t};

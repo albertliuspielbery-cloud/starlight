@@ -11,7 +11,7 @@ for f in sorted(glob.glob(H+'/lines/*ssml*.json')):
   except Exception as e:print('ssml 讀不到',f,e)
 HW={'vi':'vi-VN-HoaiMyNeural','th':'th-TH-PremwadeeNeural','hi':'hi-IN-SwaraNeural','ja':'ja-JP-NanamiNeural','en-GB':'en-GB-SoniaNeural','de':'de-DE-KatjaNeural','es':'es-ES-ElviraNeural','fr':'fr-FR-DeniseNeural','it':'it-IT-ElsaNeural','en-CA':'en-CA-ClaraNeural','fr-CA':'fr-CA-SylvieNeural','es-MX':'es-MX-DaliaNeural','pt-BR':'pt-BR-FranciscaNeural','en-US':'en-US-JennyNeural','sw':'sw-KE-ZuriNeural','ar-MA':'ar-MA-MounaNeural','ar-EG':'ar-EG-SalmaNeural','en-AU':'en-AU-NatashaNeural','en-NZ':'en-NZ-MollyNeural'}
 VO={'z':'zh-TW-HsiaoChenNeural','dz':'zh-TW-HsiaoYuNeural','pz':'zh-TW-YunJheNeural','e1':'en-US-JennyNeural','e0':'en-US-JennyNeural','z1':'zh-TW-HsiaoChenNeural','p':'zh-TW-HsiaoChenNeural'}
-FILES=['v22_misc','v22_giftcore','v22_giftitems','v22_hands','s8_content_keys','s8_prince','s8_learn','s8_safe','p23','h23','b23','g23','v23_chend','s9_content_keys','s9_prince','s9_learn','s9_quest','s9_puzzle','s9w','bt24','h24','p24','vo24_fix','v25','V25C','H25','COL25','V26C','H26','ST26','G26','V27C','H27','ST27','G27','W29','GA29','GB29','GC29','H29','S10_keys','S10_content','S10_types','S10_hello','PS30_pass','ZN30_name','OG30_old','G30_v','G30_st','C30','H30_home','B30_books','T30_fix']
+FILES=['v22_misc','v22_giftcore','v22_giftitems','v22_hands','s8_content_keys','s8_prince','s8_learn','s8_safe','p23','h23','b23','g23','v23_chend','s9_content_keys','s9_prince','s9_learn','s9_quest','s9_puzzle','s9w','bt24','h24','p24','vo24_fix','v25','V25C','H25','COL25','V26C','H26','ST26','G26','V27C','H27','ST27','G27','W29','GA29','GB29','GC29','H29','S10_keys','S10_content','S10_types','S10_hello','PS30_pass','ZN30_name','OG30_old','G30_v','G30_st','C30','H30_home','B30_books','T30_fix','S11_keys','S11_content','S11_types','HS31_hop','GM31_gems','TR31_treasure','MG31_games','G31_v','G31_st','H31_home','B31_books','V31R','T31_fix']
 out=[];ids={};seen=set();skip=0;nid=set()
 def jiao(t):return t.replace('主角','主腳').replace('角色','腳色')
 for b in FILES:
@@ -21,7 +21,7 @@ for b in FILES:
     ln=ln.rstrip('\n')
     if not ln.strip() or ln.startswith('#'):continue
     p=ln.split('\t')
-    if b.endswith('_content_keys') or b=='S10_keys':
+    if b.endswith('_content_keys') or b in ('S10_keys','S11_keys'):
       i,key,voice=p[0],p[1],p[2]
     else:
       i,t=p[0],p[-1]

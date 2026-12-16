@@ -22,6 +22,8 @@ const snd=k=>{try{sfx(k)}catch(e){}};
 const sv2=()=>{try{save2()}catch(e){}};
 const RM=()=>{try{return !!reduced||!!S.lite||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 const shuffle2=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+// 3.1：飯糰讓孩子自己選形狀（12/15 家長決定）
+Object.assign(T26,{"c_form_q":"你想把飯糰捏成什麼形狀呢？","c_form_tri":"捏一捏，變成三角形！","c_form_circle":"捏一捏，變成圓形！","c_form_square":"捏一捏，變成方形！","c_form_ok_tri":"好漂亮的三角形飯糰！","c_form_ok_circle":"好漂亮的圓形飯糰！","c_form_ok_square":"好漂亮的方形飯糰！"});
 const SAYK=k=>T26[k]||(window.__P5&&__P5.T&&__P5.T[k])||'';
 // 一句台詞＝一個錄音單位；兩句之間停 300ms
 const say26=(...keys)=>{try{const a=[];keys.filter(Boolean).forEach(k=>{const t=SAYK(k);if(!t)return;if(a.length)a.push({pause:300});a.push(t)});if(!a.length)return Promise.resolve();try{hush()}catch(e){}return Promise.resolve(say(a)).catch(()=>{})}catch(e){return Promise.resolve()}};
@@ -274,7 +276,8 @@ const CI={// 名字、提示（第二次放錯時念）
  wrap:['保鮮膜','先鋪保鮮膜喔！'],rice:['白飯','是白白的飯喔！'],floss:['肉鬆','是鬆鬆的肉鬆喔！'],tuna:['鮪魚','是鮪魚喔！'],corn:['玉米','是黃黃的玉米喔！'],plum:['梅子','是紅紅的梅子喔！'],press:['捏一捏','要捏一捏喔！'],nori:['海苔','是黑黑的海苔喔！'],
  blue:['藍莓','是藍藍的藍莓喔！'],choco:['巧克力片','是咖啡色的巧克力片喔！'],cream:['奶油花','是白白的奶油花喔！'],sprk:['彩色糖珠','是彩色的糖珠喔！']};
 const CMODE={ice:{n:'水果剉冰',k:'m_ice',items:['mango','straw','bean','boba','kiwi']},rice:{n:'手捏飯糰',k:'m_rice',fill:['floss','tuna','corn','plum']},cake:{n:'生日蛋糕',k:'m_cake',items:['straw','blue','choco','cream','sprk']}};
-function cIcon(k){const u=uid('ci');const W=s=>`<svg viewBox="0 0 64 64" aria-hidden="true">${s}</svg>`;const sh=`<ellipse cx="32" cy="58.4" rx="20" ry="2.6" fill="#3A2A7A" opacity=".14"/>`;
+let RF26=null;
+function cIcon(k){const u=uid('ci');if((k==='press'||k==='oni')&&(RF26==='circle'||RF26==='square'))return riceForm26(k,RF26);const W=s=>`<svg viewBox="0 0 64 64" aria-hidden="true">${s}</svg>`;const sh=`<ellipse cx="32" cy="58.4" rx="20" ry="2.6" fill="#3A2A7A" opacity=".14"/>`;
  switch(k){
  case 'mango':try{const m=window.G22&&G22.chefIcon&&G22.chefIcon('mango');if(m)return m}catch(e){}return W(`<rect x="14" y="18" width="36" height="34" rx="6" fill="#FFC93A"/>`);
  case 'straw':return W(`<defs>${rg(u+'s',[[0,'#FF8A9A'],[1,'#E8304A']],.4,.35,.7)}</defs>${sh}<path d="M32 56 Q14 44 14 28 Q14 18 24 18 Q32 18 32 22 Q32 18 40 18 Q50 18 50 28 Q50 44 32 56Z" fill="url(#${u}s)"/><path d="M22 14 Q32 20 42 14 Q38 22 32 21 Q26 22 22 14Z" fill="#4CB35A"/><g fill="#FFE8A0"><circle cx="24" cy="30" r="1.4"/><circle cx="32" cy="34" r="1.4"/><circle cx="40" cy="30" r="1.4"/><circle cx="28" cy="42" r="1.4"/><circle cx="36" cy="42" r="1.4"/></g><path d="M20 26 Q22 22 26 22" stroke="#fff" stroke-width="2.4" opacity=".7" fill="none" stroke-linecap="round"/>`);
@@ -304,12 +307,19 @@ function iceBoard(put,n,calm){const u=uid('ib');let d=`<defs>${lg(u+'b',[[0,'#B3
  put.forEach((k,i)=>{const [x,y]=SL[i%SL.length];d+=`<g class="ch5fr${i===put.length-1&&!calm?' drop':''}" transform="translate(${x-26} ${y-30}) scale(.82)">${cIcon(k).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`});
  if(put.length<n){const [x,y]=SL[put.length%SL.length];d+=`<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#9A86E0" stroke-width="2.5" stroke-dasharray="5 5" opacity=".8"/>`}
  return d}
-function riceBoard(put,calm,shape){const u=uid('rb');const has=k=>put.includes(k);const nr=put.filter(k=>k==='rice').length;const fill=put.find(k=>CMODE.rice.fill.includes(k));const pressed=has('press');
+function riceBoard(put,calm,shape,form){const u=uid('rb');const has=k=>put.includes(k);const nr=put.filter(k=>k==='rice').length;const fill=put.find(k=>CMODE.rice.fill.includes(k));const pressed=has('press')&&form!=='none';form=form||'tri';
  let d=`<defs>${rg(u+'r',[[0,'#FFFFFF'],[1,'#E8E4F0']],.4,.3,.8)}</defs><ellipse cx="120" cy="214" rx="100" ry="12" fill="#fff" stroke="#BFD3E6" stroke-width="3"/>`;
  if(has('wrap'))d+=`<path d="M40 196 L196 186 L206 214 L34 222Z" fill="#DDF2FF" opacity=".85"/><path d="M60 200 L170 192" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>`;
- if(pressed){d+=`<path d="M120 86 Q132 86 176 170 Q184 190 164 194 H76 Q56 190 64 170 Q108 86 120 86Z" fill="url(#${u}r)"/>`+(fill?`<circle cx="120" cy="150" r="9" fill="${{floss:'#D8944A',tuna:'#FFC8B0',corn:'#FFD24D',plum:'#E8506A'}[fill]}" opacity=".9"/>`:'');
-  if(has('nori'))d+=`<path d="M92 150 H148 L156 194 H84Z" fill="#2E3A2E"/><path d="M96 160 H144" stroke="#4A5A40" stroke-width="1.6"/>`;
-  d+=`<path d="M100 110 Q108 98 116 96" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>`}
+ if(pressed){const FC={floss:'#D8944A',tuna:'#FFC8B0',corn:'#FFD24D',plum:'#E8506A'}[fill];
+  if(form==='circle'){d+=`<ellipse cx="120" cy="146" rx="58" ry="50" fill="url(#${u}r)"/>`+(fill?`<circle cx="120" cy="128" r="9" fill="${FC}" opacity=".9"/>`:'');
+   if(has('nori'))d+=`<clipPath id="${u}k"><ellipse cx="120" cy="146" rx="58" ry="50"/></clipPath><g clip-path="url(#${u}k)"><rect x="56" y="160" width="128" height="40" fill="#2E3A2E"/><path d="M60 170 H180" stroke="#4A5A40" stroke-width="1.6"/></g>`;
+   d+=`<path d="M84 124 Q92 108 106 102" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>`}
+  else if(form==='square'){d+=`<rect x="66" y="94" width="108" height="100" rx="16" fill="url(#${u}r)"/>`+(fill?`<circle cx="120" cy="116" r="9" fill="${FC}" opacity=".9"/>`:'');
+   if(has('nori'))d+=`<rect x="66" y="134" width="108" height="30" fill="#2E3A2E"/><path d="M70 142 H170" stroke="#4A5A40" stroke-width="1.6"/>`;
+   d+=`<path d="M78 112 Q80 102 90 100" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>`}
+  else{d+=`<path d="M120 86 Q132 86 176 170 Q184 190 164 194 H76 Q56 190 64 170 Q108 86 120 86Z" fill="url(#${u}r)"/>`+(fill?`<circle cx="120" cy="150" r="9" fill="${FC}" opacity=".9"/>`:'');
+   if(has('nori'))d+=`<path d="M92 150 H148 L156 194 H84Z" fill="#2E3A2E"/><path d="M96 160 H144" stroke="#4A5A40" stroke-width="1.6"/>`;
+   d+=`<path d="M100 110 Q108 98 116 96" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>`}}
  else{if(nr>=1)d+=`<ellipse class="${!calm&&put[put.length-1]==='rice'&&nr===1?'ch5ly drop':''}" cx="120" cy="184" rx="58" ry="${nr>=2?36:20}" fill="url(#${u}r)"/>`;
   if(fill)d+=`<g transform="translate(94 ${nr>=2?150:148}) scale(.82)">${cIcon(fill).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`;
   if(nr>=2)d+=`<path d="M64 180 Q66 130 120 126 Q174 130 176 180 Q150 196 120 196 Q90 196 64 180Z" fill="url(#${u}r)"/>`}
@@ -334,6 +344,11 @@ function mkOrder26(mode,diff){const pick=(a,n)=>shuffle2(a).slice(0,n);const rr=
  if(diff==='mid'){const [a,b,c]=pick(all,3);const pat=Math.random()<.5?[a,b]:[a,a,b];const seq=[];while(seq.length<6)seq.push(pat[seq.length%pat.length]);return {seq,tray:shuffle2([a,b,c]),show:4,pattern:1}}
  const ks=pick(all,2);const grp=ks.map(k=>[k,1+Math.floor(Math.random()*3)]);const seq=grp.flatMap(([k,n])=>Array(n).fill(k));
  return {seq,tray:shuffle2(all),show:'none',say:['c_want',...grp.flatMap(([k,n])=>['n'+n,'i_'+k])]}}
+function riceForm26(k,f){const W=s=>`<svg viewBox="0 0 64 64" aria-hidden="true">${s}</svg>`;
+ const body=f==='circle'?'<ellipse cx="32" cy="34" rx="20" ry="18" fill="#FFFFFF" stroke="#E4E0EC" stroke-width="1.6"/>':'<rect x="13" y="16" width="38" height="36" rx="6" fill="#FFFFFF" stroke="#E4E0EC" stroke-width="1.6"/>';
+ const nori=f==='circle'?'<path d="M18 40 H46 Q44 50 32 52 Q20 50 18 40Z" fill="#2E3A2E"/>':'<rect x="13" y="38" width="38" height="14" rx="4" fill="#2E3A2E"/>';
+ if(k==='press')return W(`<circle cx="32" cy="32" r="26" fill="#FFF0D8"/>${body.replace(/cy="34"/,'cy="30"').replace(/y="16"/,'y="14"')}<path d="M6 36 Q12 26 20 32 L22 46 Q12 50 6 42Z" fill="#FFE4D4"/><path d="M58 36 Q52 26 44 32 L42 46 Q52 50 58 42Z" fill="#FFE4D4"/>`);
+ return W(`<ellipse cx="32" cy="58.4" rx="20" ry="2.6" fill="#3A2A7A" opacity=".14"/>${body}${nori}<circle cx="32" cy="${f==='circle'?28:27}" r="4" fill="#D8944A"/>`)}
 window.__CH26={mk:mkOrder26,icon:cIcon};
 let CTOK=0;
 function hookChef(){const modes=document.getElementById('ch5modes');if(!modes||modes.querySelector('.g26c'))return;const my=++CTOK;const live=()=>my===CTOK&&S.screen==='chef5';const calm=RM();
@@ -357,26 +372,34 @@ function hookChef(){const modes=document.getElementById('ch5modes');if(!modes||m
  const GUESTS=()=>{const a=['bunny','bear','kitten','squirrel','owl','frog'].filter(k=>{try{return !!AN[k]}catch(e){return false}});return shuffle2(a.length?a:['bunny'])};
  function start(mode){G={mode,diff:diff(),guests:GUESTS(),n:0,total:3,phase:'make'};root.classList.add('playing');root.classList.remove('fruit');nextGuest(true)}
  function dots(){$c('ch5dots').innerHTML=Array.from({length:G.total},(_,i)=>`<i class="${i<G.n?'on':''}"></i>`).join('')}
- function nextGuest(first){const gk=G.guests[G.n%G.guests.length];G.o=mkOrder26(G.mode,G.diff);G.put=[];G.miss={};G.phase='make';dots();
+ function nextGuest(first){const gk=G.guests[G.n%G.guests.length];G.o=mkOrder26(G.mode,G.diff);G.put=[];G.form=null;RF26=null;G.miss={};G.phase='make';dots();
   try{$c('ch5guest').innerHTML=animal(gk)}catch(e){}$c('ch5guest').className='ch5guest'+(calm?'':' in');drawCard();drawBoard();drawTray();$c('ch5nums').innerHTML='';
   const hello=G.mode==='cake'?'c_bday':first?'c_hello':'c_next';const hint=G.o.say?'c_listen':G.o.pattern?(G.mode==='cake'?'c_pattern_cake':'c_pattern'):G.mode==='rice'?'c_rice_look':'c_look';
   if(first&&G.mode==='rice')tell(hello,'c_rice_wash',hint);else if(first&&G.mode==='ice')tell(hello,'c_ice_safe',hint);else tell(hello,hint);
   if(G.o.say)later(()=>{if(G.phase==='make')say26(...G.o.say)},calm?400:4200)}
  function drawCard(){const o=G.o;const card=$c('ch5card');card.innerHTML=o.seq.map((k,i)=>{const shown=o.show==='all'||(typeof o.show==='number'&&i<o.show)||(o.show==='nofill'&&k!==o.fill);const done=i<G.put.length;
    return `<span class="ch5ci${done?' done':''}${shown?'':' q'}">${shown||done?cIcon(shown?k:G.put[i]):'<b>?</b>'}</span>`}).join(G.mode==='cake'?'':'<i class="ch5dash g26dash"></i>');card.classList.remove('up')}
- function drawBoard(shape){const sv=$c('ch5sv');sv.innerHTML=G.mode==='ice'?iceBoard(G.put,G.o.seq.length,calm):G.mode==='rice'?riceBoard(G.put,calm,shape):cakeBoard(G.put,G.o.seq.length,calm)}
+ function drawBoard(shape){const sv=$c('ch5sv');sv.innerHTML=G.mode==='ice'?iceBoard(G.put,G.o.seq.length,calm):G.mode==='rice'?riceBoard(G.put,calm,shape,G.phase==='form'?'none':(G.form||'tri')):cakeBoard(G.put,G.o.seq.length,calm)}
  function drawTray(){const tray=$c('ch5tray');tray.innerHTML=G.o.tray.map(k=>`<button class="ch5it" data-k="${k}" aria-label="${CI[k][0]}"><span>${cIcon(k)}</span><b>${CI[k][0]}</b></button>`).join('');
   tray.querySelectorAll('.ch5it').forEach(b=>b.onclick=()=>place(b.dataset.k,b))}
  function place(k,b){if(!G||G.phase!=='make')return;try{hush()}catch(e){}const i=G.put.length,want=G.o.seq[i];const tray=$c('ch5tray');
   if(k===want){G.put.push(k);snd('pop');tray.querySelectorAll('.ch5it').forEach(x=>x.classList.remove('glow'));drawBoard();drawCard();
-   if(k==='press'){try{tone(400,0,.1,'sine',.06);tone(500,.12,.1,'sine',.06);tone(620,.24,.12,'sine',.06)}catch(e){}}
+   if(k==='press'){try{tone(400,0,.1,'sine',.06);tone(500,.12,.1,'sine',.06);tone(620,.24,.12,'sine',.06)}catch(e){}if(G.mode==='rice'){pickForm();return}}
    if(G.put.length===G.o.seq.length){G.phase='ask';tell(G.mode==='ice'?'c_done_ice':G.mode==='rice'?'c_done_rice':'c_done_cake');later(ask,calm?500:1600);return}
    say26('i_'+k);$c('ch5bub').textContent=txt(['c_ok1','c_ok2','c_ok3'][i%3]);return}
   G.miss[i]=(G.miss[i]||0)+1;snd('hint');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
   if(G.miss[i]>=2){const w=tray.querySelector(`.ch5it[data-k="${want}"]`);if(w)w.classList.add('glow');tell('h_'+want)}else tell(G.mode==='rice'&&i===0?'c_rice_first':'c_oops')}
- // 剉冰、蛋糕：數一數；飯糰：是什麼形狀
+ // 飯糰：捏一捏的時候，孩子自己選三角形、圓形、方形（選項放在下面的托盤，不蓋住飯糰）
+ const FORMS={tri:['三角形','<path d="M20 6 L35 33 H5Z"/>'],circle:['圓形','<circle cx="20" cy="20" r="14"/>'],square:['方形','<rect x="7" y="7" width="26" height="26" rx="4"/>']};
+ function pickForm(){G.phase='form';drawBoard();drawCard();const tray=$c('ch5tray');
+  tray.innerHTML=Object.keys(FORMS).map(f=>`<button class="ch5it g26form" data-f="${f}" aria-label="${FORMS[f][0]}"><span><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#FFFFFF" stroke="#7A5CE0" stroke-width="3" stroke-linejoin="round">${FORMS[f][1]}</g></svg></span><b>${FORMS[f][0]}</b></button>`).join('');
+  tell('c_form_q');
+  tray.querySelectorAll('.g26form').forEach(b=>b.onclick=()=>{if(!G||G.phase!=='form')return;try{hush()}catch(e){}G.form=b.dataset.f;RF26=G.form;G.phase='make';snd('ding22');b.classList.add('ok');drawBoard();
+   tell('c_form_'+G.form);later(()=>{if(G.phase==='make')drawTray()},calm?200:700)})}
+ // 剉冰、蛋糕：數一數；飯糰：做好了誇一誇形狀
  function ask(){const nums=$c('ch5nums');
-  if(G.mode==='rice'){drawBoard(true);let opts=G.diff==='easy'?['tri','circle']:['tri','circle','square'];opts=shuffle2(opts);
+  if(G.mode==='rice'){drawBoard(true);G.phase='eat';snd('ding22');tell('c_form_ok_'+(G.form||'tri'));later(eat,calm?600:2200);return}
+  if(false){let opts=G.diff==='easy'?['tri','circle']:['tri','circle','square'];opts=shuffle2(opts);
    const SH={tri:'<svg viewBox="0 0 40 40"><path d="M20 6 L35 33 H5Z" fill="#FFFFFF" stroke="#7A5CE0" stroke-width="3" stroke-linejoin="round"/></svg>',circle:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#FFFFFF" stroke="#7A5CE0" stroke-width="3"/></svg>',square:'<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="2" fill="#FFFFFF" stroke="#7A5CE0" stroke-width="3"/></svg>'};
    tell('c_shape_q');nums.innerHTML=`<p>${txt('c_shape_q')}</p><div>${opts.map(v=>`<button class="ch5num g26shape" data-v="${v}" aria-label="${{tri:'三角形',circle:'圓形',square:'正方形'}[v]}">${SH[v]}</button>`).join('')}</div>`;
    nums.querySelectorAll('.ch5num').forEach(b=>b.onclick=()=>{if(G.phase!=='ask')return;if(b.dataset.v==='tri'){G.phase='eat';b.classList.add('ok');snd('ding22');tell('c_shape_ok');later(eat,calm?600:2200)}
