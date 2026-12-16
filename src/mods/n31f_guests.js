@@ -128,7 +128,9 @@ setTimeout(()=>{try{const _show=show;show=function(name,arg){
  try{if(name==='chend'&&ENDCH31.includes(S.ch)&&ON()&&!S.pmode&&!(window.TH93&&TH93.TH&&TH93.TH.big)){if(PASS31E.c===S.ch){PASS31E.c=-1}else return _show.call(this,'story19',{mode:'st31end',c:S.ch})}}catch(e){console.log('st31 end',e)}
  return _show.apply(this,arguments)}}catch(e){console.log('st31 show',e)}},0);
 const css=document.createElement('style');css.id='g31css';css.textContent=`.h31sq{animation:h31sq .5s ease-in-out 2;transform-box:fill-box;transform-origin:50% 100%}@keyframes h31sq{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
-@media (prefers-reduced-motion:reduce){.h31sq{animation:none}}body.lite .h31sq{animation:none}`;document.head.appendChild(css);
+@media (prefers-reduced-motion:reduce){.h31sq{animation:none}}body.lite .h31sq{animation:none}
+/* 故事頁文字框裡的提示（點點看發亮的朋友！）：iPhone 橫放字會貼在左邊 → 加內距、置中 */
+.st19tip{box-sizing:border-box;padding:10px 18px;text-align:center;line-height:1.45}`;document.head.appendChild(css);
 /* ---------- 第 33 章媽媽、第 44 章保育員阿森的帽子（B31 重畫；W29 的 ST26 包裝照舊，只換圖） ---------- */
 try{const MK=window.B31MK,W=window.W29ART;if(MK&&W&&!W.__b31){W.__b31=1;
  W.keeperSVG0=W.keeperSVG;W.keeperSVG=p=>MK.kfix(W.keeperSVG0(p));W.momSVG0=W.momSVG;W.momSVG=p=>MK.mom(p);W.momHead0=W.momHead;W.momHead=()=>MK.momHead();

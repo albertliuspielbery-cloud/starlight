@@ -1,0 +1,7 @@
+// 改過的圖示一覽（TAG=before|after）：同一組鍵，before 用舊的 n31e1 build
+const L=require('../../../s7/lib.js');const fs=require('fs');
+const K=['🐶','🐱','🐷','🐴','🐭','🐯','🐻','🐸','🐼','🦁','🦊','🦓','🐻‍❄️','🐹','🦆','🐿️','🐆','🦛','🦔','🐥','🙉','🙊','👨','👩','👦','🧒','🧑','👴','👵','👸','👩‍🦰','🧑‍💼','💇','🦸','🤹','🤾','🤺','🙅','🙆','🙋','🙋‍♂️','🙌','🤷','🙏','🙈','👪','👨‍👩‍👧','👫','👨‍👧','🫂','👶','➕','➖','🔷','🧐','📊','🚻','🫧','📿','⛪','🍝','🥧','🚨','🚓','🪖','⛈️','🌩️','🌎','🤿','💞'];
+(async()=>{const b=await L.chromium.launch();const {page}=await L.open(b,{ver:'app',owned:['full'],vp:{width:1180,height:820}});
+ const h=await page.evaluate(k=>__ev(`(()=>{const K=${JSON.stringify(k)};return K.map(e=>'<div style="display:inline-block;width:104px;text-align:center;font:13px sans-serif;margin:2px"><div style="width:86px;height:86px;margin:auto;background:#F6F2FF;border-radius:12px">'+art(e)+'</div>'+e+'</div>').join('')})()`),K);
+ await page.evaluate(h=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;padding:6px;overflow:hidden';d.innerHTML=h;d.querySelectorAll('svg').forEach(s=>{s.style.width='100%';s.style.height='100%'});d.querySelectorAll('.emoji').forEach(s=>{s.style.fontSize='60px';s.style.lineHeight='86px'});document.body.appendChild(d)},h);
+ await page.waitForTimeout(600);await page.screenshot({path:__dirname+'/shots/grid_'+(process.env.TAG||'after')+'.png'});await b.close()})();

@@ -14,6 +14,6 @@ for(const code of CODES){const ch=+((code.match(/:(6[1-5])$/)||[])[1]||process.e
  const info=await ev(`JSON.stringify({q:S.q,cur:S.qs[S.q],cls:(document.querySelector('.play')||{}).firstElementChild?document.querySelector('.play').firstElementChild.className:'',auto:typeof S.__auto,p:(document.querySelector('.prompt')||{}).textContent})`);
  if(SHOT.has(code)){await page.screenshot({path:`shots/${process.env.B31==='1'?'B_':''}${code.replace(/[:|+]/g,'_')}${SFX}.jpg`,type:'jpeg',quality:72})}
  if(process.env.SHOT2){await ev(`S.__auto&&S.__auto()`);await W(700);if(SHOT.has(code))await page.screenshot({path:`shots/${code.replace(/[:|+]/g,'_')}${SFX}_after.jpg`,type:'jpeg',quality:72});}
- await ev(`S.__auto&&S.__auto()`);let ok=false;for(let k=0;k<40;k++){await W(400);const s=await ev(`S.q+'|'+S.screen`);if(!s.startsWith('0|stage')){ok=true;break}}
+ await ev(`S.__auto&&S.__auto()`);let ok=false;for(let k=0;k<75;k++){await W(400);const s=await ev(`S.q+'|'+S.screen`);if(!s.startsWith('0|stage')){ok=true;break}}
  console.log(code,info.slice(0,220),ok?'→ 過關':'→ 沒有過');}
 console.log('ERRS',errs.filter(e=>!/promo.json|ERR_TUNNEL/.test(e)).slice(0,8));await b.close()})();

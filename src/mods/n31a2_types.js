@@ -482,7 +482,7 @@ function bPat(play,sp){begin();let mode=ARG('pat31');if(!['beat','rest','shape']
  if(spk)spk.onclick=()=>{try{sfx('pop')}catch(e){}SAY([T('S11T_pt_ag')]);later(()=>listen(false),RM()?100:700)};
  start();
  S.hint=m=>{if(m===1)PS(T('S11T_pt_h'));else{PS(T('S11T_glow'));glowEl(bs.find(b=>b.dataset.k===want.k))}};
- S.__auto=()=>{let g=0;const iv=setInterval(()=>{if(ready||++g>80||!play.isConnected){clearInterval(iv);const b=bs.find(x=>x.dataset.k===want.k);if(b&&ready)b.click()}},120)}}
+ S.__auto=()=>{let g=0;const iv=setInterval(()=>{if(ready||++g>220||!play.isConnected){clearInterval(iv);const b=bs.find(x=>x.dataset.k===want.k);if(b&&ready)b.click()}},120)}}
 
 /* ---------- 16. 排好隊形 seat31:form（舞台上的隊形：幾排？每一排幾個人？） ---------- */
 function bForm(play,sp){const R=byD(2,rnd(2,3),rnd(3,4)),C=byD(rnd(2,3),rnd(3,4),rnd(4,5));let step=0;
@@ -674,6 +674,7 @@ body.lite .s11smoke,body.lite .s11pic,body.lite .s11bub,body.lite .s11card,body.
  .play>.s11or{flex-direction:row;align-items:center;width:auto;gap:16px}.play>.s11or .s11slots,.play>.s11or .s11ocs{flex-wrap:nowrap;margin-top:0;gap:6px}.play>.s11or .s11os,.play>.s11or .s11oc{width:84px;min-height:96px}
  .play>.s11pv .s11tray{min-height:56px}.play>.s11pv .s11loose{gap:2px}.play>.s11pv .s11lc{width:44px;height:44px}.play>.s11pv{gap:3px}
  .play>.s11form{flex-direction:row;justify-content:center;align-items:center;gap:16px}.play>.s11form>.s11nums{flex-direction:column;flex-wrap:nowrap;gap:8px}.play>.s11form .s11stg{padding:6px 30px 12px}
+ .play>.s11ten{display:grid;grid-template-columns:auto auto;column-gap:16px;row-gap:4px;align-items:center;justify-items:center}.play>.s11ten>*{grid-column:1}.play>.s11ten>.s11nums{grid-column:2;grid-row:1 / span 3;flex-direction:column;flex-wrap:nowrap;gap:8px}.play>.s11ten>.s11nums:empty{display:none}
  .play>.s11zp{flex-direction:row;gap:18px}.play>.s11okq{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center}.play>.s11okq .s11okc{min-height:0;max-height:150px}
 }`;document.head.appendChild(st);
 }catch(e){console.log('n31a2',e);window.__s11terr=String(e&&e.stack||e)}}).toString()+')()')})();

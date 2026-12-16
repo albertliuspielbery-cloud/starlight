@@ -716,7 +716,9 @@ SCN31.prewarm=function(keys,W,H){const todo=(keys||[]).filter(k=>SCN31.CFG[k]&&t
  * 改成很淡的一層（中間 .07），畫面明顯變亮；題目列、答案卡、按鈕都有自己的底色，字照樣清楚。夜景（key 有 night）留一點（中間 .18）。 */
 (()=>{try{if(!document.getElementById('scn31css')){const st=document.createElement('style');st.id='scn31css';
   st.textContent='.stage>.rd40sbg.scn31v i{background:radial-gradient(ellipse 72% 62% at 50% 44%,rgba(12,10,44,.07),rgba(12,10,44,.02) 70%,rgba(12,10,44,0))!important}'
-   +'.stage>.rd40sbg.scn31v.scn31n i{background:radial-gradient(ellipse 72% 62% at 50% 44%,rgba(12,10,44,.18),rgba(12,10,44,.08) 70%,rgba(12,10,44,.03))!important}';
+   +'.stage>.rd40sbg.scn31v.scn31n i{background:radial-gradient(ellipse 72% 62% at 50% 44%,rgba(12,10,44,.18),rgba(12,10,44,.08) 70%,rgba(12,10,44,.03))!important}'
+   // 第 51～65 章：題號進度圓點加深色圓角底，靠左下角，不會看起來壓在場景角色身上
+   +(()=>{const sel=Array.from({length:15},(_,i)=>'body[data-ch="'+(50+i)+'"] .stage .qdots').join(',');const S2=x=>sel.split(',').map(t=>t+x).join(',');return sel+'{background:rgba(30,22,80,.5);padding:4px 8px;border-radius:999px;box-shadow:0 1px 4px rgba(10,6,40,.22);align-self:flex-end;margin:0 0 2px 0;gap:5px;position:relative;z-index:3}'+'@media (max-width:600px),(max-height:500px){'+sel+'{padding:3px 6px;gap:4px;background:rgba(30,22,80,.36);box-shadow:none;transform:translate(-6px,8px)}'+S2(' i')+'{width:12px;height:12px;border-width:2px}}'+'.stage:has(>.play[data-s11p])>.cast{margin-top:auto;z-index:auto}'})();
   (document.head||document.documentElement).appendChild(st)}
  const R=window.RD40BG;if(!R||typeof R.stageBackdrop!=='function'||R.__scn31)return;R.__scn31=1;const _sb=R.stageBackdrop;
  // 題目列（幫手頭像＋題目卡）的下緣：闖關畫面座標；量不到就用畫面高的 24%
