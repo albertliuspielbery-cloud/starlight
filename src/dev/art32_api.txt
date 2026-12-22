@@ -1,0 +1,96 @@
+ART32 第十二季「身體小博士」美術介面（給 A32、D32 和主對話）—— 2026-12-22 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室；圖全部由 Claude 用程式畫，原創）
+B32 寫。第 2.5 版（12/22 16:30：四樣東西改名——小綿羊抱枕 pillow32（圖重畫）、月亮睡衣 pj32、蘑菇小夜燈 lamp32、彩虹身高尺 ruler32，id 不變；浴室牆上東西和攀爬架換位置）。第 2.4 版（12/22 15:50：身體拼圖的臉重畫成遊戲裡小朋友、red 圖卡換紅氣球、雲朵抱枕放到床上、王子三套衣服陰影；名字和格子位置不變）。第 2.3 版（12/22 15:30：商店 id 全部照 A32 的 a32.txt、接上換裝間／房間／浴室／農場／寵物小屋／塗色本；身體拼圖零件、phonics 圖卡 25 張、海底病人海豹）。第 2.2 版（12/22 14:20：第 66～70 章 16 張場景和牙醫站兩張背景「顏色更豐富」——牆面分色＋壁紙花紋、彩色腰板、彩色地墊／地毯／跳格子、滑水道五站五個顏色；介面不變）。第 2.1 版（12/22 13:40：小牙醫圖改版——張嘴特寫改成坐在牙醫椅上的半身、牙醫站背景加滿、細菌改亮色毛茸茸；介面不變）。第 2 版（第二階段，12/22 13:00）：場景 16 張全畫完並接進 3.1 場景升級；小客人、故事頁、呼呼、衣服、房間、故事屋、商店、浴室、小牙醫全部接好。第 1 版在 12/22 第一階段。
+
+檔案：mods/n32e_art.js（純美術；原始碼 qa/v32/b32/src/*.js，python3 qa/v32/b32/tools/asm.py 組成，不要直接改）。
+     B32 的遊戲接線：mods/n32e5_scene12.js（場景升級）、n32f_guests.js（小客人＋故事頁）、n32g_pets.js（呼呼＋衣服登記）、n32h_home.js（房間＋浴室）、n32i_books.js（故事屋）、patches/9zzg_b32.py（浴缸前板接點）。
+     a0～a6 是照 3.1 B31 複製的小幫手（class 沿用 a31x，CSS 由 n31e 提供）；第十二季新的部位動畫 class 前綴 a32x（CSS id a32xcss）。lite／減少動態全部停。整隻角色不放大縮小。圖裡沒有文字、沒有英文字母（滑水道站號是阿拉伯數字 1～5）。
+A32、D32 一律「用到的那一刻」才讀：window.ART32&&ART32.scene?ART32.scene(n):退路；回傳 '' 的就走退路，不會壞。
+
+== 1. 場景 ==
+- ART32.scene(name,W,H) → 完整 svg（預設 800×450，preserveAspectRatio slice）；BG66[name](W,H) → 內容字串（同 BG61）。H>W 直放自己重排：題目卡在上、答案卡在中間、主角右下，下半留空。
+  16 張：check66 健康檢查室、sense66 感覺探索角、gate66 幼兒園門口（早上）、
+         gym67 律動教室（鏡子有倒影和貼紙，旁邊掛勾掛毛巾水壺外套）、field67 操場（跑道）、sunny67 小陽台曬太陽喝牛奶、
+         snack68 點心餐桌、slide68 食物滑水道（嘴巴→食道→胃→小腸→大腸→星星出口，站號 1～5）、wash68 洗手台、gate68 幼兒園門口（放學，大人來接）、
+         bath69 家裡浴室（上牆：吊盆、小魚泡泡貼紙、小鴨置物架）、class69 星星班教室、bathN69 晚上的浴室、
+         night70 主角房間（晚上，小夜燈暖光）、morning70 早晨的房間（身高尺）、cert70 頒獎（星星班）。
+- 對照表（window）：BG66_CH 各章主場景 {66:'check66',67:'gym67',68:'snack68',69:'bath69',70:'night70'}；BG66_OPEN 開場（同 BG66_CH）；
+  BG66_STORY[ch]＝故事頁第 3／6／9 關後三張；BG66_FIN＝'cert70'（季末）；BG66_LV[ch]＝每章關卡輪流用的 3～4 張（A32 第 1～10 關可以照 lv%len 輪）。
+- 場景升級：n32e5_scene12.js 照 n31d4 把 15 張掛進 SCN31（窗簾、遠景、光束、近景框；slide68 是體內，不加框）。人物和霧／光的順序照 scorder（<!--scn31--> 插在第一個小朋友前）。A32 不用管。
+
+== 2. 角色、寵物 ==
+- ART32.friend(id,pose)／friendIn(id,pose)：sheep_nurse 咩咩阿姨（大人比例）、kala 喀啦先生、elephant66、giraffe67、hippo68、beaver69；pose 同第 1 版（stand wave happy talk；kala bend sit card；sheep_nurse stamp）。
+- 小無尾熊呼呼 koala32：PET66.koala32(a,acc,st)、PET66.pose('koala32',act,a)（sleep yawn eat play bath brush）。n32g 已經 PET28.def('koala32')：寵物小屋會走路（跟倉鼠一樣站起來走，小樹枝走路時收起來）。
+  寵物小屋：換到 euca32（尤加利攀爬架）會畫在小屋裡（.p32euca）。ICONPET／ICONART 'p32_koala32' 已登記。頒獎：A32 第 70 章 id koala32（要在 ITEMS 登記）。
+
+== 3. 衣服、配件（n32g 載入時呼叫 S66.hook()；ART32.hook() 同一個，可以重複呼叫）==
+- 獎品：coat32／b_coat32 小博士白袍（66）、pj32／b_pj32 月亮睡衣（69）、mag32 小放大鏡（68，look.prop='mag32'，IDOL.PR 已加）。
+- 商店（id 照 a32.txt）：dcoat32／b_dcoat32 小牙醫外套、run32／b_run32 晨跑運動服 → 登記進 DRESS／BFIT 和 S51 的表（A32 看到 DRESS／BFIT 有了就上架）。
+  clip32 牙刷髮夾（公主 look.clip）、b_badge32 牙刷徽章（王子；look.clip 或 look.neck 是 b_badge32 都畫在胸前）、mask32 星星眼罩（look.head）→ 包在 princess／boySVG 畫；SHOP12OK 已打開。
+== 4. 我的家：房間（給 D32 挪位置、給 A32 頒獎）★ 房間格子 id ★ ==
+- 房間座標：SCREENS.room 的 <svg class="bg" viewBox="0 0 800 400">（slice）。
+- 四樣東西的 id（＝圖的 id＝獎品／商店 id＝畫出來的元素 data-id＝挪位置存 V2 用的 key）：
+    id          名字          哪裡來                   預設位置 S66.ROOMPOS[id]=[x,y,寬]    貼哪裡（挪位置用）
+    ruler32     彩虹身高尺      第 67 章獎品             [712,40,120]（窗戶右邊的牆）          貼牆
+    lamp32      蘑菇小夜燈      第 70 章獎品             [592,258,84]（書桌前的地板）          貼地板
+    pillow32     小綿羊抱枕      第十二季商店（a32.txt）  [119,159,84]（床上）                  貼地板（放床上也可以）
+    guess32  五感猜猜箱    第十二季商店（a32.txt）  [446,322,72]（地毯右邊）              貼地板
+  （iPad 1180×820 在真的房間畫面看過，四樣都看得到、沒被家具擋住。）
+- 畫法：S66.roomPlace(id[,x,y,w]) → '<svg class="s66rm s11rm s11rm-<id> h32rm" data-id="<id>" x y width height …>'，插進 svg.bg 的最後面。不給 x,y,w 就用預設位置；
+  D32 挪完以後用存的位置呼叫 S66.roomPlace(id,x,y,w) 重畫就對了（同一個 id 只畫一次）。S66.roomThumb(id) 佈置選單縮圖。S66.ROOM_NAME[id] 名字。
+- 房間格子：身高尺、小夜燈在 A32 的 body32「健康角落」（ruler32／lamp32／body32both）；小綿羊抱枕、猜猜箱在 B32 的 h32「小博士玩具」（見下面 ★）。
+- 會動、會說話（n32h，document pointerdown 委派，找 [data-id]）：
+    ruler32 亮的格子＝min(14, floor(S.chDone/5))（window.__h32lit；每完成一季多亮一格），點一下閃一下、說「你長高了！」；
+    lamp32 點一下開／關，存 V2.h32lamp（true＝關著；window.__h32lampOff），會重畫；pillow32 點一下扁一下（旋轉，不縮放）；guess32 點一下跳出一樣東西並說出來。
+  ★ D32 挪位置模式：請在進入時設 window.__hm32moving=true、離開時設 false，n32h 就不會在拖的時候觸發點擊（已接好）。
+- 有沒有換到：window.__has32(id) → SHOP12.has(id)（A32 商店）→ BIG31.has → owns()。
+
+- ★ 12/22 15:30 起 A32 讀的是 ART32 上的同一套：ART32.roomPlace(id[,x,y,w])、ART32.roomThumb(id)、ART32.ROOMPOS（= S66 的）。健康角落 body32 的格子是 A32 加的（ruler32／lamp32／兩個都放）。
+  身高尺亮幾格改用 A32 的 window.__s12seasons()（完成幾季），沒有時才用 floor(S.chDone/5)。
+- 商店的小綿羊抱枕 pillow32、五感猜猜箱 guess32 放在 B32 加的房間格子 h32「小博士玩具」（ART32.ROOMSLOT32={pillow32:'h32',guess32:'h32'}；A32 換到時記成 S.roomOwned 'h32:id'）；
+  兩個都換到多一個選項 h32both「小綿羊抱枕和猜猜箱」。格子在 ROOMITEMS.h32 有東西時才出現在佈置房間的分頁裡，縮圖用 roomThumb。
+== 5. 浴室（第十二季商店，n32h＋patches/9zzg_b32.py）==
+- id 照 a32.txt：brushrack32 牙刷架、sand32 刷牙小沙漏（寶石）、bath32_tub 泡泡大浴缸、bath32_duck 浴室小鴨架（大寶石）。SHOP12OK 已打開。
+- 換換看：浴室開始卡「開始！」上面多一排格子（還沒換到、已經上架的才有），點了走 SHOP12.buy(id)（A32 的「要用幾顆寶石換○○嗎？」，大寶石的會轉到 BIG31）。
+- 換到以後一直看得到（不用等水滿）：浴缸前板 window.__H32tubF(o,u,GEO,fm,T) 畫粉紅浴缸（水滿才堆泡泡，主角在的時候泡泡矮一點不蓋到嘴巴）；
+  牆上 window.__H32wall(o,u,'tub'|'pet'|'sink')：小鴨架在窗戶右邊、洗髮精上面多一塊小層板放牙刷架和沙漏，畫在主角和水龍頭後面；刷牙的洗手台上只放沙漏（牙刷架會跟「選自己的牙刷」搞混）。
+  點了會動、念一句（浴缸 20 秒內只念一次，主角在洗澡時不念，免得打斷提示）。元素 class .h32bt＋data-k。
+- 農場：carrot32 紅蘿蔔種子（寶石）——換到才放進 FM_SEEDS（last 3，四個階段＝ART32.farm('carrot32',0..3)），fmPlant 和種子鈕小圖（patch 9zzg 讓 fmMini 先問 window.__fmMini32）都接好；農場畫面左上角有換換看格子。
+- 寵物小屋：euca32 尤加利攀爬架（寶石）——選寵物那排最後一格換換看；換到後畫進場景背景 #pscene svg.bg（class p32euca，窗戶下面靠牆，寵物後面）。window.__h32tile(id,onDone) 可以給別人放同樣的格子。
+== 6. 小客人、故事頁、故事屋（content32 第 3～5 節原文；12/22 長頸鹿兩句已改成不講數字）==
+- 小客人 66～70（key 是 1 起算的章號，同 3.1）：__v25data.ch[66..70]，禮物 cr32_cupphone 紙杯傳聲筒（手作 cupphone32）、rm32_rope 跳繩（房間，點了跳）、col32_68 彩虹餐盤（塗色頁 COL25）、
+  bt32_cup 漱口杯（洗澡玩具）、rm32_poster 身體小博士海報（房間）。明信片 G25PC[66..70]、禮物圖 G32ART。
+- 故事頁：window.ST32.NEW[k]，k 是 0 起算的章（同 3.1 NEW31 的 60～64、S.ch）：65＝第 66 章 … 69＝第 70 章，每章 4 頁（第 3、6、9 關後＋結局）；
+  配圖 BG66_STORY＋角色；第 70 章結尾頁在季完結前（mode st32end，攔 show('chend')）。故事事件：第 70 章呼呼打哈欠、主角量身高。
+- 故事屋兩本：kala32《喀啦先生的運動會》、train32《呼呼的睡前小火車》（各 8 頁＋2 題；id 不叫 koala32，避免跟寵物撞名）。window.__books32。
+
+== 7. 商店的圖（ART32.item(id)，100×100 svg；id 全部照 a32.txt）==
+  dcoat32 b_dcoat32 run32 b_run32 clip32 b_badge32 mask32 pillow32 guess32 carrot32 euca32 brushrack32 sand32 alb32_body mk32_teeth mk32_scope ck32_roll bath32_tub bath32_duck dent32_sea，
+  另外 dent32（小牙醫遊樂園卡片）、ruler32、lamp32（＝房間縮圖）、notebook32 stamp32 orange32 bone32 spoon32 rice32 gauze32 toothbox32 toothbrush32 pea32 milk32 heart32 flower32（遊戲裡用的小東西）。
+- 塗色本 alb32_body：window.ALB32.body 6 張線稿（ab32_sense ab32_kala ab32_tall ab32_brush ab32_slide ab32_sleep），A32 的 n32c3 接進寶石畫冊。
+- 手作 mk32_teeth／mk32_scope、彩虹蔬菜捲 ck32_roll：圖有了（CR32.NEWCR teeth32／scope32 是 m9zj 格式），還沒接進手作小工坊／小小廚師，所以照「做好了才上架」不會出現。
+- 身體拼圖 ART32.piece(id)（名字照 a32.txt）：face（300×300，圓角小鏡子裡的小朋友：圓臉、腮紅、頭髮、肩膀和衣服；五官位置照 A32 n32a2 的 FSL，還沒放的位置是淡淡虛線影子 .a32xgh-*。
+    這一題沒有要放的耳朵、眉毛會直接畫好（.a32xrl-*），放好的影子自動收起來：CSS 看 .s12fbox 裡有沒有 .s12fslot[data-p]、有沒有 .done，A32 改這幾個 class 名字時要跟 B32 說）、eyes ears nose mouth brows（100×40）、ear_l ear_r（30×50）、
+  joint_sticker（60×60）、st_mouth st_eso st_stom st_small st_large（64×64，顏色同滑水道五站：粉紅、橘、黃、綠、紫）。
+  ★ 喀啦先生關節：A32 的 JP（手肘 27,66／73,66、膝蓋 42,87／58,87）是 A32 自己畫的人偶；B32 的 kala 真正的位置用 ART32.kalaPos(pose) 拿：
+    stand 手肘 (31,51.4)(69,51.4)、膝蓋 (43.6,81.6)(56.4,81.6)；bend 手肘 (25.4,53)(74.6,53)、膝蓋 (36.4,82)(63.6,82)。請 A32 的 bJoint 照這個放格子。
+- phonics 圖卡 ART32.card(word)：levels12.md 的 25 個字全畫了（cat cap dog pot top kid hat hot hop big bag bat red pen ten hen bed net fan fin leg log lip lid pet），100×100，人物、動物都是全身。
+== 8. 小牙醫（給 A32；12/22 改版，介面不變）==
+- ART32.dental(animal,state) → 100×100：animal＝dog cat bear bunny hippo beaver（陸地）otter dolphin seal（海底；海豹 12/22 補）。
+    sit＝坐牙醫椅全身（會眨眼）。
+    open／smile／scared＝鏡頭拉近的半身，三個同一個構圖：坐在牙醫椅上，看得到頭、肩膀、圍兜、身體、椅背、頭枕和兩邊扶手（頭身相連，不只畫頭）。
+      open 張大嘴可以刷（卡通牙齒，沒有牙齦細節、沒有血）；smile 刷完拿小鏡子笑；scared 皺眉、嘴巴圓圓，右手伸出去握住主角的手（從畫面右邊伸進來的粉紅袖子）。
+    嘴巴位置固定：中心 (50,38)、半徑 29（嘴巴大約 x 34～66、y 46～67），A32 要把牙刷、泡泡對在這裡。
+- ART32.teeth(n,b) → 100×100，牙齒位置跟 open 的嘴巴對齊，可以直接疊在 dental(a,'open') 上面；每顆 <g class="a32xtooth" data-i="0..n-1">（上排 0～n/2-1、下排接著），b＝刷亮了（星星閃）。
+    外框 class：a32xteeth；dental 外框 class a32xdent a32xdent-<動物> a32xdent-<狀態>。
+- ART32.germ(k) k＝0～5 糖糖小細菌：亮亮的顏色（綠、粉紅、橘、天藍、淡紫、黃）、毛茸茸圓圓、頭上一撮捲毛、小腳；表情調皮（咧嘴、眨眼吐舌、驚訝、偷看、笑、嘿嘿），沒有尖刺、不可怕。刷掉變泡泡的動畫 A32 做。外框 class a32xgerm。
+- ART32.dentChair(kind) 牙醫椅（'sea' 是藍色的海底版）。
+- ART32.dentBG('room'|'sea',W,H)（預設 800×450；H>W 直放重排）：
+    room 幼兒園牙醫角：牙齒模型和牙刷的玻璃櫃、卡通牙齒海報、魚缸（小魚游、水草晃、冒泡泡）、窗外風景和小鳥、吊飾（星星、小牙齒、愛心，會晃）、小架子（沙漏、小兔玩偶、盆栽）、等候小板凳、玩具籃、盆栽、時鐘、三角旗。不是醫院。
+    sea 海底牙醫站：光束、遠方礁石、珊瑚、海草（會晃）、海葵、小魚和一群小小魚（會游）、小烏龜、小螃蟹、貝殼、海星、泡泡、前景大海草。
+    照 a32.txt 的位置：左邊牙醫椅、右下候診椅、左上魚缸按鈕、右上貼紙板，這幾個地方只放背景小東西（12/22 15:30 把玻璃櫃搬到中間、拿掉等候小板凳和玩具籃）；中間下方留給病人和嘴巴特寫。lite／減少動態全部停（魚缸泡泡 class a32xtbub）。
+- 還沒有的：ART32.card(word) phonics 圖卡、ART32.piece(id) 身體拼圖零件——等 A32 的 levels12.md 列字，現在回傳 ''（走退路）。
+
+== 9. 房間直接換東西時實際念的句子（12/22 用 VOICE=1 真的點過）==
+- 20 顆以上的房間東西走 3.1 的大寶石換購（n31c1）：小綿羊抱枕、猜猜箱（20 顆）＝1 顆大寶石，念「要用一顆大寶石換○○嗎？」「換到○○了！」；不會念「要用20顆寶石換嗎？」「房間變得好漂亮！」（那兩句只有 20 顆以下的東西會念，整句錄音）。
+- 分頁名和東西名字（「來換換看小博士玩具吧！」「五感猜猜箱」）錄好以後才會念（p88 只念有錄音的），現在是安靜的。
+12/22 晚：BG66[k](W,H,{kids:0}) 不放小朋友和玩偶（{kids:1} 一定放；不寫＝照 window.__b32nk()，只有闖關和地圖放）。ART32.scene 跟 BG66 走同一條路（會經過場景升級）。

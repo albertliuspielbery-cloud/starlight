@@ -83,7 +83,7 @@ BIG31.buy=function(id,opt){const it=BIG31.SHOP[id];if(!it)return;const host=(opt
   <div class="row"><button class="btn b31yes">${esc(T('GM31_yes'))}</button><button class="btn2 b31no">${esc(T('GM31_no'))}</button></div></div>`);
  sayR([it.ask||`要用${CNQ(cost)}顆大寶石換${nm}嗎？`]);
  $('.b31no',o).onclick=()=>{sayR([T('GM31_think')]);o.remove();done()};
- $('.b31yes',o).onclick=()=>{if(!BIG31.spend(cost)){o.remove();return done()}const o0=new Set(S.owned||[]),r0=new Set(S.roomOwned||[]);try{it.give()}catch(e){console.log('big31 give',id,e)}try{both(o0,r0)}catch(e){}try{save()}catch(e){}
+ $('.b31yes',o).onclick=()=>{if(o.__paid)return;o.__paid=1;if(!BIG31.spend(cost)){o.remove();return done()}const o0=new Set(S.owned||[]),r0=new Set(S.roomOwned||[]);try{it.give()}catch(e){console.log('big31 give',id,e)}try{both(o0,r0)}catch(e){}try{save()}catch(e){}
   $('.b31c',o).innerHTML=`<div class="b31pic got">${(()=>{try{return it.art()}catch(e){return art()}})()}</div><h2>${esc(nm)}</h2><button class="btn b31ok">${esc(T('GM31_yay_btn'))}</button>`;
   try{sfx('gem');if(!RM())confetti()}catch(e){}sayR([it.yay||`換到${nm}了！`]);$('.b31ok',o).onclick=()=>{hush();o.remove();done()}}};
 // 大寶石是同一位小朋友的公主、王子共用（存在 V2），換到的寵物、衣服、房間東西兩個主角都要有：記在 V2.big31.gv，換主角時補上
@@ -94,7 +94,9 @@ function syncBoth(){try{if(!Array.isArray(S.owned))return;const g=GV();
   // 這版以前換的蜜蜂：另一個主角的存檔裡有，就記下來（只有蜜蜂是只能用大寶石換的）
   if(!g.m){g.m=1;try{const oh=window.HERO==='prince'?'princess':'prince';const k=typeof window.__pkey==='function'?__pkey('pp4',window.KID&&KID.id,oh):null;const raw=k&&window.__rawLS?__rawLS.get(k):null;const o=raw?JSON.parse(raw):null;
    if(o&&Array.isArray(o.owned)&&o.owned.includes('bee31')&&!g.o.includes('bee31'))g.o.push('bee31')}catch(e){}if(S.owned.includes('bee31')&&!g.o.includes('bee31'))g.o.push('bee31');sv()}
-  let ch=0;g.o.forEach(id=>{if(id==='bee31')regBee();if(!S.owned.includes(id)){S.owned.push(id);ch=1}});
+  // 公主版、王子版 id 不一樣的衣服：換成現在這位主角的那一件
+  const PR={dcoat32:'b_dcoat32',run32:'b_run32'},RP={};Object.keys(PR).forEach(k=>RP[PR[k]]=k);const boy=window.HERO==='prince';
+  let ch=0;g.o.map(id=>boy?(PR[id]||id):(RP[id]||id)).forEach(id=>{if(id==='bee31')regBee();if(!S.owned.includes(id)){S.owned.push(id);ch=1}});
   if(Array.isArray(S.roomOwned))g.r.forEach(k=>{if(!S.roomOwned.includes(k)){S.roomOwned.push(k);ch=1}});if(ch){try{save()}catch(e){}}}catch(e){console.log('big31 both',e)}}
 BIG31.syncBoth=syncBoth;setTimeout(syncBoth,0);setTimeout(syncBoth,2500);
 // 蜜蜂嗡嗡（10 顆大寶石）：圖、寵物小屋、走路由 B31（PET61）；這裡只登記和換的流程
@@ -109,7 +111,7 @@ BIG31.SHOP.bee31={id:'bee31',grp:'new',cost:10,name:'小蜜蜂嗡嗡',kind:'pet'
  give(){try{if(!ITEM.bee31){const it={id:'bee31',slot:'pet',name:'小蜜蜂嗡嗡',price:0,big31:10};ITEMS.push(it);ITEM.bee31=it}}catch(e){}if(!owns('bee31'))S.owned.push('bee31');S.newPrize=['bee31'];save()}};
 
 /* ---------- 寶石袋（點上方的寶石數字）：做大寶石＋用大寶石換（分組） ---------- */
-const GRP=[['new','第十一季'],['home','我的家'],['chef','小小廚師'],['craft','手作小工坊'],['col','塗色本'],['old','以前的大東西']];
+const GRP=[['s12','第十二季'],['new','第十一季'],['home','我的家'],['chef','小小廚師'],['craft','手作小工坊'],['col','塗色本'],['old','以前的大東西']];
 BIG31.openBag=function(opt){opt=opt||{};const old=$('.g31bag');if(old)old.closest('.overlay').remove();
  const shop=Object.values(BIG31.SHOP).filter(it=>{try{return !it.hide||!it.hide()}catch(e){return true}});
  const own=it=>{try{return !!it.owned()}catch(e){return false}};
@@ -141,6 +143,7 @@ const css=document.createElement('style');css.id='n31c-css';css.textContent=`
 .m31cnt{display:flex;justify-content:center;gap:20px;font:700 24px var(--latin)}.m31cnt span{display:inline-flex;align-items:center;gap:6px}.m31cnt svg{width:30px;height:30px}
 .m31tip{min-height:1.4em;font-size:clamp(16px,2.2vw,20px)}.m31btns{justify-content:center;gap:12px}.m31go.off{opacity:.5}
 .b31pic{width:clamp(110px,24vw,170px);height:clamp(110px,24vw,170px);margin:6px auto}.b31pic svg{width:100%;height:100%}.b31pic.got{animation:m31new .9s ease-out}
+@media (max-height:480px) and (orientation:landscape){.b31c{padding:10px 20px 18px;max-height:calc(100vh - 12px);overflow:auto}.b31c h2{margin:0 0 2px;font-size:19px;line-height:1.2}.b31pic{width:min(27vh,110px)!important;height:min(27vh,110px)!important;margin:0 auto}.b31cost{margin:2px 0 6px!important}.b31c .btn,.b31c .btn2{margin:0;min-height:46px;padding-top:6px;padding-bottom:6px}.b31c .row{margin:0}}
 .b31cost{display:flex;align-items:center;justify-content:center;gap:4px;font:700 26px var(--latin)}.b31s{display:inline-block;width:30px;height:30px}.b31s svg{width:100%;height:100%}.b31c .row{justify-content:center;gap:12px}
 .g31two{display:flex;justify-content:center;gap:16px;margin:6px 0 10px}.g31box{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.14);border-radius:18px;padding:8px 18px;min-width:120px}.g31box b{font:700 32px var(--latin)}.g31box small{font-size:16px}.g31box.dim{opacity:.5}
 .g31ic{width:48px;height:48px;display:block}.g31ic svg{width:100%;height:100%}.g31mk{display:inline-flex;align-items:center;gap:8px;min-height:52px}.g31mk svg{width:28px;height:28px}

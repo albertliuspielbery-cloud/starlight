@@ -50,7 +50,9 @@ V31.gem2=function(p,g,then){if(!p){then&&then();return}
  const line=R2().gem||'這是我送你的大寶石！';
  p.innerHTML=`<div class="v31gem"><span class="v31g">${bigArt()}</span><p>${esc(line)}</p><button class="btn" id="v31gok" type="button">謝謝！</button></div>`;
  try{sfx('gem');if(!RM())setTimeout(()=>burstEl($('.v31g',p),20),300)}catch(e){}
- const add=()=>{if(g&&g.__g31)return;if(g)g.__g31=1;try{window.BIG31&&BIG31.add(1,'visit2')}catch(e){}};add();
+ const add=()=>{if(g&&g.__g31)return;if(g)g.__g31=1;
+  // 同一天同一位只送一次：畫面離開再進來也不會再加
+  try{const c=V2.g25&&V2.g25.visit&&V2.g25.visit.cur;if(c){if(c.gm2===1)return;c.gm2=1;sv2()}}catch(e){}try{window.BIG31&&BIG31.add(1,'visit2')}catch(e){}};add();
  try{hush()}catch(e){}try{say([line])}catch(e){}
  const b=$('#v31gok',p);if(b)b.onclick=()=>{try{sfx('pop');hush()}catch(e){}then&&then()}};
 // 做完那一刻（setStep(3)）：第一輪開關打開時也送 1 顆大寶石（安靜加，畫面上方的數字會變）

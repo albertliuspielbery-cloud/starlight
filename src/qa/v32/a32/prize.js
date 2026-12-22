@@ -1,0 +1,13 @@
+// 章末禮物卡＋筆記蓋章頁在手機上的版面（A32 2026-12-22）：CHS=66,70 VP=phone|phoneL
+const L=require('../../s7/lib.js');const hero=process.env.HERO||'princess';
+const VP=process.env.VP==='phone'?{width:390,height:844}:process.env.VP==='phoneL'?{width:844,height:390}:{width:1180,height:820};
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page}=await L.open(b,{ver:'app',hero,owned:['full'],errs,vp:VP,save:L.save40(hero,{chDone:69,ch:65,progs:Array(69).fill(10).concat([0])})});
+const ev=s=>page.evaluate(s=>__ev(s),s);const W=ms=>page.waitForTimeout(ms);const tag=(hero==='prince'?'_b':'')+(process.env.VP?'_'+process.env.VP.replace('phone','ph'):'');
+for(const c of (process.env.CHS||'66,70').split(',').map(Number)){
+ await ev(`hush();clearEnd();document.querySelectorAll('.overlay').forEach(o=>o.remove());setCh(${c-1});S.level=9;S.prog=9;S.q=0;S.qs=['quest32:${c}'];go('stage')`);await W(1200);await ev(`(()=>{const b=document.querySelector('.stage .overlay .btn');if(b)b.click()})()`);await W(400);await ev(`levelDone()`);
+ for(let k=0;k<10;k++){await W(1500);const t=await ev(`(()=>{const b=document.querySelector('#s12nbok,#next,#cont');return b?b.id:S.screen})()`);
+  if(t==='cont'||t==='s12nbok'){await W(1000);await page.screenshot({path:`shots/p_${t==='cont'?'prize':'nb'}${c}${tag}.jpg`,type:'jpeg',quality:74});
+   if(process.env.TREE&&t==='s12nbok')console.log(await ev(`(()=>{const c=document.querySelector('.s12nbc');let e=c;const up=[];while(e&&e!==document.body){const cs=getComputedStyle(e);up.push(e.tagName+'.'+String(e.className).replace(/ /g,'.')+' h='+(e.getBoundingClientRect().height|0)+' ov='+cs.overflow+' mh='+cs.maxHeight+' pos='+cs.position);e=e.parentElement}const sib=[...c.parentElement.children].map(x=>x.tagName+'.'+String(x.className)+' h='+(x.getBoundingClientRect().height|0));const kids=[...c.children].map(x=>x.tagName+'.'+String(x.className)+' h='+(x.getBoundingClientRect().height|0)+' pos='+getComputedStyle(x).position);return JSON.stringify({up,sib,kids},null,1)})()`));
+   console.log(c,t,await ev(`(()=>{const c=document.querySelector('.s12pz,.s12nbc');const r=c?c.getBoundingClientRect():{};const btn=document.querySelector('#s12nbok,#cont');const q=btn?btn.getBoundingClientRect():{};return JSON.stringify({card:[r.left|0,r.top|0,r.right|0,r.bottom|0],btn:[q.left|0,q.top|0,q.right|0,q.bottom|0],vw:innerWidth,vh:innerHeight})})()`))}
+  if(t==='stage')continue;if(!/^(next|cont|s12nbok)$/.test(t))break;await ev(`(()=>{const b=document.querySelector('#s12nbok,#next,#cont');if(b)b.click()})()`)}}
+console.log('ERRS',errs.filter(e=>!/promo.json|ERR_TUNNEL/.test(e)).slice(0,8));await b.close()})();

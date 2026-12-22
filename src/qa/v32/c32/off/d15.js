@@ -1,0 +1,10 @@
+const fs=require('fs');const R='/home/claude/w/s7/';const G={};const st=()=>({style:{},appendChild(){}});const src=fs.readFileSync(__dirname+'/scn5_src.js','utf8');
+new Function('G','S','window','document','matchMedia',src)(G,{lite:false},G,{getElementById:()=>null,createElement:st,head:st(),documentElement:st(),body:{classList:{contains:()=>false}}},()=>({matches:false}));
+const m=fs.readFileSync(R+'mods/n27d_look.js','utf8');const {DAYIFY,A27CFG}=new Function(m.slice(m.indexOf('function DAYIFY'),m.indexOf('/* ---------- 1. 第 1～11'))+'\nreturn {DAYIFY,A27CFG}')();
+const t=fs.readFileSync(R+'mods/n32d_scene1_50.js','utf8');const {recolor}=new Function(t.slice(t.indexOf('const VC=new Map();'),t.indexOf('const VMEMO=new Map();'))+'\nreturn {recolor}')();
+const W=1088,H=744;const day=DAYIFY(G.SCN5.school15(W,H),A27CFG[15]);const w=(a,s)=>fs.writeFileSync(`${__dirname}/d15_${a}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${s}</svg>`);w('old',day);
+const at=t.indexOf('\n d27_15:');const seg=t.slice(at,at+2600).split('\n dino:')[0];const o=new Function('return '+/vivid:(\{[^}]*\})/.exec(seg)[1])();let r=day;const gm=/grad:(\{[^}]*\})/.exec(seg),sm=/sub:(\[\[[\s\S]*?\]\])/.exec(seg);
+if(gm){const g=new Function('return '+gm[1])();Object.keys(g).forEach(k2=>{let c=0;r=r.replace(new RegExp('(<(?:linear|radial)Gradient id="'+k2+'"[^>]*>)[\\s\\S]*?(</(?:linear|radial)Gradient>)'),(m,a,b)=>{c++;return a+g[k2].map((x,i,A)=>`<stop offset="${i/(A.length-1)}" stop-color="${x}"/>`).join('')+b});if(!c)console.log('grad 沒有',k2)})}
+if(sm)new Function('return '+sm[1])().forEach(([a,b])=>{if(!r.includes(a))console.log('sub 沒有',a);r=r.split(a).join(b)});w('new',recolor(r,o));
+for(const mm of day.matchAll(/<(?:linear|radial)Gradient id="([^"]+)"[^>]*>([\s\S]*?)<\/(?:linear|radial)Gradient>/g))console.log(mm[1],[...mm[2].matchAll(/stop-color="([^"]+)"/g)].map(x=>x[1]).join());
+const cnt={};for(const x of day.replace(/<(linear|radial)Gradient[\s\S]*?<\/\1Gradient>/g,'').matchAll(/(?:fill|stroke)="(#[0-9A-Fa-f]{3,6}|url\([^)]*\))"/g))cnt[x[1]]=(cnt[x[1]]||0)+1;console.log(JSON.stringify(cnt));

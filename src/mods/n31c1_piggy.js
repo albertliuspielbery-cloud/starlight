@@ -164,8 +164,10 @@ function oldBig(){const b=B();if(!b)return;
    owned(){try{return owns(it.id)}catch(e){return false}},give(){if(!owns(it.id))S.owned.push(it.id);try{S.newPrize=[it.id]}catch(e){}save()}}})}catch(e){console.log('pig31 old it',e)}
  try{for(const s in ROOMITEMS)ROOMITEMS[s].forEach(([v,n,pr])=>{if(!(pr>=PER&&pr<999))return;const id='old:'+s+':'+v;if(b.SHOP[id])return;
   b.SHOP[id]={id,grp:'old',cost:costOf(pr),name:n,kind:'room',
-   art(){try{const A=window.S31&&S31.TOY&&S31.TOY[v];if(A)return A}catch(e){}try{if(typeof roomThumb==='function'){const t=roomThumb(s,v);if(t)return t}}catch(e){}return roomIc()},
-   owned(){return S.roomOwned.includes(s+':'+v)},give(){if(!S.roomOwned.includes(s+':'+v))S.roomOwned.push(s+':'+v);save()}}})}catch(e){console.log('pig31 old rm',e)}}
+   art(){try{if(/32$/.test(v)&&window.ART32&&ART32.item){const s=ART32.item(v);if(s&&s.length>200)return s}}catch(e){}   // 3.2 的房間東西用真的圖
+    try{const A=window.S31&&S31.TOY&&S31.TOY[v];if(A)return A}catch(e){}try{if(typeof roomThumb==='function'){const t=roomThumb(s,v);if(t)return t}}catch(e){}return roomIc()},
+   owned(){return S.roomOwned.includes(s+':'+v)},give(){if(!S.roomOwned.includes(s+':'+v))S.roomOwned.push(s+':'+v);S.room[s]=v;   // 換到就直接放進房間（跟用寶石換一樣）
+    save()}}})}catch(e){console.log('pig31 old rm',e)}}
 const roomIc=()=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="6" fill="#FFF4DD"/><path d="M14 44 H50" stroke="#C88A50" stroke-width="3"/><rect x="18" y="26" width="12" height="16" rx="2" fill="#FFB3C8"/><circle cx="42" cy="34" r="7" fill="#9AD0FF"/></svg>`;
 // 時鐘：小熊擺鐘 1、雲朵鬧鐘 2（n30g_clock 的 PIGGY_GOALS）
 function clocks(){const b=B();if(!b)return;try{(window.PIGGY_GOALS||[]).forEach(g=>{if(!g||!/^c30:/.test(g.id))return;const id=g.id.replace('c30:','clk30_');if(b.SHOP[id])return;
@@ -181,7 +183,10 @@ addEventListener('click',e=>{try{const t=e.target.closest&&e.target.closest('.op
  if(!id)return;oldBig();if(!B().SHOP[id])return;e.stopImmediatePropagation();e.preventDefault();try{sfx('pop')}catch(_){}
  const back=S.screen;B().buy(id,{onDone:()=>{try{if(S.screen===back&&SCREENS[back]){if(back==='room'){const s=($('.tab[data-s][aria-selected="true"]')||{dataset:{}}).dataset.s;SCREENS.room(s)}else SCREENS[back]()}}catch(_){}}})}catch(err){console.log('pig31 big',err)}},true);
 // 價錢那一格：小豬圖示改成「大寶石 ×N」
-const setPr=(b,cost,name)=>{if(b.dataset.p31==='1')return;const lk=b.querySelector('.w90lk');
+const setPr=(b,cost,name)=>{if(b.dataset.p31==='1')return;
+ const pg=b.querySelector('.p88gem');   // 房間的格子（縮圖＋價錢）
+ if(pg){const ok=(()=>{try{return B().n()>=cost}catch(e){return true}})();pg.innerHTML=`<span class="p31pr">${bigI()}</span><b>×${cost}</b>`;pg.classList.toggle('p88no',!ok);b.classList.toggle('p88poor',!ok);b.dataset.p31='1';try{b.setAttribute('aria-label',`${name}，${cost}顆大寶石`)}catch(e){}return}
+const lk=b.querySelector('.w90lk');
  if(lk){const gi=lk.querySelector('.w90gem');const bb=lk.querySelector('b');if(!bb)return;b.dataset.p31='1';if(gi)gi.innerHTML=bigI();bb.textContent='×'+cost}
  else{const em=b.querySelector('em.price,em');if(!em)return;b.dataset.p31='1';em.innerHTML=`<span class="p31pr">${bigI()}</span>×${cost}`}
  try{b.setAttribute('aria-label',`${name}，${cost}顆大寶石`)}catch(e){}};

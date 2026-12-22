@@ -1,0 +1,6 @@
+// 首頁「繼續冒險」→ 大地圖：有沒有自己捲到第 66 章（全破 65 章的小朋友）；3.1 用全破 60 章比；第 70 章全破後按「繼續冒險」去哪
+const X=require('./lib.js');
+(async()=>{const b=await X.L.chromium.launch();for(const [v,n] of [['32',65],['31',60],['32',70]]){const c=await X.ctx(b,{ls:X.base({pp4:X.save({progs:Array(n).fill(10),ch:n-1,chDone:n}),pp4v2:X.v2({g25:{got:{},fresh:{},box:[],visit:{ch:n,round:1,day:'',cur:null}}})})});const g=await X.boot(c,v);await g.W(3500);
+ for(let i=0;i<8;i++){const r=await g.ev(`(()=>{const x=[...document.querySelectorAll('.overlay button,.ogok')].find(b=>b.offsetParent&&/好棒|跳過|繼續|知道/.test(b.textContent));if(x){x.click();return x.textContent.trim()}return ''})()`);if(!r)break;await g.W(1000)}
+ await g.ev(`hush();go('title')`);await g.W(1500);await g.ev(`document.querySelector('#go').click()`);for(const t of [800,1500,3000]){await g.W(t);console.log(v,'破',n,'章，按繼續冒險後',t,'ms',await g.ev(`JSON.stringify({scr:S.screen,now:(()=>{const e=document.querySelector('.wnode.now');if(!e)return '沒有 now';const r=e.getBoundingClientRect();return e.textContent.trim().slice(0,12)+' top='+Math.round(r.top)+'/'+innerHeight})(),ov:[...document.querySelectorAll('.overlay')].map(o=>o.innerText.replace(/\\s+/g,' ').slice(0,30))})`))}
+ await g.shot('world_'+v+'_'+n);await c.close()}await b.close()})().catch(e=>{console.log('FAIL',e);process.exit(1)});

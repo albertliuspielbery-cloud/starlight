@@ -1,0 +1,14 @@
+const H=require('./h.js');// 手作選單橫放捲不捲得到「開始做！」＋回收小車「請大人幫忙」之後有沒有往下走
+(async()=>{const o=await H.start('land');const {ev,W,page}=o;
+for(const vp of ['land','sel']){await o.setVP(vp);await o.clr();await ev(`hush();V2.rc32={m:{box:6,bottle:4,roll:4},n:1};save2();S.from='park';go('craft23')`);await W(1700);await o.clr();
+ const m=()=>page.evaluate(()=>{const g=document.querySelector('#cr23go'),r=g.getBoundingClientRect();const sc=[];let s=g;while(s=s.parentElement){const c=getComputedStyle(s);if(/auto|scroll/.test(c.overflowY)||s===document.body)sc.push((s.id||s.className||s.tagName)+' '+c.overflowY+' top '+Math.round(s.getBoundingClientRect().top)+' bot '+Math.round(s.getBoundingClientRect().bottom)+' '+s.scrollHeight+'/'+s.clientHeight)}return JSON.stringify({go:[r.top,r.bottom].map(Math.round),vh:innerHeight,sc})});
+ console.log(vp,'選單',await m());await page.mouse.move(420,250);await page.mouse.wheel(0,400);await W(700);console.log(vp,'往下捲後',await m());await o.shot('rcmenu_scrolled')}
+await o.setVP('land');await ev(`hush();S.from='park';go('craft23')`);await W(1600);await o.clr();await page.evaluate(()=>document.querySelector('.rc32opt').click());await W(900);await page.evaluate(()=>document.querySelector('.rc32work[data-w="car"]').click());await W(1200);
+const pt=(x,y)=>page.evaluate(([x,y])=>{const r=document.getElementById('rc32svg').getBoundingClientRect();return [r.left+x*r.width/200,r.top+y*r.height/200]},[x,y]);
+const a=await pt(62,38),b=await pt(96,76);await page.mouse.move(...a);await page.mouse.down();for(let i=1;i<=12;i++)await page.mouse.move(a[0]+(b[0]-a[0])*i/12,a[1]+(b[1]-a[1])*i/12);await page.mouse.up();
+for(let k=0;k<20&&await page.evaluate(()=>__RC32.M().step)!==1;k++)await W(400);console.log('step',await page.evaluate(()=>__RC32.M().step));
+await page.evaluate(()=>document.querySelector('#rc32ask').click());const t0=Date.now();let done=0;for(let k=0;k<70;k++){await W(500);const s=await page.evaluate(()=>__RC32.M()&&__RC32.M().step);if(s===2){done=1;console.log('請大人幫忙之後',((Date.now()-t0)/1000).toFixed(1),'秒往下走');break}}
+if(!done){console.log('35 秒還卡在',await page.evaluate(()=>JSON.stringify({st:__RC32.M().step,busy:__RC32.M().busy})))}await W(500);await o.shot('rc_after_adult');
+await page.evaluate(()=>{const p=document.querySelector('.cr23pap[data-i="1"]');p&&p.click()});await W(400);await page.evaluate(()=>{const p=document.querySelector('#rc32next');p&&p.click()});await W(900);await o.shot('rc_car4');await o.audit('rc_car4');
+for(const w of ['vase','roll']){await ev(`hush();S.from='park';go('craft23')`);await W(1500);await o.clr();await page.evaluate(()=>document.querySelector('.rc32opt').click());await W(700);await page.evaluate(w=>document.querySelector(`.rc32work[data-w="${w}"]`).click(),w);await W(1100);await o.shot('rc_'+w)}
+await o.done()})().catch(e=>{console.error('FAIL',e);process.exit(1)});

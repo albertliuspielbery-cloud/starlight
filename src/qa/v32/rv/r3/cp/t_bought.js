@@ -1,0 +1,1 @@
+if(process.env.TAG==='land')require('./disp.js')(['cd .. && node chars.js','cd .. && node rcchk.js','cd .. && node scn.js ipad:1,2,4,5,6,8,9,10,11,12,15,16,17,19,22,25,26,30,31,32,35,37,40,41,42,44,47,49','cd .. && node cam2.js','cd .. && node tallq.js']);

@@ -1,0 +1,10 @@
+// B32 第十二季每一句（故事頁、小客人、故事屋兩本、房間浴室）：公主、王子各查一次「有錄音，或在台詞單裡」。只查字，不播。
+process.env.VOICE='1';const L=require('../../s7/lib.js');const fs=require('fs'),D=__dirname+'/../../../lines/';const TSV=new Set();
+fs.readdirSync(D).filter(f=>/\.tsv$/.test(f)).forEach(f=>fs.readFileSync(D+f,'utf8').split('\n').forEach(l=>{const c=l.split('\t');if(c[1])TSV.add(c[1].replace(/^[a-z]+\|/,'').trim())}));
+const H=fs.readFileSync(D+'H32_home.tsv','utf8').split('\n').map(l=>l.split('\t')[1]).filter(Boolean);
+(async()=>{const b=await L.chromium.launch();for(const hero of ['princess','prince']){const {page,ctx}=await L.open(b,{ver:'app',hero,owned:['full'],voice:true});
+ const src=await page.evaluate(()=>__ev(`(()=>{const o={};const walk=(x,k,d)=>{if(d>6||x==null)return;if(typeof x==='string'){if(/[\\u4e00-\\u9fff]/.test(x)&&x.length>1&&x.indexOf('<')<0)(o[k]=o[k]||[]).push(x);return}if(Array.isArray(x))return x.forEach(y=>walk(y,k,d+1));if(typeof x==='object')Object.keys(x).forEach(y=>{try{walk(x[y],k,d+1)}catch(e){}})};
+  walk(ST32.NEW,'故事頁',0);[66,67,68,69,70].forEach(c=>walk(__v25data.ch[c],'小客人',0));STORYBOOK.filter(x=>x&&x.s32).forEach(x=>walk({p:x.p||x.pages,q:x.q||x.qs},'故事屋',0));return JSON.stringify(o)})()`));
+ const S=JSON.parse(src);for(const k in S)S[k]=S[k].map(t=>t.replace(/主角/g,hero==='prince'?'王子':'公主'));S['房間浴室']=H;const out=await page.evaluate(S=>{const n=__V.said.length;const r={};for(const k in S){r[k]=S[k].map(t=>{const m=__V.said.length;try{__ev('say(['+JSON.stringify(t)+'])')}catch(e){}const x=__V.said[m];return x?{t:x.t,ok:x.ok,bad:x.bad||[],u:__ev('voiceT(heroT('+JSON.stringify(t)+'))')}:{t,none:1}})}return r},S);
+ for(const k in out){const a=out[k];const miss=a.filter(x=>!x.none&&!x.ok&&!TSV.has(String(x.u).trim())&&!TSV.has(x.t.trim())&&!x.bad.every(q=>TSV.has(String(q).trim())));console.log(hero,k,'共',a.length,'句｜已有錄音',a.filter(x=>x.ok).length,'｜在台詞單待錄',a.filter(x=>!x.ok).length-miss.length,'｜★缺',miss.length,miss.slice(0,12).map(x=>x.u).join(' / '))}
+ await ctx.close()}await b.close()})();

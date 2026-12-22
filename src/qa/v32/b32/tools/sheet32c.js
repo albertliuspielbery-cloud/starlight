@@ -1,0 +1,20 @@
+// 3.2 小牙醫圖樣張：node tools/sheet32c.js → qa/v32/b32/B32_sheet2b.jpg（只放小牙醫）
+const fs=require('fs'),cp=require('child_process');const H='/home/claude/w/s7_b31',B=H+'/qa/v32/b32/';
+global.window={};eval(fs.readFileSync(H+'/mods/n31e_art.js','utf8'));eval(fs.readFileSync(H+'/mods/n32e_art.js','utf8'));const A=window.ART32;
+const inner=s=>{const m=String(s).match(/<svg[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>\s*$/);return m?{vb:m[1],c:m[2]}:null};
+const F='font-family="Noto Sans CJK TC"';let o='',y=20;const W=1840;
+const head=(t,sub)=>{o+=`<rect x="20" y="${y}" width="${W-40}" height="40" rx="10" fill="#8C7CE6"/><text x="36" y="${y+28}" ${F} font-size="21" font-weight="bold" fill="#FFFFFF">${t}</text>`+(sub?`<text x="${W-36}" y="${y+27}" ${F} font-size="15" fill="#F0ECFF" text-anchor="end">${sub}</text>`:'');y+=52};
+const lab=(x,yy,t)=>{o+=`<text x="${x}" y="${yy}" ${F} font-size="15" text-anchor="middle" fill="#3A2A5A">${t}</text>`};
+const cell=(x,yy,w,h,svg,t,bg='#F4F0FA')=>{const p=inner(svg);if(!p){console.log('miss',t);return}o+=`<rect x="${x}" y="${yy}" width="${w}" height="${h}" rx="10" fill="${bg}"/><svg x="${x+4}" y="${yy+4}" width="${w-8}" height="${h-8}" viewBox="${p.vb}" preserveAspectRatio="xMidYMid meet">${p.c}</svg>`;if(t)lab(x+w/2,yy+h+19,t)};
+o+=`<text x="20" y="${y+30}" ${F} font-size="30" font-weight="bold" fill="#3A2A5A">星光小冒險 3.2「小牙醫刷刷牙」美術樣張（B32，改版）</text><text x="20" y="${y+58}" ${F} font-size="16" fill="#6A5A8A">2026-12-22　星光工作室 Starlight Studio（全部原創，著作權與 IP 屬於星光工作室；圖由 Claude 用程式繪製）</text>`;y+=80;
+const NM={dog:'小狗',cat:'小貓',bear:'小熊',bunny:'小兔',hippo:'小河馬',beaver:'小河狸',otter:'小水獺',dolphin:'小海豚'},SN={sit:'坐牙醫椅（全身）',open:'張大嘴（可以刷）',smile:'刷完照鏡子笑',scared:'怕怕，握握手'};
+head('① 8 位病人 × 4 種狀態：張嘴／笑／怕怕改成鏡頭拉近的半身——坐在牙醫椅上，頭、肩膀、圍兜、身體、椅背扶手都看得到（不只畫頭）','ART32.dental(animal,state)');
+const AN=A.list().dental;['sit','open','smile','scared'].forEach((st,r)=>{AN.forEach((k,i)=>cell(20+i*226,y,210,210,A.dental(k,st),NM[k]+'　'+SN[st]));y+=210+32});
+head('② 牙齒疊圖（ART32.teeth 跟 open 的嘴巴對齊，每顆可以點）＋糖糖小細菌 6 種（亮色、毛茸茸、沒有尖刺）','');
+cell(20,y,300,300,A.dental('dog','open').replace(/<\/svg>\s*$/,'')+A.teeth(10,true).replace(/^<svg[^>]*>/,''),'小狗張嘴＋刷亮的牙齒');cell(336,y,300,300,A.dental('dolphin','open'),'小海豚張嘴');
+for(let k=0;k<6;k++)cell(652+(k%3)*200,y+(k<3?0:154),186,124,A.germ(k),'細菌 '+k);cell(1268,y,260,260,A.dentChair(),'牙醫椅');y+=300+34;
+head('③ 牙醫站背景：幼兒園牙醫角（牙齒模型和牙刷櫃、卡通牙齒海報、魚缸、窗外小鳥、吊飾、盆栽）／海底牙醫站（珊瑚、海草、小魚、小烏龜、小螃蟹、泡泡）','中間下方留給病人');
+cell(20,y,896,504,A.dentBG('room',800,450),'牙醫角 room（橫放 800×450）');cell(924,y,896,504,A.dentBG('sea',800,450),'海底 sea（橫放 800×450）');y+=504+34;
+cell(20,y,300,650,A.dentBG('room',390,844),'room 直放 390×844');cell(336,y,300,650,A.dentBG('sea',390,844),'sea 直放 390×844');cell(652,y,580,268,A.dentBG('room',844,390),'room 手機橫放 844×390');cell(1240,y,580,268,A.dentBG('sea',844,390),'sea 手機橫放 844×390');y+=650+34;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y}" viewBox="0 0 ${W} ${y}"><rect width="100%" height="100%" fill="#FFFFFF"/>${o}</svg>`;
+fs.writeFileSync('/tmp/b32s2b.svg',svg);cp.execSync(`rsvg-convert /tmp/b32s2b.svg -o /tmp/b32s2b.png`);cp.execSync(`convert /tmp/b32s2b.png -quality 86 "${B}B32_sheet2b.jpg"`);console.log(B+'B32_sheet2b.jpg',W,y);

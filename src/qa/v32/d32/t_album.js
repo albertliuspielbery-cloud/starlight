@@ -1,0 +1,3 @@
+// 一次排隊連跑四個小測試（合計不超過 6 分半）：相簿、郵差 iPad、窗外和挪位置 iPad、回收手作
+const {spawnSync}=require('child_process');const path=require('path');const t0=Date.now();
+for(const a of [['t_album1.js'],['t_post.js','ipad'],['t_win4.js','ipad'],['t_rc2.js']]){const left=395000-(Date.now()-t0);if(left<30000){console.log('時間不夠，沒跑',a.join(' '));continue}console.log('=====',a.join(' '));const r=spawnSync('node',[path.join(__dirname,a[0]),...a.slice(1)],{timeout:Math.min(left,170000),encoding:'utf8'});console.log(r.stdout+(r.stderr||'').slice(0,1500)+(r.error?String(r.error):''));console.log('用了',Math.round((Date.now()-t0)/1000)+'s')}

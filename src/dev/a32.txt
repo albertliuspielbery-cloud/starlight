@@ -1,0 +1,176 @@
+星光小冒險 3.2（遊戲 7.2.0）A32 說明：第十二季「身體小博士」第 66～70 章 —— 2026-12-22 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
+
+=== 檔案 ===
+dev/s12_data.py        第 66～70 章全部內容（關卡、故事、題目、獎品、遊樂園禮物、筆記、題型資料、台詞 T12）
+dev/gen_s12.py         產生 mods/n32a0_s12data.js、dev/levels12.md、lines/S12_*.tsv、S12_keys.tsv、S12_ssml.json（會借 gen_s11 的破音字工具，不會改到 S11 的檔）
+mods/n32a0_s12data.js  資料（window.__s12data、window.S12FIN），程式產生，不要手改
+mods/n32a1_s12logic.js 接上遊戲：章節、大地圖第十四段、故事、獎品、房間健康角落、筆記蓋章、季完結獎狀、圖鑑、自由練習、家長專區、App 鎖、遊樂園禮物
+mods/n32a2_types.js    新題型 ear32、body32、cvc32、hand32、sub32、cmp32、quest32
+改到別人的檔（只有一個）：mods/n31a2_types.js（我 3.1 的檔）三處：
+  1. CUR() 範圍 61～65 → 61～70（第十二季借用 zpic31、ph31、blend31、ten31、tally31、ok31、order31、quest31）
+  2. pwPic() 先找 ART32.card(w) 再找 ART31.card(w)
+  3. window.__s11t 多匯出 fitPlay、icn（新題型共用 iPhone 橫放的縮放）
+第二階段（12/22 下午）加：mods/n32b_dentist.js（小牙醫刷刷牙）、mods/n32c3_shop12.js（第十二季能換的東西）、patches/9zzf_a32.py（收藏櫃加「牙醫貼紙」）。
+另外改到兩個舊檔（都是 A31 自己的）：mods/n31c_gems.js 寶石袋的分組多一排「第十二季」（GRP 最前面加 ['s12','第十二季']）；mods/n31a2_types.js 見上。
+（ART32.piece 的名字：B32 的 art32_api 寫 eye ear nose mouth hand／elbowL…／mouth esophagus stomach small large，A32 呼叫的是下面「身體拼圖」那行的名字；
+  五官的 mouth 跟滑水道的 mouth 會撞名，請 B32 照 A32 的名字給（滑水道一律 st_ 開頭），或在 art32_api 寫對照，A32 再接。）
+
+重新產生：python3 dev/gen_s12.py（改了 s12_data.py 就要跑），再 python3 build.py。
+
+=== 題型代碼（S.qs 裡的字串）===
+ear32:zh｜sh｜ch｜en｜all｜auto   耳朵小偵探。聽一個字，兩個注音符號二選一，按鈕上有嘴巴鏡子（ㄓㄔㄕ 舌頭捲起來、ㄗㄘㄙ 舌頭平平的、ㄣ 嘴巴閉一點、ㄥ 聲音從鼻子後面出來）。en 組問「最後」的音。字的錄音 z|字（有 z1| 慢速就用慢速）。
+body32:face｜joint｜slide          身體拼圖。face 五官放回臉上（簡單 3 個、普通 4 個、困難 5 個；iPhone 橫放臉太小，改成「發光的地方要放什麼？」三張卡選一張）；joint 關節貼紙貼回喀啦先生的手肘、膝蓋；slide 食物滑水道五站照順序（嘴巴→食道→胃→小腸→大腸），飯糰沿著滑水道走。
+cvc32:cat-hat｜auto                換一個音。程式自己找出換的是開頭、中間還是最後的音，念「把○○的音換掉」＋原字＋「換成」＋新字母的音，三張字卡選一張，答對念三個音合起來。
+hand32:span｜cmp｜tall             用手掌量一量。span 一拃一拃放，數一共幾拃，再看小長頸鹿量出來比較少（教「要用一樣的東西量」）；cmp 哪一個比較長（困難級兩頭不對齊）；tall 身高尺旁邊誰最高（困難級有時問誰最矮）。
+sub32:13-5｜20-3｜auto              十幾減幾（拆一條十）：個位不夠拿，點一條十拆成十個一，再拿，最後選還剩幾個。
+cmp32:46|64｜auto                  一百以內比大小：十條和一個一個的方塊，先比十位，十位一樣再比個位。
+quest32:66～70                     第 10 關大冒險，借 quest31 的畫面；台詞 key 照第十一季規則 S11Q_<章>_<步驟>，n32a1 併進 window.__s11data.T11。
+答錯：彈回來再試，念提示；S.hint(1) 說明、S.hint(2) 發光；沒有扣分、沒有倒數。每個題型都有 S.__auto（測試用）。
+
+=== 給 B32：A32 會呼叫的圖（全部「用到的那一刻」才讀，沒有就用 A32 的退路，不會壞）===
+ART32.scene(name,W,H)     回傳 <svg>…</svg> 或內容字串。name：check66 sense66 gym67 field67 snack68 slide68 bath69 class69 night70 morning70。主場景是每章 bg（levels12.md 有），題目畫面每一關輪流用該章兩張場景（有畫的才用）。退路：library42kids、museum45sculpt、hall、sports、party34、garden、home50、home50b、home50a。
+ART32.friend(id,pose)     id：sheep_nurse kala elephant66 giraffe67 hippo68 beaver69（kala 的 pose 會用 'stand'、'bend'）。退路：sheep、elephant56、giraffe、hippo43、beaver58 的圓潤全身；喀啦先生用 A32 畫的木頭關節小人偶（不是骷髏）。roundBody.has() 也認得這些 id。
+ART32.item(id)            notebook32（筆記本圖示）、stamp_eye stamp_bone stamp_tummy stamp_tooth stamp_moon（筆記的五個章）、badge32（獎狀上的徽章）、題目小圖 🔈 💓 💯 🫛 ♾️ 🕘 🧑‍🤝‍🧑（遊戲原本沒有，A32 先畫了）。
+ART32.chic(ch)            大地圖第 66～70 章的圓章圖示（退路：圓框＋該章圖示）。
+ART32.card(word)          phonics 圖卡（levels12.md 有字表：cat cap dog pot top kid hat hot hop big bag bat red pen ten hen bed net fan fin leg log lip lid pet；cap net fan lid 現在沒有圖，先用字卡）。
+ART32.piece(id)           身體拼圖：face（整張臉，300×300）、eyes ears nose mouth brows（100×40）、ear_l ear_r（單耳 30×50）、joint_sticker、st_mouth st_eso st_stom st_small st_large（滑水道五站 64×64）。位置照 A32 的格子（n32a2 的 FSL、JP），B32 畫的臉要讓五官落在同樣的位置；喀啦先生關節位置（100×100）：手肘 (27,66)(73,66)、膝蓋 (42,87)(58,87)。
+ART32.roomPlace(id)／roomThumb(id)／ROOMPOS   房間健康角落 ruler32（身高尺，完成幾季亮幾格，用 window.__s12seasons()）、lamp32（小夜燈，點一下開關）。退路位置 ruler32 [150,30,120]、lamp32 [612,236,104]。
+ART32.certHTML(o)         季完結獎狀整張（可不做，A32 有退路）。
+ART32.hook()              所有 mod 跑完以後呼叫一次：換上真的衣服 coat32/b_coat32、pj32/b_pj32、小放大鏡 mag32（現在借 dress37／b_tee 暫代，放大鏡還沒有圖）。
+PET66.koala32(a,acc,st)   小無尾熊呼呼（寵物）。退路：A32 畫的圓圓小無尾熊。PET66.anchor／PET66.p19 有就用。
+
+=== 給主對話／其他人：A32 提供的 ===
+window.__s12            {SZ,CI0:65,CIL:69,…,grandFinale12,certShow12,inS12,friend,PH:{pet,badge,room,kala}}；off:1 表示沒接上
+window.NB32             身體小博士筆記：open(after)、get()、count()、stamp(host,ch,after)；存在 V2.nb32 = {"66":1,…}
+window.__s12friend(id,pose)  新朋友的圖（SVG 內容，不含外框）
+window.__s12t           新題型的小工具（MIRROR 嘴巴鏡子、FACEP 五官、STN 滑水道五站、wcard 字卡）
+獎狀：V2['cert12_'+HERO]；certPick 多了「身體小博士」。房間新格子 body32「健康角落」（第 67 章以後出現）。
+遊樂園禮物：15 張貼紙 hp32_*，game:'dent32'（小牙醫）；SCREENS.dent32（第二階段 n32b_dentist.js）還沒有時不會出現「去遊樂園試試看」。
+圖鑑：koala32 elephant66 giraffe67 hippo68 beaver69；圖鑑多一列「身體小博士筆記」。
+
+=== 台詞 ===
+lines/S12_content.tsv（故事、題目、章末、獎狀…）、S12_types.tsv（題型 T12、注音字、耳朵小偵探、數字片段 p|）、S12_phonics.tsv（ph|o c k h b e r f l、pw|25 個字），對照 S12_keys.tsv，破音字 S12_ssml.json（拃→眨、量→良、長高→掌、睡覺→叫、喀啦→咖…）。數字一律 n|＋p| 片段（一共 8 拃 → p|一共 n|8 p|拃）。
+
+=== 測試 ===
+qa/v32/a32/init.js  接上了沒、資料裡的圖示 ICONART 有沒有
+qa/v32/a32/types.js CODES=ear32:zh@66,… 一題一題出、截圖、自動作答（VP=phone／phoneL 換手機）
+qa/v32/a32/flow.js  第 65 章接第十二季、破關禮物＋蓋章、第 70 章季完結＋獎狀＋筆記、房間、遊樂園禮物、圖鑑
+qa/v32/a32/voice.js 每一句 say：已有錄音或在 S12 台詞單裡
+
+=== 第二階段：小牙醫刷刷牙（mods/n32b_dentist.js，畫面 dent32）===
+完成第 69 章打開（App 鎖 __appOpen(68)）；遊樂園「遊戲」區，卡片在跳格子後面。__gateExt：zones dent32:'games'、gemDay dent32:'dent32Day'。
+開始選單（GC29.menu）3 張卡：刷刷牙／找細菌（細菌身上有字母，聽 ph| 的音刷走那個字母的；c 和 k 不會同時出現）／數牙齒（上面幾顆、下面幾顆；困難級每排 5～10 顆，再問一共幾顆）。
+選單上面有場地按鈕：牙醫站／海底牙醫站（沒換到時寫「大寶石 ×2」，點了走 BIG31.buy('dent32_sea')）。
+一局：3 位病人坐在候診椅上，小朋友點誰先進來 → 走到牙醫椅 → 嘴巴特寫 → 手指來回刷（細菌晃一下、牙膏泡泡、刷完變泡泡飄走、臉頰紅一下）→ 亮晶晶 → 照鏡子笑 → 下一位。
+每局隨機 1 個小事件（怕怕握握手／牙膏擠一顆豌豆／請大人檢查），每位病人六成機會有一隻「淘氣細菌」第一次被刷到會跳到別顆牙。
+難度跟著她：刷得快又沒提示，下一位多一隻細菌（最多 +2）；停 8 秒沒動作就發光提示，卡住下一位少一隻。沒有輸、沒有倒數。
+寶石：每天第一次 3 顆、之後 1 顆（V2.dent32Day）。收集品：牙醫小貼紙 6 種 KEEP29.add('dent32',…)，貼紙本寫「收集了幾張，還有幾張」；收藏櫃分類「牙醫貼紙」（patches/9zzf_a32.py）。
+牆上的貼紙板：已經拿到的遊樂園禮物 hp32_*（G22.has），點了念「這是你在冒險裡得到的貼紙！」。G22 的「去遊樂園試試看」現在會帶到 dent32。
+病人（DT32PAT）：陸地 dog cat bear bunny hippo beaver；海底 otter dolphin seal（查證在 levels12.md）。B32 沒畫時的退路：柯基、小貓、熊、兔子、北極熊（代替河馬，因為遊戲現有的河馬穿醫生袍）、河狸、海獺、海豚、海豹。
+給 B32 的圖（都是「有就用」）：
+  ART32.dental(animal,state)  animal 照上面那 9 個名字（海底請多畫 seal），state：sit／smile／scared；回傳完整 100×100 svg，腳底 y≈94。
+  ART32.germ(k)               k＝0～5，100×100；A32 會在右下角加白色圓圈寫字母（找細菌），請在右下留一點空。
+  ART32.dentBG('room'|'sea')  800×450、xMidYMax slice；左邊牙醫椅、右下候診椅、左上魚缸按鈕、右上貼紙板，這幾個位置不要畫重要的東西。
+  ART32.dentChair('room'|'sea') 200×200。
+  ART32.item('dent32')        遊樂園卡片圖示（沒有用 A32 畫的牙齒＋牙刷）。
+  嘴巴特寫：第三階段已改用 B32 的 dental 半身圖，看下面「第三階段」。
+測試用：window.__dt32auto()（幫忙做目前這一步）、window.__dt32state()。
+
+=== 第二階段：第十二季能換的東西（mods/n32c3_shop12.js；資料 dev/s12_data.py SHOP12；台詞 SH32_）===
+id            名字              種類    單位    顆數  上架（完成第幾章）  王子版
+dcoat32       小牙醫外套        dress   寶石    20    69                  b_dcoat32 小牙醫外套
+run32         晨跑運動服        dress   寶石    20    67                  b_run32 晨跑運動服
+clip32        牙刷髮夾          clip    寶石    15    69                  b_badge32 牙刷徽章
+mask32        星星眼罩          head    寶石    15    66
+pillow32      小綿羊抱枕        room    寶石    20    70                  （房間格子 h32，照 ART32.ROOMSLOT32）
+guess32       五感猜猜箱        room    寶石    20    66                  （房間格子 h32；點一下猜一樣東西的互動 B32 做）
+carrot32      紅蘿蔔種子        farm    寶石    25    68                  （農場 4 個長大階段）
+euca32        尤加利攀爬架      pet     寶石    20    70                  （寵物小屋玩具）
+brushrack32   牙刷架            bath    寶石    20    69
+sand32        刷牙小沙漏        bath    寶石    20    69
+alb32_body    身體小博士塗色本  col     大寶石   4    67                  （B32 的 window.ALB32.body：6 張線稿，格式同 ALB31）
+mk32_teeth    紙盤笑笑牙齒      craft   大寶石   3    69
+mk32_scope    紙捲小望遠鏡      craft   大寶石   3    66
+ck32_roll     彩虹蔬菜捲        chef    大寶石   3    68                  （餅皮捲已經切好的蔬菜，不用刀火）
+bath32_tub    泡泡大浴缸        bathup  大寶石  10    70
+bath32_duck   浴室小鴨架        bathup  大寶石   2    70
+dent32_sea    海底牙醫站        game    大寶石   2    69                  （A32 小牙醫已經接好）
+寶石合計 195 顆、大寶石 27 顆（＝540 顆寶石），合計 735 顆，照 content32（12/22 主對話：兩件衣服 30 → 20、撞名的改名）。兒童畫面只寫顆數，不寫價格。
+「做好了才上架」（不讓小朋友換到看不到、不能用的東西）：
+  - 衣服：DRESS[id]（公主）／BFIT[王子版 id] 有了才放進換裝間（ITEMS 加 price，用原本的寶石購買）。B32 的 S66.hook 登記衣服時順便登記這兩件就會出現。
+  - 房間：ART32.roomPlace(id) 有圖才放進 ROOMITEMS（用原本房間的寶石購買）。
+  - 髮夾、眼罩、農場種子、寵物小屋玩具、浴室小東西、手作、點心、浴室升級：做好的人設 window.SHOP12OK[id]=()=>true（打開）、window.SHOP32GIVE[id]=()=>{…}（換到時要做的事）；
+    沒有現成寶石購買畫面的（農場、寵物小屋、浴室）呼叫 window.SHOP12.buy(id,{onDone}) 就是同一套「要用幾顆寶石換○○嗎？」，有沒有換到問 SHOP12.has(id)。
+  - 大寶石的東西登記在 BIG31.SHOP（grp 's12'，寶石袋「第十二季」那一排），換到用 BIG31.has(id)。
+  - 塗色本：ALB32.body 到了就接進塗色本「寶石畫冊」分類（照 n31c2：換到才出現、塗的時候不扣寶石）。
+  - 圖：每一樣都用 ART32.item(id)（100×100 完整 svg）；王子版用王子版 id。
+window.SHOP12={list(),item(id),open(id),ready(id),has(id),buy(id,{onDone}),sync(),artOf(id)}。
+
+=== 第三階段（12/22 晚上）===
+【檔案】新檔 mods/n32c4_craft12.js（手作 2 件）、mods/n32b1_dance.js（換你編舞）、mods/n32b2_rocket.js（下車走一走）。
+改到 A31 自己 3.1 的舊檔：n31a2_types.js（字母卡的小寫 l）、n31c3_chef.js（彩虹蔬菜捲）、n31c_gems.js（寶石袋分組）。patches/9zzf_a32.py 加兩處（寶石雨、舞會掛勾）。
+台詞家族加 MG32_（手作、蔬菜捲）、DN32_（編舞）、RK32_（下車走一走）；各有 .tsv／_keys.tsv／_ssml.json。
+
+【小牙醫接 B32 的圖】病人用 ART32.dental 的 sit；特寫用 open／scared／smile 半身圖（看得到肩膀、圍兜、椅子，不是只有頭），把 B32 圖裡的 .a32xtooth 拿掉，換成 A32 會變數量的牙齒。
+  B32 沒有圖時才用退路（柯基、北極熊）。照鏡子笑完 1.5 秒就換下一位。
+
+【小寫 l】window.__LO32={word(字,選項),inner(字,選項),has()}：用她描寫練習的筆畫（window.__LO7）畫小寫字，後面加四條線的格子，l 會頂到最上面那條線，跟大寫 I 分得出來。
+  用在：phonics 字母卡和字卡、拼讀泡泡、換一個音、找細菌的細菌和題目。其他地方要用小寫字母也可以呼叫它。
+
+【喀啦先生關節】格子位置改用 ART32.kalaPos('stand'|'bend')，貼完四張換成 bend 的位置；沒有才用 A32 舊的座標。
+
+【手作】teeth32 紙盤笑笑牙齒、scope32 紙捲小望遠鏡（步驟圖 A32 自己畫，圖示用 B32 的）。要剪的那一步，工具區上面有「大人的手＋剪刀」和「請大人幫忙剪」，並念一句。沒換到時卡片有鎖和大寶石 ×3。
+【彩虹蔬菜捲】MODES.roll：餅皮＋紅甜椒、紅蘿蔔、玉米、小黃瓜、紫高麗菜。簡單 2 種、中等 3 種、困難照彩虹順序 5 種；菜已經切好，不用刀火。
+
+【王子舞會：換你編舞】答完第 3 題，音樂停下來，交給 window.__DN32.run({pair,dq,live})，結束再接著答題。
+  舞步 9 種（小舞台的 8 種＋英文動作遊戲的鞠躬）；第一次 4 張卡、第二次 5 張、之後 6 張。點卡片時主角先跳一下給她看；點格子可以拿掉。
+  跳完可以「再跳這支舞」「換一組」「繼續舞會」。（按鈕不能寫「再跳一次」：n29d 的 GC.watchEnd 會以為舞會結束，提早送結束禮物。）每場舞會第一次跳完送一張還沒有的舞步卡（KEEP29 'dance'，id mv32_*，收藏櫃「紀念品」），共 9 張。次數存 V2.dn32n。
+  跳完有一個小驚喜，每次隨機、不跟上一次一樣（V2.dn32ev）：寵物跑進來一起跳、三隻動物在前面搖、愛心音符往上飄、彩色燈光。測試：window.__dn32auto()。
+
+【火箭：下車走一走】包住 window.__RK24.arrive：先把抵達卡片拿下來，走完再放回去，卡片原本的內容和寶石不變。window.__rk32off=1 可以關掉。
+  月亮、火星可以走；木星、土星、海王星停在木衛二、土衛六、海衛一。每次 3 樣東西發光（月亮、火星各 4 樣裡出 3 樣，沒拿過的先出），共 17 樣，KEEP29 'space'，id rk32_*，收藏櫃「探險」。
+  小驚喜一次一個：第一次到先出那裡專屬的（阿圓、塵捲風、下雨、噴泉），之後隨機，不跟上一次一樣。月亮上點主角會跳很高。
+  7 秒沒動作就發光提示；30 秒自動回火箭，沒撿的下次還在。存 V2.rk32。測試：__rk32auto()、__rk32state()、__rk32forceSur='rover'。
+  小知識出處（只講查得到的）：
+   月亮的腳印、灰塵（小小尖尖的顆粒）：臺北市立天文科學教育館《臺北星空》「跨越星辰的腳印」（www-ws.gov.taipei …/9495857/dee097fa-….pdf）
+   月亮的坑洞是太空的石頭撞的：NASA science.nasa.gov/moon/lunar-craters/（天文館頁面沒有直接寫成因，用 NASA）
+   月亮重力約六分之一、太空人用跳的：ESA「Moving on the Moon」
+   火星石頭碎成灰塵、被強風吹到各地：天文館「我們對火星為何呈紅色的理解錯了嗎？」
+   太陽系最高的火山：天文館「火星上最高的火山出現水霜的首次證據」。塵捲風很常見：天文館「毅力號目睹火星塵龍捲互相吞噬」
+   木衛二是冰、有明顯紋路：天文館「關於木星結冰了的那些衛星」。木星沒有固體表面：NASA Space Place「All About Jupiter」
+   土衛六的霧、甲烷湖平得像鏡子：天文館「土衛六甲烷湖泊的奇幻漂流島之謎終於解開」。下甲烷雨：NASA science.nasa.gov/saturn/moons/titan/facts/
+   海衛一很冷、結霜、有噴泉：NASA science.nasa.gov/neptune/moons/triton/（天文館沒查到）
+   「從月亮看地球藍藍的」「抬頭看大木星／海王星」是畫面描述，沒有另外查。
+
+【寶石雨】可選的獎品少於 7 種時，只避開上一次那一種；7 種以上照舊避開最近 3 次。模擬 qa/v32/a32/rwsim.js：
+  改之前剛好隔 4 關 61.0%；改之後隔 2 關 32%、3 關 21.7%、4 關 14.6%、5 關 10.1%、6 關 6.9%、7 關 4.9%，最長到 13 關。
+
+【改名、改價（12/22 主對話）】小綿羊抱枕、月亮睡衣、蘑菇小夜燈、彩虹身高尺；id 不變。只改「得到／換到／房間多了」、禮物卡、家長說明；故事和題目裡一般的「小夜燈」「身高尺」不動。
+  健康角落兩個都放的選項也改成「彩虹身高尺和蘑菇小夜燈」。
+  誰在念（真的點過，qa/v32/a32/buy32.js）：
+   換裝間、房間 20 顆以上 → n31c1 換成大寶石（寶石÷20 四捨五入），念「收集／要用一顆大寶石…」「換到○○了！」
+   換裝間 20 顆以下（髮夾、眼罩）→ 念「牙刷髮夾，要用15顆寶石換嗎？」，台詞單只補名字，後面的數字片段已有錄音
+   農場、寵物小屋、浴室 → SHOP12.buy，收藍寶石，念「要用二十顆寶石換牙刷架嗎？」
+
+【第三階段測試】qa/v32/a32/：dent.js（小牙醫）、craft32.js、chef32.js、dance32.js（VP=phone／land、ROUNDS=3、HERO=prince）、rocket32.js（PLACES=moon,mars…）、buy32.js（BIG=0／8）、rwsim.js。
+語音檢查一定要 VOICE=1（或 L.open 的 voice:true），不然記到 0 句等於沒檢查。
+
+【第三階段測試結果（邊做邊記，17:10）】VOICE=1，紀錄 /tmp/a32/all32.log
+  已過：小牙醫 刷刷牙／找細菌／數牙齒（iPad）、海底站、手機直放、手機橫放；關節貼紙、小寫 l 三題；手作 2 件（iPad、手機直放）；蔬菜捲 簡單／中等／困難；海底牙醫站兌換；
+        公主版點過十樣東西（夠寶石、不夠寶石各一次）。以上語音「沒有台詞」都是 0，錯誤 0。
+  找到的漏錄（不是第十二季的，沒有加進台詞單）：「房間多了海獺玩偶，快去佈置看看！」（2.7 版的東西）、「房間多了樂器角和舞台背景，快去佈置看看！」（3.1 版）。
+  還沒：王子版衣服和徽章（測試腳本找錯編號，已改，要補跑）、舞會三局、火箭三局、題型語音、小牙醫語音；小牙醫版面修正（貼紙板位置、橫放選單的「出發」被切掉、特寫時後面的病人收起來）改好了但還沒 build。
+  17:15 舞會：手機橫放一局、iPad 連玩三局都過（卡片 4、5、6 張，三局拿到三張不同的舞步卡），沒有台詞 0。火箭手機橫放兩站過。
+        自己檢查發現舞會少了「每局驚喜」，補了上面的小驚喜，等全套跑完一起 build、再測。
+  17:28 全套第一輪跑完，沒有失敗、錯誤 0、「沒有台詞」0。火箭三局：月亮兩次＋火星，小驚喜 阿圓→嘀嘀→塵捲風；每局 18～20 秒；第二次月亮先出沒拿過的石頭。
+        題型語音兩批（18 題）記到 240 句、小牙醫 96 句。接著 build 收尾的修正，補跑 qa/v32/a32/fix32.sh（紀錄 /tmp/a32/fix32.log）。
+  17:40 逐項看過完整紀錄 qa/v32/a32/suite_p3_full.txt（20 個區塊都跑完、錯誤 0、沒有「沒有過」）：
+        a. 王子版兩件衣服和徽章沒點到（腳本找公主版編號），補跑中。
+        b. 「沒有台詞」只剩：小綿羊抱枕、五感猜猜箱的「收集／要用一顆大寶石…」（B32 寫在 H32_home，這份複本還是舊的），和上面兩句舊版漏錄。
+        c. iPad 小牙醫貼紙板已移到右邊牆上、不再擋到海報和魚缸（看過截圖）。
+  17:52 補跑：小牙醫 iPad／直放／橫放過，橫放選單看得到「出發」、特寫後面不再露出病人。舞會三局＋橫放過，小驚喜 愛心音符→彩色燈光→寵物。
+        看截圖抓到兩個問題，已改待測：舞會的結束禮物提早送出並蓋住「繼續舞會」（按鈕文字撞到舊程式的判斷）；跑進來的寵物浮在半空。
+  18:05 舞會修好並測過：結束禮物不再提早出現（編舞時 0 個，真正結束才送「舞會小扇子」「花園花冠」）；跑出來的動物換成第十二季朋友的全身圖；寵物站回地板（原因：外框用了 pet 當名字，撞到遊戲原本的樣式）。
+        王子版 b_dcoat32、b_run32、b_badge32 都點過，字句對。關節貼紙用 B32 的圖，立正和彎曲的格子都對準。
+  18:02 第三階段完成。最後一次 build：mods 158、版本仍是 7.1.0。補跑紀錄 qa/v32/a32/fix32.txt。
+        手機橫放的貼紙板也移開，不擋魚缸。截圖總表 qa/v32/a32/shots/board_p3.jpg（iPad）、board_p3_phone.jpg（手機）、board_l.jpg（小寫 l）。

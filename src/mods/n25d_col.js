@@ -372,8 +372,11 @@ function mk(Q){const P={n:Q.n,r:Q.r,deco43:Q.deco43,lw43:5,lv47:Q.lv47,col25:Q.i
 const anyG25=()=>C25.PICS.some(Q=>Q.g25&&has(Q.id));
 function setup(){
  // 1. 接在最後面
- C25.PICS.forEach(Q=>{let i=PICS.findIndex(x=>x&&x.col25===Q.id);if(i<0){PICS.push(mk(Q));i=PICS.length-1}IDX[Q.id]=i;
-  try{if(window.__C43FIX&&window.C43&&C43.sigOf){const n=Q.r.filter(([t,a])=>!/fill="none"/.test(a)).length;window.__C43FIX[i]={sig:C43.sigOf(PICS[i].r),m:{},fl:[],h:[],n0:n,n1:n}}}catch(e){}});
+ const add25=Q=>{let i=PICS.findIndex(x=>x&&x.col25===Q.id);if(i<0){PICS.push(mk(Q));i=PICS.length-1}IDX[Q.id]=i;
+  try{if(window.__C43FIX&&window.C43&&C43.sigOf){const n=Q.r.filter(([t,a])=>!/fill="none"/.test(a)).length;window.__C43FIX[i]={sig:C43.sigOf(PICS[i].r),m:{},fl:[],h:[],n0:n,n1:n}}}catch(e){}};
+ C25.PICS.forEach(add25);
+ // 3.2 起新的塗色頁要排在所有舊頁後面（顏色用編號存，插在中間會讓以前塗的跑到別張）：呼叫 COL25.addLate(頁)
+ C25.addLate=Q=>{if(!C25.PICS.some(x=>x.id===Q.id))C25.PICS.push(Q);add25(Q)};
  // 2. 分類「我的家禮物」（圖示用星光森林那張上色）
  try{const D=C25.DEMO.col25_1||[];D.forEach((c,k)=>CAT.ic[k]=c);CAT.icon=IDX.col25_1;
   if(Array.isArray(window.CATS47)&&!CATS47.some(x=>x.id==='home25'))CATS47.push(CAT)}catch(e){console.log('col25 cat',e)}

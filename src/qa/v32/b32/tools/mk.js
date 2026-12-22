@@ -1,0 +1,6 @@
+// 看遊戲裡小朋友（MK human）和公主王子臉的畫法：node tools/mk.js → /tmp/mk.jpg
+const L=require('../../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page}=await L.open(b,{ver:'app',owned:['full'],errs,vp:{width:1180,height:820}});
+ await page.evaluate(()=>{const lk=__ev('S.look');const h=['princess(Object.assign({},S.look,{}))',"boySVG({dress:'b_run32'})","boySVG({dress:'b_dcoat32'})","boySVG({dress:'b_pj32'})","boySVG({dress:'b_basic'})","princess(Object.assign({},S.look,{dress:'run32'}))","princess(Object.assign({},S.look,{dress:'dcoat32'}))"].map(x=>'<div style="width:160px;height:230px">'+__ev(x)+'</div>').join('');
+  const d=document.createElement('div');d.id='mkx';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#F4F0FA;display:flex;flex-wrap:wrap;gap:4px';d.innerHTML=h+['kid','leg','lip'].map(w=>'<div style="width:300px;height:300px">'+ART32.card(w)+'</div>').join('');document.body.appendChild(d);d.querySelectorAll('svg').forEach(s=>{s.style.width='100%';s.style.height='100%'})});
+ await page.waitForTimeout(500);await page.screenshot({path:'/tmp/mk.jpg',type:'jpeg',quality:88});console.log(errs.filter(e=>!/promo|Failed to load/.test(e)).slice(0,4));await b.close()})();

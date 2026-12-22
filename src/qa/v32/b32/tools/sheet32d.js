@@ -1,0 +1,11 @@
+// 「顏色更豐富」改前／改後對照：node tools/sheet32d.js → qa/v32/b32/B32_color_before_after.jpg（iPad 橫放 800×450；改前在 shots/before，改後是 shots/up_*_L.jpg、shots/after）
+const fs=require('fs'),cp=require('child_process');const B='/home/claude/w/s7/qa/v32/b32/',SH=B+'shots/';
+const F='font-family="Noto Sans CJK TC"';let o='',y=20;const W=1840;
+const lab=(x,yy,t,sz=16,c='#3A2A5A',an='middle')=>{o+=`<text x="${x}" y="${yy}" ${F} font-size="${sz}" text-anchor="${an}" fill="${c}">${t}</text>`};
+const img=(x,yy,w,h,f)=>{if(!fs.existsSync(f)){console.log('no',f);return}o+=`<rect x="${x}" y="${yy}" width="${w}" height="${h}" rx="8" fill="#F4F0FA"/><image x="${x}" y="${yy}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" href="data:image/jpeg;base64,${fs.readFileSync(f).toString('base64')}"/>`};
+o+=`<text x="20" y="${y+30}" ${F} font-size="30" font-weight="bold" fill="#3A2A5A">星光小冒險 3.2 第十二季場景「顏色更豐富」改前／改後對照（B32）</text><text x="20" y="${y+58}" ${F} font-size="16" fill="#6A5A8A">2026-12-22　星光工作室 Starlight Studio（全部原創，著作權與 IP 屬於星光工作室；圖由 Claude 用程式繪製）　iPad 橫放 800×450，App 裡升級後的樣子</text>`;y+=86;
+lab(20+440,y,'改前',22,'#8A7AAA');lab(940+440,y,'改後',22,'#E0607A');y+=14;
+const R=[['up_check66_L.jpg','第 66 章 健康檢查室 check66'],['up_gym67_L.jpg','第 67 章 律動教室 gym67'],['up_slide68_L.jpg','第 68 章 食物滑水道 slide68（五站分五個顏色）'],['up_snack68_L.jpg','第 68 章 點心餐桌 snack68'],['up_bath69_L.jpg','第 69 章 家裡浴室 bath69'],['up_morning70_L.jpg','第 70 章 早晨的房間 morning70'],['dent_room_L.jpg','小牙醫 牙醫角 room'],['dent_sea_L.jpg','小牙醫 海底 sea']];
+R.forEach(([f,t])=>{const bf=SH+'before/'+f,af=f.startsWith('dent')?SH+'after/'+f:SH+f;img(20,y,880,495,bf);img(940,y,880,495,af);o+=`<path d="M906 ${y+247} l26 0 m-10 -10 l10 10 l-10 10" stroke="#E0607A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;lab(W/2,y+495+26,t,18);y+=495+46});
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y}" viewBox="0 0 ${W} ${y}"><rect width="100%" height="100%" fill="#FFFFFF"/>${o}</svg>`;
+fs.writeFileSync('/tmp/b32ba.svg',svg);cp.execSync(`rsvg-convert /tmp/b32ba.svg -o /tmp/b32ba.png`);cp.execSync(`convert /tmp/b32ba.png -quality 84 "${B}B32_color_before_after.jpg"`);console.log(B+'B32_color_before_after.jpg',W,y);

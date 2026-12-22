@@ -35,7 +35,8 @@ const bump=el=>{if(RM()||!el)return;el.classList.remove('l31b');void el.offsetWi
 function note(i){try{const C=window.__ac31||(window.__ac31=new (window.AudioContext||window.webkitAudioContext)());[523,659,784].forEach((f,k)=>{const t=C.currentTime+k*.16,o=C.createOscillator(),g=C.createGain();o.type='triangle';o.frequency.value=f*(i?1.12:1);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g);g.connect(C.destination);o.start(t);o.stop(t+.55)})}catch(e){}}
 // 獎狀：每完成 10 章一張；第 60 章獎盃（H30）；第 65 章星光小藝術家
 // 獎狀牆：每 10 章一張（第 10～60 章）、第 60 章獎盃、第 65 章「星光小藝術家」徽章；最多 8 個，兩排放得下（不再擠掉第 10 章）
-function certs(){const a=[];let d=0;try{d=S.chDone|0}catch(e){}for(let c=10;c<=Math.min(d,60);c+=10)a.push(['cert',c/10]);try{if(window.H30&&H30.trophies().length)a.push(['trophy',0])}catch(e){}if(d>=65)a.push(['star65',0]);return a}
+function certs(){const a=[];let d=0;try{d=S.chDone|0}catch(e){}for(let c=10;c<=Math.min(d,60);c+=10)a.push(['cert',c/10]);try{if(window.H30&&H30.trophies().length)a.push(['trophy',0])}catch(e){}if(d>=65)a.push(['star65',0]);if(d>=70)a.push(['s12',0]);return a}
+const certArt=(k,v)=>{if(k!=='s12')return F(k,v);try{const t=window.ART32&&ART32.item?ART32.item('notebook32'):'';if(t)return t.replace(/^\s*<svg\b[^>]*>/,'').replace(/<\/svg>\s*$/,'')}catch(e){}return F('cert',7)};
 function toys(){const r=[];try{const tl=ROOMITEMS.toy||[];for(const t of tl){if(t[0]==='none')continue;if(rOwn('toy',t[0]))r.push(t[0]);}}catch(e){}return r.slice(-3)}
 function toyArt(v){try{const had=Object.prototype.hasOwnProperty.call(S.room,'toy'),old=S.room.toy;S.room.toy=v;let s='';try{s=String(roomSVG().toy||'')}finally{if(had)S.room.toy=old;else delete S.room.toy}return /^\s*<svg/i.test(s)?s:''}catch(e){return ''}}
 function crafts(){try{const H=window.__H23;if(!H||!H.works)return [];return H.works().slice(-6).map(w=>H.workSVG(w))}catch(e){return []}}
@@ -48,7 +49,7 @@ let tok=0;
 SCREENS.living31=function(){const my=++tok;const live=()=>my===tok&&S.screen==='living31';regShop();
  const fr=[[24,50,90,72],[126,40,90,72],[228,50,90,72]];let it='';
  fr.forEach(([x,y,w,h],i)=>{const id='frame31_'+(i+1);it+=`<button type="button" class="l31it l31fr${own(id)?' on':''}" data-a="frame" data-i="${i}" data-id="${id}" style="${pct(x,y,w,h)}" aria-label="畫框">${own(id)?`<span class="l31frb">${box(F('frame',i),VB.frame)}</span><span class="l31pic"></span>`:box(silB('frame',i),VB.frame)+gemB(1)}</button>`});
- const C=certs();it+=`<button type="button" class="l31it l31cert" data-a="cert" style="${pct(496,46,212,106)}" aria-label="獎狀牆">${C.length?C.map(([k,v])=>`<span>${box(F(k,v))}</span>`).join(''):`<span class="l31empty">${box(F('cert',0))}</span>`}</button>`;
+ const C=certs();it+=`<button type="button" class="l31it l31cert${C.length>8?' c5':''}" data-a="cert" style="${pct(496,46,212,106)}" aria-label="獎狀牆">${C.length?C.map(([k,v])=>`<span>${box(certArt(k,v))}</span>`).join(''):`<span class="l31empty">${box(F('cert',0))}</span>`}</button>`;
  const cw=crafts();it+=`<button type="button" class="l31it l31cr" data-a="craft" style="${pct(505,158,190,92)}" aria-label="手作展示">${box(F('shelf6'),'0 0 100 98','none')}<span class="l31cg">${Array.from({length:6},(_,i)=>`<i>${cw[i]||''}</i>`).join('')}</span></button>`;
  const FUR=[['tent31','tent',14,226,132,144],['sofa31','sofa',150,246,204,136],['toybox31','toybox',446,298,92,78],['piano31','piano',566,236,150,122]];
  FUR.forEach(([id,k,x,y,w,h])=>{it+=`<button type="button" class="l31it l31fu${own(id)?' on':''}" data-a="${k}" data-id="${id}" style="${pct(x,y,w,h)}" aria-label="${(SHOP31.find(s=>s[0]===id)||[])[1]||''}">${own(id)?box(F(k)):box(silB(k))+gemB(2)}</button>`});
@@ -106,7 +107,7 @@ const css=document.createElement('style');css.id='h31css';css.textContent=`
 .l31fr .l31pic{position:absolute;left:12%;top:15%;width:76%;height:70%;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px}
 .l31fr .l31pic img{width:100%;height:100%;object-fit:cover}.l31pe,.l31pe svg{width:100%;height:100%}
 .l31g{position:absolute;right:-6px;bottom:-8px;display:flex;align-items:center;gap:1px;background:#2E1B5E;border:2px solid #F7C948;border-radius:12px;padding:0 6px;color:#FFE9A8;font-size:16px;line-height:22px;white-space:nowrap}.l31g svg{width:16px;height:16px}
-.l31cert{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:4%}.l31cert span,.l31cert span svg{width:100%;height:100%;display:block}
+.l31cert{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:4%}.l31cert.c5{grid-template-columns:repeat(5,1fr)}.l31cert span,.l31cert span svg{width:100%;height:100%;display:block}
 .l31cr .l31cg{position:absolute;left:6%;top:7%;width:88%;height:86%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:6% 6%}.l31cr .l31cg i{display:block;min-height:0}.l31cr .l31cg i svg{width:100%;height:100%}
 .l31cr>svg{position:absolute;inset:0}.l31tb{pointer-events:none}.l31tb svg{width:100%;height:100%}
 .l31toy svg{width:100%;height:100%}.l31dash{display:block;width:80%;height:80%;margin:10%;border:3px dashed rgba(184,164,244,.7);border-radius:16px}

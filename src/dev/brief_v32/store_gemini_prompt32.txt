@@ -1,0 +1,62 @@
+給 Gemini 的潤飾指令（3.2，主對話準備，2026-12-22 星光工作室 Starlight Studio）
+用法：商店頁其他部分前幾版已潤飾過，這次只潤飾 3.2 新增的三段。把「第一段」整段貼給 Gemini，再開一個新對話貼「第二段」。
+拿回來後主對話跑 qa/v30/m30/store_check.py（長度、注音字元、價格字樣），並確認沒有多出遊戲裡沒有的功能。
+
+==================== 第一段（中文） ====================
+你是台灣的 App Store 文案編輯，熟悉台灣爸媽怎麼挑兒童學習 App。請潤飾兒童學習遊戲「星光小冒險」3.2 版新增的三段繁體中文商店文字。
+目標讀者：台灣和海外台灣家庭的爸媽，孩子 4～6 歲。爸媽在意：怕沉迷、怕廣告和誘導購買、怕只是玩不是學、孩子玩兩天就膩。
+請遵守：
+1. 只能潤飾語句；不可以新增原文沒有的功能、數字或保證（例如不可以寫「真人配音」「專家設計」「保證學會」，也不要寫任何醫療效果）。事實不要改。
+2. 台灣用語、白話自然，不要 AI 腔、不要堆形容詞、不要驚嘆號連發。
+3. 不寫價格、不寫「免費」，不提其他 App 或品牌；不可以出現注音符號字元和表情符號。
+4. 長度：宣傳文字 170 字內；版本說明 4000 字內；描述段落盡量不要比原文長。
+5. 照原本格式回覆：【宣傳文字】【描述新段落】【3.2 版本說明】，最後條列你改了哪裡、為什麼。
+
+【宣傳文字（170 字內）】
+3.2 更新：第十二季「身體小博士」，認識五種感覺、骨頭、換牙和睡覺長高；新遊戲小牙醫刷刷牙，還能回到去過的地方拍照、把房間窗外換成喜歡的風景。沒有廣告、可以離線玩，每天玩多久由爸媽決定。
+
+【描述新段落】
+【第十二季「身體小博士」（3.2 新內容）】
+幼兒園要做健康檢查了：用眼睛、耳朵、鼻子、舌頭和皮膚認識世界，跟木頭小人偶學關節怎麼彎，看一口飯怎麼滑過身體，乳牙掉了等新牙，早早睡覺慢慢長高，蓋滿五個章，拿下「身體小博士」獎狀。新遊戲「小牙醫刷刷牙」幫動物朋友把牙齒刷得亮晶晶，新寵物小無尾熊會打哈欠、抱著小樹枝睡覺。也可以回到去過的地方拍照，把房間窗外換成喜歡的風景，家裡的東西自己挪位置。
+
+【3.2 版本說明】
+・第十二季「身體小博士」第 66～70 章：幼兒園健康檢查，認識五種感覺、骨頭和肌肉、食物去哪裡、換新牙、睡覺和長高，拿下「身體小博士」獎狀
+・新的學習：容易搞混的音聽一聽、看嘴巴怎麼擺；九個字母的發音，換一個音變成新的字；十幾減幾、一百以內比大小、用手掌量東西
+・新小遊戲「小牙醫刷刷牙」：幫動物朋友刷牙、找細菌、數牙齒，還有海底牙醫站
+・新寵物：愛睡覺的小無尾熊呼呼
+・去旅行拍照：回到去過的地方幫朋友拍照，一起合照，挑相框、貼貼紙，放進相簿
+・我的家：房間窗外可以換成去過的風景，房間和客廳的東西可以自己挪位置
+・小小郵差可以寄自己畫的畫，朋友隔天會來道謝
+・回收的紙盒、瓶子和紙捲可以做成新玩具；手作多了紙盤笑笑牙齒和紙捲小望遠鏡；小小廚師多了彩虹蔬菜捲
+・地球儀多了「動物的家」；舞會可以自己編舞；火箭降落後可以下去走一走，撿東西帶回家
+・第 1～50 章的場景重新畫過，顏色更多、更亮
+・故事屋新書：《呼呼的睡前小火車》《喀啦先生的運動會》
+
+==================== 第二段（英文） ====================
+You are a native English copywriter for children's educational App Store pages. Please polish only the three new 3.2 pieces below for "Starlight Adventure: Zhuyin" (the game itself is in Traditional Chinese with Mandarin voices; English appears only in the alphabet lessons; ages 4–6; audience: Taiwanese families abroad and weekend Chinese schools).
+Rules:
+1. Polish wording only. Do not add features, numbers, awards, medical claims or promises that are not in the original.
+2. Natural, warm, confident; no hype words, no exclamation marks.
+3. No price, no word "free", no other apps or brands.
+4. Limits: promotional text 170 characters; the description paragraph must not be longer than the original (the whole description is already near the 4000-character limit).
+5. Reply in the same format: [Promotional text] [New description paragraph] [What's New in 3.2], then a short bullet list of what you changed and why.
+
+[Promotional text, max 170 characters]
+All 37 Zhuyin symbols, spoken in Taiwan Mandarin. New in 3.2: a kindergarten health-check season, a tooth-brushing game with animal patients, and photo trips.
+
+[New description paragraph]
+NEW IN 3.2: LITTLE BODY EXPERT
+It's health-check day at kindergarten: use all five senses, learn how joints bend with a wooden puppet, follow a bite of food through the body, wait for a new tooth, and go to bed early to grow. New lessons cover look-alike Zhuyin sounds, nine letter sounds and subtraction within 20. Plus a dentist game with animal patients, a sleepy koala pet, photo trips to places you've visited, and furniture you can move yourself.
+
+[What's New in 3.2]
+• Season 12, "Little Body Expert" (Chapters 66–70): a kindergarten health check with the five senses, bones and muscles, where food goes, new teeth, and sleep and growing, ending with the Little Body Expert certificate
+• New lessons: telling apart Zhuyin sounds that are easy to mix up, nine English letter sounds, swapping one sound to make a new word, subtraction within 20, comparing numbers up to 100, and measuring with your hand
+• New mini-game: Little Dentist—brush, find germs and count teeth for animal friends, with an undersea clinic to open
+• New pet: Huhu the sleepy koala
+• Photo trips: go back to places you've visited, snap pictures of friends, take a group photo, then choose a frame and stickers for your album
+• Home: change the view outside the bedroom window and move things around in the bedroom and living room
+• Little Mail Carrier can now deliver a drawing your child made, and the friend drops by the next day to say thank you
+• Turn recycled boxes, bottles and paper rolls into toys, plus two new crafts and a rainbow veggie wrap in Little Chef
+• Animal homes on the globe, make-your-own dances at the ball, and short walks after the rocket lands
+• Redrawn, more colorful scenes in Chapters 1–50
+• Two new storybooks in the Story House

@@ -103,7 +103,7 @@ function chefDecor(){const root=document.querySelector('#screen .ch5');if(!root|
  // 每做完一位客人（進度點多一顆）就記下食譜（lite 模式沒有 happy 動畫也記得到）
  const dt=root.querySelector('#ch5dots');if(dt){let on=0;const mo3=new MutationObserver(()=>{if(!root.isConnected){mo3.disconnect();return}const n=dt.querySelectorAll('i.on').length;if(n>on)recordDish();on=n});mo3.observe(dt,{childList:true,subtree:true,attributes:true})}
  if(g){const mo=new MutationObserver(ms=>{if(!root.isConnected){mo.disconnect();return}
-   if(ms.some(m=>m.type==='childList')){if(g.__mine){g.__mine=0}else if(g.querySelector('svg')){const p=rr(PLATES);root.style.setProperty('--gb9pf',p.f);root.style.setProperty('--gb9ps',p.s);g.__mine=1;newGuest(g);g.dataset.gb9=''}}
+   if(ms.some(m=>m.type==='childList'&&[...m.addedNodes].some(n=>n.nodeType===1&&n.nodeName.toLowerCase()==='svg'))){if(g.__mine){g.__mine=0}else if(g.querySelector('svg')){const p=rr(PLATES);root.style.setProperty('--gb9pf',p.f);root.style.setProperty('--gb9ps',p.s);g.__mine=1;newGuest(g);g.dataset.gb9=''}}
    const c=g.className;if(/\bhappy\b/.test(c)&&g.dataset.gb9!=='happy'){g.dataset.gb9='happy';chefReact(root,g)}else if(!/\bhappy\b/.test(c)&&g.dataset.gb9==='happy')g.dataset.gb9=''});
   mo.observe(g,{attributes:true,attributeFilter:['class'],childList:true})}
 }
@@ -119,7 +119,8 @@ function chefReact(root,g){try{const kind=rr(REACT);const fx=document.createElem
   const sv=root.querySelector('#ch5sv');if(sv&&!RM())sv.classList.add('gb9eat');setTimeout(()=>{if(sv)sv.classList.remove('gb9eat')},2200)}catch(e){console.log('gb29 react',e)}}
 // 食譜收集：記下這一局做過的點心
 let DISH=[];
-function recordDish(){try{let st=null,mode='sand';try{st=window.__CH26&&__CH26.state&&__CH26.state()}catch(e){}
+function recordDish(){try{let st=null,mode='sand';try{const c=window.__CH31&&__CH31.state&&__CH31.state();if(c&&c.m&&c.phase!=='end')st={mode:c.m,seq:c.put||[]}}catch(e){}
+  if(!st)try{st=window.__CH26&&__CH26.state&&__CH26.state()}catch(e){}
   if(!st||!st.mode){st=window.__CH5&&__CH5.state&&__CH5.state()}if(!st)return;mode=st.mode||'sand';const seq=(st.seq||st.put||[]).slice();DISH.push({mode,seq})}catch(e){}}
 const ING_N={bread:'麵包',lettuce:'生菜',tomato:'番茄',cheese:'起司',egg:'蛋',straw:'草莓',banana:'香蕉',grape:'葡萄',orange:'橘子',guava:'芭樂'};
 function recipeOut(){const out=[];const root=document.querySelector('#screen .ch5');

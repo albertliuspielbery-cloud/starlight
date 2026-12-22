@@ -1,0 +1,24 @@
+// 新美術總表：材料、回收材料箱、大人的手、作品（各顏色、各種花、各種動物）、每件 4 步驟小圖、地球儀圖示和動物貼紙、郵差的信和明信片
+const L=require('../../s7/lib.js');const path=require('path');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page,ctx}=await L.open(b,{ver:'app',owned:['full'],vp:{width:1180,height:820},save:L.save40('princess',{chDone:65,progs:Array(65).fill(10)}),errs});
+ await page.evaluate(()=>__ev(`(()=>{const R=__RC32,G=__GL32,P=__PM32;const box=(svg,lab,w)=>'<figure style="margin:0;width:'+(w||110)+'px;text-align:center"><div style="width:100%;aspect-ratio:'+(w&&w>140?'auto':'1')+';background:#FFFDF6;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden">'+svg+'</div><figcaption style="font-size:14px;color:#3A2A55;margin-top:3px">'+lab+'</figcaption></figure>';
+  const sv=(inner,vb)=>'<svg viewBox="'+(vb||'0 0 200 200')+'" style="width:100%;height:100%">'+inner+'</svg>';
+  const row=(t,items)=>'<section style="margin:8px 0 14px"><h3 style="margin:0 0 6px;font-size:18px;color:#5A3E9A">'+t+'</h3><div style="display:flex;flex-wrap:wrap;gap:10px">'+items.join('')+'</div></section>';
+  const W=x=>R.WS(x);const raw=(f,o)=>{const u='bd'+Math.random().toString(36).slice(2,7);return sv(R.RAWDEF(u)+f(u,o))};
+  const ANI={bunny:'兔子',cat:'小貓',bear:'小熊'},FL={daisy:'小雛菊',pink:'粉紅小花',sun:'向日葵',tulip:'鬱金香',morning:'牽牛花'};
+  let h='<div id="bd" style="position:fixed;inset:0;z-index:9999;overflow:auto;background:#F4EEFF;padding:14px 18px;font-family:inherit"><h2 style="margin:0 0 4px;color:#3A2A55">D32 第一階段 新美術總表（程式畫 SVG，沒有黑色描邊）</h2>';
+  h+=row('回收材料、材料箱、大人的手',[box(R.matSVG('box'),'紙盒'),box(R.matSVG('bottle'),'寶特瓶'),box(R.matSVG('roll'),'紙捲'),box(R.boxIcon(),'回收材料箱'),box(sv(R.adultHand('scissors'),'-40 -40 110 130'),'大人的手（剪刀）'),box(sv(R.adultHand('poke'),'-40 -40 110 130'),'大人的手（戳洞）')]);
+  h+=row('作品：紙盒小車（8 種顏色選）',[0,1,3,5,6].map(c=>box(W({k:'rc32car',c,s:[],t:[]}),'紙盒小車')));
+  h+=row('作品：寶特瓶花瓶（5 種花；農場的花會標「農場」）',Object.keys(FL).map((f,i)=>box(W({k:'rc32vase_'+f,c:[0,5,3,6,4][i],s:[],t:[]}),'花瓶・'+FL[f])));
+  h+=row('作品：紙捲小動物',Object.keys(ANI).map((a,i)=>box(W({k:'rc32roll_'+a,c:[0,2,6][i],s:[],t:[]}),'紙捲'+ANI[a])));
+  const st=(w,n)=>[0,1,2,3].map(i=>box(sv(R.thumb(w,i)),(i+1)+'. '+n[i],92));
+  h+=row('步驟圖：紙盒小車',st('car',['疊紙盒','請大人戳洞','塗顏色','裝輪子']).concat([box(raw(R.rawBottle,{dirt:1}),'寶特瓶（髒的）',92),box(raw(R.rawBottle,{dirt:0,cut:0,line:1}),'剪開的虛線',92)]));
+  h+=row('步驟圖：寶特瓶花瓶、紙捲小動物',st('vase',['洗乾淨','請大人剪開','貼膠帶','插花']).concat(st('roll',['選動物','請大人剪耳朵','塗顏色','貼眼睛和手'])));
+  h+=row('地球儀：玩法圖示、動物貼紙（收藏櫃 globe32）',[box(document.querySelector('.gl32mi')?'':'',''),].slice(1).concat(G.ANI.map(a=>box(G.sticker(a),a.n+'貼紙',96))));
+  h+=row('小小郵差：選單卡、最後一封信（她的畫）、隔天朋友的明信片',[box(P.cardPic(),'寄我的畫（選單卡）',180),box(P.letterSVG(''),'最後一封信（裡面放她的畫）',180),box(P.postcard({who:'blackbear',th:''},{name:'台灣黑熊'},''),'明信片：畫掛在朋友家的牆上',360)]);
+  h+='</div>';document.body.insertAdjacentHTML('beforeend',h)})()`));
+ await page.waitForTimeout(800);
+ const H=await page.evaluate(()=>document.getElementById('bd').scrollHeight);await page.setViewportSize({width:1180,height:Math.min(H+30,3000)});await page.waitForTimeout(500);
+ await page.screenshot({path:path.join(__dirname,'board_art.jpg'),type:'jpeg',quality:85});
+ await ctx.close();console.log('H',H,'errs',errs.filter(e=>!/promo.json|ERR_TUNNEL/.test(e)));await b.close()})();

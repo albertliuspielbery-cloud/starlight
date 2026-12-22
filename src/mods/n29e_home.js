@@ -198,7 +198,8 @@ const GROUPS=[
  {id:'fossil',n:'化石',cats:['fossil'],c:'#E0B07A'},
  {id:'recipe',n:'食譜',cats:['recipe'],c:'#FFB13A'},
  {id:'stamp',n:'郵票',cats:['stamp'],c:'#8BD88A'},
- {id:'trip',n:'探險',cats:['space','jungle','bike'],c:'#A88BFF'},
+ {id:'trip',n:'探險',cats:['space','jungle','bike','globe32'],c:'#A88BFF'},
+ {id:'cam32',n:'旅行',cats:['cam32'],c:'#5FC0D8'},
  {id:'gift',n:'紀念品',cats:['shop','float','recycle','dance','stage','puzzle'],c:'#FF9A7A'}];
 const grpOf=cat=>GROUPS.find(g=>g.cats.includes(cat))||GROUPS[GROUPS.length-1];
 function gIcon(id){const I={
@@ -208,6 +209,7 @@ function gIcon(id){const I={
  recipe:`<path d="M-22 -2 h44 q0 22 -22 22 q-22 0 -22 -22Z" fill="#FFF"/><path d="M-8 -6 q-4 -10 2 -16 M4 -6 q-4 -10 2 -16" stroke="#FFF" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,
  stamp:`<rect x="-20" y="-22" width="40" height="44" rx="4" fill="#FFF"/><rect x="-14" y="-16" width="28" height="32" rx="3" fill="#8BD88A"/><circle cx="0" cy="-2" r="7" fill="#FFF07A"/>`,
  trip:`<path d="M0 -24 q14 12 10 30 h-20 q-4 -18 10 -30Z" fill="#FFF"/><circle cx="0" cy="-6" r="5" fill="#7FC8FF"/><path d="M-10 6 l-8 10 l10 -2Z M10 6 l8 10 l-10 -2Z" fill="#FFF"/><path d="M-5 8 q5 14 10 0" fill="#FFB13A"/>`,
+ cam32:`<path d="M-24 -14 L-8 -20 L8 -14 L24 -20 V14 L8 20 L-8 14 L-24 20Z" fill="#FFF"/><path d="M-8 -20 V14 M8 -14 V20" stroke="#BFE6EE" stroke-width="2.4"/><path d="M-17 8 Q-6 -8 2 2 T16 -8" stroke="#FF8FA8" stroke-width="3" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/><circle cx="16" cy="-8" r="4.6" fill="#FF6F91"/>`,
  gift:`<rect x="-20" y="-8" width="40" height="28" rx="5" fill="#FFF"/><rect x="-24" y="-16" width="48" height="10" rx="4" fill="#FFF"/><rect x="-4" y="-16" width="8" height="36" fill="#FF6F91"/><path d="M0 -16 q-16 -16 -16 -4 Z M0 -16 q16 -16 16 -4Z" fill="#FF6F91"/>`};
  return `<svg viewBox="-30 -30 60 60" aria-hidden="true">${I[id]||I.gift}</svg>`}
 const clean=s=>String(s||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/(href|xlink:href)\s*=\s*("(?!#|data:image\/(?:jpeg|png|webp);base64,)[^"]*"|'(?!#|data:image\/(?:jpeg|png|webp);base64,)[^']*')/gi,'');

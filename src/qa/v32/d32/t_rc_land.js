@@ -1,0 +1,14 @@
+const L=require('../../s7/lib.js');const path=require('path');
+const shot=(page,n)=>page.screenshot({path:path.join(__dirname,n+'.jpg'),type:'jpeg',quality:78});
+(async()=>{const b=await L.chromium.launch();const errs=[];const vp={width:844,height:390};
+ const {page,ctx}=await L.open(b,{ver:'app',owned:['full'],vp,save:L.save40('princess',{chDone:65,progs:Array(65).fill(10)}),errs});
+ const ev=s=>page.evaluate(s=>__ev(s),s);
+ console.log('lite',await ev("S.lite+' '+document.body.classList.contains('lite')"));
+ await ev("V2.rc32={m:{box:4,bottle:2,roll:2},n:1};save2();S.from='park';go('craft23')");await page.waitForTimeout(1500);
+ await page.click('.rc32opt',{timeout:5000}).catch(e=>console.log('opt click fail',e.message.slice(0,200)));await page.waitForTimeout(600);await shot(page,'rc_box_land');
+ console.log(await page.evaluate(()=>{const r=document.querySelector('.rc32work[data-w="roll"]');if(!r)return 'none';const b=r.getBoundingClientRect();const e=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return JSON.stringify([b.left,b.top,b.width,b.height,e&&e.className])}));
+ await page.click('.rc32work[data-w="roll"]',{timeout:5000}).catch(e=>console.log('work click fail',e.message.slice(0,300)));await page.waitForTimeout(800);await shot(page,'rc_roll1_land');
+ await page.click('#rc32next');await page.waitForTimeout(500);await shot(page,'rc_roll2_land');
+ await page.click('#rc32ask');await page.waitForTimeout(700);await shot(page,'rc_roll2b_land');await page.waitForFunction(()=>__RC32.M().step===2,null,{timeout:12000});
+ await page.click('#rc32next');await page.waitForTimeout(500);await shot(page,'rc_roll4_land');
+ await ctx.close();console.log('errs',errs.filter(e=>!/promo.json|ERR_TUNNEL/.test(e)));await b.close()})();

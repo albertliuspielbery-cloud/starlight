@@ -1,0 +1,10 @@
+const L=require('../../s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+const {page}=await L.open(b,{vp:{width:1180,height:820},ver:'app',owned:['full'],errs,save:L.save40('princess',{chDone:65,ch:64,progs:Array(65).fill(10),liteUser:true,lite:false})});
+const ev=s=>page.evaluate(s=>__ev(s),s);
+console.log(await ev(`(()=>{const out=[];for(const k of ${JSON.stringify((process.env.KS||'').split(','))}){const R=RD40BG[k],C=CHBG[k];
+ const src=f=>f?String(f).replace(/\\s+/g,' ').slice(0,${process.env.LEN||260}):'-';
+ const owners=['BG26','BG31','BG36','BG41','BG46'].filter(o=>window[o]&&Object.values(window[o]).includes(R)).join('/')||'';
+ const ownersC=['BG26','BG31','BG36','BG41','BG46'].filter(o=>window[o]&&Object.values(window[o]).includes(C)).join('/')||'';
+ out.push('== '+k+' same='+(R===C)+' R∈'+owners+' C∈'+ownersC+'\\n R: '+src(R)+'\\n C: '+src(C))}return out.join('\\n')})()`));
+await b.close()})();

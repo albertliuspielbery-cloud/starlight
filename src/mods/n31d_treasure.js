@@ -1,7 +1,7 @@
 /* ================= 3.1 重玩找寶物徽章（n31d_treasure.js）—— 2026-12-15 星光工作室 Starlight Studio（原創，著作權與 IP 屬於星光工作室） =================
- * 已經破過的章重玩，過任何一關時（那一章的徽章還沒拿到），過關卡多一個小寶箱，點開得到那一章的寶物徽章（第 1～65 章各 1 個），存 V2.tr31={章:日期}。
+ * 已經破過的章重玩，過任何一關時（那一章的徽章還沒拿到），過關卡多一個小寶箱，點開得到那一章的寶物徽章（第 1～70 章各 1 個；3.2 起上限跟著開放的季 TMAX），存 V2.tr31={章:日期}。
  * 重玩不另外加寶石（寶箱只給徽章）。徽章用程式產生：那一章大地圖圓章圖（WORLD[i].ic）放進圓形徽章框，外圈用那一季的顏色，下面寫章數。
- * 收集冊：圖鑑「寶物收藏」加一排「寶物徽章」（65 格，沒拿到的是剪影，不寫還差幾個）；收集冊的徽章頁會自動帶進去。
+ * 收集冊：圖鑑「寶物收藏」加一排「寶物徽章」（到開放的最後一章，沒拿到的是剪影，不寫還差幾個）；收集冊的徽章頁會自動帶進去。
  * 房間「徽章展示板」（slot tr31board）：拿到 10 個出現，每收滿 10 個升一級（最多 6 級）。圖之後 B31 畫：S61.tr31Board(level,badges) 有就用，沒有用簡單的退路。
  * 台詞：lines/TR31_treasure.tsv（TR31_）。 */
 (function(){if(typeof window.__ev!=='function')return;window.__ev('('+(function(){try{
@@ -13,9 +13,9 @@ const sayR=p=>{try{hush()}catch(e){}try{return say(p.filter(x=>x!=null&&x!==''))
 const inner=s=>String(s||'').replace(/^\s*<svg\b[^>]*>/,'').replace(/<\/svg>\s*$/,'');
 const vbOf=s=>(String(s||'').match(/viewBox="([^"]+)"/)||[0,'0 0 100 100'])[1];
 let gK=0;const gid=()=>'tr31'+(++gK).toString(36)+Math.random().toString(36).slice(2,5);
-const NB=()=>Math.min(65,CHAPTERS.length);
+const TMAX=()=>window.__s12on?70:65;const NB=()=>Math.min(TMAX(),CHAPTERS.length);
 const tr=()=>{let o=V2.tr31;if(!o||typeof o!=='object'||Array.isArray(o))o=V2.tr31={};return o};
-const has=c=>!!tr()[c];const count=()=>Object.keys(tr()).filter(k=>+k>=1&&+k<=65).length;
+const has=c=>!!tr()[c];const count=()=>Object.keys(tr()).filter(k=>+k>=1&&+k<=TMAX()).length;
 const SEAS=['#FFB347','#7FD8FF','#FF8FB8','#9FDB8A','#B99CFF','#FF7A8A','#5FC8C0','#FFD24D','#7A9AF0','#F29A6A','#8FD4F0','#C9A8F5','#FFC46B','#9AD8A0','#F0A0C8'];
 const arcOf=i=>{let k=0;try{ARCS.forEach((a,j)=>{if(i>=a.from)k=j})}catch(e){}return k};
 // 徽章：外圈＝那一季的顏色，中間＝那一章的大地圖圓章，下面寫章數
@@ -40,7 +40,7 @@ function reveal(c,host,after){const ov=overlay(host||screen,`<div class="card tr
  $('#tr31ok',ov).onclick=e=>{e.stopPropagation();hush();ov.remove();if(after)after()}}
 /* ---------- 過關卡加一個小寶箱（只在重玩破過的章；寶箱不給寶石） ---------- */
 {const _ld=levelDone;levelDone=function(){const r=_ld.apply(this,arguments);try{const c=S.ch+1;
-  if(!S.pmode&&(S.chDone|0)>S.ch&&c>=1&&c<=65&&!has(c)){setTimeout(()=>{try{const ov=$$('.stage .overlay').pop();const card=ov&&$('.card',ov);if(!card||$('.tr31chest',card))return;
+  if(!S.pmode&&(S.chDone|0)>S.ch&&c>=1&&c<=TMAX()&&!has(c)){setTimeout(()=>{try{const ov=$$('.stage .overlay').pop();const card=ov&&$('.card',ov);if(!card||$('.tr31chest',card))return;
     try{if(getComputedStyle(card).position==='static')card.style.position='relative'}catch(_){}const b=document.createElement('button');b.className='tr31chest';b.type='button';b.setAttribute('aria-label','小寶箱');b.innerHTML=CHEST();card.appendChild(b);
     ['pointerdown','pointerup','touchstart'].forEach(ev=>b.addEventListener(ev,e=>e.stopPropagation()));
     b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(b.dataset.on)return;b.dataset.on=1;try{sfx('pop')}catch(_){}b.classList.add('open');setTimeout(()=>{b.remove();reveal(c,ov)},RM()?50:450)});

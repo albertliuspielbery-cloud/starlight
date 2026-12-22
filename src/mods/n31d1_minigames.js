@@ -35,7 +35,7 @@ window.__vine31done=function(G){try{if(!G)return;const n=Math.max(1,Math.round((
  setTimeout(()=>{if(S.screen!=='vine6')return;try{toast(MG.MG31_v_fruit||'')}catch(e){}try{say([MG.MG31_v_fruit])}catch(e){}},RM()?1500:5200)}catch(e){console.log('vine31 fruit',e)}};
 
 /* ---------- 2. 挖到的恐龍 → 塗色本一頁 ---------- */
-const DN31={brachio:'腕龍',trex:'暴龍',trike:'三角龍',para:'副櫛龍',anky:'甲龍',plesio:'蛇頸龍',ptero:'翼龍',ammo:'菊石',stego:'劍龍'};
+const DN31={brachio:'腕龍',trex:'暴龍',trike:'三角龍',para:'副櫛龍',anky:'甲龍',plesio:'蛇頸龍',ptero:'翼龍',ammo:'菊石',stego:'劍龍',spino:'棘龍',pachy:'厚頭龍',eggs:'恐龍蛋'};
 const INK='#3A2A5C';
 // 只吃絕對座標的 M L Q C S T H V A Z（挖化石的外形都是這幾種）
 function xform(d,s,tx,ty){const tk=String(d).match(/[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?/g)||[];let out=[],i=0,cmd='';

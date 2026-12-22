@@ -1,0 +1,4 @@
+#!/bin/bash
+# 一次排隊跑幾個小測試（合計不超過 10 分鐘），免得排隊次數太多
+cd /home/claude/w/s7_d32; export VOICE=1; O=/tmp/d32_rv_$1.log; : > $O; I=$1; D=qa/v32/d32; shift; case "$I" in 3) set -- "$D/t_win4.js ipad" "$D/t_rc2.js" "$D/t_rc_land.js" "$D/t_globe.js land" "$D/t_cam.js ipad 1" "$D/t_cam.js land 1";; 4) set -- "$D/t_post.js phone" "$D/t_post.js land" "$D/t_win4.js phone" "$D/t_win4.js land" "$D/t_cam.js phone 1" "$D/t_album1.js" "$D/t_home.js ipad";; 5) set -- "$D/t_cam.js land 1" "$D/t_cam.js ipad 1" "$D/t_win4.js ipad" "$D/t_cam3.js" "$D/t_post.js land" "$D/t_album1.js" "$D/t_camcalm.js";; esac
+T0=$SECONDS; for t in "$@"; do if [ $((SECONDS-T0)) -gt 480 ]; then echo "=== 時間到，沒跑 $t" >> $O; continue; fi; echo "=== $t" >> $O; timeout 200 node $t >> $O 2>&1; echo "--- exit $?" >> $O; done; echo ALLDONE >> $O

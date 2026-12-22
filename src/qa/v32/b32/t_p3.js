@@ -1,0 +1,33 @@
+// 3.2 接線檢查（第三輪）：第十二季商店上架、房間格子 h32、浴室／農場／寵物小屋換換看、塗色本、拼圖零件、圖卡、海豹 → shots/p3_*.jpg
+const L=require('../../s7/lib.js');const O=__dirname+'/shots/';
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page}=await L.open(b,{ver:'app',owned:['full'],errs});await page.waitForTimeout(900);
+ const W=t=>page.waitForTimeout(t);
+ const r=await page.evaluate(()=>__ev(`(()=>{const o={};S.chDone=Math.max(S.chDone|0,70);S.wallet=999;try{SHOP12.sync()}catch(e){o.syncErr=String(e)}
+  o.list=SHOP12.list().map(x=>x.id+':'+(x.ready?'R':'-')+(x.open?'O':'-')).join(' ');
+  o.items=['dcoat32','run32','clip32','mask32'].map(k=>k+':'+!!ITEM[k]).join(' ');
+  o.room=JSON.stringify(ROOMITEMS.h32);o.big=Object.keys(BIG31.SHOP).filter(k=>BIG31.SHOP[k].s12).join(',');
+  o.pics=PICS.filter(p=>p&&p.alb32p).length;o.card=ART32.card('cat').length;o.piece=ART32.piece('st_stom').length;
+  o.fm=typeof FM_SEEDS.carrot32;V2.shop12=Object.assign({},V2.shop12||{},{carrot32:1,euca32:1});
+  S.roomOwned=(S.roomOwned||[]).concat(['h32:pillow32','h32:guess32']);S.room=S.room||{};S.room.h32='h32both';
+  o.fm2=JSON.stringify(FM_SEEDS.carrot32||null);o.plant=fmPlant('carrot32',2).length;o.mini=fmMini('carrot32').length;
+  return JSON.stringify(o)})()`));
+ console.log(r);
+ await page.evaluate(()=>__ev("go('room')"));await W(900);
+ const rm=await page.evaluate(()=>({tab:!!document.querySelector('.tab[data-s="h32"]'),drawn:document.querySelectorAll('.rscene2 svg.bg .h32rm').length}));console.log('room',JSON.stringify(rm));
+ await page.screenshot({path:O+'p3_room.jpg',type:'jpeg',quality:75});
+ await page.evaluate(()=>__ev("V2.shop12={};go('bath24')"));await W(900);
+ const bt=await page.evaluate(()=>[...document.querySelectorAll('.h32bshop .h32tile')].map(x=>x.dataset.id32).join(','));console.log('bath tiles',bt);
+ await page.screenshot({path:O+'p3_bath.jpg',type:'jpeg',quality:75});
+ const tap=await page.evaluate(()=>{const t=document.querySelector('.h32bshop .h32tile');if(!t)return 'none';t.click();return document.querySelector('.s32c')?'ask':'noask'});console.log('tile tap',tap);await W(500);
+ await page.screenshot({path:O+'p3_buy.jpg',type:'jpeg',quality:75});
+ await page.evaluate(()=>{const y=document.querySelector('.s32yes');if(y)y.click()});await W(700);
+ const got=await page.evaluate(()=>__ev("SHOP12.has('brushrack32')"));console.log('bought brushrack32',got);
+ await page.evaluate(()=>__ev("go('farm')"));await W(1000);
+ const fm=await page.evaluate(()=>!!document.querySelector('.h32fshop .h32tile'));console.log('farm tile',fm);
+ await page.screenshot({path:O+'p3_farm.jpg',type:'jpeg',quality:75});
+ await page.evaluate(()=>__ev("go('pethouse')"));await W(1200);
+ const ph=await page.evaluate(()=>!!document.querySelector('.p32tile'));console.log('pet tile',ph);
+ await page.screenshot({path:O+'p3_pet.jpg',type:'jpeg',quality:75});
+ const dent=await page.evaluate(()=>['seal','otter','dolphin'].map(k=>ART32.dental(k,'sit').length+'/'+ART32.dental(k,'open').length).join(' '));console.log('dent',dent);
+ const voice=await page.evaluate(()=>{try{return JSON.stringify(L&&L.voiceDump?L.voiceDump():'')}catch(e){return ''}});
+ console.log('errs',errs.filter(e=>!/promo|Failed to load/.test(e)).slice(0,6));await b.close()})();

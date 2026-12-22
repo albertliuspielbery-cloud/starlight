@@ -1,0 +1,50 @@
+B32（美術、寵物、故事、我的家）說明 —— 2026-12-22 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
+複本 /home/claude/w/s7_b31（App 埠 9722）。介面給 A32 看：dev/art32_api.txt。
+
+第一階段（樣張，12/22）：交了就停，等家長看。
+  新檔：mods/n32e_art.js（ART32；原始碼 qa/v32/b32/src/*.js，tools/asm.py 組成）。沒有改別人的檔、沒有 patch、沒有新台詞。
+  畫了：
+   ① 小無尾熊呼呼 koala32（寵物，PET66）：抱尤加利小樹枝；眨眼、耳朵偶爾抖、每 15 秒打哈欠、小樹枝輕晃、睡覺時肚子起伏和頭跟著呼吸、Z 往上飄；姿勢 sleep／yawn／eat／play／bath／brush。
+   ② 綿羊護理師咩咩阿姨 sheep_nurse（大人比例）：捲捲白羊毛、淺粉色護理師洋裝和小帽子（帽子上是小愛心，不畫紅十字）、愛心名牌、口袋插筆、身體小博士筆記、印章；stand／wave／stamp／happy／talk。
+   ③ 喀啦先生 kala：淺木頭色關節小人偶，圓圓胖胖、關節是圓球、有臉；stand／bend（彎手肘彎膝蓋）／wave／sit／card（骨頭圖卡＝白色圓角像餅乾）。不是骷髏、不畫骨頭。
+   ④ 小客人：elephant66 小象鼻鼻（花圈、聞花）、giraffe67 小長頸鹿高高（運動頭帶、護腕）、hippo68 小河馬咕嚕（粉紫色、餐巾、湯匙）、beaver69 小河狸牙牙（大門牙、扁尾巴、牙刷）。
+   ⑤ 主場景 check66 健康檢查室（幼兒園教室佈置的角落）、gym67 律動教室、snack68 點心餐桌、bath69 家裡浴室、night70 晚上的房間（不加暗紗，溫暖藍紫色＋小夜燈暖光）。
+   ⑥ 衣服 S66：coat32／b_coat32 小博士白袍、pj32／b_pj32 月亮睡衣、mag32 小放大鏡（道具）；S66.hook() 登記（第二階段由 n32g 呼叫）。
+  樣張總表：qa/v32/b32/B32_sheet1.jpg（tools/sheet32.js 產生；呼呼的 6 格是 App 裡真的動畫停格，tools/koala_frames.js）。
+  測試：qa/v32/b32/t_art32.js（App 裡 ART32 載入、5 張場景 × 3 種尺寸、6 位角色 × 8 種 pose、寵物 7 種姿勢都畫得出來；衣服在 App 裡畫得出來；沒有錯誤、沒有 TTS）。
+  已知：直放（iPhone）場景是初版，有些東西擠在一起，第二階段接進遊戲時再調；場景還沒掛進 SCN31 升級工具（第二階段 n32e5_scene12.js）。
+
+第二階段（12/22，contract32 B32 第 2 欄）：做完就停，等家長看。
+  檔案（只動 B32 自己的）：mods/n32e_art.js（重組，原始碼 qa/v32/b32/src：新增 e_scenes32c、g_items32、g_shop32、g_dental32；改 e_scenes32、e_scenes32b、y_export32）、
+    mods/n32e5_scene12.js（新，照 n31d4 接 SCN31）、n32f_guests.js、n32g_pets.js、n32h_home.js、n32i_books.js（都新）、patches/9zzg_b32.py（新，浴缸前板接點）、
+    台詞 lines/ST32_st.tsv 29 句、G32_v.tsv 25 句、H32_home.tsv 19 句、B32_books.tsv 46 句（＋各自 _ssml.json）。dev/art32_api.txt 第 2 版。
+  12:14 同步腳本誤刪 mods 後：n32e_art.js 由 src 重組；n32e5_scene12.js 用 12:07 版，12:07 後唯一的修改（field67 floor:null）已補回。
+  12/22 內容稿小改：長頸鹿兩句改成「一節一節的骨頭撐著」（不講七塊），n32f 和 G32_k67b、ST32_s67_2 已改；故事 key 0 起算（65＝第 66 章），沒有差一章。
+  第三階段（窗外風景、挪位置、回收手作）已轉給 D32，B32 不做。房間格子 id 寫在 art32_api 第 4 節。
+  樣張總表：qa/v32/b32/B32_sheet2.jpg（tools/sheet32b.js；先跑 scn_up.js TAG=L／P、hero32b.js、pc32.js、t_p2.js、rm32.js）。
+  測試：qa/v32/b32/t_p2.js（第二階段全部接線）、t_art32.js（第一階段回歸）、tools/scn_up.js（16 張升級後 800×450／390×844／844×390）、tools/rm32.js（真的房間畫面）、tools/gchk.js（長頸鹿台詞）。
+  12/22 13:40 小牙醫圖改版（主對話意見）：張嘴／笑／怕怕改成坐在牙醫椅上的半身（頭、肩膀、圍兜、身體、椅背扶手，8 種動物都改）；牙醫角和海底背景加前中背景和會動的小生命；細菌改亮色、毛茸茸、沒有尖刺。
+    介面不變（ART32.dental／teeth／germ／dentBG／dentChair）；樣張 qa/v32/b32/B32_sheet2b.jpg（tools/sheet32c.js），B32_sheet2.jpg 第 ⑦ 節也重出。
+  12/22 14:20 顏色更豐富（家長 13:36「場景顏色可以多一些」）：新 src/e_col32.js（wallC32 牆面分色＋壁紙花紋、matsC32 拼圖地墊、rugC32 彩虹地毯、stripRug32 條紋地毯、hopC32 跳格子、tileC32／floorC32 彩色磁磚）；
+    16 張場景＋牙醫站兩張換顏色，滑水道五站分五色（粉紅、橘、黃、綠、紫＋彩虹出口）；窗光變淡（n32e5 beams .08、場景裡 beam .07），植物綠一點、天空藍一點。介面、位置都沒動。
+    對照表 qa/v32/b32/B32_color_before_after.jpg（tools/sheet32d.js；改前 shots/before）。
+  12/22 15:30 接線和補圖（主對話：A32、D32 的檔已合進主工作區，A32 的檔複製進我的複本）：
+    商店 id 全部照 a32.txt（dcoat32 b_dcoat32 run32 b_run32 clip32 b_badge32 mask32 pillow32 guess32 carrot32 euca32 brushrack32 sand32 alb32_body mk32_teeth mk32_scope ck32_roll bath32_tub bath32_duck dent32_sea）；
+    換裝間（DRESS／BFIT＋髮夾 look.clip、眼罩 look.head、王子胸章）、房間（ART32.roomPlace／ROOMSLOT32，B32 格子 h32「小博士玩具」）、浴室開始卡／農場／寵物小屋「換換看」格子（走 SHOP12.buy）、
+    農場紅蘿蔔（FM_SEEDS last 3、fmPlant、patch 9zzg 的 fmMini）、SHOP12OK 打開做好的。新圖：g_piece32.js（身體拼圖零件）、g_card32.js（25 張 phonics 圖卡）、海豹病人、海底牙醫椅；牙醫角照 A32 的位置挪東西。
+    手作 mk32_teeth／mk32_scope、蔬菜捲 ck32_roll 只有圖，沒接。新台詞 H32_ 4 句（房間格子）。樣張 qa/v32/b32/B32_sheet3.jpg（tools/sheet32e.js）、測試 t_p3.js。
+  12/22 15:50 主對話看樣張後的五處：拼圖的臉（照 MK human 重畫、放進小鏡子、虛線影子、耳朵和臉同色疊上去）、red 圖卡紅氣球、kid／leg／lip 三張改用 MK human、雲朵抱枕 [119,159,84] 放床上＋貼地影子、王子晨跑運動服／牙醫外套／星星睡衣漸層換同色系（g_shop32 CLEAN66）、
+    房間換購句子照實際送進 say 的補（H32_ 28 句；換上雲朵抱枕了！已有錄音 G22I_room_on_cushion，刪掉重複）。測試：t_voice32.js（VOICE=1 真的點）、t_lines32.js（每句有錄音或在台詞單）、tools/face.js（題目裡的臉）、tools/pillow.js（三種床 × iPad／iPhone）。
+    ★更正：之前 t_p2／t_art32 回報的「沒有 TTS」是沒開 VOICE=1 跑的，那一欄等於沒檢查；這次開了重跑。
+  12/22 16:30 改名（跟舊的撞名）：雲朵抱枕→小綿羊抱枕（id pillow32，圖重畫）、星星睡衣→月亮睡衣（id pj32／b_pj32，月亮當主角）、小夜燈（東西名）→蘑菇小夜燈、身高尺（東西名）→彩虹身高尺；故事和「小夜燈亮了！」「站到身高尺旁邊」照舊。
+    台詞 ST32_s70_0a／0b、H32_ 雲朵那幾句改好，多「換上小綿羊抱枕了！」「小綿羊抱枕」（H32_ 共 30 句）。東西名字和「換到○○了！」「房間多了○○」在 A32 的資料（我的複本還是舊的 n32a0，A32 的複本已改）。
+    浴室四樣、攀爬架真的買來看：原本水滿才看得到、小鴨架蓋到主角頭髮、牙刷架跟洗髮精疊在一起、攀爬架太小被寵物擋住 → 改成 __H32wall 畫在主角後面、攀爬架畫進場景背景。測試 t_bought.js（真的點換）→ shots/p5_*。
+  12/22 17:08 收尾進度：①四樣改名、兩張重畫、台詞：完成 ②買到後看 iPad／iPhone 直放／橫放、幫寵物洗澡：看過，沒擋人物和按鈕 ③手機橫放「還沒買」時格子把「開始！」推出畫面 → n32h 加橫放樣式（格子縮小放卡片右上）；寵物小屋那格在手機縮成跟寵物一樣高：已重建、重看（橫放 72×64、直放 64×64）④B32_sheet3.jpg 17:41 重出（③-2 多一排手機橫放）。全部完成。工具：tools/startbtn.js（「開始！」看不看得到）、tools/landtiles.js（寵物小屋、農場的格子）
+  12/22 20:50 場景三修＋66～70 掃一遍：圖都改好（玩偶改全身坐著 plushT、籃子 basketS／BK、窗簾照題目列 band 掛、身高尺移開）；本機看圖 tools/scoff.js（不用瀏覽器），真的 App 截圖 tools/scsweep.js → /tmp/sw
+  12/22 晚上 第二批（故事頁不放前排小朋友、咩咩阿姨變高、圖文、白圖加底、橫放明信片、王子眼罩）：開始
+  12/22 晚上 第二批程式都寫好：NK（n32e_art drawS32／n32f __b32nk）、咩咩阿姨 b32sheep、SBGMAP、白圖加邊、橫放退場、王子眼罩；待：本機看圖→重建→瀏覽器截圖
+  12/22 晚上 第二批已重建；瀏覽器排隊：tools/scsweep.js（場景＋公主故事 45 頁＋小客人）→ tools/stsweep.js prince 66-70／princess 61-65；圖在 /tmp/sw，總表 /tmp/sheet4.py
+  直放／橫放再調：小朋友只站左邊和中間（答案卡蓋到 .68 高）、直放身高尺站地板；已重建
+  場景 16 張 × 3 種畫面、公主故事 45 頁＋結局都看過（OK）；咩咩阿姨小客人改在畫面上放大（郵票不變）；等：王子 45 頁、61～65、手機故事＋小客人（/tmp/sw2.txt、sw3.txt）
+  王子 45 頁、手機直放橫放故事、小客人都截好；第 61 章開場 class61 也要拿掉小朋友（wrap61 改成 61～65 全部場景），已重建，待重截 61 章＋場景直放 field67
+  12/22 22:55 場景兩批全部完成，總表 qa/v32/b32/B32_sheet4_scenes.jpg。規則：①玩偶一律 plushT（全身坐著）②故事／小客人／明信片／繪本不畫小朋友和玩偶：window.__b32nk()（只有 stage、map 畫），也可以 BG66[k](W,H,{kids:0}) ③闖關畫面的窗簾、樹枝掛在題目列下緣（frame 的 band）④直放小朋友只站左邊和中間（答案卡蓋到 .68 高、主角在右下）⑤第 61～65 章故事頁由 n32f 的 noKids 拿掉小朋友（KEEP61 留台上表演的、最後一排觀眾）⑥SBGMAP：第 67 章開場用律動教室、第 70 章開場用晚上的房間 ⑦大人認 .b32sheep

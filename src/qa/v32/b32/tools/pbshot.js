@@ -1,0 +1,9 @@
+// 已經換到以後：刷牙、寵物洗澡、寵物小屋（關掉其他彈窗）→ /tmp/pb_<TAG>_*.jpg
+const L=require('../../../s7/lib.js');const W=+(process.env.W||1180),H=+(process.env.H||820),TAG=process.env.TAG||'pad';
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page}=await L.open(b,{ver:'app',owned:['full'],errs,vp:{width:W,height:H}});const ev=s=>page.evaluate(s=>__ev(s),s);const w=t=>page.waitForTimeout(t);
+ const clr=()=>page.evaluate(()=>document.querySelectorAll('.overlay,.s32c').forEach(o=>(o.closest('.overlay')||o).remove()));
+ await ev("S.chDone=Math.max(S.chDone|0,70);V2.shop12={brushrack32:1,sand32:1,euca32:1};SHOP12.sync();BIG31.own('bath32_tub');BIG31.own('bath32_duck')");
+ for(const pet of (process.env.PETS||'unicorn,koala32,moonrabbit').split(',')){await ev(`if(!S.owned.includes('${pet}'))S.owned.push('${pet}');S.look.pet='${pet}';go('pethouse')`);await w(1500);await clr();await w(1200);await clr();await w(300);await page.screenshot({path:`/tmp/pb_${TAG}_pet_${pet}.jpg`,type:'jpeg',quality:85})}
+ for(const [n,re] of [['brush','^刷牙'],['petbath','寵物']]){await ev("go('bath24')");await w(900);await clr();await page.evaluate(re=>{const o=[...document.querySelectorAll('#bt24opts button')].find(x=>new RegExp(re).test(x.textContent.trim()));o&&o.click()},re);await w(300);await page.evaluate(()=>document.querySelector('#bt24go').click());await w(2600);await clr();await page.screenshot({path:`/tmp/pb_${TAG}_${n}.jpg`,type:'jpeg',quality:85});
+  if(n==='brush')for(let k=0;k<3;k++){const t=await page.evaluate(()=>{const o=document.querySelector('#bt24tools button,.bt24stage button');if(o)o.click();return o&&o.textContent.trim().slice(0,10)});await w(2600);console.log(k,t);await page.screenshot({path:`/tmp/pb_${TAG}_brush${k}.jpg`,type:'jpeg',quality:85})}}
+ console.log(errs.filter(e=>!/promo|Failed to load/.test(e)).slice(0,4));await b.close()})();
