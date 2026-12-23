@@ -1,0 +1,5 @@
+// 小船的音效：每一種各算一次，看音量和爆音
+const L=require('../../s7/lib.js');const fs=require('fs');
+(async()=>{const b=await L.chromium.launch();const {page}=await L.open(b,{ver:'app',owned:['full'],save:L.save40('princess',{chDone:70,progs:Array(70).fill(10),sound:true})});
+ const o=await page.evaluate(async()=>{const F=__BT33.FX;const T={plop1:()=>F.plop(1),plop6:()=>F.plop(6),splash:F.splash,giggle:F.giggle,giggle4:()=>[0,.15,.3,.45].forEach(d=>F.giggle(d)),glug:F.glug,hop:F.hop,drip:F.drip,quack:F.quack,count5:()=>F.count(5),croak:F.croak,wave:F.wave,yay:F.yay,rain:F.rain};const R=[];
+  for(const k in T){const oc=new OfflineAudioContext(1,44100*3,44100);__BT33.off(oc);T[k]();const d=(await oc.startRendering()).getChannelData(0);__BT33.off(null);let p=0,e=0,q=0;for(let i=0;i<d.length;i++){p=Math.max(p,Math.abs(d[i]))}const w=13230;for(let i=0;i+w<d.length;i+=4410){let s=0;for(let j=0;j<w;j++)s+=d[i+j]*d[i+j];q=Math.max(q,Math.sqrt(s/w))}R.push(k+' 最大 '+p.toFixed(2)+' 音量 '+(20*Math.log10(q+1e-9)).toFixed(0)+'dB')}return R});console.log(o.join(' | '));await b.close()})().catch(e=>{console.error('FAIL',e.message);process.exit(1)});

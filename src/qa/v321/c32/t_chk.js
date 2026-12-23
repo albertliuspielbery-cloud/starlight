@@ -1,0 +1,9 @@
+// C33：城堡月亮（改前改後）、圖書館重複 id 是不是本來就有、哪些比例找不到錨點
+const L=require('/home/claude/w/s7_c32/qa/s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page}=await L.open(b,{vp:{width:800,height:500},ver:'app',owned:['full'],errs,save:L.save40('princess',{chDone:70,ch:69,progs:Array(70).fill(10),liteUser:true,lite:false})});const ev=s=>page.evaluate(s=>__ev(s),s);
+for(const [on,off,n] of [[0,0,'orig'],[1,1,'tool'],[1,0,'full']]){await ev(`(()=>{SCN31.on=${!!on};window.__c33off=${off};SCN31.clear();document.querySelectorAll('#c33v').forEach(e=>e.remove());const d=document.createElement('div');d.id='c33v';d.style.cssText='position:fixed;inset:0;z-index:999999;background:#000';d.innerHTML='<svg viewBox="0 0 800 500" style="display:block;width:100%;height:100%">'+CHBG.castle(800,500)+'</svg>';document.body.appendChild(d)})()`);await page.waitForTimeout(150);await page.screenshot({path:`extra/moon_${n}.jpg`,type:'jpeg',quality:84});
+ console.log(n,'lib42 重複 id',await ev(`(()=>{const s=CHBG.library42(800,400);const a=(s.match(/ id="[^"]+"/g)||[]);const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return JSON.stringify(Object.keys(c).filter(x=>c[x]>1))})()`))}
+await ev('SCN31.on=true;window.__c33off=0;SCN31.clear()');
+for(const [W,H] of [[800,400],[800,450],[800,500],[1088,744]])console.log(W,H,await ev(`(()=>{const o=[];Object.keys(C33SCN.D).forEach(k=>{C33SCN.miss=null;const f=(/^d27_/.test(k)?RD40BG:CHBG)[k];if(!f)return;f(${W},${H});if(C33SCN.miss)o.push(k+C33SCN.miss.join(''))});return o.join(' ')||'都有'})()`));
+for(const [W,H] of [[1180,500],[844,400],[1024,500]])console.log('fin',W,H,await ev(`(()=>{const o=[];[['BG41','fin45'],['BG46','fin50']].forEach(([a,k])=>{C33SCN.miss=null;window[a][k](${W},${H});if(C33SCN.miss)o.push(k+C33SCN.miss.join(''))});return o.join(' ')||'都有'})()`));
+console.log('ERRS',JSON.stringify(errs.filter(e=>!/ERR_TUNNEL|promo/.test(e)).slice(0,5)));await b.close()})();

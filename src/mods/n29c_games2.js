@@ -122,7 +122,7 @@ let DISH=[];
 function recordDish(){try{let st=null,mode='sand';try{const c=window.__CH31&&__CH31.state&&__CH31.state();if(c&&c.m&&c.phase!=='end')st={mode:c.m,seq:c.put||[]}}catch(e){}
   if(!st)try{st=window.__CH26&&__CH26.state&&__CH26.state()}catch(e){}
   if(!st||!st.mode){st=window.__CH5&&__CH5.state&&__CH5.state()}if(!st)return;mode=st.mode||'sand';const seq=(st.seq||st.put||[]).slice();DISH.push({mode,seq})}catch(e){}}
-const ING_N={bread:'麵包',lettuce:'生菜',tomato:'番茄',cheese:'起司',egg:'蛋',straw:'草莓',banana:'香蕉',grape:'葡萄',orange:'橘子',guava:'芭樂'};
+const ING_N={bread:'麵包',lettuce:'生菜',tomato:'番茄',cheese:'起司',egg:'蛋',straw:'草莓',banana:'香蕉',grape:'葡萄',orange:'橘子',guava:'芭樂',cucumber:'小黃瓜',mango:'芒果'};
 function recipeOut(){const out=[];const root=document.querySelector('#screen .ch5');
  const icon=k=>{try{const b=root&&root.querySelector(`.ch5it[data-k="${k}"] svg`);return b?uniqIds(b.innerHTML):''}catch(e){return ''}};
  const modeBtn=m=>{try{const b=root&&root.querySelector(`.ch5opt[data-v="${m}"]`);return b?{n:(b.querySelector('b')||b).textContent.trim(),svg:uniqIds((b.querySelector('svg')||{}).outerHTML||'')}:null}catch(e){return null}};

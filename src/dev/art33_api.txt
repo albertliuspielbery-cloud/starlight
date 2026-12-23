@@ -1,0 +1,37 @@
+ART33 說明（mods/n33b_bg.js，3.2 補齊 7.2.1 小遊戲背景）—— 2026-12-23 星光工作室 Starlight Studio（全部原創，著作權與 IP 屬於星光工作室）
+B32 寫。複本 /home/claude/w/s7_b31（9722）。純美術掛 window.ART33；整個關掉：ART33.on=false。
+
+一、星光舞台（給 D32「我的小樂團」）
+- ART33.stage(W,H,g,kind)：SVG 內容字串，kind＝'night' 星空／'day' 白天／'rainbow' 彩虹派對／'candy' 粉彩（預設 night）。g＝漸層 id 前綴（IST.bg 的第三個參數，不給會自己產生）。
+  遊戲裡的 IST.bg(W,H,g) 已經換成它（照 GC29.v.idolstage 選種類），你直接叫 IST.bg 就好。畫布大小跟原本一樣：橫 W＝1000、直 W＝600，H 照場景比例（viewBox 0 0 W H）。
+- ART33.stageGeo(W,H) → {port,cx,hw,top,fl,front,spots:[{x,y}×4],hero:{x,y},left,right}（單位＝同一個 viewBox）
+  cx 舞台中心、hw 舞台一半寬（橫 300、直 225）、fl 地板後緣 y、front 地板前緣 y、spots 四位樂手的腳底位置（左二右二，中間留給主角）、hero 主角腳底。
+  舞台中間、地板上我不放任何東西；觀眾在兩邊（橫：每邊 4 位坐長椅；直：每邊 3 位坐包廂），x 在 left 左邊、right 右邊。
+- class 不變：.icl .icg .icw（烏雲→白雲）、.ibu（10 顆燈泡）、.ifl .iflg（7 盞腳燈）、.iwin（窗戶）、.irb（彩虹）、.imood（灰灰的一層，opacity 0＝全亮）、.ibm（光束，opacity 0～1）、#<g>beam 的 stop（光束顏色）。
+  自己的玩法不需要灰灰的一層時：把 .imood 的 opacity 設 0、.icg 設 0、.icw 設 1 就是「開心的舞台」。
+
+二、小鎮街道
+- ART33.town(kind,{hood})：800×400，kind＝day／dusk／rain／snow／night；hood＝town／forest／beach／snow。地面 y≈300～357 是石板路，前面草地 y 360～400。
+  GC29.scene(kind) 已經換成它。
+- ART33.yard(kind,hood)：1000×360 的一條街（郵差下面三間房子的背景），石板路 y≥268。
+
+三、河濱自行車道（給 A32「兜風」用；橫向可以一直接下去的三層，做視差）
+- ART33.river(layer,kind)：1600×500 的內容，左右可以無縫相接（x＝1600 接 x＝0）。layer＝'far'（天空、山、對岸、橋；天空鋪滿整張）、'mid'（河面、草坡、樹、長椅、路燈；上面透明）、'near'（自行車道 y 392～462 和前面草地；上面透明）。kind＝day／rain／dusk。
+  車道中線 y＝428，腳踏車輪子建議踩在 y≈436。（已完成，12/23 10:40 放進 mods/n33b_bg.js；每層約 60 KB，會記住結果，重複叫不用重畫）
+  用法：<svg viewBox="0 0 1600 500">${ART33.river('far','day')}</svg>，三層各一張疊起來，往左移到 -1600 再接回 0。建議速度 far:mid:near＝0.25:0.7:1。
+  下雨的雨絲、落葉這些會動的我沒有畫，請玩法自己加；水面漣漪（class i33rip）省電模式會停。
+- ART33.bikeTree／house 之類零件：ART33.part('tree'|'pine'|'bush'|'lamp'|'bench'|'flower'|'fence'|'house', x,y,s,{…}) 回傳 SVG 片段，腳底在 (x,y)。
+
+四、動物園：ZOO8.bg() 已經換成新的（5600×1000，位置不變）；遊客 ART33.visitor(n)：100×100 圓潤全身。
+
+五、其他小遊戲背景（12/23 加）
+- ART33.vineTile(layer,kind,route,seed)：雨林盪藤蔓，400×450 一塊（左右多畫 100）；layer 0 遠／1 中／2 前，kind day／rain／night，route mid／up／down。
+- ART33.recBG(kind)：回收分類 800×400，park／beach／kitchen／school，中間留空。
+- ART33.deskBG(W,H)：世界大拼圖外面的書桌，照畫布大小排東西。
+- ART33.kid(kind,{cl,pose})：圓潤全身小動物一隻（100×100，腳在 y≈94）：bunny／cat／bear／puppy／piglet／mouse／chick／lamb。
+
+六、動物全身和海裡的動物（mods/n33b1_body.js，window.SEA33）
+- SEA33.draw(k)：游泳的 dolphin／fish／turtle／octopus／crab／whale／salmon，和 butterfly。
+- SEA33.body(k,pose)：這隻動物該用的全身圖。
+- 畫面上任何 svg[data-an]（34px 以上、只有頭的那 32 種）會自動換成全身；真的要留頭的話，外層加 data-keephead。
+- window.roundBody('dolphin'／'salmon') 現在是游泳的；到家裡作客還是坐水箱推車。

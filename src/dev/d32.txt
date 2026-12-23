@@ -189,3 +189,40 @@ D32 舊遊戲新玩法和我的家 —— 給別人看的介面說明（2026-12-
   最後又補：躲起來的朋友還沒探頭就按快門，改說「有朋友躲起來了！等朋友探出頭，再按快門！」（原本說把相機移到朋友身上，不對），探頭時間變長；
   手機直放結束卡的大章不再蓋到「70」；手機橫放旅行地圖的「×1」移到圖片右下，不被換季按鈕擋住；手機橫放動物的家，選動物時先收起左下的寵物。
   合併只要這 7 個檔：mods/n32j_globe、n32j1_post、n32j2_recycle、n32j3_window、n32j4_move、n32j5_photo（.js）＋patches/9zzh_d32.py。其他檔都是舊複本，不要拿。
+
+十四、3.2 補齊（7.2.1）星光舞台「我的小樂團」、浮沉小水盆「小船載客」（2026-12-23 上午開始）
+- [完成，測試過] mods/n33d_band.js（畫面 band33；台詞 lines/BD33_band.tsv 21 句＋_ssml；測試 qa/v321/d32/t_band.js、t_band2.js、bd_audio.js）
+  背景用 B32 的 ART33.stage（mods/n33b_bg.js 是從 s7_b31 複製來試的，合併時用 B32 自己的那份）；沒有 ART33 時用原本 IST.bg。
+- [完成，測試過] 試聽檔 qa/v321/d32/band_sample.mp3（bd_sample.js 算、bd_check.py 檢查爆音和音量；BAND33.A.off＝只給檢查用的離線聲音）。
+- [完成，測試過] mods/n33d1_boat.js（畫面 boat33；台詞 lines/BT33_boat.tsv 23 句＋_ssml；測試 t_boat.js、t_boat2.js、bt_audio.js）
+  選船 BO（cap 坐得下的重量，畫面不寫）、乘客 PS（重量 1～6）、小事件 EVS（V2.bt33.ev 排隊）；第 5 趟大烏龜；寶石 fsDay；收藏 float bt33_*。
+- 原本玩法還能進：t_old.js；沒有 ART33 也能玩：t_noart.js。總表 sample_d32_v321.jpg（sheet.py）。
+- 合併只拿：mods/n33d_band.js、mods/n33d1_boat.js、lines/BD33_band.tsv、BD33_band_ssml.json、BT33_boat.tsv、BT33_boat_ssml.json。mods/n33b_bg.js 是 B32 的舊複本，不要拿。
+
+十五、英文動一動「動作轉盤」（2026-12-23，主對話改由 D32 做，A32 不做）
+- 【完成 12:55】mods/n33a2_dice.js（畫面 dice33；選單大卡 .dc33card 加在 SCREENS.eact 的 .ealv 裡）；台詞 lines/DC33_dice.tsv 52 句＋DC33_dice_ssml.json。
+- 三個木頭轉筒＋星星繩（不做成拉霸機：沒有硬幣、沒有中獎）。12 位動物用圓潤全身拆成手、腳、頭、身體的關節（rigSVG），10 個動作（TR），每位有自己的搞笑結尾（FIN）。主角用 RIG，另外加 dc 開頭、一次剛好一下的動作。
+- 一局 5 題：3 題拉（第 2 或第 3 題是 Everybody!）＋2 題聽。S.diff：easy 兩格、mid 三格×3 個選項、hard 三格（誰、做什麼各 5 個）。錯第 2 次那格發光，錯第 3 次自己轉到對的。
+- 英文：名字一句＋「動作＋幾次」一整句（e0|Penguin!＋e0|Jump three times!）；還沒錄時用 e1|Penguin.＋e0|Jump!＋e0|3。S.sound 關掉時題目直接顯示字。
+- 寶石：每天第一次 2 顆、之後 1 顆（V2.dc33.d）。收藏櫃 english 分類 dc33_<動物>、dc33_everybody，最多 13 張，每張 3～7 KB。
+- 測試：qa/v321/d32/t_dice.js（整局）、t_dold.js（原本玩法、離開、關聲音、錯三次）、dc_art.js、dc_fin.js、dc_turn.js（姿勢圖）；總表 sample_d32_dice.jpg（sheet_dice.py）。
+- 合併只拿 3 個檔：mods/n33a2_dice.js、lines/DC33_dice.tsv、lines/DC33_dice_ssml.json。
+
+十六、7.2.1 審查修正（2026-12-23 下午，dev/brief_v321/fix721.md 的 D32 段）
+- 【完成 18:40】三個遊戲都改完，五種大小（1180×820、390×844、844×390、375×667、667×375）都跑過。
+- 動物頭身：原本的圓潤全身（G25BODY）老鼠、猴子、樹懶、大象、乳牛頭和身體中間本來就有縫；轉盤的關節（NK）和樂團、小船（NK／RBN）把頭往下放一點、補脖子。
+  自動檢查 qa/v321/d32/dc_neck.js：12 隻 ×11 個姿勢 ×11 個時間點 × 五種大小＝7260 格，有縫 0。
+  全遊戲共用的圖還有縫的：polarbear、firedog46、otter48、cat49、zebra63、platypus60、flyingsquirrel、beaver58、raccoon62、bearcop47、monkey、mouse、sloth（不是我的檔，沒有動）。
+- 收藏品只存代號：window.KEEPART33＋包 KEEP29.list（三個檔都有同一小段，誰先載入誰包）；舊存檔存的大圖開起來就清掉。
+- 返回圓鈕本來就點一下會離開（R2 點到的是藏起來的 .p88back，真的鈕是左上角 .ub22）。
+- 轉盤寶石改走 __P5.gems('dc33Day')＋gemDay 登記。
+- 測試：t_fix.js（band／boat／back）、t_keep.js、t_leaf.js、sim_leaf.js、t_dice.js、t_dold.js；總表 sample_d32_pose.jpg、sample_d32_fix_dice.jpg、sample_d32_fix_boat_band.jpg（sheet_fix.py）。
+- 合併：mods/n33a2_dice.js、n33d_band.js、n33d1_boat.js、lines/DC33_dice.tsv、DC33_dice_ssml.json。
+
+十七、共用動物圖頭身縫（2026-12-23 晚上）→ mods/n33d2_neck.js
+- 【完成】32 隻修好（表 T）：頭往下放、補脖子（畫在身體和衣服後面）；包 G25BODY、ROUND31.body、ROUND26、ROUND27.mine、ST26CRIT、ST26FB、ART30/31/32.friend(In)、AN、CH41/46/56/61、G25PC（第 1～40 章明信片）、BG56（第 58～60 章場景裡的筆友）。
+- 樂團、小船：看到 class nk33 就不再自己補；動作轉盤用 NECK33.raw 拿原圖自己拆關節。
+- 檢查：qa/v321/d32/neck/scan.js（655 張：每隻每個姿勢）、dom.js（真的開 70 章和全部畫面）、pc.js（明信片）、view.js；對照 qa/v321/d32/sample_d32_neck.jpg（cmp.js）。樹懶的爪子畫在頭那一組，程式量不到脖子寬，用看的。
+- 沒改：喀啦先生（木偶，脖子本來就是圓球關節）、羊駝（長脖子）、貴賓狗和臘腸狗（本來就連著）。
+- 小船：紙船載重 8→9，不會有一趟只載一隻。三個遊戲 lite、減少動態、iPad 王子版都補跑過。
+- 合併：mods/n33d2_neck.js（新）、n33a2_dice.js、n33d_band.js、n33d1_boat.js。

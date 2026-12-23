@@ -1,0 +1,7 @@
+// C33：第 1～11、15、25 章夜景版（故事頁用）：倒 SVG 和現在的樣子
+const L=require('/home/claude/w/s7_c32/qa/s7/lib.js');const fs=require('fs');
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page}=await L.open(b,{vp:{width:800,height:400},ver:'app',owned:['full'],errs,save:L.save40('princess',{chDone:70,ch:69,progs:Array(70).fill(10),liteUser:true,lite:false})});const ev=s=>page.evaluate(s=>__ev(s),s);const KS=process.env.KS.split(',');
+for(const [W,H] of [[800,400],[1088,744],[358,771]])for(const k of KS){const s=await ev(`(()=>{const o=SCN31.on;SCN31.on=false;try{return C32SCN.flat(CHBG['${k}'](${W},${H}))}catch(e){return 'ERR '+e.message}finally{SCN31.on=o}})()`);fs.writeFileSync(`raw/${k}_${W}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}">${s}</svg>`)}
+fs.mkdirSync('night_b',{recursive:true});for(const k of KS){await ev(`(()=>{document.querySelectorAll('#c33v').forEach(e=>e.remove());const d=document.createElement('div');d.id='c33v';d.style.cssText='position:fixed;inset:0;z-index:999999;background:#000';d.innerHTML='<svg viewBox="0 0 800 400" style="display:block;width:100%;height:100%">'+CHBG['${k}'](800,400)+'</svg>';document.body.appendChild(d)})()`);await page.waitForTimeout(120);await page.screenshot({path:`night_b/${k}.jpg`,type:'jpeg',quality:84})}
+console.log('故事頁用的場景',await ev(`JSON.stringify(CHAPTERS.slice(0,40).map((c,i)=>(i+1)+':'+c.bg).join(' '))`));
+console.log('ERRS',JSON.stringify(errs.filter(e=>!/ERR_TUNNEL|promo/.test(e)).slice(0,3)));await b.close()})();

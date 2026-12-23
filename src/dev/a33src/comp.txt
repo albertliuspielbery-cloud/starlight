@@ -1,0 +1,17 @@
+// 離線合成 100 頁：node comp.js <章,章…> <寬x高> <輸出> [欄]
+const fs=require('fs');const {execSync}=require('child_process');const o=JSON.parse(fs.readFileSync('/tmp/a33/chars.json','utf8'));
+const src=['art1','art2','art3'].map(f=>fs.readFileSync('/tmp/a33/src/'+f+'.js','utf8')).join('\n');
+const B=(k,p)=>{if(k.startsWith('an:'))return o.an[k.slice(3)];if(['squirrel','duck','kitten','bunny','hedgehog','dog','frog','mouse','pig','lion','bear'].includes(k)&&p&&o.r26[k][p])return o.r26[k][p];const r=o.rb[k]&&(o.rb[k][p==='down'?'stand':p]||o.rb[k].stand);if(!r)throw new Error('no body '+k+' '+p);return r};
+const X=eval('(()=>{'+src+';return {PG33,itemSVG33,sky33,gnd33,front33,rowMin33}})()');
+const chs=process.argv[2].split(',').map(Number),[W,H]=process.argv[3].split('x').map(Number),out=process.argv[4],N=+process.argv[5]||8;
+const vb=s=>{const m=s.match(/viewBox="([^"]+)"/)[1].split(/[ ,]+/).map(Number);return m};
+const L=[];chs.forEach(c=>X.PG33[c-1].forEach((p,j)=>L.push([c,j,p])));
+const slice=(s,w,h)=>s?s.replace('<svg ',`<svg x="0" y="0" width="${w}" height="${h}" `):'';
+const body=L.map(([c,j,p],i)=>{const its=p[1].map(it=>it==='hero'?[o.misc.hero.replace(/viewBox="[^"]*"/,'viewBox="6 0 106 172" overflow="visible"'),100]:[X.itemSVG33(it),it[2]]);const gap=10;
+ const ws=its.map(([s,h])=>{const v=vb(s);return v[2]/v[3]*h});const r100=ws.reduce((a,b)=>a+b,0)+gap*(its.length-1);const hh=Math.max(60,Math.min(H*.74,W*.92/Math.max(X.rowMin33(p),r100/100)));
+ const tot=ws.reduce((a,b)=>a+b*hh/100,0)+gap*(its.length-1);let x=(W-tot)/2;const base=H*.95;
+ const row=its.map(([s,h],q)=>{const w=ws[q]*hh/100,hx=h*hh/100;const g=s.replace('<svg ',`<svg x="${x.toFixed(1)}" y="${(base-hx).toFixed(1)}" width="${w.toFixed(1)}" height="${hx.toFixed(1)}" `);x+=w+gap;return g}).join('');
+ const bk=/^P\d/.test(p[0])?(c<=15?'ch'+c:({50:'home50a'})[c]):p[0];const bg=o.bg[bk]||'';if(!bg)console.log('no bg',c,j,p[0]);
+ return `<svg x="${i%N*(W+8)}" y="${(i/N|0)*(H+22)+16}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" overflow="hidden"><svg width="${W}" height="${H}" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice">${bg}</svg>${slice(X.sky33(p),W,H)}${slice(X.gnd33(p),W,H)}${row}${slice(X.front33(p),W,H)}</svg><text x="${i%N*(W+8)+4}" y="${(i/N|0)*(H+22)+12}" font-size="13" fill="#222">${c}-${j+1} h${hh.toFixed(0)}</text>`}).join('');
+const dd=t=>t.replace(/<([a-zA-Z]+)((?:\s+[\w:-]+="[^"]*")+)/g,(m,n,a)=>{const seen={};return '<'+n+a.replace(/\s+([\w:-]+)="[^"]*"/g,(q,k)=>seen[k]?'':(seen[k]=1,q))});
+fs.writeFileSync('/tmp/a33/comp.svg',dd(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${N*(W+8)}" height="${Math.ceil(L.length/N)*(H+22)}"><rect width="100%" height="100%" fill="#fff"/>${body}</svg>`));execSync('rsvg-convert --unlimited /tmp/a33/comp.svg -o '+out);console.log('ok',L.length)

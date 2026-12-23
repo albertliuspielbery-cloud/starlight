@@ -1,0 +1,23 @@
+// 兜風（假時鐘）：node t30.js <ipad|phone|land> <princess|prince> <天氣day|rain|dusk|wind> <kid|hold|taps> [趟數]；圖在 /tmp/a33/bk
+(async()=>{const [vp,hero,wx,plan0,N]=process.argv.slice(2);process.env.G=`${vp}_${hero}_${wx}`;const H=await require('./h2.js')({vp,hero,clock:true,draw:process.env.DRAW==='1'});const {page,ev,W,shot,mark,says,until,pt,now}=H;const M=page.mouse;const plans=plan0.split(',');
+const s=()=>page.evaluate(()=>{const r=document.querySelector('.rd33.ride');if(!r||!r.__dbg)return null;const d=r.__dbg;return JSON.parse(JSON.stringify(d.s))});
+await ev(`S.from='park';go('bike8')`);await until(`!!document.querySelector('.rdmenu')`);await W(300);await ev(`RIDE33.ride(document.querySelector('.bk8'),'${wx}')`);
+for(let R=0;R<plans.length;R++){const how=plans[R],t=how+R;if(R){await W(1200);const a=await pt('#rdagain');await M.click(a[0],a[1]);}
+ await until(`!!document.querySelector('.rd33.ride')`);await mark();const d0=await s();console.log(`== ${vp} ${hero} 第${R+1}趟 ${how} 天氣 ${d0.kd} 路上：${d0.list}`);
+ const box=await pt('.rd33');const L0=box[0]-box[2]/2,T0=box[1]-box[3]/2,home=[L0+box[2]*(vp==='ipad'?.6:.45),T0+box[3]*.3];
+ let down=0,first=0,mx=0,mxat=0,last=0,got0='',caps=[],lc='',shots={},px0=0;const dn=async(x,y)=>{if(down)await M.up();await M.move(x,y);await M.down();down=1;if(!first)first=now()};
+ if(how==='taps'){await W(6200);console.log('   沒動 6 秒：牌子',await ev(`(document.querySelector('.rdhold')||{className:'沒有'}).className`),'跳了',(await s()).idle);await shot(t+'_idle')}
+ while(now()<150){const d=await s();if(!d||d.ended)break;const cap=await ev(`(document.querySelector('.rdcap')||{}).textContent||''`);if(cap!==lc){lc=cap;caps.push(now().toFixed(1)+' '+cap)}
+  if(d.v>6)last=now();else if(first&&now()-last>mx){mx=now()-last;mxat=now()}
+  const o=await page.evaluate(()=>{const R=document.querySelector('.rd33').getBoundingClientRect(),c=document.querySelector('.rdbellb'),bb=c.getBoundingClientRect();const L=[...document.querySelectorAll('.rdit')].filter(e=>e.classList.contains('hint')).map(e=>{const r=e.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height*.55;const tp=document.elementFromPoint(x,y);return {x,y,id:e.__it.k+(e.__it.f||''),ok:!!(tp&&(tp===e||e.contains(tp))),bell:x>bb.left-10&&y>bb.top-10}}).filter(q=>q.x>R.left+20&&q.x<R.right-20);return {L,bell:c.classList.contains('call')}});
+  const g=JSON.stringify(d.got);if(g!==got0){got0=g}
+  for(const q of o.L)if(/^find|^sp|find/.test(q.id)&&!shots[q.id]&&q.ok){shots[q.id]=1;console.log(`   ${now().toFixed(1)}s 寶貝 ${q.id} 在 ${Math.round(q.x)},${Math.round(q.y)} ${q.bell?'疊到鈴鐺':'沒疊到鈴鐺'}`);await shot(t+'_'+q.id)}
+  if(how==='taps'){const q=o.L.length&&now()>6?o.L[0]:{x:home[0],y:home[1]};await M.move(q.x,q.y);await M.down();if(!first)first=now();await W(100);await M.up();if(o.bell){const b=await pt('#rdbell');await M.click(b[0],b[1])}await W(+(process.env.GAP||600));continue}
+  if(!down){await W(R?500:1300);await dn(...home)}
+  if(o.bell){await W(900);if(!shots.bell){shots.bell=1;await shot(t+'_bell')}await M.up();down=0;const b=await pt('#rdbell');await M.click(b[0],b[1]);await W(400);await shot(t+'_belled');await dn(...home);continue}
+  if(how==='kid'&&o.L.length&&o.L[0].ok){await W(400);const id=o.L[0].id;const z=await page.evaluate(id=>{const e=[...document.querySelectorAll('.rdit.hint')].find(e=>e.__it.k+(e.__it.f||'')===id);if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.55]},id);if(z)await dn(...z);await W(300);continue}
+  await W(200)}
+ if(down)await M.up();const d=await s();const e0=now();console.log(`   ${d&&d.ended?'騎到了':'沒騎完 '+Math.round(d.px)+'/'+Math.round(d.end)} ${e0.toFixed(0)}s 停住最久 ${mx.toFixed(1)}s@${mxat.toFixed(0)} 寶貝 ${d&&JSON.stringify(d.got)}`);
+ const log=JSON.parse(await ev(`JSON.stringify((document.querySelector('.rd33').__dbg.log)||[])`));let pv=null,bad=0;const z0=log.length?log[0].s:0;log.forEach(x=>{if(pv!=null&&x.s-pv<1.95)bad++;pv=x.e!=null?x.e:x.s+3});console.log('   說了',log.length,'句，間隔不到 2 秒的',bad);console.log('   '+log.map(x=>`+${(x.s-z0).toFixed(1)}~${x.e!=null?(x.e-z0).toFixed(1):'?'}${x.pri==2?'！':''}${x.cut?'[切]':''} ${String(x.tx||'').slice(0,16)}`).join('\n   '));
+ await until(`!!document.querySelector('.rdcard')`,12000);await W(1300);await shot(t+'_end');console.log('   卡片',(await ev(`(document.querySelector('.rdcard')||{innerText:'沒有'}).innerText`)).replace(/\n+/g,' | '));const l2=await says(false);const cut=l2.filter(x=>x.cut&&x.cut<x.est-150);console.log('   全部',l2.length,'句 被切',cut.length,cut.map(x=>x.txt.slice(0,14)+'@'+(x.t/1000).toFixed(1)+' '+x.cut+'/'+x.est).join('；'))}
+await H.close()})().catch(e=>{console.error('FAIL',String(e.stack||e).slice(0,900));process.exit(1)});

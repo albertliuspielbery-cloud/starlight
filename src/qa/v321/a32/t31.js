@@ -1,0 +1,18 @@
+// 兜風真的畫面（用跳的）：彩虹在房子後面、小鴨過馬路上岸沒有水波、返回鈕下面的字、按住時切到背景。node t31.js 844x390,390x844,1180x820 [princess|prince]
+const L=require('/home/claude/w/s7_a31/qa/s7/lib.js');const out='/tmp/a33/dr';require('fs').mkdirSync(out,{recursive:true});
+(async()=>{const b=await L.chromium.launch();const errs=[],hero=process.argv[3]||'princess';for(const vp of process.argv[2].split(',')){const [w,h]=vp.split('x').map(Number);const {page,ctx}=await L.open(b,{vp:{width:w,height:h},ver:'app',hero,owned:['full'],errs,save:L.save40(hero,{chDone:70,ch:69,progs:Array(70).fill(10)})});const ev=s=>page.evaluate(s=>__ev(s),s);const W=ms=>page.waitForTimeout(ms);await W(1300);await ev(`S.lite=false;document.body.classList.remove('lite');S.from='park';go('bike8');0`);await W(900);
+ for(let k=0;k<14;k++){await ev(`RIDE33.ride(document.querySelector('.bk8'),'rain');0`);await W(250);if(/ducksx/.test(await page.evaluate(()=>document.querySelector('.rd33').__dbg.s.list)))break}
+ await W(900);await page.screenshot({path:`${out}/${w}_start.jpg`,type:'jpeg',quality:84});
+ await page.evaluate(()=>{const d=document.querySelector('.rd33').__dbg;d.items.filter(i=>i.ped).forEach(i=>i.free0=i.free);d.jump(d.s.end*.36)});await W(400);
+ // 彩虹：找一個沒有路人的地方
+ await page.evaluate(()=>{const d=document.querySelector('.rd33').__dbg;d.press.add('t')});await W(1500);await page.evaluate(()=>document.querySelector('.rd33').__dbg.press.clear());await W(5200);await page.screenshot({path:`${out}/${w}_bow.jpg`,type:'jpeg',quality:86});
+ // 小鴨過馬路
+ await page.evaluate(()=>{const d=document.querySelector('.rd33').__dbg;const it=d.items.find(i=>i.cross);if(it){it.free=0;d.jump(it.x-330)}});await W(1500);await page.screenshot({path:`${out}/${w}_dk1.jpg`,type:'jpeg',quality:86});
+ for(let i=0;i<6;i++){const p=await page.evaluate(()=>{const e=document.querySelector('#rdbell').getBoundingClientRect();return [e.left+e.width/2,e.top+e.height/2]});await page.mouse.click(...p);await W(900);if(i===1||i===3)await page.screenshot({path:`${out}/${w}_dk${i+1}.jpg`,type:'jpeg',quality:86})}
+ // 按住時切到背景再回來
+ const box=await page.evaluate(()=>{const r=document.querySelector('.rd33').getBoundingClientRect();return [r.left+r.width*.6,r.top+r.height*.3]});await page.evaluate(()=>{const d=document.querySelector('.rd33').__dbg;d.jump(250)});await page.mouse.move(...box);await page.mouse.down();await W(900);const a=await page.evaluate(()=>document.querySelector('.rd33').__dbg.s.pr);
+ await page.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'))});await W(200);const c=await page.evaluate(()=>document.querySelector('.rd33').__dbg.s.pr);await page.evaluate(()=>{delete document.hidden;delete document.visibilityState;document.dispatchEvent(new Event('visibilitychange'))});await W(3500);const s=await page.evaluate(()=>{const s=document.querySelector('.rd33').__dbg.s;return [s.pr,Math.round(s.v)]});await page.mouse.up();await W(200);await page.mouse.down();await W(900);const z=await page.evaluate(()=>{const s=document.querySelector('.rd33').__dbg.s;return [s.pr,Math.round(s.v)]});await page.mouse.up();
+ console.log(vp,'按住',a,'切到背景',c,'回來 3.5 秒（按數、速度）',s.join('/'),'再按',z.join('/'));
+ // 停 4 秒牌子再跳
+ await W(6500);console.log('   牌子',await page.evaluate(()=>{const e=[...document.querySelectorAll('.rdhold')][0];return e?(e.hidden?'藏著':'出現'):'沒有'}));await ctx.close()}
+console.log('errors',JSON.stringify([...new Set(errs)].filter(e=>!/promo|voice/.test(e)).slice(0,6)));await b.close()})().catch(e=>{console.log('Error',e.message.slice(0,400));process.exit(1)});

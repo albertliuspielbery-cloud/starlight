@@ -1,0 +1,8 @@
+// C33：真正的閱讀頁（VP=ipad/phone/land；BK=書號；HERO；LITE；FULL=1 整個畫面）
+const L=require('/home/claude/w/s7_c32/qa/s7/lib.js');const fs=require('fs');
+(async()=>{const b=await L.chromium.launch();const errs=[];const V=process.env.VP||'ipad';const vp={ipad:{width:1180,height:820},phone:{width:390,height:844},land:{width:844,height:390}}[V];const OUT=process.env.OUT||'rd';fs.mkdirSync(OUT,{recursive:true});const H=process.env.HERO||'princess';
+const {page}=await L.open(b,{vp,hero:H,ver:'app',owned:['full'],errs,save:L.save40(H,{chDone:70,ch:69,wallet:900,progs:Array(70).fill(10),liteUser:true,lite:process.env.LITE==='1'})});const ev=s=>page.evaluate(s=>__ev(s),s);let c=0;
+for(const i of process.env.BK.split(',').map(Number)){for(let t=0;t<4;t++){await L.closeOverlays(page);await ev(`hush();go('storyhouse')`);await page.waitForTimeout(700);await ev(`readStory(${i})`);await page.waitForTimeout(500);if(await page.$('.rscene'))break}
+ const m=await ev(`STORYBOOK[${i}].p.length`);const P=process.env.PG?process.env.PG.split(',').map(Number):null;
+ for(let j=0;j<m;j++){if(!P||P.includes(j)){await page.waitForTimeout(process.env.WAIT?+process.env.WAIT:160);const o={path:`${OUT}/b${i}_${j}.jpg`,type:'jpeg',quality:84};if(process.env.FULL==='1')await page.screenshot(o);else{const e=await page.$('.rscene');const bb=await e.boundingBox();await page.screenshot(Object.assign(o,{clip:bb}))}c++}if(j<m-1){await ev(`document.querySelector('#rnext').click()`);await page.waitForTimeout(120)}}}
+console.log(V,H,c,'ERRS',JSON.stringify(errs.filter(e=>!/ERR_TUNNEL|promo|404/.test(e)).slice(0,4)));console.log('ENDRD');await b.close()})();

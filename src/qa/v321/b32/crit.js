@@ -1,0 +1,14 @@
+// 哪些小遊戲畫面的背景裡有 C32 加的小動物（.c33k）：node crit.js 前綴
+const L=require('../../s7/lib.js');const PRE=process.argv[2]||'c0';const VP={ipad:[1180,820],ph:[390,844],land:[844,390]}[process.argv[3]||'ipad'];
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page}=await L.open(b,{ver:'app',owned:['full'],errs,vp:{width:VP[0],height:VP[1]},save:L.save40('princess',{chDone:70,ch:69,progs:Array(70).fill(10),wallet:300}),v2:{gateTour:1}});
+ if(!await page.evaluate(()=>typeof window.__ev==='function'&&!window.__n33b1err)){console.log('FAIL 遊戲沒有載入（__ev不在）或 n33b1 出錯');await b.close();process.exit(1)}
+ const ev=s=>page.evaluate(x=>{try{return __ev(x)}catch(e){return 'ERR '+e.message}},s),w=t=>page.waitForTimeout(t);
+ await page.addStyleTag({content:'.coach,.coachmark,[class*=coach],.toast,#toast{display:none!important}'});
+ const list=(process.env.K||'cashier,floatsink,farm,recyclesort,postgame,idolstage,vine6,chef5,fossil26,rocket26,piggy5,craft23,bath24,photo8,bike8,puzzle9,globe8,cam32,pass30,hop31,dent32,dance,eact,r99stage,home29,living31,study31,visit25,room,pethouse,practice,album,cbook,coloring,storyhouse,dex,theater93').split(',');
+ for(const k of list){try{await page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));await ev(`S.from='park';show('${k}')`);await w(1500);
+  const cnt=()=>page.evaluate(()=>{const o=[];const n=[...document.querySelectorAll('#screen .c33k')].filter(e=>{const r=e.getBoundingClientRect();return r.width>8&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight}).length;if(n)o.push('dom '+n);document.querySelectorAll('#screen, #screen *').forEach(e=>{const s=e.style&&e.style.backgroundImage||'';if(s.includes('c33k'))o.push('bgimg '+(e.id||e.className)+' '+(s.split('c33k').length-1))});document.querySelectorAll('#screen img').forEach(i=>{if(i.src.startsWith('data:')&&i.src.includes('c33k'))o.push('img')});return o.join(', ')});
+  const a=await cnt();await page.screenshot({path:`/tmp/g33/${PRE}_${k}_0.jpg`,type:'jpeg',quality:64});
+  for(let i=0;i<3;i++){const did=await page.evaluate(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0};const B=[...document.querySelectorAll('#screen button,.overlay button')].filter(vis);const c=B.find(x=>/gb9card|gc9opt|ch5opt|vn29card|ph9card|fs9card/.test(x.className)&&!x.dataset.c33);const g=B.find(x=>/^(開始|出發)/.test(x.textContent.trim()));if(c){document.querySelectorAll('[class*=gb9card],[class*=gc9opt],[class*=ch5opt]').forEach(e=>e.dataset.c33=1);c.click();return 1}if(g){g.click();return 1}return 0});if(!did)break;await w(800)}
+  await w(2600);const z=await cnt();await page.screenshot({path:`/tmp/g33/${PRE}_${k}_1.jpg`,type:'jpeg',quality:64});console.log(k,'| 開始',a||'-','| 玩',z||'-')}catch(e){console.log(k,'ERR',e.message.slice(0,120))}}
+ console.log('errs',JSON.stringify(errs.filter(e=>!/promo|ERR_|Failed to load/.test(e)).slice(0,6)));await b.close()})();

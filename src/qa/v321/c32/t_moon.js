@@ -1,0 +1,4 @@
+const L=require('/home/claude/w/s7_c32/qa/s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page}=await L.open(b,{vp:{width:800,height:500},ver:'app',owned:['full'],errs,save:L.save40('princess',{chDone:70,ch:69,progs:Array(70).fill(10),liteUser:true,lite:false})});const ev=s=>page.evaluate(s=>__ev(s),s);
+for(const on of [0,1])console.log(on,await ev(`(()=>{SCN31.on=${!!on};SCN31.clear();document.querySelectorAll('#c33v').forEach(e=>e.remove());const d=document.createElement('div');d.id='c33v';const s=CHBG.castle(800,500);d.innerHTML='<svg viewBox="0 0 800 500">'+s+'</svg>';document.body.appendChild(d);const m=[...d.querySelectorAll('mask')].map(e=>e.id+' '+e.innerHTML.slice(0,230)+' 同名='+document.querySelectorAll('[id="'+e.id+'"]').length);const c=[...d.querySelectorAll('[mask]')].map(e=>e.outerHTML.slice(0,160));return JSON.stringify({m,c},null,1)})()`));
+await b.close()})();

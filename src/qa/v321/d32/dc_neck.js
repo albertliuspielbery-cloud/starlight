@@ -1,0 +1,15 @@
+// 頭身檢查：12 隻 × 10 個動作（＋站著、搞笑結尾）× 每個動作 11 個時間點，只畫頭和身體，看中間有沒有空隙；五種大小（演員的實際大小）
+const L=require('../../s7/lib.js');const path=require('path');const fs=require('fs');
+const SZ=[['ipad',204],['phone',156],['sp',113],['land',119],['sl',83]];
+(async()=>{const b=await L.chromium.launch();const errs=[];let bad=0,tot=0;
+ for(const [nm,px] of SZ){const {page}=await L.open(b,{ver:'app',owned:['full'],vp:{width:1500,height:1000},save:L.save40('princess',{chDone:70,progs:Array(70).fill(10)}),errs});
+  const ks=await page.evaluate(()=>Object.keys(__DC33A.WHO)),as=await page.evaluate(()=>[null,...Object.keys(__DC33A.ACT)]);const worst={};
+  for(const k of ks){const N=11;await page.evaluate(([k,as,px,N])=>{const A=__DC33A;document.getElementById('tt')?.remove();const d=document.createElement('div');d.id='tt';d.style.cssText=`position:fixed;inset:0;background:#FF00FF;z-index:999999;display:grid;grid-template-columns:repeat(${N},${Math.min(130,px)}px);grid-auto-rows:88px;overflow:hidden`;
+    // 每格只露出脖子附近（36～76）；真的用關節動畫停在那一刻
+    d.innerHTML='';document.body.appendChild(d);as.forEach(a=>{for(let i=0;i<N;i++){const c=document.createElement('div');c.style.cssText='position:relative;overflow:hidden;background:#FF00FF';const ac=A.actor(k,'');ac.d.style.cssText=`position:absolute;left:50%;top:${-px*.18+4}px;bottom:auto;width:${px}px;height:${px}px`;ac.in.style.animation='none';['sh','aL','aR','lL','lR'].forEach(j=>ac.g[j]&&(ac.g[j].style.visibility='hidden'));c.appendChild(ac.d);d.appendChild(c);if(a){const tr=A.TR[a](i%2+1,0);const an=A.play(ac,tr,1000);an.forEach(x=>{x.pause();x.currentTime=i/(N-1)*999})}}})},[k,as,px,N]);
+   await page.waitForTimeout(60);const buf=await page.screenshot({type:'png'});
+   const r=await page.evaluate(async([b64,as,px,N])=>{const im=new Image();im.src='data:image/png;base64,'+b64;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,c.width,c.height).data,W=c.width;const cw=Math.min(130,px),u=px/100;const mag=(X,Y)=>{const i=(Y*W+X)*4;return D[i]>225&&D[i+1]<70&&D[i+2]>225};const out=[];
+     as.forEach((a,r)=>{for(let i=0;i<N;i++){const cx=i*cw+cw/2,y0=r*88+4-px*.18;const tr=a?__DC33A.TR[a](i%2+1,0):{};let gap=0,cols=0;const tb=a==='turn'?.5:1;for(let dx=-8;dx<=8;dx+=2){const X=Math.round(cx+dx*u*tb);let g=0,m=0,on=0;for(let y=20;y<=66;y+=.5){const Y=Math.round(y0+y*u);if(Y<r*88+1||Y>=(r+1)*88-1)continue;if(mag(X,Y)){if(on)g++}else{on=1;if(y>47)m=Math.max(m,g);g=0}}if(m>1){cols++;gap=Math.max(gap,m*.5)}}out.push([a||'stand',i,cols,gap])}});return out},[buf.toString('base64'),as,px,N]);
+   const f=r.filter(z=>z[2]>0);tot+=r.length;bad+=f.length;if(f.length)worst[k]=f.length+'格 最大縫 '+Math.max(...f.map(z=>z[3]))+' '+[...new Set(f.map(z=>z[0]))].join(',')}
+  console.log(nm,px+'px',JSON.stringify(worst));await page.close()}
+ console.log('檢查',tot,'格，有縫',bad);await b.close()})().catch(e=>{console.error('FAIL',String(e.stack||e).slice(0,400));process.exit(1)});

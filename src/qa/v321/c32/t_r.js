@@ -1,0 +1,4 @@
+const L=require('/home/claude/w/s7_c32/qa/s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page}=await L.open(b,{vp:{width:1180,height:820},ver:'app',owned:['full'],errs,save:L.save40('princess',{chDone:70,ch:69,progs:Array(70).fill(10),liteUser:true,lite:false})});const ev=s=>page.evaluate(s=>__ev(s),s);
+console.log(await ev(`(()=>{const D=window.__danger8;const N=s=>String(s).replace(/animation-(delay|duration):[^;"]*;?/g,'').replace(/data-rjl="\\d+"/g,'').replace(/(id="|url\\(#|href="#)[^")]*/g,'$1');const f=(on,off)=>{SCN31.on=on;window.__c33off=off;const r=N(D.svg('home50r'));SCN31.on=true;window.__c33off=0;return r};const d=(a,b)=>{if(a===b)return '一樣';let i=0;while(a[i]===b[i])i++;return '從'+i+'：'+a.slice(i-60,i+80)+' ／ '+b.slice(i-60,i+80)};return ['開開 '+d(f(true,0),f(true,0)),'關關 '+d(f(false,0),f(false,0)),'只關我 '+d(f(true,0),f(true,1)),'開關 '+d(f(true,0),f(false,0))].join('\\n')})()`));
+await b.close()})();

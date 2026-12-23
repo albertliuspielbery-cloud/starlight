@@ -1,0 +1,2 @@
+const L=require('/home/claude/w/s7_c32/qa/s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page}=await L.open(b,{vp:{width:800,height:560},ver:'app',owned:['full'],errs,save:L.save40('princess',{chDone:70,ch:69,progs:Array(70).fill(10),liteUser:true,lite:false})});const ev=s=>page.evaluate(s=>__ev(s),s);await page.waitForTimeout(800);console.log(await ev(`Object.keys(SCREENS).join(' ')`));console.log(await ev(`PTOPICS.map(x=>x[0]+':'+x[1]).join(' ')`));await b.close()})();

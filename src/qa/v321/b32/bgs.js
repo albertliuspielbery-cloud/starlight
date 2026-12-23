@@ -1,0 +1,8 @@
+const L=require('/home/claude/w/s7_b31/qa/s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];
+ const {page}=await L.open(b,{ver:'app',owned:['full'],errs,vp:{width:1890,height:1000},save:L.save40('princess',{chDone:70,ch:69,progs:Array(70).fill(10),wallet:300}),v2:{gateTour:1}});
+ const ks=await page.evaluate(()=>__ev(`(function(){const a=Object.keys(CHBG);['forest','lake','hall','sea','cloud','snow'].forEach(k=>a.includes(k)||a.unshift(k));return a})()`));console.log(ks.length,ks.join(' '));
+ const N=96;for(let p=0;p*N<ks.length;p++){
+ const sz=await page.evaluate(k=>{let d=document.getElementById('zz');if(d)d.remove();const r=k.map(x=>{let h='';try{h=__ev('sbg('+JSON.stringify(x)+')')}catch(e){}return [x,h]});d=document.createElement('div');d.id='zz';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto';d.innerHTML=r.map(([x,h])=>'<div style="width:155px;display:inline-block;margin:1px;font:11px sans-serif;color:#000"><img width=155 height=78 src="'+URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="465" height="232" preserveAspectRatio="xMidYMax slice">'+h+'</svg>'],{type:'image/svg+xml'}))+'">'+x+' '+Math.round(h.length/1024)+'K</div>').join('');document.body.appendChild(d);return r.map(a=>a[1].length).reduce((a,b)=>a+b,0)},ks.slice(p*N,p*N+N));
+ await page.waitForTimeout(2500);const h=await page.evaluate(()=>document.getElementById('zz').scrollHeight);await page.setViewportSize({width:1890,height:Math.max(600,h+6)});await page.waitForTimeout(400);await page.screenshot({path:'/tmp/g33/bgs'+p+'.jpg',type:'jpeg',quality:84});console.log(p,sz)}
+ await b.close()})();

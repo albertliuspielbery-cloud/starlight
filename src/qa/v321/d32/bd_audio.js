@@ -1,0 +1,12 @@
+// 樂團的聲音：每位樂手、每種節奏各算 4 小節，存成 wav；再算三首「大家一起」
+const L=require('../../s7/lib.js');const fs=require('fs'),path=require('path');
+(async()=>{const b=await L.chromium.launch();const {page}=await L.open(b,{ver:'app',owned:['full'],save:L.save40('princess',{chDone:70,progs:Array(70).fill(10),sound:true})});
+ await page.evaluate(()=>{__ev("S.sound=true;S.music=false");window.rend=async(md,parts,bars,extra)=>{const B=BAND33,T=B._t;T.md(md);const spb=60/B.MOOD[md].bpm/4;const oc=new OfflineAudioContext(1,Math.ceil(44100*(bars*16*spb+2)),44100);oc.__offline=1;B.A.off=oc;B.A.bus=null;
+   for(let k=0;k<bars*16;k++)for(const [id,p,solo] of parts)T.playStep(id,p,k,.05+k*spb,1,solo);if(extra)extra(T,spb);
+   const buf=await oc.startRendering();B.A.off=null;B.A.bus=null;const d=buf.getChannelData(0);const o=new Int16Array(d.length);let pk=0;for(let i=0;i<d.length;i++){pk=Math.max(pk,Math.abs(d[i]));o[i]=Math.max(-1,Math.min(1,d[i]))*32767}let s='';const u=new Uint8Array(o.buffer);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return {pk,b64:btoa(s)}}});
+ const dir='/tmp/bdwav';fs.mkdirSync(dir,{recursive:true});const save=(n,r)=>{const d=Buffer.from(r.b64,'base64');const h=Buffer.alloc(44);h.write('RIFF',0);h.writeUInt32LE(36+d.length,4);h.write('WAVEfmt ',8);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(1,22);h.writeUInt32LE(44100,24);h.writeUInt32LE(88200,28);h.writeUInt16LE(2,32);h.writeUInt16LE(16,34);h.write('data',36);h.writeUInt32LE(d.length,40);fs.writeFileSync(`${dir}/${n}.wav`,Buffer.concat([h,d]));return r.pk.toFixed(2)};
+ const ids=await page.evaluate(()=>Object.keys(BAND33.MU));const out=[];
+ for(const id of ids)for(const p of [0,1,2,3])out.push(id+p+' '+save(id+'_'+p,await page.evaluate(([id,p])=>rend('day',[[id,p%3,p===3]],4),[id,p])));
+ const mix=[['day',[['deer',1],['bear',0],['kitten',1],['bunny',1]]],['night',[['blackbear',1],['frog',0],['squirrel',0],['mouse',1]]],['rainbow',[['deer',2],['bear',2],['hedgehog',2],['leopardcat',2]]],['rainbow',[['blackbear',2],['bear',1],['kitten',2],['bunny',2]]]];
+ let i=0;for(const [m,ps] of mix)out.push('mix'+i+' '+save('mix'+(i++),await page.evaluate(([m,ps])=>rend(m,ps,8,(T,spb)=>{[0,8,20,28,40,52,64,72,88,96].forEach((s,j)=>T.starNote(j%6,.05+s*spb));T.endChord(.05+128*spb)}),[m,ps])));
+ console.log(out.join(' | '));await b.close()})().catch(e=>{console.error('FAIL',e.message);process.exit(1)});

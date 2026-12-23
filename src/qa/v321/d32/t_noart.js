@@ -1,0 +1,5 @@
+// 沒有 B32 的新背景時（ART33.on=false）兩個遊戲還是能玩
+const L=require('../../s7/lib.js');const path=require('path');
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page}=await L.open(b,{ver:'app',owned:['full'],vp:{width:1180,height:820},save:L.save40('princess',{chDone:70,progs:Array(70).fill(10)}),errs});
+ const ev=s=>page.evaluate(s=>__ev(s),s);await page.evaluate(()=>{ART33.on=false});for(const [k,sel] of [['band33','.bdm .bdhit'],['boat33','.btpk button']]){for(let i=0;i<8;i++){await ev(`S.lite=false;S.liteUser=true;S.from='park';go('${k}')`);await page.waitForTimeout(1300);if(await page.$(sel))break}if(k==='band33')for(const i of [0,1,2,3])await page.evaluate(i=>BAND33.G().api.tapMem(i),i);await page.waitForTimeout(1500);await page.screenshot({path:path.join(__dirname,`noart_${k}.jpg`),type:'jpeg',quality:78});console.log(k,await page.evaluate(s=>document.querySelectorAll(s).length,sel));await ev("go('park')");await page.waitForTimeout(800)}
+ console.log('關聲音也能玩，errs',errs.filter(e=>!/promo\.json|ERR_TUNNEL/.test(String(e))).slice(0,5));await b.close()})().catch(e=>{console.error('FAIL',e.message.split('\n')[0]);process.exit(1)});

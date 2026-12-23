@@ -1,0 +1,10 @@
+// 農場真的玩：點三顆種子、點每一個花盆、點澆水壺、看有沒有澆到
+const L=require('../../s7/lib.js');const VPS={ph:[390,844],se:[375,667],sel:[667,375],land:[844,390],ipad:[1180,820]};
+(async()=>{const b=await L.chromium.launch();const errs=[];for(const vp of (process.argv[2]||'ph,se,sel,land,ipad').split(',')){const {page}=await L.open(b,{ver:'app',voice:vp==='ph',owned:['full'],hero:vp==='se'?'prince':'princess',errs,vp:{width:VPS[vp][0],height:VPS[vp][1]},save:L.save40(vp==='se'?'prince':'princess',{chDone:70,ch:69,progs:Array(70).fill(10),wallet:300,liteUser:true,lite:false}),v2:{gateTour:1}});
+ await page.evaluate(()=>{Date.prototype.getHours=()=>10;document.querySelectorAll('.overlay').forEach(o=>o.remove());__ev(`(()=>{V2.farm={};S.from='park';show('farm')})()`)});await page.waitForTimeout(1800);
+ const tap=async sel=>{const r=await page.evaluate(s=>{const e=document.querySelector(s);if(!e)return null;const q=e.getBoundingClientRect();return [q.left+q.width/2,q.top+q.height*(/fmpot/.test(s)?.85:.5)]},sel);if(!r)return '沒有';const top=await page.evaluate(([x,y,s])=>{const t=document.elementFromPoint(x,y);return !!(t&&t.closest(s))},[...r,sel]);await page.mouse.click(...r);return top?'點到':'被別的東西擋住'};
+ const out=[];for(let i=0;i<3;i++){out.push('種子'+(i+1)+await tap('.fmseed:nth-child('+(i+1)+')'));await page.waitForTimeout(1500)}
+ out.push('種了 '+await page.evaluate(()=>__ev(`['cur','cur2','cur3'].filter(k=>V2.farm[k]).length`))+' 盆');for(const p of ['#fmpot','#fmpot2','#fmpot3']){out.push(p+await tap(p));await page.waitForTimeout(500)}
+ out.push('澆水壺'+await tap('#fmcan'));await page.waitForTimeout(1500);await page.screenshot({path:`/tmp/g33/fp_${vp}.jpg`,type:'jpeg',quality:80});await page.waitForTimeout(9000);out.push('今天澆過 '+await page.evaluate(()=>__ev('V2.farm.wd===today()')));
+ if(vp==='ph'){const V=await L.voiceDump(page);out.push('裝置語音 '+V.tts.length+' 句')}console.log(vp,out.join('、'));await page.close()}
+ console.log('errs',errs.filter(e=>!/promo|ERR_|Failed/.test(e)).slice(0,3));await b.close()})().catch(e=>console.log('FAIL',e.message.slice(0,300)));

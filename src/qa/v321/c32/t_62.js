@@ -1,0 +1,5 @@
+const L=require('/home/claude/w/s7_c32/qa/s7/lib.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page}=await L.open(b,{vp:{width:1180,height:820},ver:'app',owned:['full'],errs,save:L.save40('princess',{chDone:70,ch:69,progs:Array(70).fill(10),liteUser:true,lite:false})});const ev=s=>page.evaluate(s=>__ev(s),s);await page.waitForTimeout(1000);
+await L.closeOverlays(page);await ev(`hush();setCh(61);S.level=0;S.prog=2;S.q=0;S.qs=['quiz:'];go('stage')`);await page.waitForTimeout(900);await ev(`(()=>{const b=document.querySelector('.stage .overlay .btn');if(b)b.click()})()`);
+for(const t of [600,900,1200]){await page.waitForTimeout(t);console.log(await ev(`(()=>{const bg=document.querySelector('.stage>.rd40sbg');const K=bg.__c33K||[];const out=['cached '+K.length+' conn '+K.filter(e=>e.isConnected).length+' op '+K.map(e=>e.style.opacity).join(',')+' hid '+C33SCN.hid];C33SCN.settle();out.push('after '+(bg.__c33K||[]).map(e=>{const r=e.getBoundingClientRect();return e.style.opacity+':'+[r.left,r.top,r.width,r.height].map(Math.round)}).join(' '));return out.join('\\n')})()`))}
+await b.close()})();

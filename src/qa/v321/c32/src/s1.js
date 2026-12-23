@@ -1,0 +1,70 @@
+/* ===== 第 41 章 捷運 ===== */
+D.metro41door={t:'in',light:[.5,.1,'tl'],v:{s:1.14,g:1.3,b:1.22},ex:()=>({
+ G:tiles(288,{p:.2,a:.3,w:70,seed:41,line:'#B8BCD0',la:.5,cols:['#D8CCFA','#BFE6FA','#FFE0C0','#C8ECD8']}),
+ E:garl(268,18,560,18,12,['ticket','star'],RB,22)+garl(-10,18,130,18,12,'ticket',RB,22)+garl(600,18,810,18,12,'ticket',RB,22)+pst(30,205,24,'train','#4FC4AE',0,{pin:0})+pst(780,205,24,'leaf','#FFB36A',0,{pin:0}),
+ K:kid(418,330,64,'bunny',{pose:'hold',item:HO.bag('#8ED2F4'),cl:'#FF9AB8',happy:1,look:.6})+kid(532,334,66,'puppy',{pose:'hold',item:HO.map(),cl:'#8ED27A',look:-.6})+kid(604,336,84,'bear',{pose:'hold',item:HO.ticket('#FF9AB8'),cl:'#7EC6F0',adult:1,pants:'#6A78A8'})+kid(640,342,58,'chick',{cl:'#FF8A80',pose:'wave'})+kid(182,346,62,'cat',{cl:'#FFCB4D'})+lib('potplant',748,318,1.2)})};
+D.metro41car={t:'in',light:[.5,.1,'tl'],v:{s:1.14,g:1.3,b:1.22},ex:()=>({
+ G:tiles(304,{p:.34,a:.34,w:74,seed:42,line:'#FFFFFF',la:.3,cols:['#C8B8F4','#A8D8F4','#F4C8D8','#B8E4D4']}),
+ E:garl(196,48,430,48,9,'leaf',['#FF9A4A','#FFCB4D','#E87A5A','#8ED27A'],20,.9)+garl(430,48,640,48,9,'leaf',['#FF9A4A','#FFCB4D','#E87A5A','#8ED27A'],20,.9)+garl(640,48,810,48,9,'leaf',['#FF9A4A','#FFCB4D','#E87A5A','#8ED27A'],20,.9)+pst(231,118,28,'pal','#FF9AB8',0,{pin:0})+pst(436,118,28,'heart','#7EC6F0',0,{pin:0})+pst(640,118,28,'tree','#FFCB4D',0,{pin:0}),
+ K:kid(352,268,72,'bunny',{cl:'#FF9AB8',pose:'sit',happy:1})+kid(300,268,70,'bear',{cl:'#FFCB4D',pose:'sit'})+kid(474,268,72,'lamb',{cl:'#B8A4F4',pose:'sit'})+kid(560,268,68,'chick',{cl:'#FF8A80',pose:'sit',arms:'wave'})+kid(742,268,72,'piglet',{cl:'#8ED2C8',pose:'sit'})+kid(170,268,70,'mouse',{cl:'#7EC6F0',pose:'sit'})})};
+D.metro41gate={t:'in',light:[.2,.08,'tl'],v:{s:1.14,g:1.3,b:1.22},ex:()=>({
+ B:'',G:tiles(248,{p:.26,a:.34,w:70,seed:43,line:'#C0C2D4',la:.5,cols:['#D8CCFA','#BFE6FA','#FFE0C0','#C8ECD8']}),
+ E:garl(196,50,288,50,8,'star',RB,20)+garl(466,50,640,50,10,['star','leaf'],['#FFB36A','#FFD95A','#FF8A8A','#7EC6F0'],22)+pst(340,130,46,'train','#7EC6F0')+pst(452,128,54,'leaf','#FFB36A')+pst(530,128,54,'pal','#FF9AB8')+clock(604,126,18,'#4FC4AE')+pst(668,126,40,'tooth','#8ED27A')+plantB(672,262,.9,'#B8A4F4')+plantB(222,262,.7,'#7EC6F0'),
+ K:kid(330,282,78,'bear',{pose:'hold',item:HO.book(),cl:'#8ED2C8',adult:1})+kid(300,288,56,'puppy',{cl:'#FFCB4D',pose:'wave'})+kid(470,300,60,'bunny',{pose:'hold',item:HO.bag('#8ED2F4'),cl:'#FF9AB8',happy:1})+kid(712,304,82,'cat',{pose:'hold',item:HO.map(),cl:'#B8A4F4',adult:1})+kid(748,310,58,'mouse',{cl:'#FF8A80',happy:1})+lib('c32luggage',640,304,1.1)})};
+D.metro41map={t:'in',light:[.5,.06,'tl'],v:{s:1.14,g:1.3,b:1.22},ex:()=>({
+ B:dots(0,284,'dot',['#FFD8A8','#BFE6FA','#FFC8D8','#C8ECC0'],{a:.55,sx:50,sy:36}),
+ G:tiles(320,{p:.3,a:.34,w:80,seed:44,line:'#C0C2D4',la:.5,cols:['#D8CCFA','#BFE6FA','#FFE0C0','#C8ECD8']}),
+ E:garl(40,6,320,6,12,'pin',RB,24)+garl(320,6,600,6,12,'pin',RB,24)+garl(600,6,820,6,12,'pin',RB,24)+pst(694,176,50,'bike','#FFB36A')+pst(752,176,42,'heart','#B8A4F4')+clock(690,42,17,'#FF9AB8')+pend(628,40,'#4FC4AE',.8),
+ K:kid(352,356,66,'cat',{cl:'#FFCB4D',pose:'back'})+kid(476,354,84,'bear',{cl:'#7EC6F0',adult:1,pose:'wave'})+kid(604,356,62,'chick',{cl:'#FF8A80',pose:'back'})+kid(716,360,62,'bunny',{pose:'hold',item:HO.ticket('#FF9AB8'),cl:'#8ED2C8',happy:1})+kid(36,362,64,'piglet',{pose:'hold',item:HO.cam(),cl:'#B8A4F4'})})};
+D.home41={t:'in',light:[.18,.25,'tl'],v:{s:1.12,g:1.3,b:1.2},tex:'wood',win:[.06,.29,.1,.48],ex:()=>({
+ B:dots(0,256,'heart',['#FFC8A8','#FFD8B8','#F8C8C8'],{a:.75,sx:54,sy:38,r:2.8}),
+ G:'',R:[[{b:[160,330,640,376]},'after',rug(400,352,170,25,'rain')]],
+ E:garl(264,12,520,12,14,'leaf',['#FF9A4A','#FFCB4D','#E87A5A','#8ED27A','#FFB36A'],20)+garl(520,12,810,12,14,'leaf',['#FF9A4A','#FFCB4D','#E87A5A','#8ED27A','#FFB36A'],20)+pend(456,34,'#FF9A8A',1)+clock(588,88,17,'#8ED27A')+shelf(680,138,110,['books','plant','trophy','globe'],'#D8985A')+shelf(330,172,74,['bookl','cup','duck'],'#D8985A')+plantB(500,300,.92,'#7EC6F0')+plantB(772,306,1.05,'#FFB36A')+lib('c32piggy',590,344,.9)+lib('c32toys',690,350,1.1)+lib('c32cushion',400,360,1.1),
+ F:drape('#FFC2A0','#F2986A','#FFF0C0',.1,.7).slice(0,0)})};
+/* ===== 第 42 章 圖書館 ===== */
+const LBW=['#FFB36A','#7EC6F0','#FF9AB8','#8ED27A','#B8A4F4'];
+D.library42desk={t:'in',light:[.5,.1,'tl'],v:{s:1.1,g:1.25,b:1.2},pack:1,tex:'wood',ex:()=>({
+ R:[[{b:[84,231,396,300]},'before',kid(214,252,90,'cat',{pose:'hold',item:HO.bag('#B8E4FF'),cl:'#8ED2C8',adult:1,happy:1})]],
+ E:garl(190,10,400,10,12,'book',LBW,24)+garl(400,10,610,10,12,'book',LBW,24)+garl(-20,10,190,10,12,'book',LBW,24)+garl(610,10,820,10,12,'book',LBW,24)+pend(338,52,'#FFB36A',1.05)+pend(478,52,'#8ED2C8',1.05)+pend(104,52,'#FF9AB8',1.05)+pend(690,52,'#FFB36A',1.05)+pst(450,204,42,'book','#FF9AB8')+pst(576,204,42,'rain','#7EC6F0')+pst(626,204,38,'star','#FFCB4D')+plantB(428,286,.86,'#7EC6F0')+plantB(660,290,.8,'#FFB36A'),
+ K:kid(474,318,60,'bunny',{cl:'#FF9AB8',pose:'hold',item:R(-8,-6,16,12,'#7EC6F0',2)+R(-6.4,-4.6,12.8,9.2,'#EAF6FF',1)})+kid(576,340,62,'puppy',{cl:'#FFCB4D',pose:'hold',item:R(-8,-6,16,12,'#FF8A8A',2)+P(starD(0,0,4),'#FFE08A')})+kid(632,342,60,'mouse',{pose:'hold',item:HO.book('#FFB36A'),cl:'#8ED27A',happy:1})+kid(50,330,64,'lamb',{pose:'hold',item:HO.book(),cl:'#B8A4F4'})})};
+D.library42kids={t:'in',light:[.12,.12,'tl'],v:{s:1.12,g:1.28,b:1.2},tex:'wood',ex:()=>({
+ B:dots(0,228,'star',['#FFE08A','#FFC8D8','#BFE6FA','#C8E8A8'],{a:.8,sx:56,sy:38,r:2.8}),
+ G:'',R:[[{b:[198,306,538,366]},'after',rug(368,336,206,39,'rain')]],
+ E:mob([[232,34,'cloud','#FFFFFF',1.2],[300,20,'star','#FFD95A'],[366,34,'heart','#FF9AB8'],[440,20,'cloud','#FFFFFF',1.2],[508,34,'star','#7EC6F0'],[574,20,'heart','#FFB36A'],[650,32,'cloud','#FFFFFF',1.2],[724,20,'star','#B8A4F4'],[40,26,'star','#FF9AB8']])+pst(560,206,38,'fish','#7EC6F0')+pst(620,206,38,'flo','#FF9AB8')+shelf(710,232,90,['blk','globe','bookl'],'#E0A870')+plantB(766,290,1,'#FF9AB8')+lib('c32toys',610,346,1.2)+lib('c32books',250,300,1.2),
+ K:kid(352,318,58,'bunny',{cl:'#FF9AB8',pose:'sit',happy:1})+kid(478,316,58,'bear',{cl:'#7EC6F0',pose:'sit',look:-.8})+kid(588,322,60,'chick',{cl:'#8ED27A',pose:'sit',arms:'clap',look:-.8})+kid(182,330,82,'lamb',{pose:'hold',item:HO.note('#FFE08A'),cl:'#B8A4F4',adult:1,look:.8})+kid(132,350,56,'mouse',{cl:'#FFCB4D',pose:'sit',look:.6})})};
+D.library42aisle={t:'in',light:[.5,.08,'tl'],v:{s:1.08,g:1.2,b:1.18},pack:1,tex:'wood',ex:()=>({
+ G:rug(400,360,250,26,'star','#FFB8A0'),
+ E:garl(150,4,400,4,12,'star',LBW,24)+garl(400,4,650,4,12,'star',LBW,24)+garl(-60,4,150,4,12,'star',LBW,24)+garl(650,4,860,4,12,'star',LBW,24)+pend(272,46,'#FF9AB8',1.1)+pend(440,46,'#FFB36A',1.1)+pend(608,46,'#8ED2C8',1.1)+pend(104,46,'#FFB36A',1.1)+lib('c32cart',606,350,1.4)+plantB(560,322,.9,'#7EC6F0')+plantB(752,330,1,'#FF9AB8'),
+ K:kid(352,334,66,'bear',{cl:'#FFCB4D',pose:'hold',item:R(-8,-6,16,12,'#8ED27A',2)+R(-6.4,-4.6,12.8,9.2,'#F2FBE8',1)})+kid(474,338,60,'piglet',{cl:'#7EC6F0',pose:'back'})+kid(684,346,62,'cat',{pose:'hold',item:HO.book('#FFB36A'),cl:'#8ED2C8',happy:1})+kid(60,350,64,'bunny',{cl:'#FF9AB8',pose:'sit'})})};
+D.library42out={t:'out',light:[.92,.12,'tr'],v:{s:1.12,g:1.25,b:1.22},pack:1,tex:'grass',ex:()=>({
+ S:ridge(272,60,42,'#B4CCE8',{soft:1,a:.7})+cloud(640,64,.9)+cloud(200,34,.7),
+ R:[[{b:[64,56,560,296]},'before',birds(690,40,1.1)+hotair(640,150,.8,'#FF9A8A','#FFE08A')]],
+ G:grass(302,398,70,421,{fl:.2,no:[[190,430,290,400]]}),
+ E:garl(66,66,312,66,10,'mark',RB,20)+garl(312,66,558,66,10,'mark',RB,20)+bed(140,300,.95,96)+bed(484,300,.95,96)+pst(230,214,34,'book','#7EC6F0')+pst(398,214,34,'star','#FF9AB8')+lampP(432,306,.95,'#8A7AB8',{f:1})+lib('c32bench',640,322,1.1)+tuft(560,372,1.4)+tuft(120,366,1.4),
+ K:kid(352,330,64,'bunny',{cl:'#FF9AB8',pose:'hold',item:R(-8,-6,16,12,'#7EC6F0',2)+R(-6.4,-4.6,12.8,9.2,'#EAF6FF',1)})+kid(474,336,86,'bear',{cl:'#8ED2C8',adult:1,pose:'wave'})+kid(516,344,60,'cat',{pose:'hold',item:HO.book('#8ED27A'),cl:'#FFCB4D',happy:1})+kid(94,342,62,'chick',{cl:'#B8A4F4',pose:'wave'}),
+ F:bushF(30,404,1)+bushF(768,404,1.1)+leafy(['#F0903A','#FFAE5A','#8ED27A'])})};
+/* ===== 第 43 章 診所 ===== */
+const CLT={p:.5,a:.5,w:70,base:'#EEF0FA',cols:['#FFD8DE','#D4EEFA','#FFF0C0','#D8F2DC','#E4DAFA'],line:'#FFFFFF',la:.9};
+D.clinic43doc={t:'in',light:[.78,.24,'tr'],v:{s:1.18,g:1.3,b:1.22},win:[.7,.86,.12,.37],ex:()=>({
+ B:dots(26,218,'plus',['#FFB8C8','#A8D8F8','#FFE08A','#B8E8C0'],{a:.7,sx:52,sy:36,r:3}),G:tiles(280,Object.assign({seed:431},CLT)),
+ E:mob([[214,44,'cloud','#FFFFFF',1.2],[270,28,'heart','#FF9AB8'],[402,40,'star','#FFD95A'],[462,28,'cloud','#FFFFFF',1.2],[524,42,'heart','#7EC6F0'],[40,34,'star','#B8A4F4'],[740,36,'heart','#FF9AB8']])+pst(222,116,44,'apple','#8ED27A')+pst(452,110,46,'heart','#FFB36A')+shelf(222,186,86,['jar','duck','blk'],'#8ED2C8')+shelf(496,188,80,['plant','box','cup'],'#8ED2C8')+rug(640,340,76,17,'rain')+lib('c32toys',668,342,1.05)+plantB(566,298,.95,'#FF9AB8')+plantB(766,300,1,'#7EC6F0'),
+ K:kid(204,276,62,'bunny',{cl:'#FFCB4D',pose:'sit',happy:1})+kid(352,306,58,'puppy',{pose:'hold',item:HO.book('#FFB36A'),cl:'#FF8A80',look:.6})+kid(478,314,86,'lamb',{cl:'#7EC6F0',adult:1,pants:'#FFFFFF',pose:'wave'})+kid(612,344,58,'chick',{cl:'#8ED27A',pose:'sit',arms:'clap'})+kid(40,320,66,'cat',{pose:'hold',item:HO.clip(),cl:'#B8A4F4'}),
+ F:drape('#8ED8C8','#54B8A4','#FFE08A',.13,.66)})};
+D.clinic43dent={t:'in',light:[.2,.24,'tl'],v:{s:1.18,g:1.3,b:1.22},win:[.06,.22,.12,.39],ex:()=>({
+ B:dots(26,218,'drop',['#A8DCF8','#FFC8D8','#B8E8D8','#FFE8A8'],{a:.75,sx:52,sy:36,r:3}),G:tiles(280,Object.assign({seed:432},CLT)),
+ E:mob([[300,36,'star','#FFD95A'],[448,28,'cloud','#FFFFFF',1.2],[512,44,'drop','#7EC6F0',1.1],[572,28,'cloud','#FFFFFF',1.2],[636,42,'star','#FF9AB8'],[704,28,'drop','#8ED2C8',1.1],[770,40,'cloud','#FFFFFF',1.2]])+pst(470,104,48,'tooth','#4FC4AE')+shelf(580,120,110,['cup','duck','trophy','jar'],'#8ED2C8')+pst(552,186,36,'apple','#8ED27A')+clock(622,186,16,'#FF9AB8')+plantB(520,298,.92,'#FFB36A')+rug(620,344,86,17,'star','#BFE6FA')+'',
+ K:kid(474,312,86,'mouse',{cl:'#8ED2C8',adult:1,pants:'#FFFFFF',pose:'wave'})+kid(352,322,58,'puppy',{cl:'#FFCB4D',happy:1})+kid(610,346,60,'bunny',{cl:'#FF9AB8',happy:1})+kid(664,350,84,'bear',{cl:'#7EC6F0',adult:1})+kid(56,330,62,'piglet',{cl:'#B8A4F4'}),
+ F:drape('#8CCDF4','#4E9ED0','#FFFFFF',.11,.66).slice(0)})};
+D.clinic43med={t:'in',light:[.6,.1,'tr'],v:{s:1.18,g:1.3,b:1.22},ex:()=>({
+ B:dots(26,218,'plus',['#B8E8C0','#FFC8D8','#A8D8F8','#FFE8A8'],{a:.75,sx:52,sy:36,r:3}),G:tiles(280,Object.assign({seed:433},CLT)),
+ R:[[{b:[40,200,504,214]},'before',kid(300,228,98,'puppy',{pose:'hold',item:HO.book('#FFB36A'),cl:'#FFFFFF',adult:1,happy:1})+kid(388,230,94,'cat',{pose:'hold',item:HO.clip(),cl:'#8ED2C8',adult:1})]],
+ E:mob([[540,30,'heart','#FF9AB8'],[700,30,'heart','#FFB36A'],[760,46,'star','#7EC6F0']])+garl(50,46,274,46,8,['heart','star'],RB,24)+garl(274,46,498,46,8,['heart','star'],RB,24)+clock(712,102,18,'#4FC4AE')+pst(552,176,42,'cup','#FFB36A')+pst(616,176,42,'heart','#FF9AB8')+shelf(704,182,86,['jar','plant','box'],'#8ED2C8')+plantB(520,300,.85,'#7EC6F0')+plantB(690,304,1,'#FF9AB8')+lib('c32water',752,304,1.3),
+ K:kid(566,322,60,'puppy',{cl:'#FFCB4D',pose:'sit',happy:1})+kid(474,318,84,'bear',{pose:'hold',item:HO.note('#B8E4FF'),cl:'#7EC6F0',adult:1})+kid(352,320,58,'chick',{cl:'#FF8A80',pose:'wave'})+kid(60,334,64,'cat',{cl:'#B8A4F4',happy:1}),
+ F:drape('#A8DC9A','#6CB86A','#FFFFFF',.1,.6)})};
+D.clinic43out={t:'out',light:[.1,.1,'tl'],v:{s:1.14,g:1.28,b:1.22},pack:1,ex:()=>({
+ S:ridge(282,70,43,'#B8CCEC',{soft:1,a:.75})+cloud(110,60,.85)+cloud(560,96,.7),
+ R:[[{b:[96,72,544,288]},'before',birds(64,40,1)+hotair(690,120,.85,'#8ED2C8','#FFE8A8')]],
+ G:tiles(311,{p:.55,a:.55,w:78,seed:434,base:'#E6E0EE',cols:['#FFD8C8','#D4E8FA','#FFF0C8','#D8F0DC','#E4DAFA'],line:'#FFFFFF',la:.8}),
+ E:garl(100,92,292,92,9,'heart',['#FF9AB8','#FFB36A','#7EC6F0','#8ED27A'],22)+garl(348,92,540,92,9,'heart',['#FF9AB8','#FFB36A','#7EC6F0','#8ED27A'],22)+bed(190,304,1,110)+bed(462,304,1,110)+pst(190,228,40,'heart','#FF9AB8')+pst(450,228,40,'tooth','#7EC6F0')+lampP(566,316,1.05,'#5AA89A')+lib('c32bench',640,330,1.15)+lib('planter',64,326,1.2),
+ K:kid(352,330,64,'bunny',{pose:'hold',item:HO.bag('#8ED2C8'),cl:'#FF9AB8',happy:1})+ball(474,304,.8)+kid(474,336,62,'puppy',{cl:'#FFCB4D',pose:'wave'})+kid(516,342,86,'bear',{pose:'hold',item:HO.starb(),cl:'#8ED2C8',adult:1})+kid(700,344,62,'mouse',{pose:'hold',item:HO.book('#FFB36A'),cl:'#B8A4F4'})+kid(120,344,64,'cat',{cl:'#7EC6F0',pose:'wave'}),
+ F:bushF(28,404,1)+bushF(772,404,1.1)+leafy(['#F0903A','#FFAE5A','#8ED27A'])})};
