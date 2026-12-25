@@ -109,6 +109,30 @@ except (SystemExit, Exception):
 report = []
 
 
+def new_version(iid, name, desc):
+    """2026 起已上架的商品不能直接改說明：開一個新的「商品版本」草稿，把 zh-Hant 寫進去（App Store Connect API 4.4.1）。不送審。"""
+    vs = call('GET', f'/v2/inAppPurchases/{iid}/versions?limit=50')['data']
+    print('商品版本', [x['attributes'].get('state') for x in vs])
+    busy = [x for x in vs if x['attributes'].get('state') in ('READY_FOR_REVIEW', 'WAITING_FOR_REVIEW', 'IN_REVIEW')]
+    if busy:
+        return f'已經有一個商品版本在送審流程裡（{busy[0]["attributes"]["state"]}），這次不改'
+    d = [x for x in vs if x['attributes'].get('state') == 'PREPARE_FOR_SUBMISSION']
+    d = d[0] if d else call('POST', '/v1/inAppPurchaseVersions', {'data': {'type': 'inAppPurchaseVersions', 'relationships': {
+        'inAppPurchase': {'data': {'type': 'inAppPurchases', 'id': iid}}}}})['data']
+    ls = call('GET', f'/v1/inAppPurchaseVersions/{d["id"]}/localizations')['data']
+    zh = [l for l in ls if l['attributes']['locale'] == 'zh-Hant']
+    if zh and (zh[0]['attributes'].get('name'), zh[0]['attributes'].get('description')) == (name, desc):
+        return '新說明已經在商品草稿裡，等送審'
+    if zh:
+        call('PATCH', f'/v2/inAppPurchaseLocalizations/{zh[0]["id"]}', {'data': {'type': 'inAppPurchaseLocalizations', 'id': zh[0]['id'],
+             'attributes': {'name': name, 'description': desc}}})
+    else:
+        call('POST', '/v2/inAppPurchaseLocalizations', {'data': {'type': 'inAppPurchaseLocalizations',
+             'attributes': {'locale': 'zh-Hant', 'name': name, 'description': desc},
+             'relationships': {'version': {'data': {'type': 'inAppPurchaseVersions', 'id': d['id']}}}}})
+    return f'開了商品新版本草稿，說明改成「{desc}」（要跟 App 一起送審）'
+
+
 def update_loc(iid, name, desc):
     """只改 zh-Hant 的名稱、說明（一樣就不動）。回傳給報告看的一句話。"""
     locs = call('GET', f'/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations')['data']
@@ -122,6 +146,8 @@ def update_loc(iid, name, desc):
         return f'名稱說明已經是新的（{za.get("state") or "?"}）'
     if za.get('state') in ('WAITING_FOR_REVIEW', 'IN_REVIEW'):
         return f'名稱說明正在審查（{za.get("state")}），這次不改'
+    if za.get('state') in ('APPROVED', 'ACTIVE'):
+        return new_version(iid, name, desc)
     try:
         r = call('PATCH', f'/v1/inAppPurchaseLocalizations/{zh[0]["id"]}', {'data': {'type': 'inAppPurchaseLocalizations',
                  'id': zh[0]['id'], 'attributes': {'name': name, 'description': desc}}})
