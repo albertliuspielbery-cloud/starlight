@@ -101,7 +101,8 @@ function tidy33(sv,sel){try{const B=[...document.querySelectorAll(sel)].map(e=>e
 /* ---------- 2. 圖鑑：每張卡都是全身，後面是牠住的地方 ---------- */
 const HAB={bunny:'meadow',frog:'pond',bear:'forest',deer:'forest',kitten:'home',hedgehog:'autumn',squirrel:'autumn',owl:'night',dog:'town',pig:'farm',duck:'pond',dolphin:'sea',fish:'sea',octopus:'sea',turtle:'sea',crab:'beach',bird:'sky',butterfly:'flower',bee:'flower',penguin:'snow',snowman:'snow',mouse:'home',elephant:'savanna',giraffe:'savanna',lion:'savanna',star:'night',
  blackbear:'forest',leopardcat:'forest',dino:'dino',cow:'farm',hen:'farm',sheep:'farm',robot:'home',rover:'moon',flyingsquirrel:'night',pangolin:'forest',polarbear:'snow',seal:'snow',tern:'beach',dongdong:'home',sloth:'jungle',ladybug:'flower',salmon:'river',monkey:'jungle',pigeon41:'town',bookworm42:'home',hippo43:'town',croc43:'town',redpanda44:'bamboo',peacock45:'flower',chameleon45:'jungle',firedog46:'town',otter48:'pond',cat49:'meadow',
- camel54:'desert',kiwi30:'beach',platypus60:'pond',meerkat59:'savanna',hamster31:'home',alpaca61:'farm',raccoon62:'autumn',zebra63:'savanna',fox64:'autumn',koala32:'jungle',elephant66:'home',giraffe67:'meadow',hippo68:'home',beaver69:'pond'};
+ camel54:'desert',kiwi30:'beach',platypus60:'pond',meerkat59:'savanna',hamster31:'home',alpaca61:'farm',raccoon62:'autumn',zebra63:'savanna',fox64:'autumn',koala32:'jungle',elephant66:'home',giraffe67:'meadow',hippo68:'home',beaver69:'pond',
+ donkey71:'meadow',rhino72:'savanna',cheetah73:'savanna',parrot74:'jungle',goat75:'farm',capy33:'pond'};
 const HB33={
  land:({lg},o)=>`<rect width="100" height="92" fill="${lg(o.s[0],o.s[1])}"/>`+(o.sun?c(80,18,8,'#FFE27A')+c(80,18,12,'#FFE27A',' opacity=".3"'):'')+(o.cl?e(24,20,12,4.6,'#FFFFFF',' opacity=".9"')+e(31,16.6,7,5,'#FFFFFF',' opacity=".9"'):'')
   +p('M0 58Q24 44 52 56Q78 44 100 56V92H0Z',lg(o.h[0],o.h[1]))+(o.mid||'')+p('M0 74Q50 62 100 74V92H0Z',lg(o.g[0],o.g[1])),
@@ -218,7 +219,9 @@ const CV={
  hamster31:{bg:'class61',vx:260,sp:'#E89A4A',dr:()=>shd33(150,362,64)+who33(body33('hamster31'),150,358,196)},
  bell31:{bg:'music61',vx:300,sp:'#B8703A',dr:()=>shd33(130,362,60)+who33(body33('owl_teacher','wave'),130,358,206)+ico33('i:b31_bell',206,232,76)+PR33.note(58,150,1,'#FF8FB8')+PR33.note(236,140,.9,'#5CB8F2')},
  kala32:{bg:'field67',vx:260,sp:'#E06A4A',dr:()=>shd33(140,362,50)+who33(body33('kala','wave'),140,358,220)+ico33('i:b32_flag',210,236,82)},
- train32:{bg:'night70',vx:160,sp:'#6A5AC0',dr:()=>shd33(130,362,58)+who33(body33('koala32'),128,358,200)+ico33('i:b32_train',196,276,92)}
+ train32:{bg:'night70',vx:160,sp:'#6A5AC0',dr:()=>shd33(130,362,58)+who33(body33('koala32'),128,358,200)+ico33('i:b32_train',196,276,92)},
+ sorry33:{bg:'bk34studio',vx:240,sp:'#E0606E',dr:()=>window.BK34?BK34.cover('sorry33'):''},
+ last33:{bg:'bk34track',vx:250,sp:'#4CA86A',dr:()=>window.BK34?BK34.cover('last33'):''}
 };
 // 帽子的位置：ROUND31 狗狗的頭頂（100×100 圖上的 x,y,大小）
 const HATP={dogshiba:(cx,fy,h)=>hp33(cx,fy,h,50,21,.72),dogcorgi:(cx,fy,h)=>hp33(cx,fy,h,50,20,.66)};
@@ -265,7 +268,7 @@ if(RB0){const rb=function(k,pose,o){if(SWIM[k])return sea33(k)||RB0(k,pose,o);if
 // 直接拿 G25BODY 的地方（第 51～55 章故事、題目）：不是在家裡作客，也用游的
 const LAND33=/^(visit25|home29|living31|study31|room|pm32visit|bath24|pcbox25|title|park|album)$/;
 try{const B=window.G25BODY;if(B)['dolphin','salmon'].forEach(k=>{const f=B[k];if(typeof f!=='function'||f.__sw33)return;const g=function(pose){let sc='';try{sc=__ev('S.screen')}catch(e){}return LAND33.test(sc)?f.apply(this,arguments):(sea33(k)||f.apply(this,arguments))};g.__sw33=1;g.cart=f;B[k]=g})}catch(e){console.log('swim g25',e)}
-window.SEA33={draw:sea33,list:Object.keys(SEA),body:body33,extra:EX,isSea};
+window.SEA33={draw:sea33,list:Object.keys(SEA),body:body33,extra:EX,isSea,hab,hk:k=>HAB[k]};
 
 // 世界大拼圖：海裡的動物只在大海的地方游（印度洋、太平洋），不會站在南極洲的邊邊、也不會游到陸地上；蓋在地圖上跟著地圖的大小走
 {const _z=SCREENS.puzzle9;if(typeof _z==='function')SCREENS.puzzle9=function(){const r=_z.apply(this,arguments);try{const st=document.getElementById('pz9st');if(st){

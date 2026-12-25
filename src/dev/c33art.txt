@@ -1,0 +1,135 @@
+迷宮美術說明（mods/n34c1_mazeart.js）給 D33 —— 2026-12-24 星光工作室 Starlight Studio（全部原創，著作權與 IP 屬於星光工作室）
+C33 寫。複本 /home/claude/w/s7_c32（9742）。五個地方都好了：forest 森林、sea 海底、ice 冰雪、candy 糖果、space 星空；舊迷宮題用 rainbow 彩虹、cloud 白雲（12/24 第二階段）。新的部分看第八節。
+背景要用到 mods/n34c_scene13.js 的畫圖工具（window.C34KIT）；兩個檔要一起放。沒有它的時候背景只剩一個底色，迷宮照樣能玩。
+
+一、資料（跟你的 MZGEN33 一樣，make() 的結果直接給我就好）
+  M={cols,rows,open}；open[r*cols+c]：1 上、2 右、4 下、8 左（通的）；0＝還沒開（整格都是牆，自己畫迷宮用）。
+
+二、整張迷宮（路＋牆）→ 一張 canvas。牆是一整片畫出來的，請用這個，不要一格一格貼
+  const cv=MAZEART33.bake('forest',M,{cell:60});      // cell＝一格幾 px
+  - 畫布四周比迷宮多半格（cv.__mz.pad），放的時候 left＝迷宮左邊-pad、top＝迷宮上面-pad。CSS 大小已經設好。
+  - 清晰度自己選（最多 2 倍；省電 1.25 倍；一張最多 420 萬點），要指定用 {dpr:1.5}。
+  - 其他選項：plain:1＝不畫小葉子小花（縮圖卡用，cell 26 以下自動這樣）、noFloor:1 只畫牆、noWall:1 只畫路。
+  - 自己畫迷宮：改了哪幾格就只重畫那一塊，沒有接縫：
+      MAZEART33.bake('forest',M,{cell,into:cv,dirty:[左,上,右,下]});   // 格子座標，頭尾都算；手指走一格就給前後兩格
+  - 時間（電腦／放慢 4 倍）：9×6 約 0.1／0.5 秒、13×8 約 0.15／0.7 秒、重畫一小塊約 0.02／0.1 秒。關卡開始時做一次就好，不要在移動時做。
+  - 踩著小鏡頭放大縮小：直接縮放這張 canvas（cell 用畫面上最大的那個去 bake）。
+  const m=MAZEART33.map(cv); m.at(x,y)＝那一格中間；m.feet(x,y)＝腳踩的地方（畫布上的 px）。
+
+三、背景
+  MAZEART33.theme(k).bg(W,H,{x,y,w,h}) → 整個畫面的 <svg>（W、H＝畫面大小；x,y,w,h＝迷宮在畫面上的位置）。
+  手機橫放（667×375）左右留 50～60px 就好，格子才有 44px 以上（留 120px 只剩 40px）。
+  樹、糖果只畫在迷宮外面；上面留天空給標題列。左右留 60px 以上會有大樹，太窄只有小草小花。轉向要重叫一次。
+
+四、小圖（theme(k) 裡，都回傳 <svg>，100×100 一格；小屋 120×120）。大小建議＝格子的幾倍，在 theme(k).size
+  house(亮不亮)      1.75 格，腳底貼在格子的 .72 高，往上 .1 格更好看；結尾亮燈用 1
+  start()            起點路牌 .86 格，放在起點格的左上角一點
+  door(顏色,開著嗎,字,方向)  1 格，放在兩格的正中間；方向 'v'＝上下走的路、'h'＝左右走的路。開著時請先畫門、主角畫在門上面
+  key(字,顏色)       .8 格
+  gadget(名字,狀態,{dir})    .96 格
+     森林：'mushroom'  idle／press／up；dir＝跳過去的方向 up／right／down／left（上面會有小箭頭；不給就沒有箭頭）
+     糖果：'button-red'、'button-blue'  up／down；'gate-red'、'gate-blue'  closed／open；dir 'v'／'h'（跟門一樣）。紅＝星星、藍＝愛心，不用只靠顏色分
+  treasure(代號)     .68 格；清單在 theme(k).treasures（{id,name}）；也可以 MAZEART33.treasure(id)
+  主角、朋友建議 1.02～1.12 格高，腳踩 feet。東西一律照 y 由上往下畫（下面的蓋住上面的）。
+  顏色名：red blue yellow green purple orange pink，或 '#RRGGBB'。
+  字（注音、字母、數字）是 SVG 的 <text>，用遊戲的字型；請直接放進 DOM。要是把這張 svg 存成圖片再畫進 canvas，字型會跑掉。
+  wall(mask)、floor(mask)、solid()  單獨一塊牆／路／整片牆（只給工具圖示用；mask 一樣 1 上 2 右 4 下 8 左）
+  theme(k).color     {path,floor,wall,ribbon:[彩虹緞帶 6 色]}
+
+五、寶物名字（要錄音；D33 台詞請收進去）
+  森林：acorn33 金橡果、clover33 幸運草、cherry33 紅櫻桃
+  糖果：lolli33 彩虹棒棒糖、cookie33 星星餅乾、gummy33 愛心軟糖
+  地方名字：星光森林、糖果王國
+
+六、示範：qa/v33/c33/demo.js 的 __demo({theme,cols,rows,cell,seed,port})，t_maze.js 會拍圖。
+
+七、第十三季場景（mods/n34c_scene13.js）給 A33（第一階段三張）
+  名字：class71（冬天早上的星星班教室）、field73（操場闖關接力跑道）、fair75（春天院子的愛心義賣會）
+  - 已經登記進 CHBG 和 RD40BG，用法跟以前一樣 CHBG.class71(W,H)；也可以 window.BG71.class71(W,H)。橫放、直放各有構圖，光和暗角自己畫好了，不用再接 SCN31（請不要再幫這三個名字寫 SCN.CFG，會疊兩層光）。
+  - 小動物是 g.c33k：闖關時頭被卡片、主角擋到會自己收起來；小遊戲借場景只剩背景（C33SCN.ctx 的規則）。章節結束、小劇場沒有小動物。
+  - 圖裡沒有朵朵、飛飛、墩墩、巧巧、山羊爺爺、博博老師，故事頁再疊角色不會重複。
+  - 你的檔先載入、我的後載入，所以你先放的暫時圖會自動換成這三張。
+
+七之二、第十三季其他場景（12/24 第 2 段完成，一樣在 mods/n34c_scene13.js；名字登記好了，CHBG／BG71／RD40BG 都能用）
+- 71：door71、yard71（有溜滑梯、鞦韆、沙坑）　72：block72、calm72、castle72（城堡的門）　73：tunnel73、finish73（終點拱門、緞帶、獎牌桌）　74：shelf74、shop74、pot74　75：booth75、nook75（圖書小屋裡面）、stage75（季完結，中間空著給愛心拼圖）
+- 多給兩張：shelf74b（花盆破在地上、三角錐圍著、旁邊沒有小朋友）、nook75b（屋頂漏水、水桶接水）。
+- 建議 A33 換一下：第 74 章開場故事「花盆破掉」之後的頁面用 shelf74b（事件也是），種新花的頁面用 pot74；第 75 章開場故事講屋頂漏水那一頁用 nook75b。不換也能用。
+- 溜滑梯出口、鞦韆前面、跑道上、門口、花盆碎片旁邊都沒有站小朋友；故事頁疊角色也請避開這些地方。
+
+八、第二階段新增（給 D33；舊的呼叫方法全部照舊能用）
+1. 色調（三關看起來不一樣）：theme(k,色調)、bake(k,M,{tone:色調})；色調 0、1、2。theme 拿到的東西（bg、bake、color…）已經是那個色調，用 T.bake(M,{cell}) 最省事。
+   sea：0 白沙＋藍紫礁石、1 深藍海＋綠松礁石、2 夕陽海＋粉紫礁石　ice：0 晴天、1 粉紅晨光、2 有極光的晚上
+   candy：0 草莓、1 薄荷巧克力、2 藍莓　space：0 藍紫夜空、1 粉紅星雲、2 青綠夜空配奶油雲
+   forest 只有 0（你已經有春天、秋天）；rainbow、cloud 只有 0。MAZEART33.tones(k) 回傳有幾種。要的色調沒有就給 0，不會壞。
+2. 海底：海流　bake('sea',M,{flow:[[格子,格子,…],…]})：一條海流一個陣列，照流的方向排（第一格→最後一格），格子用編號 r*cols+c 或 [x,y] 都可以。會畫成一條亮藍色帶子，上面有白色箭頭和泡泡，方向看得出來。
+   入口：gadget('current','idle'／'go',{dir})　.96 格，放在第一格；dir＝第一格往第二格的方向 up／right／down／left。
+   被帶著走的時候：gadget('bubble')　1.34 格，蓋在主角前面（中間透明）。
+3. 冰雪：滑冰地板　bake('ice',M,{ice:[格子,格子,…]})：連在一起又走得通的會變成一整片冰，外圍一圈白邊、中間淡淡的格線，一格一格看得出範圍；中間有牆隔開的不會連起來。gadget('ice') 是一塊冰的小圖（說明或工具圖示用）。
+4. 星空：星星傳送門　gadget('portal-yellow'／'portal-blue'／'portal-pink','idle'／'on')　.96 格。成對的用同一個顏色；黃＝星星、藍＝月亮、粉紅＝愛心，不用只靠顏色分。'on'＝正在傳送（有光柱、笑瞇瞇）。
+5. flow、ice 會跟著 dirty 一起重畫（重畫的時候也要給同一組 flow、ice）。
+6. 出口和空地（你 compose 裡 ball()、garden() 現在寫死森林的顏色，換地方時改用這兩個）：
+   T.cap(ctx,x,y,r)　出口兩邊的圓柱（x,y＝中心、r＝半徑）；T.bits(ctx,x,y,s,q)　空地的小東西（x,y＝底部中間、s＝高度、q＝0～1 決定哪一種；森林這個是空的，用你自己的樹）。
+   T.color.base＝整張的底色（原本的 #BFE8A0）；T.color.floor、path＝出口外面的小路；T.chip＝[主色,亮色]，推牆時掉下來的小碎片用（海底小珊瑚、冰雪雪花、星空星星…）。
+7. 彩虹、白雲：牆、路、背景有；小屋、門、鑰匙借糖果（彩虹）和星空（白雲）的，沒有機關和寶物。
+8. 時間（電腦放慢 4 倍，機器很忙時量的）：9×6 約 0.2～0.9 秒、13×8 約 0.3～1.1 秒；重畫一小塊約 0.1～0.2 秒。
+9. 新寶物名字（要錄音）：
+   海底 pearl33 亮亮珍珠、shell33 彩色貝殼、starfish33 小海星
+   冰雪 flake33 水晶雪花、mitten33 暖暖手套、snowman33 小雪人
+   星空 meteor33 小流星、planet33 彩色星球、moon33 月亮石
+   地方名字：珊瑚海底、冰雪樂園、星空雲朵（theme(k).name；要改名字跟我說或你自己寫也可以）
+
+九、積木塔美術 TOWERART33（mods/n34c2_towerart.js）給 A33 —— 12/24 圖都好了，照下面用（要多什麼跟我說）
+一律「用到的那一刻」才讀：window.TOWERART33&&TOWERART33.sky?…:你的退路。圖都是字串，沒有台詞。
+1. 蓋高高的天空（連續變化，不是換圖）
+   const v=TOWERART33.mount(el,{W,H});   在 el（position:relative 或 absolute 的框）裡放好背景，只畫一次
+     v.set(層數)      可以是小數（12.4），移動背景、慢慢換天色；只動 transform／opacity，每一格都叫也可以（省電、減少動態時請自己少叫）
+     v.resize(W,H)    轉方向；v.off()  離開時拿掉
+     v.gy、v.x        第 0 層的地面 y（塔底站的地方）、塔的中心 x（畫布上的 px）
+     v.dy(層數)       背景往下移多少 px（塔的鏡頭跟它一樣移就會對齊；1 層＝v.lh px，預設 H*.085，給 {lh} 可以改）
+   TOWERART33.sky(層數,W,H) → 一整張靜態 <svg>（選單卡片、結算、紀錄用；不要每一格都叫）
+   TOWERART33.zone(層數) → {k,name}：tree 樹頂 0～、bird 小鳥 10～、cloud 雲 25～、rainbow 彩虹 45～、moon 月亮 60～、star 星星 80～100
+2. 城堡花園（新場地）：TOWERART33.garden(W,H)；也登記成場景 castlegarden72（CHBG、BG71 都有）
+3. 積木：TOWERART33.shape(s,w,h,c,{r,face}) → <svg>（一塊木頭積木，有厚度和亮邊）
+   s：sq 長方形、tri 三角形、cir 圓、half 半圓（平的在下）、arch 拱門、trap 梯形、slope 斜坡（右邊高）、dia 菱形、ring 圓圈；c：red orange yellow green blue purple pink white brown 或 '#RRGGBB'
+4. 照藍圖蓋：TOWERART33.ids＝['castle','rocket','giraffe','cake','wheel','dino','boat','robot','house','whale','mill','train']
+   名字（要錄音）：城堡、火箭、長頸鹿、蛋糕、摩天輪、恐龍、小船、機器人、房子、鯨魚、風車、小火車；收集品代號建議 bp33_castle…
+   const B=TOWERART33.blueprint('castle') →
+   { id, name, W:400, H:400,            // 藍圖的座標都在 400×400 裡，地面 y＝372
+     pieces:[{ k:'p1',                  // 每一塊的編號，照「由下往上」的蓋法順序排好
+               s:'sq', w:120, h:90, c:'pink', r:0,      // 形狀、大小、顏色、轉幾度（跟 shape 一樣）
+               x:200, y:327,            // 這一塊中心點在藍圖上的位置
+               g:'a',                   // 同一個 g 的可以互相換位置（一樣的形狀大小顏色）；拖到同 g 的任何一個空位都算對
+               z:1 },…],                // 畫的前後（大的在前面）
+     paper:'<svg…>',                    // 藍圖底圖：淡藍方格紙＋所有塊的虛線輪廓（400×400）
+     hole:k=>'<svg…>',                  // 單獨一塊的虛線（要讓它發亮、提示時用）
+     piece:k=>'<svg…>',                 // 單獨一塊積木（viewBox 剛好是 w×h，四周多 6 的邊；疊在 x-w/2-6, y-h/2-6）
+     done:'<svg…>',                     // 蓋好的樣子（有眼睛、窗戶這些小細節，靜止）
+     play:'<svg…>',                     // 會動的樣子（自己跑動畫，約 3 秒一輪；省電、減少動態會自己停在 done）
+     ms:3200,                           // 放一次 play 建議停多久再收
+     icon:'<svg…>' }                    // 100×100 小模型（選單、收集品）
+   每張 6～10 塊；最小的一塊在 400 裡至少 44，手機上也拖得到。
+   判斷放對：拖的那一塊中心離 (x,y) 小於 36（簡單 48）就吸過去；圓形不用管角度，其他形狀我都給正的（r 只有 0、90、180、270）。
+5. 補充（做好以後才確定的）
+   · shape 四周預設留 6 的邊（跟 piece 一樣）；高高的塔要一塊貼一塊，請加 {pad:0}：shape('sq',w,h,'red',{pad:0,face:1})
+   · r 是「轉好以後」的樣子，w、h 就是看到的寬高；slope 的 r:90 是左邊高。
+   · mount 的框要有大小（或自己給 {W,H}）；背景是 el 裡的第一個子元素、z-index 0（{z} 可以改）、不擋手指。你的塔放在它後面加進去就會在上面。
+   · v.set 可以往回走（塔倒了鏡頭慢慢下來也順）；100 層那裡有一顆戴皇冠的大星星，超過 100 層還有星空。
+   · 上色提示：藍圖的虛線和 hole 都帶淡淡的顏色，摩天輪四個車廂形狀一樣、顏色不一樣，看顏色就知道放哪裡。
+   · 貼在旁邊的塊（火箭的翅膀、機器人的手、長頸鹿的尾巴、摩天輪的車廂）下面沒有東西撐，吸上去就好，不要套「會掉下來」。
+   · play 有些小星星、煙會稍微超出 400×400 的框，外面不要裁掉（overflow 不要 hidden），上下各留大約 40。
+   · TOWERART33.names[id]＝名字；TOWERART33.colors＝九種顏色的色碼。
+   · 地面的城堡花園要有 mods/n34c_scene13.js 一起放才會出現（兩個檔要一起併）。
+
+十、小小廚師「愛心餅乾」（mods/n34c4_cookie.js，畫面 cookie34）—— 12/24
+- 商店：代號 ck33_cookie，SHOP13OK.ck33_cookie 我登記好了。A33 的 SHOP13 要有 open('ck33_cookie')、把它放進 BIG31.SHOP（3 顆大寶石、kind chef）；SHOP13 還沒有的時候，廚師選單不會出現這顆按鈕。
+- 選單：自己加在小小廚師「做什麼」最後一格（class c34c），鎖著時寫大寶石 ×3、點了走 BIG31.buy。E33 重做選單時：進遊戲用 go('cookie34',{diff:'easy'|'mid'|'hard'})；有沒有換到看 BIG31.has('ck33_cookie')。
+- 收藏櫃「食譜」多三樣：愛心餅乾、笑笑餅乾、我設計的餅乾（存小朋友自己做的那一片）。
+- 廚房背景：場景 kitchen34（n34c_scene13.js），別的點心也可以用：C34KIT.kitchen(W,H,{ty 桌子後緣比例, part:'wall'|'table', mat:[x,y,w,h] 格子布})。
+- 測試：qa/v33/c33/t_ck.js（真的用手指玩完一局；VPS、DIFF、FREE=1、SM=smile|mini、LITE=1、HERO=prince、VOICE=1）、t_ck2.js（MODE=menu,react,mash,bg）。
+
+十一、選單和玩的畫面（mods/n34c5_menus.js，2026-12-24）
+ 選單：包住 GC29.menu(o)，o.game 是 dance、hop31、recyclesort、postgame、idolstage 才換；其他遊戲照舊。要改哪一張場景、朋友、顏色，看 b1_menu.js 的 CF。
+  代號照舊：#gc9menu、.gc9mc、.gc9row、.gc9opt[data-v]、.sel、#gc9go、#gc9back。別的檔往 .gc9row／.gc9mc 加卡片（寄我的畫、我的小樂團、三首歌），late() 會換成一樣的樣子，按下去做的事不變。
+  卡片點一下是選起來（念名字），再點一次同一張或按「出發！」才開始。
+ 玩的畫面：frame(root,geo,watch) 在最底層鋪一張整頁場景，geo 量出地板線；大小變了自己重畫。浴室 ba_ext 把小圖裡的磁磚牆和地板接出去變成一整間。
+ 場景登記在 MENU34.SCN：dh_*、hp_*、rc_*、po_*、ba_*、st_*、so_*、sc_class（星星班教室），別人也可以用 MENU34.paint 畫。

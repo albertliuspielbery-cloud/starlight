@@ -85,7 +85,8 @@ function look(){let hair='#7A4A2A',dress='#FF6FA8',dl='#FFCBE0';try{const L=S.lo
  const boy=window.HERO==='prince';if(boy){try{const L=S.look||{};const D=DRESS[L.dress];if(!D){dress='#4F8BE8';dl='#BFD8FF'}}catch(e){}}return {hair,dress,dl,boy}}
 const HELM={c1:'#7FE3D0',c2:'#2FB8A6',st:'#FFFFFF',sp:'#B99CFF',bk:'#FFD24D'};
 // 腳踏車＋主角（側面、面向右邊；原點在地上兩輪中間；mode：ride 騎、walk 下車牽著走）
-function heroBike(mode,o){o=o||{};const u=uid('h'),L=look(),boy=L.boy;const walk=mode==='walk';
+function heroBike(mode,o){o=o||{};if(!window.__bkold)try{const R=window.RIDE33,h=R&&R.mini?R.mini(mode,hasBell()):'';if(h)return h}catch(e){console.log('bk8 hero',e)}   // 3.3：跟兜風、戴安全帽同一個主角（n33a1_bike.js）；下面是舊的小圖，備用
+ const u=uid('h'),L=look(),boy=L.boy;const walk=mode==='walk';
  const wheel=(x)=>`<g transform="translate(${x} -16)"><circle r="15" fill="#5A4A7A"/><circle r="11.6" fill="#EAF6FF"/><g class="bkspk"><path d="M0 -11 V11 M-11 0 H11 M-7.8 -7.8 L7.8 7.8 M-7.8 7.8 L7.8 -7.8" stroke="#B9C4DC" stroke-width="1.3"/></g><circle r="3" fill="#FF8FB8"/></g>`;
  const bell=hasBell()?`<g transform="translate(16 -52)"><path d="M-4 0 Q-4 -6 0 -6 Q4 -6 4 0Z" fill="url(#${u}rb)"/><rect x="-4.6" y="-.6" width="9.2" height="2" rx="1" fill="#FFD24D"/><circle cx="-1.4" cy="-3.6" r=".9" fill="#fff" opacity=".8"/></g>`:'';
  const bike=`${wheel(-30)}${wheel(30)}
@@ -322,9 +323,9 @@ SCREENS.bike8=function(){const my=++tok;const live=()=>my===tok&&S.screen==='bik
  function drawGot(){gotEl.innerHTML=G.letters.map(L=>`<i class="${L.got?'on':''}">${L.got?L.l:(G.diff==='easy'?'':L.l)}</i>`).join('')}
  // 主角
  let HP=[0,0],face=1,mode='ride';
- function heroDraw(){const g=svg.querySelector('#bk8hero');if(!g)return;g.innerHTML=`<g class="bk8hero ${mode}${G.moving?' mv':''}" transform="translate(${N1(HP[0])} ${N1(HP[1]+12)})"><g transform="scale(${face<0?-.78:.78} .78)">${heroBike(mode)}</g></g>`;HG=g.firstElementChild}
- let HG=null;
- function heroPos(p){HP=p;if(HG)HG.setAttribute('transform',`translate(${N1(p[0])} ${N1(p[1]+12)})`)}
+ function heroDraw(){const g=svg.querySelector('#bk8hero');if(!g)return;g.innerHTML=`<g class="bk8hero ${mode}${G.moving?' mv':''}" transform="translate(${N1(HP[0])} ${N1(HP[1]+12)})"><g transform="scale(${face<0?-.78:.78} .78)">${heroBike(mode)}</g></g>`;HG=g.firstElementChild;const m=HG.querySelector('.rdmini'),a=HR?HR.a:0;HR=null;if(m)try{HR=RIDE33.rider(m);HR.wk=mode==='walk';if(a)HR.a=a;if(HR.wk)HR.step(a?0:6)}catch(e){HR=null}}
+ let HG=null,HR=null;
+ function heroPos(p){if(HR){const d=Math.min(60,Math.hypot(p[0]-HP[0],p[1]-HP[1])/.39);if(d>.01)try{HR.wk?HR.step(d):HR.pose(d,d/62,.6,.016,0)}catch(e){HR=null}}HP=p;if(HG)HG.setAttribute('transform',`translate(${N1(p[0])} ${N1(p[1]+12)})`)}
  function setFace(dx){const f=dx>0.5?1:dx<-0.5?-1:face;if(f!==face){face=f;heroDraw()}}
  function setMode(m){if(m!==mode){mode=m;heroDraw()}}
  function startMap(){if(!live())return;const diff=BS.diff;
@@ -474,7 +475,7 @@ SCREENS.bike8=function(){const my=++tok;const live=()=>my===tok&&S.screen==='bik
   const n=gems('bike8Day');const all=G.letters.length&&G.letters.every(L=>L.got);
   const line=T.B23_end+(all?' '+T.B23_endL:'');bub.textContent=line;
   await sayQ([T.B23_end].concat(all?[T.B23_endL]:[],[n>=3?T0.gem3:T0.gem1]));if(!live())return;
-  const ov=overlay(host,`<div class="card bk8end"><div class="bk8endpic"><svg viewBox="-60 -100 120 104" aria-hidden="true">${heroBike('ride')}</svg></div><h2>${T.B23_end}</h2>
+  const ov=overlay(host,`<div class="card bk8end"><div class="bk8endpic"><svg viewBox="${window.__bkold?'-60 -100 120 104':'-66 -104 120 110'}" aria-hidden="true">${heroBike('ride')}</svg></div><h2>${T.B23_end}</h2>
    <p class="bk8endl">${G.letters.filter(L=>L.got).map(L=>`<i>${L.l}</i>`).join('')}</p><p class="small">寶石 +${n}</p>
    <div class="row"><button class="btn" id="bk8again">再玩一次</button><button class="btn2" id="bk8out">回遊樂園</button></div></div>`);
   ov.querySelector('#bk8again').onclick=()=>{sfx2('pop');ov.remove();svg.innerHTML='';gotEl.innerHTML='';bub.textContent='';const m=$q('#bk8menu');if(m){m.style.display='';tell(T.B23_menu)}};
@@ -557,7 +558,7 @@ const css=document.createElement('style');css.id='bk8css';css.textContent=`
 @keyframes bk8tapg{0%,100%{box-shadow:0 0 0 4px rgba(255,226,122,.15)}50%{box-shadow:0 0 0 8px rgba(255,226,122,.75)}}
 .bk8fing{position:absolute;left:46%;top:78%;width:12%;z-index:2}
 .bk8fing svg{width:100%;height:auto}
-.bk8end .bk8endpic{width:150px;height:130px;margin:0 auto}.bk8end .bk8endpic svg{width:100%;height:100%}
+.bk8end .bk8endpic{width:190px;height:172px;margin:0 auto}.bk8end .bk8endpic svg{width:100%;height:100%}
 .bk8endl{display:flex;gap:6px;justify-content:center;margin:4px 0}.bk8endl i{font:700 26px/1.3 'Baloo 2',sans-serif;font-style:normal;color:#6A3A1A;background:#FFF4C8;border:2px solid #FFB81C;border-radius:10px;min-width:36px}
 .bk8.calm *,.bk8.calm *::before{animation:none!important;transition:none!important}
 body.lite .bk8 *{animation:none!important}

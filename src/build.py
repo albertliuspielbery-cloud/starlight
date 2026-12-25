@@ -73,3 +73,8 @@ for f in os.listdir(W):
 os.symlink(vd,A/'voice')
 r=subprocess.run([sys.executable,str(A/'app/mkapp.py')],cwd=A,capture_output=True,text=True);print(r.stdout[-400:],r.stderr[-800:])
 print('ok',ver or '', 'mods',len(mods),'font',hun)
+
+# 8. 舊 iPad（App 最低 iOS 15）看不懂的寫法：正規式的「往回看」會讓整段程式跑不起來（2026-12-25）
+_t=open(H/'out/web/index.html',encoding='utf-8').read()
+_bad=re.findall(r'.{30}\(\?<[=!].{20}',_t)
+if _bad:print('⚠ 舊 iOS（16.4 以前）看不懂的正規式',len(_bad),_bad[:3]);sys.exit(1)

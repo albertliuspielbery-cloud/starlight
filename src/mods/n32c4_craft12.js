@@ -80,7 +80,7 @@ const CUTT=()=>MG.MG32_cut||'要剪的地方，請大人幫忙剪喔！';
 document.addEventListener('click',e=>{try{const b=e.target.closest&&e.target.closest('#cr23spk');if(!b||!document.querySelector('#screen .cr23 .mk32adult'))return;const tp=document.getElementById('cr23tip');if(tp&&tp.textContent!==CUTT())return;e.stopImmediatePropagation();e.preventDefault();sfx('pop');hush();say([CUTT()])}catch(_){}},true);
 // 剪的畫面出現時（#cr23svg.cr23cut），而且是這兩件作品，就放「請大人幫忙剪」
 new MutationObserver(()=>{try{if(!cutK||S.screen!=='craft23')return;const c=document.querySelector('#screen .cr23 #cr23svg.cr23cut');const host=document.getElementById('cr23tools');if(!host)return;
- const has=host.querySelector('.mk32adult');if(c&&!has){const d=document.createElement('div');d.className='mk32adult';d.innerHTML=`${ADULT}<b>${MG.MG32_cut_btn||'請大人幫忙剪'}</b>`;host.insertBefore(d,host.firstChild);const t=CUTT();const tp=document.getElementById('cr23tip');if(tp)tp.textContent=t;try{hush()}catch(e){}try{say([t])}catch(e){}}
+ const has=host.querySelector('.mk32adult');if(c&&!has){const d=document.createElement('div');d.className='mk32adult';d.innerHTML=`${(window.BP34&&BP34.face&&BP34.face('scissors'))||ADULT}<b>${MG.MG32_cut_btn||'請大人幫忙剪'}</b>`;host.insertBefore(d,host.firstChild);const t=CUTT();const tp=document.getElementById('cr23tip');if(tp)tp.textContent=t;try{hush()}catch(e){}try{say([t])}catch(e){}}
  else if(!c&&has)has.remove()}catch(e){}}).observe(document.documentElement,{childList:true,subtree:true});
 /* ---------- 紙盤笑笑牙齒：選顏色、剪的兩步也看得到臉（這兩步 m9zj 只畫紙的形狀，這裡補上紙盤邊、淡淡的眼睛腮紅和嘴巴；剪好了嘴巴就打開） ---------- */
 function face(){if(cutK!=='teeth32'||S.screen!=='craft23')return;const svg=document.querySelector('#screen .cr23 #cr23svg');if(!svg)return;

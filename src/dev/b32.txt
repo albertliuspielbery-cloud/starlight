@@ -77,3 +77,56 @@ B32（美術、寵物、故事、我的家）說明 —— 2026-12-22 星光工�
 12/23 21:45 b32: 小客人明信片、大象全身(g_eleph.js)、廚師選單寫好，測試 visitv.js
 12/23 21:47 b32: 小客人／大象／廚師選單完成，B32_sheet10_visit.jpg
 12/23 22:07 b32: 長頸鹿全身 h_giraffe.js、動物圖示清單看完，B32_sheet11_giraffe.jpg
+12/23 23:58 b33: 3.3 開工，角色樣張原始檔 qa/v33/b33/src/*.js → tools/asm.py → mods/n34b_art.js
+12/24 00:3x b33: 樣張 B33_sheet1.jpg 第一版
+12/24 b33: 第一階段樣張完成，B33_sheet1.jpg，說明 dev/art34_api.txt，已回報，等下一步
+12/24 b33: 新任務：小狗小豬統一（n34b6_dogpig.js）、寵物遊戲室樣張（n34b5_playroom.js）
+12/24 b33: n34b6_dogpig.js 第一版寫好（src6/dogpig.js → tools/asm6.py），檢查用 tools/dogpig.js
+12/24 b33: 小狗小豬掃描 183 新 0 舊；開始寫寵物遊戲室 src5/playroom.js → tools/asm5.py → mods/n34b5_playroom.js（SCREENS.play33，還沒接門）
+12/24 b33 完成：小狗小豬 mods/n34b6_dogpig.js（md5 ecb4b4bf…，可併）、對照 B33_sheet2_dogpig.jpg；寵物遊戲室樣張 mods/n34b5_playroom.js（md5 a26e278a…，SCREENS.play33 沒接門、沒購買、沒拖拉，等家長看過）、B33_sheet3_playroom.jpg；sheet1 副標改掉重拍。工具：tools/asm5.py play.js playmove.js sheets23.py/js
+12/24 08:1x b33：家長「可以 都可以」。順序：1 角色姿勢＋ART33 補齊（先回報）→ 2 小客人71–75＋溫溫＋換裝＋房間東西＋故事屋2本 → 3 商店圖 → 4 寵物遊戲室完成
+12/24 重啟後 b33：第1段原始碼（姿勢、月亮班、圖卡、旗子、獎狀）都在，組檔測試中（tools/peek.js 看圖、cert.js 獎狀）
+12/24 b33 第1段完成：mods/n34b_art.js（姿勢、月亮班、22圖卡、15旗子、章節圖、獎狀），總表 B33_sheet4_poses.jpg，介面 dev/art34_api.txt 第2版。下一段：小客人71–75＋溫溫＋換裝＋房間東西＋故事屋2本
+12/24 b33 第2段開始：小客人＋禮物、溫溫、衣服、房間、書2本
+12/24 b33 第2段：n34b1_guests、n34b2_pets 初稿寫好，禮物圖和房間圖在 src/k_gift33.js、l_room33.js
+12/24 b33：商店16樣圖 src/m_shop33.js、衣服 src/e_wear33b.js 畫好（看圖中）
+12/24 b33：兩本書 mods/n34b4_books.js 初稿，n33b1_body.js 加封面和圖鑑背景
+12/24 給 E33（B33 寫）：客廳獎狀牆 .l31cert 的位置和大小我沒動，只改格數規則：window.__certFit33(牆)＝8 張以內 4 張一排、9～10 張 class c5（5 張）、11～12 張 c6（6 張）、更多 c7；第 75 章「星光好朋友」由 n34b3_home 在畫完客廳後加一個 span.h33ce。你重排直放時，只要保留 .l31cert 這個按鈕和裡面一張一個 span，就會自動排好。
+12/24 b33 第2、3段完成：n34b_art（含商店圖）、n34b1_guests、n34b2_pets、n34b3_home、n34b4_books、n33b1_body（封面、圖鑑背景）、lines/H33_home.tsv 50句、B33_books.tsv 30句。下一步：第4段遊戲室
+12/24 b33 第4段開始：遊戲室（門、10大寶石、拖寵物、挪一挪、5隻、躲貓貓、木桶、牆地板3色、買前先看）
+12/24 b33 第4段：src5/stage2.js（引擎）、patches/9zzn_b33.py（後院小木屋）初稿
+12/24 b33 第4段：遊戲室引擎完成並調順（彈跳床墊、零件直接動），func6 33 項測過；接著拍五種大小、做總表
+12/24 b33 第4段：func6 33/33 過；修換顏色小卡、直放挪一挪橫條、鳥的手、圓尾巴；接著補拍、總表、回報
+12/24 b33 第4段完成：mods/n34b5_playroom.js 76f7ddc3913acad6cb5e146a88fb4566、patches/9zzn_b33.py 601777ebb2807c186ef0b136f47f0be6、lines/P33_play.tsv 19 句 e46afa7829001e935d4ad7fb8a1f081f、總表 qa/v33/b33/B33_sheet6_playroom.jpg。測試 tools/func6.js（34 項）、extra6.js（五種大小）、perf6.js、lite6.js、all6.js、yard6.js。存檔 V2.play33={w,f,l,p,d,n}。
+12/24 b33 新工作：n34b7_livhome（客廳 living31、我的家 home29 重排）開始
+12/24 b33 接下來排：F3 換裝間、F9 小視窗、F10 公主王子房間（menus33.md 第二輪）；客廳和我的家先回報一次（SendMessage main）
+12/24 b33：n34b7_livhome.js、9zzn_b33.py（n29e、n32j4 接點）初稿
+12/24 b33：客廳、我的家第一輪看過，修小地方，重測 func7、七種大小
+12/24 b33：客廳、我的家完成回報（n34b7 fe4d346d…、9zzn f9a12962…、B33_sheet7_livhome.jpg）。開始 F3 換裝間（mods/n34b8_ward.js）、F9 小視窗、F10 房間直放
+12/24 b33：n34b8_ward.js 初稿（換裝間、小視窗、房間直放），9zzn 加 b33raw、房間高度
+12/24 b33：n34b8 第三輪修好（半格、手套、鞋子、橫放兩排），跑 func8、最後截圖
+12/24 b33：接 R2 必修：寵物小屋溫泉木桶點不到（n34b2_pets）、七隻寵物招呼沒錄音（lines/P33_play.json）；換裝間小圖要畫快一點
+12/24 b33：木桶改成左前方真按鈕（n34b2_pets）、lines/P33_pets.tsv 7 句；跑 tub8、func8、perf8、thumbs8
+12/24 b33 F3／F9／F10＋R2 必修完成：mods/n34b8_ward.js ac70adc2bfd24d55283256fbb907c0ae（新）、mods/n34b2_pets.js 636a2f00ec684af742c453897026b89a（木桶真按鈕）、patches/9zzn_b33.py cfb28933779dff9139642a8512a5b860（縮圖、房間高度、小圖先畫看得到的）、lines/P33_pets.tsv 7 句 e9cfaad11bc4d5086c45496791491976、總表 qa/v33/b33/B33_sheet8_ward.jpg 703c8813937d200511b1687bf8850cae。測試 tools/func8.js（89 項）、tub8.js、perf8.js、thumbs8.js。
+12/24 b33：接 F13 寵物小屋操作區（新檔 mods/n34b9_pethouse.js，原始碼 qa/v33/b33/src9）
+12/24 b33：n34b9 第二輪（名字牌、一起玩、捲動提示、餵食盤），跑 func9
+12/24 b33：n34b9 e681832a… 先交主對話併；還在查：櫃子有時沒捲到帶著的那隻、iPad 橫一張截圖少木桶格；func9 公主／王子、王子截圖在排隊
+12/24 b33：接 G9 收藏櫃重做、G10 四個小修（menus33.md 第三輪）；寵物小屋收尾後做
+12/24 b33：G9 收藏櫃新檔 mods/n34ba_cabinet.js（原始碼 src10/cab.js、tools/asm10.py）第一版已組好，擷圖 tools/cab10.js（ca＝新、cb＝主版舊）
+12/24 b33：G10 新檔 mods/n34bb_r3small.js（原始碼 src11/small.js、tools/asm11.py）第一版已組好，擷圖 tools/small11.js（sa＝新、sb＝主版舊）
+12/24 b33：新增 G13（收集冊灰影，優先）、G14（換裝間頭飾牌子、書房直放）；順序 G13→G9→G14→G10
+12/24 b33：G13 做在 n34b8（src8/cbook.js、ward.js __b33item/__b33shadow）＋patches/9zzn 一行；G14 書房做在 n34b7（src7/study.js）；測試 cb12.js、stu14.js、func10.js 排隊中
+12/24 b33：F13 寵物小屋完成：n34b9_pethouse.js 7ec6d37a09dda07974caa77732e71d46；func9 公主 180/180、王子流暢＋減少動態 105/105、open9 公主王子全過；總表 B33_sheet9_pethouse.jpg
+12/24 b33：F13 已併；新增 G22（我的家平板後院鈕、房間平板下面空、獎狀牆平板下半空），跟 G10 一起做
+12/24 b33：G13 加一條：珍珠耳環像眼睛，加耳勾、亮光、陰影，其他耳環也看
+12/24 b33：新增 G26（我的家浮著的紅屋簷、塗色平板標題壓工具、恐龍博物館小視窗沒有標題帶），跟 G10、G22 一起
+12/24 b33：新增 G31（手機橫放：收集冊分頁名字、換裝間衣服名字、房間、我的家），跟 G22 一起；G13、G9 做好先交
+12/24 b33：G13、G9 交主對話（功能測試 func10 還在排隊）
+12/25 b33：重啟後查過，combo2（橫放檢查 gg、王子 sq/cp/sp、func10 fc、小修 sa3）還在排隊 pid 27525，不重開；主版已有 n34b8 bcc412fe、n34ba d94841f9；下一步交 G14（n34b7），再收 G10、G22、G26、G31（n34bb）
+12/25 b33：func10 48/48、王子書房 21/21；改橫放返回字、澆水壺、衣服名字兩行；最後一輪 combo3 排隊
+12/25 b33：combo3 全過（書房 21/21、收集冊、橫放）；最後確認 combo4 排隊（gg、sa5、ear34），過了做總表 sheet11 交最後報告
+12/25 b33：G10、G22、G26、G31 完成；n34b7 13495104、n34b8 2008ca69、n34bb e6c8f9dd；總表 sheet11；最後報告已交
+12/25 b33：先做 G32（塗色本寵物線稿兩個頭），單獨交；之後補澆水測試 water11.js（按鈕要用 evaluate 點）再交 G10/G22/G26/G31 最後報告
+12/25 G32：正面 p8front 在最後（9 隻＋小駱駝另畫），走路身體 p8wbm 在最前面（kitty puppy piggy fawn teddy frogprince pupshiba leopardcat 8 隻，編號從 2.8 起移位）；要保持編號、已塗正面的顏色要轉到側面
+12/25 b33：G32 完成單獨交（n34bc_petline.js、9zzn_b33.py、sheet14）；接著補澆水測試、收集冊 375×667 斷字確認，再交 G10/G22/G26/G31
+12/25 b33：全部收尾 n34b8 45f5a154、n34b7 13495104、n34bb e6c8f9dd、9zzn 51764aea；最後報告交出

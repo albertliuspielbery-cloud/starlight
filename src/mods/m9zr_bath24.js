@@ -206,7 +206,7 @@ function plaqueSet(seed){const R=rnd(seed);const P={};TEETH.T.forEach(t=>{const 
 /* ===== 洗手台（刷牙的前後步驟） ===== */
 function sinkBG(u,o={}){let d=bathBG(u,{fy:330,win:false});
  d+=`<defs>${lg(u+'mr',[[0,'#EAF8FF'],[1,'#B8DCF2']],1,1)}${lg(u+'ct',[[0,'#FFFFFF'],[1,'#E0EAF6']])}</defs>
-  <g transform="translate(250 0)"><rect x="-96" y="22" width="192" height="150" rx="74" fill="#FFFFFF"/><rect x="-86" y="32" width="172" height="130" rx="64" fill="url(#${u}mr)"/><path d="M-40 70 l34 -24 M-30 104 l52 -38" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".8"/></g>
+  <g transform="translate(250 0)"><rect x="-96" y="8" width="192" height="172" rx="74" fill="#FFFFFF"/><rect x="-86" y="18" width="172" height="152" rx="64" fill="url(#${u}mr)"/><path d="M-40 70 l34 -24 M-30 104 l52 -38" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".8"/></g>
   <rect x="20" y="228" width="460" height="26" rx="12" fill="url(#${u}ct)"/><path d="M40 254 H460 V300 Q460 330 430 330 H70 Q40 330 40 300Z" fill="#F4F8FF"/>
   <ellipse cx="250" cy="238" rx="78" ry="12" fill="#D6E6F6"/><path d="M250 228 V200 H272" stroke="#C4D0E6" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="236" cy="204" r="7" fill="#C4D0E6"/>
   <path d="M60 276 H440" stroke="#E2EAF6" stroke-width="3"/>`;
@@ -241,7 +241,7 @@ function iconSVG(){const fb=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fil
  ${[[22,13],[25,16],[20,17]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#8FD0FF"/>`).join('')}</svg>`}
 /* ===== 步驟卡的小圖（64×64） ===== */
 function stepIcon(k){const u=uid('si');const W=s=>`<svg viewBox="0 0 64 64" aria-hidden="true">${s}</svg>`;
- if(k==='water')return W(`<defs>${lg(u+'w',[[0,'#9FDBFF'],[1,'#6FC0F0']])}</defs><path d="M8 34 H56 Q54 54 42 56 H22 Q10 54 8 34Z" fill="#FFFFFF"/><path d="M11 38 H53 Q51 50 42 52 H22 Q13 50 11 38Z" fill="url(#${u}w)"/><path d="M38 10 V20 Q38 26 32 26" stroke="#B8C4DC" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="28" cy="10" r="5" fill="#5AAEFF"/><circle cx="48" cy="10" r="5" fill="#FF6A6A"/><path d="M31 30 v4" stroke="#8FD0FF" stroke-width="3" stroke-linecap="round"/><g transform="translate(40 40) scale(.36)">${adultHand(u)}</g>`);
+ if(k==='water')return W(`<defs>${lg(u+'w',[[0,'#9FDBFF'],[1,'#6FC0F0']])}</defs><path d="M8 34 H56 Q54 54 42 56 H22 Q10 54 8 34Z" fill="#FFFFFF"/><path d="M11 38 H53 Q51 50 42 52 H22 Q13 50 11 38Z" fill="url(#${u}w)"/><path d="M38 10 V20 Q38 26 32 26" stroke="#B8C4DC" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="28" cy="10" r="5" fill="#5AAEFF"/><circle cx="48" cy="10" r="5" fill="#FF6A6A"/><path d="M31 30 v4" stroke="#8FD0FF" stroke-width="3" stroke-linecap="round"/>${window.BP34&&BP34.face&&BP34.face()?BP34.face().replace('<svg ','<svg x="0" y="9" width="23" height="23" '):`<g transform="translate(40 40) scale(.36)">${adultHand(u)}</g>`}`);
  if(k==='wet')return W(`<g transform="translate(46 20) scale(.6)">${showerHead(u,1)}</g>${[[14,44],[24,50],[18,56]].map(([x,y])=>`<path d="M${x} ${y-5} Q${x+3} ${y} ${x} ${y+3} Q${x-3} ${y} ${x} ${y-5}Z" fill="#8FD0FF"/>`).join('')}`);
  if(k==='hair'){const L=heroLook();return W(`<g transform="translate(32 40) scale(.36)">${head(Object.assign({},L,{foam:3,eyes:'closed'}),u)}</g>`)}
  if(k==='body')return W(`<defs>${bubDefs(u)}</defs>${[[14,46,9],[28,42,10],[44,44,9],[52,50,6],[20,54,7],[36,54,8]].map(([x,y,r])=>bub(x,y,r,u,null)).join('')}<g transform="translate(34 22) rotate(-12) scale(.62)">${sponge(u)}</g>`);
@@ -260,7 +260,7 @@ function stepIcon(k){const u=uid('si');const W=s=>`<svg viewBox="0 0 64 64" aria
  return W('')}
 /* ===== 整張畫面（500×400）：遊戲和樣張共用 ===== */
 const NIGHT=()=>{try{const h=new Date().getHours();return h>=18||h<6}catch(e){return false}};
-const GEO={tub:{x:250,y:250,w:330},head:{x:236,y:168,s:1.1},faucet:{x:388,y:176},showerHome:{x:452,y:222},shelf:{y:140},
+const GEO={tub:{x:250,y:250,w:330},head:{x:236,y:150,s:1.1},faucet:{x:388,y:176},showerHome:{x:452,y:222},shelf:{y:140},
  sham:{x:420,y:126},body:{x:462,y:126},duck:{x:344,y:234},mat:{x:250,y:368},matHome:{x:96,y:372}};
 const hoseD=(x,y,fx=GEO.faucet.x,fy=GEO.faucet.y+8)=>`M${fx} ${fy} Q${f1((x+fx)/2+30)} ${f1(Math.max(y,fy)+70)} ${f1(x+16)} ${f1(y+26)}`;
 /* 洗澡：o={hero:{…head 參數}, water:0..1, foam:0..1（身上的泡泡多寡）, color, duck, mat(0 沒有／1 在旁邊／2 鋪好), tilt, shower:{x,y,on}, hand:{x,y,k}, hideTools} */
@@ -270,40 +270,48 @@ function sceneTub(o={}){const u=uid('bt');const T=GEO.tub,Hh=GEO.head;let d=bath
  // 架子＋瓶子
  if(!o.hideTools){d+=`<rect x="398" y="${GEO.shelf.y}" width="96" height="8" rx="4" fill="#E8D8F8"/>`;
   d+=`<g class="bt24tool" data-k="sham" transform="translate(${GEO.sham.x} ${GEO.sham.y})">${bottle(u+'a',o.color?'rainbow':'sham')}</g><g class="bt24tool" data-k="body" transform="translate(${GEO.body.x} ${GEO.body.y})">${bottle(u+'b','body')}</g>`}
+ // 大人幫忙：媽媽站在浴缸後面（n34cd_bathplay.js）；沒有那個檔就照原本畫一隻手
+ let mum=null;try{mum=o.hand&&o.hand.k!=='dryer'&&window.BP34&&BP34.tubMum?BP34.tubMum(o.hand):null}catch(e){}if(mum)d+=mum.back;
  // 水龍頭
- d+=faucets(u,GEO.faucet);
+ d+=faucets(u,GEO.faucet);if(mum&&!mum.t)d+=mum.arm;
  if(o.pour)d+=`<path class="bt24pour" d="M${GEO.faucet.x-30} ${GEO.faucet.y+28} Q${GEO.faucet.x-34} ${GEO.faucet.y+52} ${GEO.faucet.x-32} ${T.y+6}" stroke="${o.pour==='hot'?'#FFC0C0':'#9FDBFF'}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".9"/>`;
  // 浴缸裡的水（後面）
  const wl=o.water==null?1:o.water;if(wl>0)d+=`<defs>${lg(u+'wa',[[0,'#A8E2FF'],[1,'#6FC0F0']])}</defs><path d="M${T.x-T.w/2+10} ${T.y+40-wl*36} Q${T.x} ${T.y+30-wl*36} ${T.x+T.w/2-10} ${T.y+40-wl*36} V${T.y+12} H${T.x-T.w/2+10}Z" fill="url(#${u}wa)"/>`;
  // 主角（只有頭）
- if(o.hero){const H=o.hero;d+=`<g class="bt24hd" transform="translate(${Hh.x} ${Hh.y}) rotate(${o.tilt||0} 0 30) scale(${Hh.s})">${heroInTub(H,u+'h')}</g>`}
+ let me=null;if(o.hero)try{me=window.BP34&&BP34.tub?BP34.tub(o.hero,Hh,o.tilt||0):null}catch(e){console.log('bt24 tub',e)}   // 頭＋肩膀＋搭在浴缸邊的手（n34cd_bathplay.js）
+ if(me)d+=me.back;
+ else if(o.hero){const H=o.hero;d+=`<g class="bt24hd" transform="translate(${Hh.x} ${Hh.y+18}) rotate(${o.tilt||0} 0 30) scale(${Hh.s})">${heroInTub(H,u+'h')}</g>`}
  // 厚厚的泡泡（下巴以下全部蓋住）
  const fm=o.foam==null?(o.hero?1:0):o.foam;
  if(o.hero||fm>0){d+=`<defs>${bubDefs(u+'f')}${lg(u+'wb',[[0,'#A8E2FF'],[1,'#7CC8F2']])}</defs>`;
   // 主角在的時候：一定有一層不透明的水面＋至少一層泡泡把脖子以下蓋住
   if(o.hero)d+=`<path d="M${T.x-T.w/2+6} ${T.y-10} Q${T.x} ${T.y-22} ${T.x+T.w/2-6} ${T.y-10} V${T.y+12} H${T.x-T.w/2+6}Z" fill="url(#${u}wb)"/>`;
-  const top=T.y-12-Math.round(fm*6);d+=foamBank(T.x-T.w/2+8,T.x+T.w/2-8,top,T.y+16-top,u+'f',{seed:o.seed||3,color:o.color})}
+  const top=T.y-12-Math.round(fm*6);d+=foamBank(T.x-T.w/2+8,T.x+T.w/2-8,top,T.y+16-top,u+'f',{seed:o.seed||3,color:o.color});
+  if(me){const ci=i=>o.color?i%6:null,fy=T.y-9-Math.round(fm*5);d+=me.body+foamBank(Hh.x-56,Hh.x+56,fy,T.y+8-fy,u+'f',{seed:(o.seed||3)+2,color:o.color})+me.head}}
  if(o.duck)d+=`<g class="bt24duck" data-k="duck">${duck(u+'d',GEO.duck.x,GEO.duck.y-(o.hero?Math.round(fm*6):0),1)}</g>`;
  if(o.floats)d+=o.floats;
+ if(mum&&mum.t)d+=mum.arm;
  d+=tubFront(u,T);
+ if(me){d+=me.arms;const ci=i=>o.color?i%6:null;[[-68,83,8],[70,82,9],[-52,72,7],[54,71,8],[-74,96,7],[76,95,7],[-60,94,8],[62,93,7]].slice(0,Math.round(Math.max(0,(o.foam||0)-.1)*9)).forEach(([x,y,r],i)=>{d+=`<g pointer-events="none">${bub(Hh.x+x*Hh.s,Hh.y+y*Hh.s,r,u+'f',ci(i))}</g>`})}
  // 防滑墊
  if(o.mat)d+=`<g class="bt24mat" data-k="mat" transform="translate(${o.mat===2?GEO.mat.x:GEO.matHome.x} ${o.mat===2?GEO.mat.y:GEO.matHome.y})${o.mat===2?'':' rotate(-8)'}">${mat(u)}</g>`;
  // 大人的手
- if(o.hand)d+=`<g class="bt24hand" transform="translate(${o.hand.x} ${o.hand.y}) rotate(${o.hand.r||0})">${o.hand.k==='dryer'?`<g transform="translate(60 -8)">${dryer(u+'r',1)}</g>`:''}${adultHand(u+'q')}</g>`;
+ if(o.hand&&!mum)d+=`<g class="bt24hand" transform="translate(${o.hand.x} ${o.hand.y}) rotate(${o.hand.r||0})">${o.hand.k==='dryer'?`<g transform="translate(60 -8)">${dryer(u+'r',1)}</g>`:''}${adultHand(u+'q')}</g>`;
  // 蓮蓬頭（可以拖）
  const sh=o.shower||GEO.showerHome;
  if(!o.noShower)d+=`<path class="bt24hose" d="${hoseD(sh.x,sh.y)}" stroke="#C4D0E6" stroke-width="6" fill="none" stroke-linecap="round"/><g class="bt24shower" data-k="shower" transform="translate(${sh.x} ${sh.y})">${showerHead(u+'s',sh.on)}</g>`;
  return d}
 /* 半身像（擦乾、穿衣、吹頭髮） */
-function sceneBust(o={}){const u=uid('bb');let d=bathBG(u,{night:o.night!=null?o.night:NIGHT(),fy:330});
- d+=`<rect x="22" y="146" width="86" height="7" rx="3.5" fill="#D8C8F0"/><path d="M70 152 h32 v52 q-16 7 -32 0Z" fill="#AEE8FF"/>`;
- d+=`<g class="bt24bust" transform="translate(250 196) scale(1.18)">${bust(o,u)}</g>`;
+function sceneBust(o={}){const u=uid('bb'),bp=window.BP34;let d='';const rack=`<rect x="22" y="146" width="86" height="7" rx="3.5" fill="#D8C8F0"/><path d="M70 152 h32 v52 q-16 7 -32 0Z" fill="#AEE8FF"/>`;
+ // 3.3：主角坐在完整的梳妝台後面（n34cd_bathplay.js），不再從腰切平
+ if(bp)try{const mu=o.hand&&o.hand.k==='dryer'&&bp.hasMum();d=bp.bust(mu?Object.assign({},o,{tool:dryer(u+'r',1)}):o,bathBG(u,{fy:330,win:false})+rack)||'';if(d&&mu)o=Object.assign({},o,{hand:null})}catch(e){console.log('bt24 bust',e)}
+ if(!d){d=bathBG(u,{night:o.night!=null?o.night:NIGHT(),fy:330})+rack;d+=`<g class="bt24bust" transform="translate(250 196) scale(1.18)">${bust(o,u)}</g>`}
  if(o.hand)d+=`<g class="bt24hand" transform="translate(${o.hand.x} ${o.hand.y}) rotate(${o.hand.r||0})">${o.hand.k==='dryer'?`<g transform="translate(60 -8)">${dryer(u+'r',1)}</g>`:''}${adultHand(u+'q')}</g>`;
  if(o.towel)d+=`<g class="bt24towel" data-k="towel" transform="translate(${o.towel.x} ${o.towel.y})">${towel(u+'t')}</g>`;
  return d}
 /* 刷牙：洗手台＋鏡子裡的主角＋兩個杯子 */
 function sceneSink(o={}){const u=uid('bs');let d=sinkBG(u);const L=heroLook();
- d+=`<defs><clipPath id="${u}mc"><rect x="164" y="32" width="172" height="130" rx="64"/></clipPath></defs><g clip-path="url(#${u}mc)"><g transform="translate(250 128) scale(.86)">${head(Object.assign({},L,{eyes:o.eyes||'open',mouth:o.mouth||'smile'}),u+'m')}</g><path d="M176 60 l40 -30 M188 100 l70 -60" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".45"/></g>`;
+ d+=`<defs><clipPath id="${u}mc"><rect x="164" y="18" width="172" height="152" rx="64"/></clipPath></defs><g clip-path="url(#${u}mc)"><g transform="translate(250 68) scale(.72)">${bust({wear:'pj',eyes:o.eyes||'open',mouth:o.mouth||'smile'},u+'m')}</g><path d="M176 60 l40 -30 M188 100 l70 -60" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".45"/></g>`;
  if(o.cups){const c=o.cups;[['adult',c.adultX,'#C8D4F0'],['kid',c.kidX,L.boy?'#9FD8FF':'#FFC0DA']].forEach(([k,x,col],ci)=>{
    const ks=k==='adult'?['dad','mom']:c.kids;const n=ks.length;
    d+=`<g class="bt24cup" data-cup="${k}">`+ks.map((b,i)=>{const ang=-90+(i-(n-1)/2)*16;return `<g class="bt24pick" data-b="${b}" transform="translate(${x+(i-(n-1)/2)*12} 214) rotate(${ang})">${brush(u+k+i,b)}</g>`}).join('')+
@@ -328,7 +336,8 @@ function scenePet(o={}){const u=uid('bp');let d=bathBG(u,{night:o.night!=null?o.
  d+=`<defs>${bubDefs(u+'g')}</defs>`+foamBank(bx-bw/2+14,bx+bw/2-14,by-10,24,u+'g',{seed:5,color:o.color});
  if(o.duck)d+=`<g class="bt24duck" data-k="duck">${duck(u+'d',bx+86,by-12,.8)}</g>`;
  d+=basinFront(u,bx,by,bw);
- if(o.hand)d+=`<g class="bt24hand" transform="translate(${o.hand.x} ${o.hand.y}) rotate(${o.hand.r||0})">${adultHand(u+'q')}</g>`;
+ let mum=null;try{mum=o.hand&&window.BP34&&BP34.petMum?BP34.petMum():null}catch(e){}if(mum)d+=mum;
+ if(o.hand&&!mum)d+=`<g class="bt24hand" transform="translate(${o.hand.x} ${o.hand.y}) rotate(${o.hand.r||0})">${adultHand(u+'q')}</g>`;
  if(o.towel)d+=`<g class="bt24towel" data-k="towel" transform="translate(${o.towel.x} ${o.towel.y})">${towel(u+'t','#AEE8FF')}</g>`;
  const sh=o.shower||PSH;if(!o.noShower)d+=`<g class="bt24shower" data-k="shower" transform="translate(${sh.x} ${sh.y})">${showerHead(u+'s',sh.on)}</g>`;
  return d}
@@ -439,7 +448,7 @@ const petName=id=>{try{return (ITEM[id]||{}).name||'寵物'}catch(e){return '寵
 const shuffle2=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const SPKI=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12.5 5v14l-4.9-4.5H4z" fill="#5A3E9A"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8M18 6.2a8 8 0 0 1 0 11.6" stroke="#5A3E9A" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
 const HANDI=`<svg viewBox="-4 -22 32 46" aria-hidden="true"><path d="M0 0 C-2 -4 -1 -10 3 -10 C5 -10 6 -8 6 -6 L6 -16 C6 -20 12 -20 12 -16 L12 -8 C14 -10 18 -9 18 -6 C20 -8 24 -7 24 -3 L24 6 C24 14 18 20 10 20 C4 20 0 14 0 8Z" fill="#FFE4D4"/><ellipse cx="9" cy="-15" rx="1.6" ry="2.2" fill="#FFFFFF" opacity=".8"/></svg>`;
-const ADULTI=()=>{const u=uid('ai');return `<svg viewBox="-34 -24 80 48" aria-hidden="true">${adultHand(u)}</svg>`};
+const ADULTI=()=>{const mf=window.BP34&&BP34.face?BP34.face():null;if(mf)return mf;const u=uid('ai');return `<svg viewBox="-34 -24 80 48" aria-hidden="true">${adultHand(u)}</svg>`};
 
 /* ---------- 畫面 ---------- */
 let tok=0,G=null;
@@ -631,19 +640,19 @@ SCREENS.bath24=function(){const my=++tok;const live=()=>my===tok&&S.screen==='ba
    const h=htmlStage(`<div class="bt24q"><div class="bt24qpic">${SV(sceneSink({mouth:'o'}))}</div><div class="bt24qopts">${opts.map(([k,l])=>`<button class="bt24qo" type="button" data-k="${k}"><span class="bt24qi">${icon(k)}</span><b>${T[l]}</b></button>`).join('')}</div></div>`);
    tools('');tip('b_spit_q');
    h.querySelectorAll('.bt24qo').forEach(b=>b.onclick=()=>{if(!G||G.h==='x')return;if(b.dataset.k==='spit'){G.h='x';b.classList.add('ok22');sfx('ding22');
-     const pic=h.querySelector('.bt24qpic');if(pic){pic.innerHTML=SV(sceneSink({mouth:'open',extra:`<g class="bt24spit">${(()=>{const v=uid('sp');return `<defs>${bubDefs(v)}</defs>`+bub(250,150,9,v,null)+bub(240,160,7,v,null)+bub(260,162,6,v,null)})()}</g>`}))}
+     const pic=h.querySelector('.bt24qpic');if(pic){pic.innerHTML=SV(sceneSink({mouth:'open',extra:`<g class="bt24spit">${(()=>{const v=uid('sp');return `<defs>${bubDefs(v)}</defs>`+bub(250,96,8,v,null)+bub(241,105,6,v,null)+bub(259,107,5,v,null)})()}</g>`}))}
      try{tone(420,0,.12,'sine',.06);tone(300,.1,.16,'sine',.05)}catch(e){}say24('b_spit_ok');later(()=>next(checkStep),calm?200:2800)}
     else{b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');oops('b_spit_no',()=>h.querySelector('.bt24qo[data-k="spit"]'))}})}
   // 5. 請大人檢查（一句話帶過）
   function checkStep(){stageSVG();base(sceneSink({eyes:'happy',mouth:'open'}));tools(btn('bt24chk','請爸爸媽媽檢查',stepIcon('check')));tip('b_check');
-   $i('bt24chk').onclick=()=>{if(!G)return;$i('bt24chk').disabled=true;snd('pop');base(sceneSink({eyes:'happy',mouth:'open',extra:`<g class="bt24hand in" transform="translate(150 150) rotate(-20)">${adultHand(uid('ah'))}</g>${spk(300,96,14,'#FFE27A','bt24tw')}${spk(214,80,10,'#FFFFFF','bt24tw')}<g transform="translate(372 74)"><circle r="26" fill="#FFF4C8"/><path d="M-12 0 l8 9 l16 -18" stroke="#6FC24A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`}));sfx('ding22');say24('b_checked');later(()=>finish('brush'),calm?300:2400)}}
+   $i('bt24chk').onclick=()=>{if(!G)return;$i('bt24chk').disabled=true;snd('pop');let ck=null;try{ck=window.BP34&&BP34.check?BP34.check():null}catch(e){console.log('bt24 check',e)}base(ck||sceneSink({eyes:'happy',mouth:'open',extra:`<g class="bt24hand in" transform="translate(150 150) rotate(-20)">${adultHand(uid('ah'))}</g>${spk(300,96,14,'#FFE27A','bt24tw')}${spk(214,80,10,'#FFFFFF','bt24tw')}<g transform="translate(372 74)"><circle r="26" fill="#FFF4C8"/><path d="M-12 0 l8 9 l16 -18" stroke="#6FC24A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`}));sfx('ding22');say24('b_checked');later(()=>finish('brush'),calm?300:2400)}}
  }
 
  /* ===================== 洗澡 ===================== */
  function bathGame(){const L=heroLook();const col=colorOn(),dk=HAS('bt_duck');const night=NIGHT();
   const ST={hero:null,water:0,foam:0,hf:0,wet:0,eyes:'open',mouth:'smile',tilt:0,mat:0,pour:null,hand:null};
   const toy=G.seed%3;// 每次浴缸裡多一樣小玩具
-  const toyS=()=>toy===0?`<g transform="translate(150 238)"><path d="M-16 0 H16 L10 10 H-10Z" fill="#FF9AB8"/><path d="M0 0 V-18 L12 -4Z" fill="#FFFFFF"/><path d="M0 -18 V0" stroke="#C88AF0" stroke-width="2"/></g>`:toy===1?`<g transform="translate(152 238)"><path d="${st5(0,0,13)}" fill="#FFD24D"/><circle cx="-4" cy="-2" r="1.8" fill="#5A3A14"/><circle cx="4" cy="-2" r="1.8" fill="#5A3A14"/></g>`:`<g transform="translate(150 240)"><ellipse rx="16" ry="9" fill="#7FB8FF"/><path d="M14 -2 l8 -6 v14Z" fill="#7FB8FF"/><circle cx="-7" cy="-2" r="1.8" fill="#2A3A5A"/><path d="M-2 -10 q2 -8 6 -10 M2 -10 q4 -6 8 -6" stroke="#9FDBFF" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
+  const toyS=()=>toy===0?`<g transform="translate(116 238)"><path d="M-16 0 H16 L10 10 H-10Z" fill="#FF9AB8"/><path d="M0 0 V-18 L12 -4Z" fill="#FFFFFF"/><path d="M0 -18 V0" stroke="#C88AF0" stroke-width="2"/></g>`:toy===1?`<g transform="translate(116 238)"><path d="${st5(0,0,13)}" fill="#FFD24D"/><circle cx="-4" cy="-2" r="1.8" fill="#5A3A14"/><circle cx="4" cy="-2" r="1.8" fill="#5A3A14"/></g>`:`<g transform="translate(118 240)"><ellipse rx="16" ry="9" fill="#7FB8FF"/><path d="M14 -2 l8 -6 v14Z" fill="#7FB8FF"/><circle cx="-7" cy="-2" r="1.8" fill="#2A3A5A"/><path d="M-2 -10 q2 -8 6 -10 M2 -10 q4 -6 8 -6" stroke="#9FDBFF" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
   const draw=o=>base(sceneTub(Object.assign({night,color:col,duck:dk&&ST.water>.5,seed:G.seed,water:ST.water,foam:ST.foam,mat:ST.mat,pour:ST.pour,hand:ST.hand,tilt:ST.tilt,floats:ST.water>.5?toyS():'',
    hero:ST.hero?Object.assign({},L,{eyes:ST.eyes,mouth:ST.mouth,wet:ST.wet,foam:ST.hf,color:col}):null},o||{})));
   // 0. 排順序（每次抽 4～5 張，洗頭／洗身體誰先都可以）
@@ -719,7 +728,7 @@ SCREENS.bath24=function(){const my=++tok;const live=()=>my===tok&&S.screen==='ba
    const w=workTool(tool,{zone:(x,y)=>Math.hypot(x-250,y-150)<96,sec:2.6,dist:1000,onMove(x,y){},add(d){p=Math.min(1,p+d);ring(tool.x,tool.y-44,p);if(p>.6&&B.wet){B.wet=0;bd()}
     if(p>=1){w.finish();ring(0,0,null);B.wet=0;B.eyes='happy';bd();LT.innerHTML='';sfx('ding22');say24('a_dry_ok');later(()=>dress(),calm?200:1300)}}});
    function dress(){tip('a_dress');const c2=L.boy?'#9FC8FF':'#FFC0DA';
-    tools(`<div class="bt24wear">${[['robe','浴袍'],['pj','睡衣']].map(([k,n])=>`<button class="bt24wo" type="button" data-k="${k}"><span class="bt24wi"><svg viewBox="-92 -66 184 218" aria-hidden="true">${bust({wear:k,c:c2,eyes:'happy'},uid('wo'))}</svg></span><b>${n}</b></button>`).join('')}</div>`);
+    tools(`<div class="bt24wear">${[['robe','浴袍'],['pj','睡衣']].map(([k,n])=>`<button class="bt24wo" type="button" data-k="${k}"><span class="bt24wi">${(window.BP34&&BP34.mini({wear:k,c:c2,eyes:'happy',mouth:'smile',low:1}))||`<svg viewBox="-92 -66 184 218" aria-hidden="true">${bust({wear:k,c:c2,eyes:'happy'},uid('wo'))}</svg>`}</span><b>${n}</b></button>`).join('')}</div>`);
     $i('bt24tools').querySelectorAll('.bt24wo').forEach(b=>b.onclick=()=>{if(!G||G._dressed)return;G._dressed=1;const k=b.dataset.k;G._wear=k;b.classList.add('ok22');sfx('ding22');B.wear=k;B.c=c2;B.eyes='happy';bd();say24(k==='robe'?'a_robe':'a_pj','a_drain');
      later(()=>next(()=>blowStep(B)),calm?300:3800)})}}
   function blowStep(B){const bd=o=>base(sceneBust(Object.assign({},B,o||{})));B.eyes='open';bd();tip('a_blow');tools(btn('bt24blow','請大人幫忙吹頭髮',`<svg viewBox="-50 -26 90 86" aria-hidden="true">${dryer(uid('di'),0)}</svg>`));
@@ -946,5 +955,5 @@ button.bt24glow{box-shadow:0 0 0 4px #FFE27A,0 0 22px rgba(255,226,122,.95)!impo
 }
 `;document.head.appendChild(st)}
 /* ---------- 給美術總表、測試用 ---------- */
-window.__BT24=Object.assign(window.__BT24||{},{ver:'2026-11-28',art:{head,heroLook,bust,sceneTub,sceneBust,sceneSink,scenePet,scenePaste,PASTE,mouth,plaqueSet,brush,paste,pea,cup,duck,bottle,sponge,towel,mat,dryer,adultHand,showerHead,giftSVG,giftSil,iconSVG,stepIcon,SV,BR,FLAV,TEETH}});
+window.__BT24=Object.assign(window.__BT24||{},{ver:'2026-11-28',art:{bathBG,head,heroLook,bust,sceneTub,sceneBust,sceneSink,scenePet,scenePaste,PASTE,mouth,plaqueSet,brush,paste,pea,cup,duck,bottle,sponge,towel,mat,dryer,adultHand,showerHead,giftSVG,giftSil,iconSVG,stepIcon,SV,BR,FLAV,TEETH}});
 }catch(e){console.log('m9zr_bath24',e)}}).toString()+')()')})();

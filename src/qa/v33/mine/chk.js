@@ -1,0 +1,8 @@
+const {L,VP,open,clean}=require('/home/claude/w/s7_d32/qa/v33/d33/fin/rv.js');const lib=require('/home/claude/w/s7_d32/qa/v33/d33/fin/run.js');
+(async()=>{const b=await L.chromium.launch();const errs=[];const {page,ev,ctx}=await open(b,'ph4',{errs});const w=t=>page.waitForTimeout(t);const S='/home/claude/w/s7/qa/v33/mine/';
+ const clr=()=>page.evaluate(()=>document.querySelectorAll('.overlay').forEach(o=>o.remove()));
+ await clr();await ev("(()=>{hush();going=false;S.from='park';show('craft23')})()");await w(2000);await clr();await page.screenshot({path:S+'craft.jpg',type:'jpeg',quality:80});console.log('手作',JSON.stringify((await lib.btns(page)).map(b=>b.t.slice(0,12)+(b.hit?'':'✗'))));
+ await ev("(()=>{hush();going=false;S.from='park';show('globe8')})()");await w(1500);await clr();const f=(await lib.btns(page)).find(b=>/找找看/.test(b.t));await lib.tap(page,f);await w(1500);const g=(await lib.btns(page)).find(b=>b.id==='gl8go'||/^(出發|開始)/.test(b.t));await lib.tap(page,g);await w(2500);
+ for(let n=0;n<40;n++){const s=await page.evaluate(()=>{const F=__gl8.F();if(!F)return null;F.q[F.i]='an';const h=__gl8.FX.hint;const c=document.querySelector('#gl8cv').getBoundingClientRect();const a=__gl8.proj(0,-85);return {i:F.i,busy:!!F.busy,miss:F.miss,h:!!h,a,at:h&&h.at,VW:[__gl8.VW.cx,__gl8.VW.cy,__gl8.VW.R],c:[c.left,c.top,c.width,c.height]}});if(!s)break;console.log(n,JSON.stringify(s));if(s.busy){await w(700);continue}
+  const P=s.a&&s.a.z>.05?[s.c[0]+s.a.X,s.c[1]+s.a.Y]:null;if(s.h&&P){await page.mouse.click(P[0],P[1])}else{const X=s.c[0]+s.c[2]/2,Y=s.c[1]+s.c[3]*.45;await page.mouse.click(X,Y)}await w(1500);if(s.i>=1)break}
+ console.log('errs',clean(errs));await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,300));process.exit(1)});

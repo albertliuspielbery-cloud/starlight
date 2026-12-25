@@ -567,9 +567,9 @@ SCREENS.fossil26=function(){const tok=++fTok;const live=()=>tok===fTok&&S.screen
   const cnt=()=>{const a=[];for(let i=1;i<=n;i++)a.push(String(i));return a};
   nums.onclick=e=>{const b=e.target.closest('button');if(!b||paid)return;const v=+b.dataset.v;
    if(v===n){if(first)try{markN(n,true)}catch(_){}first=false;paid=1;sfx('right');[...nums.children].forEach(x=>x.classList.toggle('dim',x!==b));b.classList.add('win');
-    const g=gems('f26Day');try{confetti()}catch(_){}$('#f26q',ov).textContent=`對！${cnt().join('、')}，一共找到 ${n} 塊化石！`;$('#f26row',ov).classList.add('cnt');$('#f26got',ov).textContent=`得到 ${g} 顆寶石！`;
+    const g=gems('f26Day');try{confetti()}catch(_){}$('#f26q',ov).innerHTML=`<span style="display:inline-block;white-space:nowrap${n>6?';letter-spacing:-.08em;font-size:.94em':''}">對！${cnt().join('、')}，</span><span style="display:inline-block;white-space:nowrap">一共找到 ${n} 塊化石！</span>`;$('#f26row',ov).classList.add('cnt');$('#f26got',ov).textContent=`得到 ${g} 顆寶石！`;
     $('#p23cgo',ov).style.display='';sayR([T26.yes,...cnt(),T26['c'+n],g===3?T26.gem3:T26.gem1])}
-   else{if(first){try{markN(n,false)}catch(_){}first=false}sfx('hint');$('#f26q',ov).textContent=`我們一起數一數：${cnt().join('、')}。`;$('#f26row',ov).classList.add('cnt');sayR([T26.count,...cnt()])}};
+   else{if(first){try{markN(n,false)}catch(_){}first=false}sfx('hint');$('#f26q',ov).innerHTML=`<span style="display:inline-block;white-space:nowrap">我們一起數一數：</span><span style="display:inline-block;white-space:nowrap">${cnt().join('、')}。</span>`;$('#f26row',ov).classList.add('cnt');sayR([T26.count,...cnt()])}};
   const toMus=(e)=>{const P=ST();const o=P.fm[k]||{};o.n=(o.n||0)+1;o.t=Date.now();o.s=FS.site;if(e){o.c=e.c;o.p=e.p||''}P.fm[k]=o;P.fl=k;SV2();
    const first1=Object.keys(P.fm).length===1&&o.n===1;
    openMuseum({hl:k,first:first1,onClose:()=>{if(live())endCard(k)}})};

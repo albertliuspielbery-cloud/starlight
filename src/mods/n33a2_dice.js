@@ -362,7 +362,7 @@ function addCard(){try{if(S.screen!=='eact')return;const g=$1('#screen .eact .ea
  b.onclick=()=>{snd('pop');try{hush()}catch(e){}FRM=S.from||'park';go('dice33')}}catch(e){console.log('dc33 card',e)}}
 {const _e=SCREENS.eact;SCREENS.eact=function(){const r=_e.apply(this,arguments);try{addCard();setTimeout(addCard,0)}catch(e){}return r}}
 try{const X=window.__gateExt=window.__gateExt||{};X.zones=Object.assign(X.zones||{},{dice33:'games'});X.gemDay=Object.assign(X.gemDay||{},{dice33:'dc33Day'})}catch(e){}
-window.__DC33={G:()=>G,round,cardSVG,enOf,WHO,ACT};
+window.__DC33={G:()=>G,round,still,cardSVG,enOf,WHO,ACT};
 
 const css=document.createElement('style');css.id='n33a2-css';css.textContent=`
 body[data-scr="dice33"] :is(#prog,#btnMap){display:none}

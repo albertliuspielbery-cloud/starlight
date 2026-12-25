@@ -1,0 +1,3 @@
+const PH_BADGE=(a='')=>{const g=gid();return `<svg ${a} viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="${g}" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFFDF4"/><stop offset="1" stop-color="#FFD9E2"/></radialGradient></defs><path d="M70 150 L56 196 L76 186 L86 200 L96 156Z" fill="#FFB84D"/><path d="M130 150 L144 196 L124 186 L114 200 L104 156Z" fill="#7FB8F5"/>
+ <circle cx="100" cy="92" r="80" fill="#FF8FA8"/><circle cx="100" cy="92" r="67" fill="url(#${g})"/>${nest(heartSVG([1,2,3,4,5]),52,46,96,96)}<path d="M100 6 L106 22 L122 22 L110 32 L114 48 L100 38 L86 48 L90 32 L78 22 L94 22Z" fill="#FFF3B0"/><circle cx="66" cy="56" r="7" fill="#FFFFFF" opacity=".5"/></svg>`};
+const BADGE=(a='')=>PH_BADGE(a);window.S13BADGE=BADGE;

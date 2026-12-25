@@ -266,7 +266,8 @@ B24.libvoice=[
  // 6 公主說：「謝謝你提醒我！」寵物幫忙打開袋子，把書放進去收好。
  ()=>bbg('home41')+bhero(290,398,256)+(()=>{const [hx,hy]=bpt(290,398,256,96,110);return whaleBook(hx+44,hy+26,92,-30)})()+tote(478,398,124)+bpet(590,398,116,1)+bhearts([[400,120,11],[600,240,9]])+bsparks([[470,190,7]]),
  // 7 星期六早上，公主牽著大人的手，走路去圖書館還書。（大人畫到肩膀以下：外套、褲子、鞋子，手往下牽著公主）
- ()=>{const H=256,X=340;const [hx,hy]=bpt(X,398,H,14,106);const g=zid('ad');return bbg('library42out')+`<defs>${zlg(g+'c',[[0,'#D2C2FF'],[1,'#A78AF0']],1,0)}${zlg(g+'p',[[0,'#6A7AC0'],[1,'#44528E']],1,0)}</defs>
+ ()=>{const H=256,X=340;const [hx,hy]=bpt(X,398,H,14,106);const g=zid('ad');const X2=362,h2=bpt(X2,398,H,bBoy()?35:37.200,bBoy()?119:113),mm=window.BP34&&BP34.walk&&BP34.walk(+h2[0],+h2[1],398,3.400);if(mm)return bbg('library42out')+mm.back+bhero(X2,398,H)+mm.hold+tote(470,390,74)+bpet(570,398,112)+bsparks([[630,80,11],[670,120,7]],'#FFF3B0');   // 3.3：大人換成看得到臉的媽媽（以前只畫到肩膀）
+  return bbg('library42out')+`<defs>${zlg(g+'c',[[0,'#D2C2FF'],[1,'#A78AF0']],1,0)}${zlg(g+'p',[[0,'#6A7AC0'],[1,'#44528E']],1,0)}</defs>
   <rect x="${hx-108}" y="186" width="30" height="196" rx="12" fill="url(#${g}p)"/><rect x="${hx-72}" y="186" width="30" height="196" rx="12" fill="url(#${g}p)"/>
   <ellipse cx="${hx-96}" cy="388" rx="22" ry="9" fill="#8A5A44"/><ellipse cx="${hx-54}" cy="390" rx="22" ry="9" fill="#8A5A44"/>
   <path d="M${hx-138} -10 H${hx-14} L${hx-6} 214 Q${hx-74} 228 ${hx-146} 214Z" fill="url(#${g}c)"/><path d="M${hx-74} -10 V218" stroke="#8C6BDA" stroke-width="2" opacity=".5"/>

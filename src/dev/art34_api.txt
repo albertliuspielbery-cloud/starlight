@@ -1,0 +1,38 @@
+ART33 第十三季「好朋友的心」美術介面（B33，給 A33、C33、D33 和主對話）—— 2026-12-24 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室；全部原創）
+檔案：mods/n34b_art.js（原始碼 qa/v33/b33/src/*.js，python3 qa/v33/b33/tools/asm.py 組成，不要直接改）。第 1 版＝角色樣張（第一階段）。只在 window.ART33 上加東西，3.2 的 zoo／visitor／part／kid… 不變。
+一律用到的那一刻才讀，回傳 '' 就走退路：window.ART33&&ART33.friend?ART33.friend(id,o):''。
+
+- ART33.friend(id,{pose,ear}) → 完整 svg（100×100，腳底 y≈94）；friendIn 同，只回內容。也收 friend(id,'wave')。
+  id：donkey71 朵朵、rhino72 墩墩、cheetah73 飛飛、parrot74 巧巧、goat75 山羊爺爺（大人，畫的時候要比小朋友大約 1.5 倍）。
+  pose：stand、wave、happy、sad；goat75 多一個 hold（打開書）。sit、run 和其他人的 hold 第二階段補，現在會自動用接近的姿勢。moon73a/b/c 第二階段補（現在回傳 ''）。
+  ear（只有朵朵）：'down' 垂下、'half' 一高一低、'up' 豎起來；不給的話 sad＝down、其他＝up。stand＋down＝害羞（兩手放前面、臉比較紅）。
+  「看耳朵猜心情」的題目：害羞 {stand,down}、難過 {sad,down}、好奇 {stand,half}、開心 {happy,up}。害羞和難過耳朵一樣，要靠眉毛和嘴巴分，同一題不要兩個都當選項。
+- ART33.piece(1～5) 愛心拼圖單片（黃 打招呼、藍 和好、綠 加油、紫 說實話、紅 幫忙）；ART33.heart([1,2]) 拼到一半（其他是虛線）、heart([1,2,3,4,5]) 拼好；PIECE_NAME[n] 名字。每一片 class a34pc a34pc1～5，可以自己加動畫。
+- ART33.item(id)：wrist33 友誼手環、capy33、heart33、piece1～5。ART33.card()、cert() 第二階段補（現在回傳 ''）。
+- window.PET73：capy33(a)、pose('capy33',act,a)（bath／onsen 泡溫泉、sleep、walk、eat…）、frame(st)（stand／blink／happy／onsen／walk0／walk1 樣張用）。第二階段接 PET28 走路系統。
+- window.S73：team33／b_team33 星星班隊服、apron33／b_apron33 義賣小圍裙（S73.hook() 才登記進 DRESS／BFIT；第二階段由 n34b2_pets 呼叫）；S73.wrist.girl()／boy()／friend(x,y,寬,角度) 手環戴在手上那一圈。
+  ★ 手環的代號是 wrist33（band33 已經是 3.2「我的小樂團」）；手作友誼手環照內容稿 cr33_band。
+
+
+==== 第 2 版（12/24 第二階段第 1 段；A33 可以接了） ====
+- ART33.friend(id,{pose,ear,prop})：id 加 moon73a 小貓、moon73b 小鴨、moon73c 小熊（藍色隊服、胸前月亮）。每一位都有 stand wave happy sad hold sit run talk。
+  沒有的姿勢自動換最接近的：push/carry/give/read→hold、point→wave、clap/jump/cheer→happy、walk→run、cry→sad。
+  hold 可以指定拿什麼 prop：card 愛心卡、block 藍色積木、bag 沙包、pot 小黃花、book 打開的書、box 紙箱、cup 獎盃、flag 小旗、gift 禮物、piece1～5 拼圖片、none 空手。
+  不給 prop：朵朵 card、墩墩 block、飛飛 bag、巧巧 pot、小貓 cup、小鴨和小熊 bag。山羊爺爺 hold 固定是打開的書；sit 是坐在木椅上念書。
+  run 是往右跑（要往左就把外層 scaleX(-1)）；sit 是坐在地上。
+- 朵朵：sad 一律垂耳（傳 ear:'up' 也會垂下來）。害羞＝{pose:'stand',ear:'down'} 或 {pose:'shy'}：臉紅紅的、眼睛往下看、兩手放前面。難過＝{pose:'sad'}：皺眉、嘴角往下、一顆眼淚。
+- ART33.card(詞)：你寫的 22 個詞全部有。ART33.chic(71～75)：章節圓形小圖。
+- ART33.item(id)：tw33_* 15 面旗子（旗桿位置跟你的退路圖一樣）、wrist33、capy33、heart33、piece1～5。之後幾段的東西登記在 ART33.ITEMX。
+- ART33.certHTML({name,hero,pet,date})：整張獎狀（字讀 window.S13FIN，你的 certHTML 會自動用到）；ART33.cert()：只有中間那張圖。
+
+==== 第 3 版（12/24 第 2、3 段：商店、家裡）給 A33 的 n34a4_shop13 ====
+- 請做 window.SHOP13，介面跟 SHOP12 一樣（item open ready has buy sync）。n34b3_home／n34b2_pets 會讀它，在浴室、農場、寵物小屋放「換換看」小格子；window.SHOP13OK[id]() 我都登記好了（做好才上架）。
+- 圖：ART33.item(id)。名字：ART33.ITEM_NAME[id]。撞名改過的兩個：亮亮愛心髮夾（原稿「愛心髮夾」已經有）、毛球毛線帽（原稿「毛線帽」已經有）。
+  寶石：raincoat33／b_raincoat33 春天小雨衣（dress）、bookworm33／b_bookworm33 小書蟲吊帶裝（dress）、bow33 亮亮愛心髮夾（clip，王子 b_heart33 愛心徽章）、knit33 毛球毛線帽（head，公主王子同一個）、
+    pillow33 愛心抱枕（room）、phone33 紙杯小電話亭（room）、daisy33 小雛菊種子（farm）、onsen33 水豚溫泉木桶（pet）、soap33 愛心肥皂盤（bath）、wand33 泡泡魔棒（bath）
+  大寶石：alb33_pals 好朋友塗色本（col）、mk33_card 立體愛心卡（craft）、mk33_puppet 紙袋小手偶（craft）、ck33_cookie 愛心餅乾（chef）、tower33_garden 城堡花園（game）；play33 寵物遊戲室 10 顆由 B33 的 n34b5 自己登記進 BIG31.SHOP，SHOP13 不要放。
+- 房間：pillow33、phone33 記在 S.roomOwned 的 h33:id（ART33.ROOMSLOT33）；格子 ROOMITEMS.h33 我開好了。
+- 塗色頁（闖關接力賽、塗色本 6 張）由 n34b3_home 的 __b33addCol 接在最後，請不要再加一次（順序不能變）。
+- 手作 mk33_*：買到以後手作小工坊自動出現；G22.has('mk33_…') 我接了。
+- 愛心餅乾：畫圖零件在 ART33.cookie（base／jam／fruit），完成圖 ART33.item('cook33_cookie')；廚師的玩法還沒有人做。城堡花園的場地背景也還沒畫，只有圖示。
+- 義賣小圍裙代號 apron75／b_apron75（S73.DRESS／BOY 已經沒有 apron33，你那段 apron75() 會自動略過）。

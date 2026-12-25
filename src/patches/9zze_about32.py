@@ -9,7 +9,7 @@ def rep(old,new,n=1):
 rep("現在有'+(window.__s11on?'十一季、六十五章':","現在有'+(window.__s12on?'十二季、七十章':window.__s11on?'十一季、六十五章':")
 rep("(window.__s11on?'第六～六十五章有什麼・價格・購買／恢復購買':","(window.__s12on?'第六～七十章有什麼・價格・購買／恢復購買':window.__s11on?'第六～六十五章有什麼・價格・購買／恢復購買':")
 a=s.index("n.textContent='這一版新增：第十一季「星光藝術節」"); b=s.index("'",a+len("n.textContent='"))
-assert cfg.get('vlog','').startswith('第十二季'),'cfg vlog 還沒換成 3.2'
+assert cfg.get('vlog','').startswith(('第十二季','第十三季')),'cfg vlog 還沒換成 3.2 或 3.3'
 s=s[:a]+"n.textContent='這一版新增："+cfg['vlog'].replace("'","’")+s[b:]
 
 # 今天的小客人：第 66～70 章的五位也排進去（9zzc 的 LAST 是 65；實際上限還會跟破關章數、章節總數取小的）

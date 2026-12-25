@@ -395,7 +395,7 @@ const isZ7=x=>/^[ㄅ-ㄩ]$/.test(x);
 
 /* ---------- 17. 還沒錄音的第七季台詞：只出字幕，不用裝置內建聲音 ---------- */
 const S7TXT=window.__S7TXT=window.__S7TXT||new Set(),S7OPT=new Set();
-const add7=t=>{if(!t)return;String(t).replace(/<br>/g,'').split(/(?<=[。！？!?])/).map(x=>x.trim()).filter(Boolean).forEach(x=>S7TXT.add(x))};
+const add7=t=>{if(!t)return;String(t).replace(/<br>/g,'').replace(/([。！？!?])(?=[^])/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean).forEach(x=>S7TXT.add(x))};
 window.__s7add=add7;
 CH7.forEach(c=>{const D=D7[c];[D.firstSay,D.endText,D.story_p,D.story_b,D.letter_p,D.letter_b,D.theater,D.gift,...D.story,...D.levels.map(L=>L[5])].forEach(add7)});
 Q7.forEach(([,q,a,w,why])=>{add7(q);add7(why);[a,...w].forEach(o=>S7OPT.add(o[1]))});

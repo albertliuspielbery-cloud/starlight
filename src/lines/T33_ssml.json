@@ -1,0 +1,10 @@
+{
+"S13_P0001": "<prosody rate=\"-20%\"><phoneme alphabet=\"ipa\" ph=\"ʌ\">u</phoneme></prosody>",
+"S13_P0002": "<prosody rate=\"-20%\"><phoneme alphabet=\"ipa\" ph=\"dʒ\">j</phoneme></prosody>",
+"S13_P0003": "<prosody rate=\"-20%\"><phoneme alphabet=\"ipa\" ph=\"vː\">v</phoneme></prosody>",
+"S13_P0004": "<prosody rate=\"-20%\"><phoneme alphabet=\"ipa\" ph=\"jə\">y</phoneme></prosody>",
+"S13_P0005": "<prosody rate=\"-20%\"><phoneme alphabet=\"ipa\" ph=\"wə\">w</phoneme></prosody>",
+"S13_P0006": "<prosody rate=\"-20%\"><phoneme alphabet=\"ipa\" ph=\"zː\">z</phoneme></prosody>",
+"S13_P0007": "<prosody rate=\"-20%\"><phoneme alphabet=\"ipa\" ph=\"ks\">x</phoneme></prosody>",
+"S13_P0008": "<prosody rate=\"-20%\"><phoneme alphabet=\"ipa\" ph=\"kwə\">qu</phoneme></prosody>"
+}

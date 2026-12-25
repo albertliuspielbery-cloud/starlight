@@ -28,9 +28,15 @@ function wrapOne(s,it,D,kind){
  let inner=ext.map(([a,b])=>s.slice(a,b)).join('');
  let g=role==='head'?`<g class="${cls}" ${st}><g class="p8-hn" ${st}>${inner}</g></g>`:`<g class="${cls}" ${st}>${inner}</g>`;
  let out='',p=0;ext.forEach(([a,b],k)=>{out+=s.slice(p,a)+(k===0?g:'');p=b});out+=s.slice(p);return out}
+// 頭上戴的（帽子、髮夾、寶寶的捲毛）畫在整張圖最外層：收進「頭」那一組，頭往前移、點頭的時候才會跟著走
+const HATG=/^<g\b[^>]*\stransform="[^"]*translate\(\s*-85[ ,]+-24\s*\)\s*"/;
+function hats(s){const h=s.indexOf('<g class="p8-hn"');if(h<0)return s;let i=s.indexOf('>')+1,T='',o=s.slice(0,i);const end=s.lastIndexOf('</svg>');
+ while(i<end){const j=s.indexOf('<',i);if(j<0||j>=end||s[j+1]==='/')break;const e=elEnd(s,j);if(e<0)return s;const x=s.slice(j,e);if(HATG.test(x))T+=x;else o+=s.slice(i,j)+x;i=e}
+ if(!T)return s;o+=s.slice(i);const k=o.indexOf('<g class="p8-hn"'),e=elEnd(o,k);if(k<0||e<0)return s;return o.slice(0,e-4)+T+o.slice(e-4)}
 function rig(kind,s){const D=DEF[kind];if(!D||typeof s!=='string'||s.indexOf('<svg')!==0||s.indexOf('p8r')>0)return s;
  try{if(D.pre)s=D.pre(s)}catch(e){}
  for(const it of D.wrap||[]){try{s=wrapOne(s,it,D,kind)}catch(e){}}
+ try{s=hats(s)}catch(e){}
  const te=s.indexOf('>')+1,ce=s.lastIndexOf('</svg>');if(te<=0||ce<te)return s;
  const u='p8'+(++SEQ)+'_';let fr='';try{if(D.front)fr=`<g class="p8front">${D.front(u)}</g>`}catch(e){}
  const org=`style="transform-origin:${D.cx}px ${D.ground}px"`;

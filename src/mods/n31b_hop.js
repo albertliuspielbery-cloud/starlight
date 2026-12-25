@@ -188,7 +188,7 @@ SCREENS.hop31=function(){const g0=gate();if(g0==='ch'||g0==='app'){setTimeout(()
     if(s>=L){onTap=null;await W(500);ui.innerHTML=`<div class="hs31q zy"><span>${esc(z)}</span><span class="hs31pp">${icn(ZYD[w].p)}</span></div>`;try{sfx('ding22')}catch(e){}sayR([ZW(w),{pause:150},(X.ZYL||{})[w]||w+'！']);rounds++;await W(2600);roundP()}};
    window.__hop31auto=async()=>{for(let g=0;g<20&&live()&&onTap&&s<L;g++){onTap(right[s],cellEl(right[s]));await new Promise(r=>setTimeout(r,120))}}};
   roundP()}
- function gems(){const k='hop31Day';const d=new Date().toDateString();const first=V2[k]!==d;V2[k]=d;const n=first?3:1;try{S.wallet+=n;save();renderBar&&renderBar()}catch(e){}sv2();return n}
+ function gems(){const k='hop31Day';const d=today();const first=V2[k]!==d;V2[k]=d;const n=first?3:1;try{S.wallet+=n;save();renderBar&&renderBar()}catch(e){}sv2();return n}
  function end(mode){if(!live())return;let n=0;try{n=gems()}catch(e){}
   const left=BAGS.map((b,i)=>i).filter(i=>!kHas(BAGS[i][0]));const gi=left.length?pick(left):-1;let nw=false;
   if(gi>=0){try{if(window.KEEP29&&KEEP29.add){KEEP29.add('bag31',BAGS[gi][0],{name:BAGS[gi][1],svg:bagSVG(gi)});nw=true}}catch(e){console.log('hop31 keep',e)}}

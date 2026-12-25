@@ -187,7 +187,7 @@ SCREENS.vine6=function(){const tok=++vTok;const live=()=>tok===vTok&&S.screen===
   const bt=$$('#vn29beat i');bt.forEach((x,j)=>x.classList.toggle('on',j===b%4));if(!calm){st.classList.add('bt');setTimeout(()=>st.classList.remove('bt'),170)}}
  function loop(ts){if(!live()){return}if(!t0)t0=ts;const el=ts-t0;const b=Math.floor(el/BEAT);if(b!==lastBeat){lastBeat=b;drum(b)}
   if(!calm){const ph=el/BEAT*Math.PI;  // 兩拍擺一次來回：拍子正好在最左、最右
-   const amp=innerWidth<700?6:9;$$('.vn29vine .vn29sw',wEl).forEach(sw=>{const v=sw.parentNode;if(v.dataset.lock)return;const k=+v.style.getPropertyValue('--ph')||0;const a=amp*Math.cos(ph+k*.35);sw.style.transform=`rotate(${a.toFixed(2)}deg)`;v.classList.toggle('near',a>amp*.45)});
+   const amp=innerWidth<700?4.6:9;$$('.vn29vine .vn29sw',wEl).forEach(sw=>{const v=sw.parentNode;if(v.dataset.lock)return;const k=+v.style.getPropertyValue('--ph')||0;const a=amp*Math.cos(ph+k*.35);sw.style.transform=`rotate(${a.toFixed(2)}deg)`;v.classList.toggle('near',a>amp*.45)});
    const mb=mk.firstElementChild;if(mb&&!G.busy)mb.style.transform=`translateY(${(Math.abs(Math.sin(ph))*-5).toFixed(1)}px)`}
   raf=requestAnimationFrame(loop)}
  const nextBeatIn=()=>{if(calm||!t0)return 0;const el=performance.now()-t0;return BEAT-(el%BEAT)};
@@ -211,7 +211,7 @@ SCREENS.vine6=function(){const tok=++vTok;const live=()=>tok===vTok&&S.screen===
   later(round,calm?200:900);later(cameo,4200)}
  function round(){if(!live()||!G)return;G.miss=0;G.busy=false;
   if(G.n===5&&!G.forked)return fork();
-  const ch=choices(G.diff,G.next,G.step);st.dataset.next=G.next;const xs=ch.length===1?[58]:innerWidth<700?[44,66,88]:[48,68,88];
+  const ch=choices(G.diff,G.next,G.step);st.dataset.next=G.next;const xs=ch.length===1?[58]:innerWidth<700?[42,61.5,81]:[48,68,88];
   const base=cam*100;wEl.insertAdjacentHTML('beforeend',ch.map((v,i)=>vineHTML(base+xs[i],v,'c in',i)).join(''));
   $$('.vn29vine.c.in',wEl).forEach(v=>{const b=$('.vn29ban',v);b.onclick=()=>tap(v);setTimeout(()=>v.classList.remove('in'),600)});
   if(G.n%3===2)later(cameo,1800)}

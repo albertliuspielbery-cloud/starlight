@@ -331,7 +331,7 @@ SCREENS.dent32=function(){const g0=gate();if(g0==='ch'||g0==='app'){setTimeout((
   await new Promise(res=>{const bs=$$('.dt32nb',bar);bs.forEach(b=>b.onclick=()=>{if(+b.dataset.n!==ans){miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');hush();sayR([T('DT32_cnt_h')]);if(miss>=2)bs.find(x=>+x.dataset.n===ans).classList.add('glow');return}
    SX('ding22');b.classList.add('ok');hush();sayR([`${ans}顆！`]);setTimeout(res,calm?100:950)});cur={res:()=>{},auto:()=>bs.find(x=>+x.dataset.n===ans).onclick()}});cur=null;
   tt.forEach(p=>{p.onclick=null;p.classList.remove('dim','cn')});bar.innerHTML='';fit()}
- function gems(){const k='dent32Day';const d=new Date().toDateString();const first=V2[k]!==d;V2[k]=d;const n=first?3:1;try{S.wallet+=n;save();renderBar&&renderBar()}catch(e){}sv2();return n}
+ function gems(){const k='dent32Day';const d=today();const first=V2[k]!==d;V2[k]=d;const n=first?3:1;try{S.wallet+=n;save();renderBar&&renderBar()}catch(e){}sv2();return n}
  function end(P){if(!live())return;let n=0;try{n=gems()}catch(e){}
   const left=STL.map((b,i)=>i).filter(i=>!kHas(STL[i][0]));const gi=left.length?pk(left):-1;
   if(gi>=0){try{if(window.KEEP29&&KEEP29.add)KEEP29.add('dent32',STL[gi][0],{name:STL[gi][1],svg:stSVG(gi)})}catch(e){console.log('dt32 keep',e)}}

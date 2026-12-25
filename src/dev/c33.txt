@@ -66,3 +66,109 @@ C33：第 3.2 補齊（7.2.1）場景 —— mods/n33c_scene.js　星光工作�
 - 第 61、65 章「開頭的音」頭被卡蓋住：kidsOf() 只認 .blink，笑瞇瞇眼睛的沒有這個記號 → 加認 .a31xhd（頭）和 .a31xwk。
 - 第 23 章故事頁不畫踏腳石（tail.js 10e）；第 52 章第 4 頁沒有主人的影子＝場景工具（SCN31）自動加的腳下影子，小動物被 st33bk 收起來後留著 → 故事頁拿掉（10f）。
 - 測試：t_61.js（VP=ipad,phone,land2；q61.txt 是 61～70 章所有新題型）
+[12/24 C33 第一階段] 迷宮森林、糖果做好（n34c1_mazeart.js），說明 dev/c33art.txt；接著做 class71、field73、fair75（n34c_scene13.js，原始碼 qa/v33/c33/src，build33.py 組檔）
+
+[12/24 C33 第一階段樣張完成] 停在這裡等家長看，第二階段還沒開始
+- mods/n34c1_mazeart.js（迷宮森林、糖果）、mods/n34c_scene13.js（class71、field73、fair75＋畫圖工具 window.C34KIT）；兩個檔要一起放。說明 dev/c33art.txt
+- 原始碼 qa/v33/c33/src（build33.py 組檔）；測試 t_maze.js、t_mz2.js（時間、重畫接縫）、t_parts.js、t_sc.js（MODE=stage 借第 70 章）、t_ctx.js；總表 sheets.py
+- 圖：qa/v33/c33/c33s1_maze.jpg、c33s1_scene.jpg
+- 寶物名字要錄音：金橡果、幸運草、紅櫻桃、彩虹棒棒糖、星星餅乾、愛心軟糖；地方：星光森林、糖果王國
+
+[12/24 故事屋索引 23～28 內頁重畫完成] 停在這裡等下一步（第二階段還沒開始）
+- mods/n34c3_books.js：6 本 × 8 頁＝48 頁整頁插畫（ART99.books 新增 6 本）。原始碼 qa/v33/c33/bk/src（build_c3.py 組檔）。需要 n33c1_books.js 的 BKS33.scene（臥室、浴室、奶奶家）。
+- 直放（畫框 4:3／3:2）會自動縮小補天空，轉方向會重畫（fitP、PGT、WIDE、TOPC）。window.__c34bk0=1 看修前。
+- 測試：bk/t_chk.js（壞字、缺漸層、重複 id、時間）、bk/t_rot.js（轉方向）、bk/run.sh、bk/runp.sh（手機）。
+- 圖：qa/v33/c33/c33s2_books_ba.jpg（修前修後）、c33s2_books_all.jpg（全部 48 頁）
+
+[12/24 第二階段開工] 順序：1 迷宮海底／冰雪／星空（先回報）→ 2 第 71～75 章其他 13 個場景 → 3 積木塔 TOWERART33
+- 1 的原始碼：src/m3b_more.js（牆、路、三種色調、rainbow、cloud、canvas 小東西 V）、m4b_more.js（小屋、門、鑰匙、機關、寶物）、m5_bg.js（bgs.sea／ice／space／skyBg、theme(k,tone)）、m1_core.js（iceP、flowP、KT）。已看過 iPad，好；剩：手機、時間、dirty、糖果色調、彩虹白雲、寫 c33art.txt、回報
+
+[12/24 08:4x] 第二階段 1 完成：n34c1_mazeart.js 五個地方＋彩虹、白雲。測試 t_more.js、t_parts.js（PK=地方）、t_maze.js（TH=sea~1 這樣選色調）。總表 c33s3_maze.jpg。下一步：13 個場景（n34c_scene13.js）
+
+[12/24 第二階段 2 完成] 15 張場景（13＋shelf74b、nook75b）。原始碼 src/a4_rooms.js、a5_out.js。五種大小、闖關、王子、lite、借場景規則、id、時間都跑過。總表 c33s4_scene.jpg（sheet4.py）。下一步：積木塔 TOWERART33（mods/n34c2_towerart.js，介面在 c33art.txt 第九節）
+
+[12/24 第二階段 3 完成] mods/n34c2_towerart.js（原始碼 src/t1_tower.js 積木、t2_blue.js 藍圖、t3_sky.js 天空）、場景 castlegarden72（src/a6_garden.js）。測試 t_tw.js（MODE=bp／sky／mount／pop）。總表 c33s5_tower.jpg（sheet5.py）
+
+[12/24 愛心餅乾完成] mods/n34c4_cookie.js（原始碼 src/ck1_art.js、ck2_game.js、ck3_css.js、ck_lines.py）、kitchen34（src/a7_kitchen.js）。總表 c33s6_cookie.jpg（sheet6.py）。說明在 c33art.txt 第十節
+
+[12/24 選單整批重畫完成] mods/n34c5_menus.js（原始碼 qa/v33/c33/c5/：a0～a6 場景、b1_menu 選單、b2_play 玩的畫面和浴室選單、b3_ts 老師說；python3 bld.py 組成，不要直接改組好的檔）、patches/9zzr_c33.py（跳格子 iPad 橫放改成一排大格子）。
+ A4＋A5 舞會、A6＋A7 跳格子、A8＋A9 回收、A10 郵差選單（含寄我的畫的兩個小板子）、A11＋B8 浴室、A12＋B14 舞台、F4 老師說。看修前：window.__c5off=1。
+ 測試 c5/t_c5.js（功能，VP= HERO= LITE=）、shot.js（拍圖 K= V= OFF=1）、t_c6.js。總表 c33s7_menu1.jpg、c33s7_menu2.jpg（sheet7.py）
+[12/24 愛心餅乾小改] n34c4_cookie.js：同一局三張點菜卡不一樣（order(難度,第幾位,這局用過的)）；送出到下一位最長 7.9 秒（笑笑餅乾、小小餅乾的回合，說話和吃餅乾同時進行）。測試 t_ck3.js
+ 主對話退回兩點已改：舞台觀眾改成全身小動物（臉朝我們、拿星星棒搖，畫在 a6_stage.js 的 fans／b2_play.js 的 doStage），浴室直放把小圖放大（b2_play.js 的 CROP、size、ba_ext）。總表 c33s7_bath.jpg。順手修：浴室「再聽一次」的喇叭鈕原本進去一秒就消失（跟亮晶晶動畫撞名）。
+
+[12/24 17:00 再改] n34c5_menus.js：郵差送信的畫面接成同一個地方（a4_post.js 的 DS.po_play、b2_play.js 的 doPost；困難四間房子自己挑 2×2 或一排）；浴室六種從頭玩到尾檢查後修：iPad 橫放刷牙的圖超出框、按鈕字斷行、廁所地板色塊、說晚安關燈只暗中間一塊。修一個自己的錯：.c5p>* 會把別的檔的 absolute 蓋掉（舞會「快快跳／慢慢跳」小牌子、老師說的結束卡），改用 :where()。
+ n34c4_cookie.js：打嗝那句最多等 5.0 秒、「下面還躲著」4.7 秒；笑笑、小小餅乾的回合各縮短一點。
+ 測試 c5/t_full.js（浴室從頭到尾，VP= M= HERO=）、c5/t_post.js（郵差，DIFF= PLAY= N=）、t_ck3.js（LEN=1 用真的錄音長度算時間）。總表 c33s8_bathpost.jpg（sheet8.py）
+
+[12/24 20:20 王子＋省電＋減少動態總看] 腳本 qa/v33/c33/pr/（pr.js 拍圖和查動畫、diff.py 前後比對、path.js 三條路、mem.js／mem2.js 記憶體、heap.js 找誰還抓著舊畫面、ver.js 收尾檢查）。總表 c33s9_prince.jpg（pr/sheet.py）
+ 新檔 mods/n34c6_mem.js：離開遊戲後把聽 resize 的舊畫面收掉、拿掉的大場景馬上放掉（window.__c6off=1 關掉）。
+ n34c5_menus.js：手機寵物不被出發鈕切到臉、老師說長句子不貼邊、寄我的畫近景不會整個歪掉（.sway 撞名）、減少動態時喇叭外圈停下來（*::after）。
+
+[12/24 21:00 腳踏車小路「戴安全帽」重做] 新檔 mods/n34c7_helmet.js（window.__c7off=1 用回原本的）。主角全身站在公園入口腳踏車棚，安全帽在木樁上，拖到頭上→點正→扣扣環→拉緊；原本 m8sg_bike8.js 的四步、說話、音效照舊，這裡做對一步就替原本的按鈕按一下。背景用選單的河邊公園（M6ART bike bg，跟選的天氣）。
+ 測試 pr/helm.js（真的用滑鼠拖，含放錯地方；CASES=角色:大小:天氣:lite|rm|-）、run8.sh；總表 c33s10_helm.jpg（pr/sheet_helm.py）。
+ 小牙醫：pr/dent.js 每隔幾秒拍，開始時房間一直是空的＝在等孩子點右下角的病人（只有聲音提示，畫面沒字；省電時病人也不會跳）。
+
+[12/24 23:00 第三輪 G11、G12 ＋六條「看到但沒改」]
+ n34c4_cookie.js 愛心餅乾選單改用 MSKIN34.page（跟小小廚師同一套）；m9zr_bath24.js 鏡子拉高、照得到肩膀（sinkBG／sceneSink）；n33a2_dice.js 只多開放 still 給別人用；
+ n34c7_helmet.js 加過斑馬線「左右看」全身場景（mountX）；新檔 n34c8_fix.js：小牙醫字幕和小手、藤蔓提示換行、英文動一動選單整頁場景、拼圖地圖收進木框、腳踏車選單皇冠；
+ n34e_menus.js 淘汰舊圖時放掉畫布；n32j3_window.js 窗外風景排除第 71、72、74 章。
+ 測試 pr/cross.js（真的畫路線過馬路）、dplay.js（小牙醫整局）、g12.js；總表 c33s11_fix.jpg（pr/sheet11.py）。
+ 還沒完成、不要併：n34c9_theater.js（G17 章末小劇場直放）；G18 還沒動。
+
+[12/25 01:00 第三輪 G18 盪藤蔓、G24、斷字]
+ 新檔 mods/n34ca_vine.js（window.__cavoff=1 看修前）：猴子一隻手握住藤蔓末端、整隻吊在下面。抓著的藤蔓由這個檔擺（dataset.lock，遊戲就不動它），同一格先擺藤蔓、再放猴子，手才會剛好在藤蔓上；
+  n29b_games1.js 只改手機三串香蕉的位置（xs）和擺幅，號碼牌不會被切；坐小船：船停在水上、只有一隻猴子；平板號碼牌往下掛，香蕉看得到；手機橫放標題移到最上面、場景變高。
+  同檔下半是斷字（TX 清單，用 PH34 切詞）：攝影師、地球儀、拼圖、明信片、小船字幕、腳踏車兜風。
+ n33d_band.js：亮點從頭頂往上飛、不蓋臉；小手指完就收、最多指 7 秒。
+ n33d1_boat.js：結束卡把用過的船和坐船的朋友畫成一張圖（水和草地）、放大。審查那張空白是直接叫出結束卡、沒有真的玩。
+ 測試 pr/vine.js（量手和藤蔓的距離）、g18.js、pc.js（明信片）、boat.js（真的玩到最後）；總表 c33s12_vine.jpg（pr/sheet12.py）。
+ 測試在排隊時不要重新建置，剛好載入會讀不到（v_c 那次就是這樣）。
+ G30：新檔 mods/n34cb_fix5.js（window.__cboff=1 看修前）：英文動一動三步的字、攝影師手機橫放（標題移上去、照片格和快門放右邊）；老師說的選單在 n34c8 已經是博博老師。測試 pr/g30.js。
+ 還沒併：n34c9_theater.js（G17），剩「真的演完一輪」pr/thplay.js 在排隊（結果 pr/t_play.txt）。
+
+[12/25 01:15 第三輪 G17 章末小劇場直放、G34 世界大拼圖]
+ 新檔 mods/n34c9_theater.js（window.__c9off=1 看修前）：直放改成有布幕、舞台前緣的小劇場，場景放大（ZM 表）、主角和寵物在前排、朋友在後排；第 17、25、48 章加一排欄杆花台（PROP），直放和橫放都有。
+ n34cb_fix5.js：拼圖平板直放拼圖片放大、排兩三排；拖的時候只剩那一洲的形狀、中心對準手指；海裡的動物還沒對好地圖前先不出現。
+ n34ca_vine.js：星光舞台結束卡「還得到…和…！」在「和」前面換行，獎品名字不切開。
+ 測試 pr/th.js（75 章拍圖）、thplay.js（真的演完；第 5、10、20、25 章有自己的大結局，不走小劇場）、pz9.js（真的拖、四種大小）；總表 c33s13_theater.jpg（pr/sheet13.py）。拍圖用的字幕「第五章完成了」是測試字，實際演的是各章自己的句子。
+ 看到但沒改：章末頁（chend）手機直放，下面一半是空的深藍色。
+
+[12/25 04:15 第三輪 G36 章末頁＝小劇場的謝幕、R4 盪藤蔓的香蕉]
+ 新檔 mods/n34cc_chend.js（window.__ccoff=1 看修前）：第幾章完成、找到王子（5、10 章）、每一季大結局都改成同一座舞台。只把原本的標題、說明、按鈕「搬」進奶油色牌子（id、事件、說話、計時都是原本的）；
+  朋友＝這一章關卡裡出現最多次的幾位；季完結的朋友站在鋪紅毯的階梯上；換頁時 html.cc34on 會拿掉。布幕和欄杆用 n34c9_theater.js 的 window.C9，所以兩個檔要一起併。
+ n34c9_theater.js：多開放 C9；第 12、51、53、58 章的朋友原本站在水上，直放墊草地或雲朵；第 12 章場景往上抬（LIFT）。
+ n34ca_vine.js：接到的香蕉先拿在手上、飛到下面那一排（星星換成香蕉＋號碼）、最後堆在船上（pile）。
+ 測試 pr/ce.js（75 章拍圖＋查超出、被蓋住、標題換行）、ceplay.js（真的按每顆按鈕、獎狀、轉方向）、ceworld.js（新舊頁面換頁時間比較）、bn.js（香蕉整局）；總表 c33s14_chend.jpg（pr/sheet14.py）。
+ 踩過的坑：換到大地圖要 0.8～1.6 秒（畫地圖），測試只等 1.2 秒會誤判成「按了沒反應」。
+
+[12/25 05:55 H4 小劇場橫放、腳踏車字母路的主角、火箭落地]
+ n34c9_theater.js：橫放也是同一座劇場（布幕、木舞台、奶油色字幕，只在標點換行）；第 17 章公車、小汽車在欄杆外面的馬路上開。原本的樣式條件 min-aspect-ratio:0/1 舊 Safari 可能不認，改成 @media all。
+ n33a1_bike.js：riderSVG 多一個 walk（下車牽車）、rider 多一個 step（走路的腳）、RIDE33.mini（小圖）；m8sg_bike8.js 的 heroBike 改用它（window.__bkold=1 用回舊的小圖），輪子和腳跟著走的距離動。
+  地圖上的車＝在「兜風」裝扮好的那一台；有彩虹鈴鐺禮物、又沒換別的鈴鐺時裝彩虹鈴鐺。
+ n34ca_vine.js：火箭落地字幕（.rk32cap）切詞。
+ 測試 pr/bkh.js（四種樣子放一起比）、cross.js（FULL=1 騎到終點；路上「球滾到路邊」要按鈴）、rk.js（每個星球）、th.js、thplay.js；總表 c33s15_h4.jpg（pr/sheet15.py）。
+
+[12/25 07:50 浴室「玩」的畫面：看得到完整的人（R3 不及格項目）]
+ 新檔 mods/n34cd_bathplay.js → window.BP34：bust（坐在梳妝台後面；o.hand 是吹風機時旁邊站著媽媽，圖用 B31MK.mom）、wash（站在洗手台後面，手伸到水下）、mini（圓框小像，按鈕用）、tie（大髮圈）。臉和衣服都是 N27J.bust，只拿掉垂著的手臂。
+ m9zr_bath24.js：sceneBust 改呼叫 BP34（沒有這個檔就用回舊圖）；浴袍／睡衣的小圖改圓框；art 多開放 bathBG。
+ n26g_game.js：SINK 的位置（水龍頭在左邊 118,240）、sceneWash 開頭、三個進度圈的位置；睡前準備沒有動（B33 做）。
+ n27g_game.js：梳子、鏡子放到桌上（點擊範圍一起移）；髮型按鈕是有臉有肩膀的圓框小像、髮圈放在按鈕中間（g27cd、g27row）。
+ n34c5_menus.js：提示句自己算換行（tipCut／tipLines／tipWrap，window.__c5tipoff=1 看修前）、排順序小卡和按鈕的字不拆詞（wordWrap）；晚上換夜晚的窗戶（winN；睡前準備一定晚上、梳頭髮一定早上、其他照時間）；窗戶只留一扇；手機橫放圖放大到整個高度（c5lg）；
+  小手機步驟列不換行；給別的檔的口：<g data-c5ext data-c5fy data-c5crop …>、window.C5EXT、class="bp34bg" 的背景玩的時候不畫。
+ 測試 pr/tf2.js（真的滑鼠從頭玩到結束卡，HERO VP M HR LITE NOTCH）、b33play.js（B33 的睡前準備照抄過來，確認一起用沒問題）、still.js（把指定的圖放進畫面看）、bt.js（六種玩法每一句提示的換行）；總表 c33s16_bath.jpg（pr/sheet16.py）。
+
+[12/25 11:20 大人不再只有一隻手（R3 複看）]
+ n34cd_bathplay.js 多：lady（B31MK.mom 全身，可拿掉一隻手、往前彎、被東西擋住的地方不畫）、reach（從肩膀伸出去的手臂）、tubMum（放水、試水溫，站在浴缸後面）、petMum（寵物洗澡，站在澡盆左邊）、check（刷牙最後，媽媽拿放大鏡看牙齒；.bp34ck）、face（按鈕上的大人小圖，可加剪刀、戳洞工具）、cupIcon（捧水按鈕）、pool（溫泉題「大人先試」）、walk（故事書牽手）。
+ m9zr_bath24.js：sceneTub、scenePet、刷牙檢查、ADULTI、stepIcon('water') 改呼叫上面的圖；沒有 n34cd 時照原本畫一隻手。
+ n32j2_recycle.js：回收手作的大人手袖子畫長，從畫布邊緣伸進來；按鈕換成大人的臉。n32c4_craft12.js：「請大人幫忙剪」同樣換臉。
+ n26g_game.js：捧水按鈕小圖、小廚師「捏一捏」兩隻手接上袖子。m8tf_quest9.js：溫泉題選項。m9zv_art24.js：《圖書館的小聲音》第 7 頁的大人原本只畫到肩膀（沒有頭），換成媽媽牽手。
+ 測試 pr/mumsheet.js（三種畫面排一張）、svy.js（各遊戲找浮著的手，STEPS=cr,ch,pet,farm,dent,sheet,book）、bkall.js（故事屋全部書頁）、tf2.js；總表 c33s17_adult.jpg（pr/sheet17.py）。
+ n27g_game.js（12:10）：梳頭髮第 2 步的梳子改成直的，從頭頂往外、沿著臉旁邊往下（點左邊走左邊、點右邊走右邊，點中間輪流），以前從臉中間往下會像鬍子。測試 pr/comb.js（量每一格有沒有蓋到臉）、mom.js（媽媽幫忙的每一刻，量有沒有壓到提示和按鈕）。
+
+[12/25 14:15 上傳前三個小修]
+ n34cd_bathplay.js 多 tub（泡澡：頭＋脖子＋肩膀＋搭在浴缸邊的手；頭髮、身體、臉、手分四層，中間夾泡泡；保留 bt24hd、bt24hero）、walk 改回 {back,hold}（hold 畫在主角前面，兩隻手真的牽到）。
+ m9zr_bath24.js：GEO.head.y 168→150（露出肩膀；洗頭、沖水的範圍都用 GEO.head，會一起移）、sceneTub 改呼叫 BP34.tub、浴缸裡的小玩具往左移，不被手蓋到。
+ m9zv_art24.js：《圖書館的小聲音》第 7 頁主角往右移（X 340→362），手機直放媽媽不被切。
+ n32j2_recycle.js：大人的手改成黃色短袖＋露出前臂（跟按鈕上同一位媽媽）；「寶特瓶」不換行；說明只在逗號後面換行。
+ 測試 pr/last3.js（第 7 頁、材料箱、三種手作）、t3.js（排一張看）、tf2.js M=bath；總表 c33s18_last3.jpg（pr/sheet18.py）。

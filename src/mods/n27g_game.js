@@ -201,7 +201,7 @@ const hb27=()=>{let o=V2.bath27;if(!o||typeof o!=='object'||Array.isArray(o))o=V
 const mxc=(a,b,t)=>{try{return mix(a,b,t)}catch(e){return a}};
 const TIES=['#FF7FA8','#7FB8FF','#FFD24D'];
 function combSVG(u,x,y,r=0,glow){return `<g class="g27comb${glow?' g27pulse':''}" transform="translate(${x} ${y}) rotate(${r})"><defs><linearGradient id="${u}cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC8E0"/><stop offset="1" stop-color="#FF8FC0"/></linearGradient></defs>${glow?'<circle r="44" fill="#FFF3B0" opacity=".55"/>':''}<rect x="-40" y="-14" width="80" height="16" rx="8" fill="url(#${u}cb)"/>${Array.from({length:12},(_,i)=>`<rect x="${-36+i*6.4}" y="0" width="3.4" height="18" rx="1.7" fill="#FF9FC8"/>`).join('')}<rect x="-30" y="-11" width="40" height="4" rx="2" fill="#FFFFFF" opacity=".7"/></g>`}
-function mirrorSVG(x,y,glow){return `<g class="g27mir${glow?' g27pulse':''}" transform="translate(${x} ${y})">${glow?'<circle r="54" fill="#FFF3B0" opacity=".55"/>':''}<rect x="-8" y="26" width="16" height="44" rx="8" fill="#B99CFF"/><circle r="38" fill="#B99CFF"/><circle r="30" fill="#DFF4FF"/><path d="M-16 -10 L4 -24 M-14 6 L14 -16" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".8"/></g>`}
+function mirrorSVG(x,y,glow){return `<g class="g27mir${glow?' g27pulse':''}" transform="translate(${x} ${y})">${glow?'<circle r="54" fill="#FFF3B0" opacity=".55"/>':''}<ellipse cx="0" cy="72" rx="25" ry="6.500" fill="#9A7CE0"/><rect x="-8" y="26" width="16" height="46" rx="8" fill="#B99CFF"/><circle r="38" fill="#B99CFF"/><circle r="30" fill="#DFF4FF"/><path d="M-16 -10 L4 -24 M-14 6 L14 -16" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".8"/></g>`}
 // 亂亂的頭髮（翹起來的小撮），中心在頭（250,198）
 const TUFT=[[-34,-62,-30],[-8,-72,-6],[18,-70,14],[42,-56,36],[-52,-34,-60],[56,-30,64]];
 function tufts(hc,n){return TUFT.slice(0,n).map(([x,y,r])=>`<path d="M${250+x} ${198+y} q-6 -18 4 -26 q2 12 8 16 q-2 -14 8 -18 q-2 16 -6 28Z" fill="${hc}" transform="rotate(${r} ${250+x} ${198+y})"/>`).join('')}
@@ -216,7 +216,7 @@ function hairScene(o){const A=HB();const L=A.heroLook();const c=L.boy?'#9FC8FF':
  if(o.style){d=d.replace(/(<g class="bt24bust"[^>]*>)/,`${styleSVG(o.style,o.tie,hc)}$1`);d+=styleSVG(o.style,o.tie,hc,1)}
  if(o.tufts)d+=tufts(hc,o.tufts);
  if(o.combAt)d+=combSVG(uid('cm'),o.combAt[0],o.combAt[1],o.combAt[2]||0,o.combGlow);
- if(o.mirror)d+=mirrorSVG(420,250,o.mirrorGlow);
+ if(o.mirror)d+=mirrorSVG(392,254,o.mirrorGlow);
  if(o.spark)d+=o.spark;
  return d}
 let HTOK=0;
@@ -244,7 +244,7 @@ function startHair(live0){const A=HB();if(!A)return;const $i=id=>document.getEle
  const tip=(k,noSay)=>{G.tipK=k;$i('bt24tip').textContent=T27[k]||'';if(!noSay)sayK(k)};
  const spkB=$i('bt24spk');if(spkB)spkB.addEventListener('click',e=>{if(!live())return;e.stopImmediatePropagation();if(G.tipK)sayK(G.tipK)},true);
  const dots=()=>{$i('bt24dots').innerHTML=steps.map((t,i)=>`<i class="${i<G.si?'on':i===G.si?'now':''}"></i>`).join('');$i('bt24stn').textContent=G.si<steps.length?`${G.si+1}. ${steps[G.si]}`:'完成！'};
- const tools=html=>{const t=$i('bt24tools');t.innerHTML=html||'';t.classList.toggle('empty',!html);fit();requestAnimationFrame(fit);return t};
+ const tools=html=>{const t=$i('bt24tools');t.innerHTML=html||'';t.classList.toggle('empty',!html);t.classList.remove('g27row');fit();requestAnimationFrame(fit);return t};
  let SVG=null;const draw=o=>{const h=$i('bt24stage');h.classList.remove('html');h.innerHTML=`<svg class="bt24svg g27hs" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${hairScene(Object.assign({style:G.style,tie:G.tie},o))}</svg>`;SVG=h.firstChild;
   const pt=e=>{const p=SVG.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=SVG.getScreenCTM();if(!m)return {x:0,y:0};const q=p.matrixTransform(m.inverse());return {x:q.x,y:q.y}};
   SVG.addEventListener('pointerdown',e=>{if(!live()||!G.h)return;G.h(pt(e))});fit()};
@@ -253,28 +253,29 @@ function startHair(live0){const A=HB();if(!A)return;const $i=id=>document.getEle
  const oops=(k,glowFn)=>{G.wrong++;try{sfx('wrong')}catch(e){}tip(k);if(G.wrong>=2&&glowFn)glowFn()};
  dots();
  // 1. 拿梳子
- const s1=()=>{tools('');draw({tufts:G.t,combAt:[420,270,-20],eyes:'open',mouth:'o'});tip(boy?'h_hello_b':'h_hello_p');later(()=>tip('h_comb'),calm?200:3600);
-  G.h=p=>{if(Math.abs(p.x-420)<60&&Math.abs(p.y-270)<50){G.h=null;try{sfx('pop')}catch(e){}next(s2)}else oops('h_comb_hint',()=>draw({tufts:G.t,combAt:[420,270,-20],combGlow:1,mouth:'o'}))}};
+ const s1=()=>{tools('');draw({tufts:G.t,combAt:[398,316,-7],eyes:'open',mouth:'o'});tip(boy?'h_hello_b':'h_hello_p');later(()=>tip('h_comb'),calm?200:3600);
+  G.h=p=>{if(Math.abs(p.x-398)<66&&Math.abs(p.y-312)<54){G.h=null;try{sfx('pop')}catch(e){}next(s2)}else oops('h_comb_hint',()=>draw({tufts:G.t,combAt:[398,316,-7],combGlow:1,mouth:'o'}))}};
  // 2. 梳一梳：點翹起來的頭髮，梳子從上往下梳一下，少一撮
  const s2=()=>{tools('');draw({tufts:G.t,combAt:[330,150,-30]});tip('h_brush');
   G.h=p=>{if(p.x>170&&p.x<330&&p.y>100&&p.y<300){if(G.busy)return;G.busy=1;try{tone(700+(6-G.t)*90,0,.14,'triangle',.08)}catch(e){}
-    G.t=Math.max(0,G.t-1);const cx=Math.max(200,Math.min(300,p.x));
-    draw({tufts:G.t,combAt:[cx,160,0]});
-    const cb=SVG.querySelector('.g27comb');if(cb&&!calm){cb.animate([{transform:`translate(${cx}px,150px) rotate(0deg)`},{transform:`translate(${cx}px,250px) rotate(0deg)`}],{duration:450,easing:'ease-in-out',fill:'forwards'})}
+    G.t=Math.max(0,G.t-1);const sd=Math.abs(p.x-250)>14?(p.x<250?-1:1):(G.t%2?-1:1),cx=x=>250+sd*x,yb=boy?218:262;   // 梳子從頭頂往外、沿著臉的旁邊往下梳（直的、梳齒朝頭髮），不會蓋到眼睛嘴巴
+    draw({tufts:G.t,combAt:[cx(62),boy?182:206,sd*90]});
+    const cb=SVG.querySelector('.g27comb');if(cb&&!calm){cb.animate([{transform:`translate(${cx(22)}px,122px) rotate(${sd*24}deg)`},{transform:`translate(${cx(58)}px,139px) rotate(${sd*62}deg)`,offset:.35},{transform:`translate(${cx(64)}px,${boy?186:200}px) rotate(${sd*90}deg)`,offset:.65},{transform:`translate(${cx(66)}px,${yb}px) rotate(${sd*90}deg)`}],{duration:450,easing:'ease-in-out',fill:'forwards'})}
     later(()=>{G.busy=0;if(G.t===3)sayK('h_brush_mid');
      if(G.t<=0){G.h=null;draw({tufts:0,eyes:'happy',mouth:'open',spark:spark(250,170)});try{sfx('ding22')}catch(e){}tip('h_brushed');later(()=>next(boy?s4:s3),calm?300:2200)}
      else draw({tufts:G.t,combAt:[330,150,-30]})},calm?60:520)}
    else oops('h_brush_hint')}};
  // 3. 綁頭髮（公主）：髮型 → 髮圈
  const s3=()=>{draw({});tip('h_style');
-  const styBtn=k=>`<button class="btn bt24act g27sty" data-s="${k}" type="button"><span class="bt24ai"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="30" fill="${L.skin}"/><path d="M28 60 Q26 26 60 24 Q94 26 92 60 Q84 40 60 40 Q36 40 28 60Z" fill="${L.hair}"/>${k==='pony'?`<path d="M88 44 Q112 52 108 84 Q100 70 92 60Z" fill="${L.hair}"/><circle cx="90" cy="46" r="6" fill="#FF7FA8"/>`:k==='twin'?`<path d="M30 46 Q6 56 12 88 Q20 70 28 60Z M90 46 Q114 56 108 88 Q100 70 92 60Z" fill="${L.hair}"/><circle cx="30" cy="48" r="6" fill="#FF7FA8"/><circle cx="90" cy="48" r="6" fill="#FF7FA8"/>`:`<circle cx="60" cy="18" r="14" fill="${L.hair}"/><rect x="48" y="28" width="24" height="6" rx="3" fill="#FF7FA8"/>`}</svg></span><span>${T27['s_'+k]}</span></button>`;
-  tools(['pony','twin','bun'].map(styBtn).join(''));
+  const P3=window.BP34,mini=k=>P3&&P3.mini?P3.mini({wear:'pj',c:L.boy?'#9FC8FF':'#FFC0DA',eyes:'open',mouth:'smile'},styleSVG(k,TIES[0],L.hair),styleSVG(k,TIES[0],L.hair,1)):null;   // 按鈕上的小像：有臉、有肩膀，放在圓框裡
+  const styBtn=k=>mini(k)?`<button class="btn bt24act g27sty g27cd" data-s="${k}" type="button"><span class="bt24ai">${mini(k)}</span><span>${T27['s_'+k]}</span></button>`:`<button class="btn bt24act g27sty" data-s="${k}" type="button"><span class="bt24ai"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="30" fill="${L.skin}"/><path d="M28 60 Q26 26 60 24 Q94 26 92 60 Q84 40 60 40 Q36 40 28 60Z" fill="${L.hair}"/>${k==='pony'?`<path d="M88 44 Q112 52 108 84 Q100 70 92 60Z" fill="${L.hair}"/><circle cx="90" cy="46" r="6" fill="#FF7FA8"/>`:k==='twin'?`<path d="M30 46 Q6 56 12 88 Q20 70 28 60Z M90 46 Q114 56 108 88 Q100 70 92 60Z" fill="${L.hair}"/><circle cx="30" cy="48" r="6" fill="#FF7FA8"/><circle cx="90" cy="48" r="6" fill="#FF7FA8"/>`:`<circle cx="60" cy="18" r="14" fill="${L.hair}"/><rect x="48" y="28" width="24" height="6" rx="3" fill="#FF7FA8"/>`}</svg></span><span>${T27['s_'+k]}</span></button>`;
+  tools(['pony','twin','bun'].map(styBtn).join('')).classList.add('g27row');
   $i('bt24tools').querySelectorAll('.g27sty').forEach(b=>b.onclick=()=>{if(!live())return;G.style=b.dataset.s;try{sfx('pop')}catch(e){}draw({});sayK('s_'+G.style);later(tieStep,calm?200:1200)})};
- const tieStep=()=>{tip('h_tie');tools(TIES.map((c,i)=>`<button class="btn bt24act g27tie" data-i="${i}" type="button" aria-label="髮圈"><span class="bt24ai"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="${c}" stroke-width="10"/><circle cx="24" cy="22" r="3" fill="#fff" opacity=".8"/></svg></span></button>`).join(''));
+ const tieStep=()=>{tip('h_tie');tools(TIES.map((c,i)=>`<button class="btn bt24act g27tie${window.BP34&&BP34.tie?' g27cd':''}" data-i="${i}" type="button" aria-label="髮圈"><span class="bt24ai">${window.BP34&&BP34.tie?BP34.tie(c):`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="${c}" stroke-width="10"/><circle cx="24" cy="22" r="3" fill="#fff" opacity=".8"/></svg>`}</span></button>`).join('')).classList.add('g27row');
   $i('bt24tools').querySelectorAll('.g27tie').forEach(b=>b.onclick=()=>{if(!live())return;G.tie=TIES[+b.dataset.i];try{sfx('gem')}catch(e){}tools('');draw({eyes:'happy',mouth:'open',spark:spark(G.style==='bun'?250:G.style==='twin'?250:300,150)});sayK('h_cute');later(()=>next(s4),calm?300:1800)})};
  // 4. 照鏡子
  const s4=()=>{tools('');draw({mirror:1});tip('h_mirror');
-  G.h=p=>{if(Math.abs(p.x-420)<60&&Math.abs(p.y-260)<70){G.h=null;try{sfx('ding22')}catch(e){}draw({mirror:1,eyes:'happy',mouth:'open',spark:spark(250,180)+spark(420,250)});later(finish,calm?300:1400)}else oops('h_mirror_hint',()=>draw({mirror:1,mirrorGlow:1}))}};
+  G.h=p=>{if(Math.abs(p.x-392)<64&&Math.abs(p.y-264)<76){G.h=null;try{sfx('ding22')}catch(e){}draw({mirror:1,eyes:'happy',mouth:'open',spark:spark(250,180)+spark(392,250)});later(finish,calm?300:1400)}else oops('h_mirror_hint',()=>draw({mirror:1,mirrorGlow:1}))}};
  function finish(){if(!live())return;G.si=steps.length;dots();const o=hb27();o.n++;o.style=G.style||o.style||null;sv2();
   let gem=0;try{const P5=window.__P5;if(P5&&typeof P5.gems==='function')gem=P5.gems('bt24Day')}catch(e){}
   const k=boy?'done_hair_b':'done_hair_p';
@@ -287,6 +288,9 @@ function startHair(live0){const A=HB();if(!A)return;const $i=id=>document.getEle
  s1()}
 {const st=document.createElement('style');st.textContent=`.g27pulse{animation:g27pulse 1s ease-in-out 3}@keyframes g27pulse{50%{opacity:.55}}.g27tw{animation:g27tw .9s ease-out forwards}@keyframes g27tw{from{opacity:1}to{opacity:0}}
 .bt24tools .g27sty .bt24ai svg,.bt24tools .g27tie .bt24ai svg{width:56px;height:56px;display:block}.bt24tools .g27sty,.bt24tools .g27tie{min-height:44px}
+#screen .bt24tools .g27cd{flex:1 1 0;min-width:0;max-width:150px;flex-direction:column;gap:4px;padding:8px 6px 9px;border-radius:26px;font-size:clamp(17px,4.6vw,22px)}#screen .bt24tools .g27cd .bt24ai{width:clamp(64px,19vw,96px)!important;height:auto!important;aspect-ratio:1;margin:0}#screen .bt24tools .g27cd .bt24ai svg{width:100%;height:100%;display:block}#screen .bt24tools .g27cd>span:last-child{white-space:nowrap}#screen .bt24tools .g27tie.g27cd{max-width:118px;padding:9px}
+#screen .bt24.land .bt24tools .g27cd{flex:none;width:138px}#screen .bt24.land .bt24tools .g27cd .bt24ai{width:88px!important;height:88px!important}#screen .bt24.land .bt24tools .g27tie.g27cd{width:112px}
+#screen .bt24.phl .bt24tools.g27row{flex-direction:row;flex-wrap:nowrap;gap:8px}#screen .bt24.phl .bt24tools .g27cd{flex:1 1 0;width:auto;max-width:112px;padding:5px 4px 7px;font-size:17px;gap:2px;letter-spacing:0}#screen .bt24.phl .bt24tools .g27cd .bt24ai{width:64px!important;height:64px!important}
 @media (prefers-reduced-motion:reduce){.g27pulse,.g27tw{animation:none}}body.lite .g27pulse,body.lite .g27tw{animation:none}`;document.head.appendChild(st)}
 
 /* __G27_MORE__ */

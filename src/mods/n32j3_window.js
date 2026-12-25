@@ -19,7 +19,7 @@ window.__hm32scene=function(k,c){try{if((c>=0&&c<=10)||c===14||c===24){const R=(
 const CN=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'];
 const seaOf=c=>c<15?1:Math.floor((c-15)/5)+2;           // c＝0 起算的章
 // 只放戶外的風景（主對話 12/22：室內的章節看起來像窗外是另一間房間）
-const INDOOR=new Set(['hall','museum','festival19','market','lab','digsite','home31','stationery32','kitchen33','party34','safety39','metro41','library42','clinic43','museum45','fire46','police47','home50','map52','music61','rehearsal62','theater64','check66','gym67','snack68','bath69','night70']);
+const INDOOR=new Set(['hall','museum','festival19','market','lab','digsite','home31','stationery32','kitchen33','party34','safety39','metro41','library42','clinic43','museum45','fire46','police47','home50','map52','music61','rehearsal62','theater64','check66','gym67','snack68','bath69','night70','class71','block72','shelf74']);
 window.__hm32indoor=k=>INDOOR.has(k);
 const SKYIC='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="40" cy="24" r="13" fill="#FFD84A"/><circle cx="36" cy="20" r="4" fill="#fff" opacity=".6"/><path d="M8 50 Q2 50 4 42 Q8 34 16 37 Q18 26 30 28 Q38 24 43 33 Q56 32 56 43 Q56 50 50 50Z" fill="#fff"/></svg>';
 window.__hm32rows=function(tile,P){try{P=P.filter(p=>!INDOOR.has(p.k));const by={};P.forEach(p=>{const s=seaOf(p.c);(by[s]=by[s]||[]).push(p)});
