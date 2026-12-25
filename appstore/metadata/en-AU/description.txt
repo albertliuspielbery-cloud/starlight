@@ -5,7 +5,7 @@ The entire game is in Traditional Chinese—menus, stories and voice-over are al
 There are no ads, and no purchase screens ever interrupt play. You set the daily time limit, and a progress report shows what your child has learned. No account is needed, and it works offline.
 
 WHAT PARENTS CAN COUNT ON
-• Step-by-step learning: 60 chapters cover all 37 Zhuyin symbols, tones and blending, all 26 uppercase and lowercase letters, counting to 100, addition and subtraction within 20, telling time, money and measuring.
+• Step-by-step learning: 75 chapters cover all 37 Zhuyin symbols, tones and blending, all 26 uppercase and lowercase letters, counting to 100, addition and subtraction within 20, telling time, reading a calendar, making change and measuring.
 • Clear audio throughout: every question, story and hint has pre-recorded Mandarin or English voice-over, so pre-readers can play independently.
 • Official stroke order: Zhuyin strokes follow Taiwan's Ministry of Education handbook. Kids watch a demonstration, trace, then write on their own, with gentle prompts if a stroke goes the wrong way. Left-handed mode included.
 • Screen time controls: optional break reminders and a daily limit of 20, 30, 45 or 60 minutes.
@@ -13,22 +13,23 @@ WHAT PARENTS CAN COUNT ON
 • Low-pressure play: no points lost, no timed questions, no game over. A wrong answer gets another try with a hint, and your child's pet can remove one wrong choice.
 
 FOR PARENTS
-• Progress report: see days played, minutes spent, newly mastered symbols, letters and numbers, areas that need practice and ideas for what to try next. Save it as an image to share with family; all data stays on your device.
+• Progress report: see days played, minutes spent, newly mastered symbols, letters and numbers and areas that need practice. Save it as an image for family; all data stays on your device.
 • Targeted practice: select specific Zhuyin symbols or letters your child finds tricky. They come up first in practice mode and rotate out once mastered.
 • Custom quizzes: pick topics and length, then agree on a small reward together.
 • Flexible settings: three difficulty levels, a "listen before answering" option and adjustable handwriting sensitivity.
 • Multiple profiles: separate progress for siblings on one device.
 
 WHAT KEEPS IT FUN
-• A story in every chapter: explore forests, the ocean, dinosaurs, outer space, the rainforest, countries around the world, an arts festival and a health check.
-• A home to decorate: customise the bedroom, bathroom and pet house, and practise everyday habits like brushing teeth, bathing and combing hair.
-• Growing pets: pets grow up, walk around and cuddle, and never get sad if your child takes a break.
-• Mini-games that vary each round: colouring, crafts, fossil digs, little chef, rocket flight, world puzzles and more.
-• Daily visitors: a different old friend stops by each day with a postcard and a small gift for the house.
+• A story in every chapter: explore the ocean, dinosaurs, outer space, the rainforest, countries around the world, an arts festival and a kindergarten classroom.
+• A home to decorate: arrange the bedroom, living room and study, and practise everyday habits like brushing teeth and bathing.
+• Growing pets: pets grow up, cuddle and play in their own playroom, and never get sad if your child takes a break.
+• Mini-games that vary each round: block towers, colouring, crafts, fossil digs, little chef, little dentist, rocket flight and more.
+• Daily visitors: an old friend stops by each day with a postcard and a small gift.
 • Dress-up: mix and match outfits, hairstyles and expressions with a magic sparkle.
 
-NEW IN 3.2: LITTLE BODY EXPERT
-It's health-check day at kindergarten: explore the five senses, bend joints with a wooden puppet, follow food through the body, wait for a new tooth, and go to bed early to grow. New lessons cover easily confused Zhuyin sounds, nine letter sounds, and subtraction within 20. Plus an animal dentist game, a sleepy koala pet, photo trips, and furniture you can arrange yourself.
+NEW IN 3.3
+• A Friend's Heart: Duoduo, a shy young donkey, joins the class. Her ears droop when she's shy and perk up when she's happy. Kids practise saying hello, sharing, losing gracefully, telling the truth, and knowing when to tell a grown-up.
+• Starlight Maze: drag a finger to bring lost friends home and find the right Zhuyin, letter or number key for each gate. The path is new every time, and kids can draw their own.
 
 HOW TO UNLOCK
 • Chapters 1–5 are open right away. Parents can unlock the Full Version in the Parents' Area to access Chapter 6 onward, including future chapters.
