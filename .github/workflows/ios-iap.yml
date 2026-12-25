@@ -19,3 +19,10 @@ jobs:
         run: |
           python3 -m pip install -q pyjwt cryptography
           python3 app/ci_iap.py app/iap_review.png
+      # 3.3：完整版商品說明更新後，幫 3.3 版選好最新建置、列出還缺什麼（不會送審）
+      - name: 選建置、送審前檢查
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 app/ci_ready.py 3.3 2026-12-25T15:20:00Z
