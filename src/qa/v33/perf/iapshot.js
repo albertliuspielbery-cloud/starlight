@@ -1,0 +1,1 @@
+const L=require('../shots33/lib');(async()=>{const b=await L.chromium.launch();const p=await L.open(b,{dev:'iap',owned:[],save:L.save55('princess',{progs:Array(20).fill(10),ch:19,chDone:20})});await L.clean(p);await L.ev(p,'window.__iapShopRaw()');await p.waitForTimeout(1800);await p.screenshot({path:'/tmp/s35/iap_review.png'});await b.close()})()

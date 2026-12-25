@@ -1,0 +1,3 @@
+const L=require('../shots33/lib');(async()=>{const b=await L.chromium.launch();const p=await L.open(b,{dev:'iphone',save:L.save55('princess',{progs:Array(75).fill(10),ch:74,chDone:75}),scale:1});
+for(const c of ["(go('title'))","(setCh(7),S.prog=4,go('stage'))","(go('world'))","(setCh(7),S.prog=4,go('stage'))"]){await L.clean(p);await L.ev(p,`(()=>{hush();going=false;${c}})()`);await p.waitForTimeout(2600);console.log(c,await p.evaluate(()=>document.body.className+' ## '+[...document.querySelectorAll('#bar button')].map(b=>b.id+'.'+b.className+' '+(b.getAttribute('aria-label')||'')+' '+getComputedStyle(b).display+' '+getComputedStyle(b).visibility+' '+b.offsetWidth).join(' | ')))}
+await b.close()})()

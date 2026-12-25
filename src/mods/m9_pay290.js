@@ -12,6 +12,7 @@ if(typeof IS_APP==='undefined'||!IS_APP||typeof STAGES==='undefined'||typeof FUL
 /* ---------- 1. full＝全部的段（動態：看 STAGES 現在有哪些段；之後 push 新段也自動包含） ---------- */
 // FULLSET 那一行原文不能改（app/mkapp.py 會檢查），所以只換掉它的 includes；用到 FULLSET 的地方（m67 stageOpen、promo 的 own）都會跟著變
 try{Object.defineProperty(FULLSET,'includes',{value:id=>STAGES.some(s=>s[0]===id),configurable:true})}catch(e){console.log('pay290 fullset',e)}
+// 7.3.1（2026-12-25）：第 1～20 章永久免費；下面第 2 段的購買畫面文字已由 n35a_free20.js 整個換掉
 const hasFull=()=>{try{return iapOwned().includes('full')}catch(e){return false}};
 const allOpen=()=>{try{return STAGES.every(([id])=>stageOpen(id))}catch(e){return false}};
 const CN='零一二三四五六七八九';
@@ -53,10 +54,10 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- 3. 遊戲設定的「購買」區塊 ---------- */
 if(typeof parentPanel==='function'){const _pp=parentPanel;parentPanel=function(){const r=_pp.apply(this,arguments);try{
  const box=[...document.querySelectorAll('.iappp')].pop();if(!box)return r;
- const n=box.querySelector('.iapppn:not(.bkgap)');if(n&&!allOpen())n.textContent='第一～五章免費；第六章以後買「完整版」一次全部打開，永久使用，可恢復購買';
+ const n=box.querySelector('.iapppn:not(.bkgap)');if(n&&!allOpen())n.textContent='第 1～20 章永久免費；第 21 章以後買「完整版」一次全部打開，永久使用';
  // 只有後面幾段（例如兌換碼拿到第二十一～二十五章）：原本寫「先解鎖第六～二十章」，現在單段不賣了
  const g=box.querySelector('.bkgap');if(g){const m=String(g.textContent).match(/^(.*)已經打開了！/);
-  g.textContent=(m?m[1]+'已經打開了！':'')+'前面的章節要先玩完才會玩到；買「完整版」就能從第六章一路玩下去。'}
+  g.textContent=(m?m[1]+'已經打開了！':'')+'前面的章節要先玩完才會玩到；買「完整版」就能從第 21 章一路玩下去。'}
 }catch(e){console.log('pay290 pp',e)}return r}}
 /* ---------- 4. 版本紀錄：App 版不再提合購 ---------- */
 try{if(typeof VLOG!=='undefined')VLOG.forEach(v=>{if(v&&typeof v[2]==='string'&&/合購/.test(v[2])){

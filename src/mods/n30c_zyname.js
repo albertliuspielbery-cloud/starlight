@@ -51,7 +51,7 @@ let moT=0;new MutationObserver(()=>{if(moT)return;moT=requestAnimationFrame(()=>
  if(S.screen==='cashier')cashBoard()}catch(e){console.log('zn30 mo',e)}})}).observe(document.body,{childList:true,subtree:true});
 // 家長專區：注音名牌 開／關
 if(typeof homeHub==='function'){const _hb=homeHub;homeHub=function(){const r=_hb.apply(this,arguments);try{if((S.chDone|0)<46)return r;const ov=$$('.overlay').pop();const card=ov&&$('.card.hub',ov);if(!card||$('.hrow[data-k="zn30"]',card))return r;
-  const b=document.createElement('button');b.className='hrow';b.dataset.k='zn30';const lab=()=>`<span class="hic">${art('🏷️')}</span><span class="htx"><b>注音名牌：${V2.zn30off?'關':'開'}</b><small>房間、收藏櫃、小超市的東西旁邊出現國字和注音（只用學過的注音）</small></span><i>›</i>`;b.innerHTML=lab();
+  const b=document.createElement('button');b.className='hrow';b.dataset.k='zn30';const lab=()=>`<span class="hic z7hic">${art('🏷️')}</span><span class="htx"><b>注音名牌：${V2.zn30off?'關':'開'}</b><small>房間、收藏櫃、小超市的東西旁邊出現國字和注音（只用學過的注音）</small></span><i>›</i>`;b.innerHTML=lab();
   const ref=$('.hrow[data-k="s10parent"]',card)||$('.hrow[data-k="guide"]',card)||$('.hrow',card);ref?ref.after(b):card.appendChild(b);
   b.onclick=()=>{V2.zn30off=!V2.zn30off;try{save2()}catch(e){}try{sfx('pop')}catch(e){}b.innerHTML=lab()}}catch(e){console.log('zn30 hub',e)}return r}}
 window.__ZN30={W,learned,canShow,showTag};

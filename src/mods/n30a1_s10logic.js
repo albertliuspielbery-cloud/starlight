@@ -520,7 +520,7 @@ const st=document.createElement('style');st.id='n30a1-css';st.textContent=`
 try{const c=window.__svCh41;
  if(typeof c==='number'&&c>=CI0&&c<CHAPTERS.length&&c!==S.ch&&c<=Math.max(S.chDone||0,0)&&s10Open(c)
   &&(typeof window.__chOpen!=='function'||window.__chOpen(c))){setCh(c);try{save()}catch(e){}}}catch(e){console.log('ch56restore',e)}
-try{if(S.screen==='title'&&!document.querySelector('.overlay'))setTimeout(()=>{try{if(S.screen==='title'&&!document.querySelector('.overlay'))show('title')}catch(e){}},0)}catch(e){}
+/* 首頁重畫：等 n31a1_s11logic 一次畫好 */
 window.__s10={SZ,CI0,CIL,CH10,D10,Q10_0,GIFT,ROOM10,grandFinale10,certShow10,zyShow,inS10,fb10,DATA,PH:{pet:PH_PET,badge:PH_BADGE,mini:PH_MINI,room:PH_ROOM,friend:PH_FR},pic:window.__s10pic};
 }catch(e){console.log('n30a1',e);window.__s10err=String(e&&e.stack||e)}
 }).toString()+')()')})();

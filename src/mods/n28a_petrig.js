@@ -74,13 +74,13 @@ function face(el,dir){if(!el||(dir!=='L'&&dir!=='R'))return;const st=stOf(el);
 function walk(el,on){if(!el)return;const st=stOf(el);st.walk=!!on&&!still();if(on)st.center=false;apply(el)}
 function setDir(el,dir){const st=stOf(el);st.dir=dir;st.stage=0;apply(el)}
 // 自動模式：看容器在畫面上的位置
-const FOL=new Set();let RAF=0;
+const FOL=new Set();let RAF=0,LT=0;
 function follow(el,opt){if(!el)return;const st=stOf(el);st.fol=Object.assign({min:.4},opt||{});st.lx=null;st.lm=0;st.acc=0;if(!st.fol.ref)st.fol.ref=el.parentElement;FOL.add(el);apply(el);if(!RAF)RAF=requestAnimationFrame(tick)}
 function unfollow(el){FOL.delete(el)}
-function tick(t){RAF=0;for(const el of FOL){if(!el.isConnected){FOL.delete(el);continue}const st=stOf(el);if(!st.fol){FOL.delete(el);continue}
+function tick(t){RAF=0;const gap=t-LT;if(gap<44&&gap>=0){if(FOL.size)RAF=requestAnimationFrame(tick);return}const fr=Math.max(1,Math.min(3,gap/16.7));LT=t;for(const el of FOL){if(!el.isConnected){FOL.delete(el);continue}const st=stOf(el);if(!st.fol){FOL.delete(el);continue}
   const r=el.getBoundingClientRect();let rx=0,ry=0;const rf=st.fol.ref;if(rf&&rf.isConnected){const q=rf.getBoundingClientRect();rx=q.left;ry=q.top}const x=r.left+r.width/2-rx,y=r.top-ry;if(st.lx==null){st.lx=x;st.ly=y;st.lm=0;continue}
   const dx=x-st.lx,dy=y-st.ly;st.lx=x;st.ly=y;
-  if(Math.abs(dx)>st.fol.min||Math.abs(dy)>st.fol.min){st.lm=t;if(!st.walk)walk(el,true);st.acc=Math.sign(dx)===Math.sign(st.acc)?st.acc+dx:dx;
+  if(Math.abs(dx)>st.fol.min*fr||Math.abs(dy)>st.fol.min*fr){st.lm=t;if(!st.walk)walk(el,true);st.acc=Math.sign(dx)===Math.sign(st.acc)?st.acc+dx:dx;
    if(Math.abs(st.acc)>3){const d=(st.fol.inv?-1:1)*st.acc>0?'R':'L';if(d!==st.dir||st.stage)face(el,d);}}
   else if(st.walk&&t-st.lm>250)walk(el,false);
   else if(!st.walk&&st.lm&&t-st.lm>2500&&!st.center){const sv=svgOf(el);const D=sv&&DEF[sv.dataset.p8k];if(D&&D.view==='front'){st.center=true;apply(el)}}

@@ -58,8 +58,10 @@ const sh={};for(let k=1;k<10;k++)sh[k*10]=`rotate(${k%2?16:-14}deg)`;css+=kf('p8
 const se={};for(let k=1;k<10;k++)se[k*10]=`rotate(${k%2?-10:9}deg)`;css+=kf('p8xfe',se);
 css+=kf('p8xfh',{20:'rotate(-3deg)',40:'rotate(3deg)',60:'rotate(-2deg)'});css+=kf('p8xfb',{40:`translateY(${U(-1)})`});
 rule('fluff',TAIL,'p8xft');rule('fluff',' .p8-earL, .p8-earR','p8xfe');rule('fluff',HEAD,'p8xfh');rule('fluff',BODY,'p8xfb');
-css+=`body.lite svg.p8r[class*="p8x-"] *{animation:none!important}
-@media (prefers-reduced-motion:reduce){svg.p8r[class*="p8x-"] *{animation:none!important}}`;
+// 7.3.1 效能：原本寫 [class*="p8x-"] *，任何元素換 class 都會讓底下整棵重算樣式（每次約 50ms）；改成列出反應的 class
+const ANYX='svg.p8r:is('+Object.values(CLS).map(x=>'.p8x-'+x).join(',')+')';
+css+=`body.lite ${ANYX} *{animation:none!important}
+@media (prefers-reduced-motion:reduce){${ANYX} *{animation:none!important}}`;
 {const st=document.createElement('style');st.id='p28react';st.textContent=css;document.head.appendChild(st)}
 // 觸發：.pk6w 加上反應 class 時，給裡面的 svg 加 p8x-名稱
 function prep(sv){const D=P.DEF[sv.dataset.p8k];if(!D)return false;const vb=(sv.getAttribute('viewBox')||'0 0 100 100').split(/[\s,]+/).map(Number);

@@ -49,6 +49,10 @@ if 'font-tw-PLACEHOLDER.woff2' in s:
         subprocess.run(['pyftsubset',str(H/'font/GenSenRounded2TW-M.otf'),f'--text-file={H}/font/chars_tw.txt','--flavor=woff2',f'--output-file={cache}','--layout-features=*','--desubroutinize'],check=True)
     th=hashlib.md5(open(cache,'rb').read()).hexdigest()[:8];tw=f'font-tw-{th}.woff2'
     shutil.copy(cache,W/tw);s=s.replace('font-tw-PLACEHOLDER.woff2',tw);print('台灣字形',len(han),'字 →',tw,cache.stat().st_size//1024,'KB')
+# 4c. 樣式規則改寫（意思一樣、比對比較快）：tools/cssopt.py
+sys.path.insert(0,str(H/'tools'));import cssopt
+s,_cl,_cs=cssopt.opt(s)
+if os.environ.get('CSSLOG'):print('樣式改寫',len(_cl),'條，略過',len(_cs))
 # 5. 網頁版輸出
 for f in os.listdir(REPO):
     if f.endswith(('.png','.webmanifest','.html')) and f!='index.html':shutil.copy(REPO/f,W/f)

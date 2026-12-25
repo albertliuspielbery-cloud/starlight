@@ -487,7 +487,8 @@ body.lite .s11bhero .s11bpin{animation:none}
 try{const c=window.__svCh41;
  if(typeof c==='number'&&c>=CI0&&c<CHAPTERS.length&&c!==S.ch&&c<=Math.max(S.chDone||0,0)&&s11Open(c)
   &&(typeof window.__chOpen!=='function'||window.__chOpen(c))){setCh(c);try{save()}catch(e){}}}catch(e){console.log('ch61restore',e)}
-try{if(S.screen==='title'&&!document.querySelector('.overlay'))setTimeout(()=>{try{if(S.screen==='title'&&!document.querySelector('.overlay'))show('title')}catch(e){}},0)}catch(e){}
+try{window.__bkGuard&&window.__bkGuard()}catch(e){}   // 先把進度放回來，補發獎品才算得到
+try{if(S.screen==='title'&&!document.querySelector('.overlay'))show('title')}catch(e){}   // 第七～十一季一起重畫這一次（以前每季各畫一次，開機慢）
 window.__s11={SZ,CI0,CIL,CH11,D11,Q11_0,GIFT,ROOM11,grandFinale11,certShow11,inS11,fb11,DATA,lvScene,PH:{pet:PH_PET,badge:PH_BADGE,mini:PH_MINI,room:PH_ROOM,friend:PH_FR}};
 }catch(e){console.log('n31a1',e);window.__s11err=String(e&&e.stack||e)}
 }).toString()+')()')})();

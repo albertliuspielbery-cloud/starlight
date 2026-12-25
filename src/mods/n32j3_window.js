@@ -75,7 +75,7 @@ const css=document.createElement('style');css.id='n32j3-window';css.textContent=
 .win9card .hm32row .win9t{flex:0 0 118px;scroll-snap-align:start}
 @media (max-width:600px),(max-height:500px){.win9card .hm32row .win9t{flex-basis:98px}.hm32sl{font-size:15px}}
 /* 選風景的時候，後面的房間先停下來，縮圖畫得比較快 */
-body:has(.win9card) .rscene2,body:has(.win9card) .rscene2 *{animation-play-state:paused!important}
+body.w9on .rscene2,body.w9on .rscene2 *{animation-play-state:paused!important}
 /* 只在兩片窗簾中間、窗框直條的兩邊（雲不會蓋到窗簾和窗框）；兩邊淡淡地進出 */
 .rscene2>.hm32life{position:absolute;left:71.3%;top:15.2%;width:14%;height:21%;overflow:hidden;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 50%,transparent 50.5%,transparent 55.5%,#000 56%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 50%,transparent 50.5%,transparent 55.5%,#000 56%,#000 91%,transparent 100%)}
 /* 晚上房間會蓋一層暗暗的色調：選了風景的時候，窗戶那一塊不蓋（邊邊淡淡地接起來），風景才看得到顏色 */

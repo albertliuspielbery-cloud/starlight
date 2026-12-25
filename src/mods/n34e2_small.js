@@ -18,7 +18,7 @@ const sayT=t=>{try{hush();say([t])}catch(e){}};
 const DIM='.overlay,.ch5menu,.ph8menu,.gl8menu,.pz9menu,.vn29menu,.gb9menu,.gc9menu,.pm32pick,.h29cab,.h29big';
 function dims(){const root=scr();if(!root)return;$a(DIM,root).forEach(e=>{if(e.__m34d===e.className)return;const c=getComputedStyle(e);if(c.position==='fixed'){e.__m34d=e.className;return}
  let p=e.parentElement,clip=false;while(p&&p!==root){const q=getComputedStyle(p);if(q.overflowX!=='visible'||q.overflowY!=='visible'){clip=true;break}p=p.parentElement}
- e.__m34d=e.className;if(clip)return;const bg=c.backgroundColor;if(!/rgba\(/.test(bg))return;e.style.borderRadius='0';e.style.boxShadow='0 0 0 200vmax '+bg})}
+ e.__m34d=e.className;if(clip)return;const bg=c.backgroundColor;if(!/rgba\(/.test(bg))return;e.style.borderRadius='0';e.style.boxShadow='0 0 0 var(--dim35,60vmax) '+bg;try{window.__dim35&&__dim35(e)}catch(x){}})}
 /* ---------- C2：返回鈕的字 ---------- */
 function backLab(){const u=$1('.ub22:not([hidden]) .ub22l');if(!u)return;const t=u.textContent+innerWidth;if(u.__m34t===t&&u.style.transform!=null&&u.__m34w===u.offsetWidth)return;u.style.transform='';const r=u.getBoundingClientRect();if(!r.width)return;const d=6-r.left;if(d>0)u.style.transform=`translateX(${Math.ceil(d)}px)`;u.__m34t=t;u.__m34w=u.offsetWidth}
 // 大地圖（chapters）：章節列表往下讓一點，「首頁」才不會壓到「第一段」

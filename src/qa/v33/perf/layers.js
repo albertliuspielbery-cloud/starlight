@@ -1,0 +1,6 @@
+const L=require('../shots33/lib');const E=process.env;
+(async()=>{const b=await L.chromium.launch();const S=L.save55('princess',{progs:Array(75).fill(10),ch:74,chDone:75});
+ for(const dev of (E.DEV||'iphone,ipad').split(',')){const p=await L.open(b,{dev,save:S});const c=await p.context().newCDPSession(p);let LY=[];c.on('LayerTree.layerTreeDidChange',e=>{if(e.layers)LY=e.layers});await c.send('DOM.enable');await c.send('LayerTree.enable');
+ for(const s of (E.SCR||'title,world,park,home29,room2,play33,maze33,tower33,chef5,vine6,dent32').split(',')){await L.clean(p);await L.ev(p,`(()=>{hush();going=false;S.from='park';go('${s}')})()`);await p.waitForTimeout(3000);const d=dev==='iphone'?9:4;const A=LY.filter(l=>l.drawsContent).map(l=>[Math.round(l.width*l.height*d*4/1e6*10)/10,l.width+'x'+l.height,l.backendNodeId]);A.sort((a,b)=>b[0]-a[0]);const sum=A.reduce((x,y)=>x+y[0],0);let nm=[];for(const q of A.slice(0,+(E.TOP||5))){try{const r=await c.send('DOM.describeNode',{backendNodeId:q[2]});const at=r.node.attributes||[];nm.push(q[0]+'MB '+q[1]+' '+r.node.nodeName+'.'+((at[at.indexOf('class')+1]||'')+'').slice(0,40)+'#'+(at.includes('id')?at[at.indexOf('id')+1]:''))}catch(e){nm.push(q[0]+'MB '+q[1])}}
+  console.log(dev,s.padEnd(8),'圖層',A.length,'合計',Math.round(sum)+'MB',nm.join(' ｜ '))}
+ await p.ctx.close()}await b.close()})()

@@ -418,7 +418,7 @@ const st=document.createElement('style');st.textContent=`
 try{const c=window.__svCh41;
  if(typeof c==='number'&&c>=CI0&&c<CHAPTERS.length&&c!==S.ch&&c<=Math.max(S.chDone||0,0)&&s8Open(c)
   &&(typeof window.__chOpen!=='function'||window.__chOpen(c))){setCh(c);try{save()}catch(e){}}}catch(e){console.log('ch46restore',e)}
-try{if(S.screen==='title'&&!document.querySelector('.overlay'))setTimeout(()=>{try{if(S.screen==='title'&&!document.querySelector('.overlay'))show('title')}catch(e){}},0)}catch(e){}
+/* 首頁重畫：等 n31a1_s11logic 一次畫好 */
 window.__s8={SZ,CI0,CIL,CH8,D8,Q8_0,GIFT,ROOM8,grandFinale8,cert8Show,inS8,fb8,art:window.__s8art,DATA,PH:{pet:PH_PET,badge:PH_BADGE,mini:PH_MINI,room:PH_ROOM}};
 }catch(e){console.log('m8sc',e);window.__s8err=String(e&&e.stack||e)}
 }).toString()+')()')})();

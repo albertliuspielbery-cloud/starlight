@@ -458,7 +458,7 @@ try{const c=window.__svCh41;
 {const _rq7=renderQ;renderQ=function(){S.__auto=null;return _rq7.apply(this,arguments)}}
 function autoAnswer(){try{if(typeof S.__auto==='function'){S.__auto();return true}const el=$(`.play [data-v="${String(S.ans).replace(/"/g,'\\"')}"]`);if(el){el.click();return true}}catch(e){}return false}
 // 主程式已經先畫好首頁（mods 在 show('title') 之後才跑）：重畫一次，App 首頁「家長購買新章節」才會算到 stage9
-try{if(S.screen==='title'&&!document.querySelector('.overlay'))setTimeout(()=>{try{if(S.screen==='title'&&!document.querySelector('.overlay'))show('title')}catch(e){}},0)}catch(e){}
+/* 首頁重畫：等 n31a1_s11logic 一次畫好 */
 window.__s7={SZ,CI0,CIL,CH7,D7,Q7_0,GIFT,grandFinale7,cert7Show,isS7,recOK,autoAnswer,inS7,art:window.__s7art,DATA,LEARN:()=>CH7.map(c=>D7[c].learn||'').join('')};
 
 }).toString()+')()')})();

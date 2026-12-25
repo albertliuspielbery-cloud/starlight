@@ -22,6 +22,8 @@ PETS AND HOME
 • A bigger home with a living room and a study, a wall for certificates, window views to change, and furniture to rearrange
 
 ALSO NEW
+• Chapters 1–20 are now open right away
+• Faster launch, screen changes, and world map
 • Redrawn scenes, menus, story pages, and reward screens that are easier to see on a phone held upright
 • Six new storybooks
 • A fix for the app possibly not opening on older systems (iOS 15 to 16.3)

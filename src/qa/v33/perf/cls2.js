@@ -1,0 +1,7 @@
+const L=require('../shots33/lib');
+(async()=>{const b=await L.chromium.launch();const S=L.save55('princess',{progs:Array(75).fill(10),ch:74,chDone:75});const p=await L.open(b,{dev:'iphone',save:S,scale:1});await L.clean(p);await L.ev(p,"(()=>{hush();going=false;S.from='park';go('world')})()");await p.waitForTimeout(3500);
+const T=()=>p.evaluate(()=>{const B=document.body;const el=document.querySelector('#screen .arc:last-child *')||document.querySelector('#screen');const T=f=>{const t=[];for(let i=0;i<7;i++){f();const a=performance.now();getComputedStyle(el).color;t.push(performance.now()-a)}t.sort((a,b)=>a-b);return t[3].toFixed(1)};return 'zzz '+T(()=>B.classList.toggle('zzz'))+' speaking '+T(()=>B.classList.toggle('speaking'))+' scr '+T(()=>{B.dataset.scr=B.dataset.scr==='world'?'zz':'world'})+' #app '+T(()=>document.querySelector('#app').classList.toggle('zzz'))+' wbody '+T(()=>document.querySelector('.wbody').classList.toggle('zzz'))+' style '+T(()=>{document.querySelector('#app').style.opacity=Math.random()>.5?'1':'.999'})});
+console.log('原本',await T());
+const drop=re=>p.evaluate(re=>{const R=new RegExp(re);let n=0;const w=g=>{for(let i=g.cssRules.length-1;i>=0;i--){const x=g.cssRules[i];if(x.selectorText){if(R.test(x.selectorText)){g.deleteRule(i);n++}}else if(x.cssRules&&x.type!==7)w(x)}};for(const s of document.styleSheets)w(s);return n},re);
+for(const re of ['p8x-"\\] \\*','\\[class[\\^*]?=[^\\]]*\\]\\S*[ >+~]',':has\\(']){console.log('拿掉',re,await drop(re),await T())}
+await b.close()})()

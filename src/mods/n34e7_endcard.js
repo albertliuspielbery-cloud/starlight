@@ -73,7 +73,7 @@ function dress(ov){if(window.__e34old||window.__e34cold||!ov||!ov.classList)retu
  const cs=getComputedStyle(c);const bd=parseFloat(cs.borderLeftWidth)||0,ar=/grid|flex/.test(cs.display);
  // 邊框粗了，裡面的寬度要跟原本一樣（按鈕才不會被擠到下一行）
  const pad=()=>{['--pl','--pr'].forEach(k=>c.style.removeProperty(k));c.classList.remove('pd34');const q=getComputedStyle(c);const L=Math.max(4,parseFloat(q.paddingLeft)+bd-4),R=Math.max(4,parseFloat(q.paddingRight)+bd-4),B=Math.max(6,parseFloat(q.paddingBottom)+bd-4),T=Math.max(6,parseFloat(q.paddingTop)+bd-4);c.style.setProperty('--pl',L+'px');c.style.setProperty('--pr',R+'px');c.style.setProperty('--pb',B+'px');c.style.setProperty('--pt',T+'px');c.classList.add('pd34')};
- ov.classList.add('ov34e');c.classList.add('e34');arrows(c);badge(c);c.querySelectorAll('p').forEach(x=>{if(!x.closest('button'))ph(x)});const hset=()=>{let h=c.querySelector(':scope>h2');if(!h&&ar){h=c.querySelector(':scope>.pkL>h2,:scope>.pkR>h2,:scope>.r26er>h2,:scope>.f26er>h2');if(h)c.insertBefore(h,c.firstChild)}if(h&&ar&&h.textContent.trim()){c.__h2=h;h.classList.add('hd34');c.classList.add('h34')}else{c.__h2=null;c.classList.remove('h34')}};
+ ov.classList.add('ov34e');c.classList.add('e34');try{window.__dim35&&__dim35(ov)}catch(e){}arrows(c);badge(c);c.querySelectorAll('p').forEach(x=>{if(!x.closest('button'))ph(x)});const hset=()=>{let h=c.querySelector(':scope>h2');if(!h&&ar){h=c.querySelector(':scope>.pkL>h2,:scope>.pkR>h2,:scope>.r26er>h2,:scope>.f26er>h2');if(h)c.insertBefore(h,c.firstChild)}if(h&&ar&&h.textContent.trim()){c.__h2=h;h.classList.add('hd34');c.classList.add('h34')}else{c.__h2=null;c.classList.remove('h34')}};
  pad();hset();const rs=()=>{if(!c.isConnected){removeEventListener('resize',rs);return}pad();c.__st=null;c.style.removeProperty('translate');head(c)};addEventListener('resize',rs);head(c);setTimeout(()=>head(c),420);try{document.fonts.ready.then(()=>head(c))}catch(e){}
  tune(c,c);let q=new Set(),t=0;const run=()=>{t=0;if(!c.isConnected){mo.disconnect();return}const L=[...q];q.clear();mo.disconnect();badge(c);if(L.includes(c)&&(c.__h2?!c.contains(c.__h2):c.querySelector(':scope>h2')))hset();L.forEach(e=>{if(e.isConnected&&c.contains(e))tune(c,e)});if(L.includes(c))head(c);else still(c);watch()};
  const mo=new MutationObserver(m=>{for(const r of m){let e=r.target;if(e.nodeType!==1)e=e.parentElement;if(!e||e.closest('svg'))continue;q.add(e===c?c:e)}if(q.size){if(!t)t=requestAnimationFrame(run);clearTimeout(c.__t34);c.__t34=setTimeout(()=>{q.add(c);if(!t)run()},320)}});
@@ -84,7 +84,7 @@ new MutationObserver(m=>{for(const r of m)for(const a of r.addedNodes)if(a.nodeT
 window.CARD34E={dress,tune};
 const css=document.createElement('style');css.id='n34e7-css';css.textContent=`
 /* 變暗的底蓋滿整個螢幕；卡片再寬也不會撐出畫面 */
-.ov34e.ov34e{background:rgba(40,24,96,.52)!important;box-shadow:0 0 0 200vmax rgba(40,24,96,.52)!important;border-radius:0!important;grid-template-columns:minmax(0,1fr)}.ov34e>.card.e34.e34{min-width:0}
+.ov34e.ov34e{background:rgba(40,24,96,.52)!important;box-shadow:0 0 0 var(--dim35,60vmax) rgba(40,24,96,.52)!important;border-radius:0!important;grid-template-columns:minmax(0,1fr)}.ov34e>.card.e34.e34{min-width:0}
 .ov34e>.card.e34.e34{--gold:#8A46B4;color:#4A3560;background:linear-gradient(180deg,#FFFEF9,#FFF3DC);border:4px solid #F4C65E;border-radius:32px;box-shadow:0 0 0 3px rgba(255,244,206,.55),0 14px 34px rgba(40,18,90,.42),inset 0 0 0 3px #FFFFFF}
 .ov34e>.card.e34.pd34.pd34{padding:var(--pt) var(--pr) var(--pb) var(--pl)!important}
 .ov34e>.card.e34 h2{color:#8A46B4;text-shadow:none}
