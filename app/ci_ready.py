@@ -42,6 +42,17 @@ except Exception as e:
 app = [a for a in call('GET', f'/v1/apps?filter[bundleId]={BUNDLE}')['data'] if a['attributes']['bundleId'] == BUNDLE][0]['id']
 vs = call('GET', f'/v1/apps/{app}/appStoreVersions?filter[platform]=IOS&limit=10')['data']
 out += ['版本：' + '、'.join(f'{v["attributes"]["versionString"]}（{v["attributes"].get("appStoreState")}）' for v in vs[:4])]
+if len(sys.argv) > 3 and sys.argv[3] == 'check':   # 只看狀態，什麼都不改
+    for x in vs[:3]:
+        b = call('GET', f'/v1/appStoreVersions/{x["id"]}/build')
+        out.append(f'{x["attributes"]["versionString"]}：{x["attributes"].get("appStoreState")}，建置 {(b.get("data") or {}).get("attributes", {}).get("version")}')
+    for r in call('GET', f'/v1/reviewSubmissions?filter[app]={app}&filter[platform]=IOS&limit=10')['data']:
+        s = r['attributes']
+        if s.get('state') != 'COMPLETE':
+            n = call('GET', f'/v1/reviewSubmissions/{r["id"]}/items?limit=20')['data']
+            out.append(f'審查單：{s.get("state")}，{len(n)} 項（{"、".join(str(i["attributes"].get("state")) for i in n)}），送出時間 {s.get("submittedDate")}')
+    print('\n'.join(out))
+    raise SystemExit(0)
 v = [x for x in vs if x['attributes']['versionString'] == VER]
 if not v:
     print(f'::error::App Store Connect 上還沒有 {VER} 版，先跑「App Store 上架資料」'); raise SystemExit(1)
