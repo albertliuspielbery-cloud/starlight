@@ -1,6 +1,6 @@
 /* ================= 3.4 家長專區：留個評分、畫面的白天和晚上（n36a4_parent.js）—— 2026-12-29 星光工作室 Starlight Studio（全部原創，著作權與 IP 屬於星光工作室） =================
  * 1. 「留個評分」放在說明那一組（過了家長鎖才看得到），打開商店的評論頁。照 Apple 規定：不送東西、不限定幾顆星、不自己做評分視窗、不會自己跳出來。文字 12/29 家長同意。
- * 2. 遊戲設定「聲音與畫面」多一項：畫面的白天和晚上（跟著時間／固定白天／固定晚上），存 V2.tod36：auto／day／night。首頁固定晚上，不受影響。
+ * 2. 遊戲設定「聲音與畫面」多一項：畫面的白天和晚上（跟著時間／固定白天／固定晚上），存 V2.tod36：auto／day／night。首頁也跟著變（n36b_home.js，四個時段都是深色）。
  * 沒有給孩子聽的句子。 */
 (function(){if(typeof window.__ev!=='function')return;window.__ev('('+(function(){try{
 const URLR='https://apps.apple.com/app/id6820335492?action=write-review';
@@ -13,7 +13,7 @@ try{if(typeof homeHub==='function'){const _h=homeHub;homeHub=function(){const r=
 /* 畫面的白天和晚上 */
 const cur=()=>{const v=V2.tod36;return v==='day'||v==='night'?v:'auto'};
 try{if(typeof parentPanel==='function'){const _p=parentPanel;parentPanel=function(){const r=_p.apply(this,arguments);try{const ov=$$('.overlay').pop(),card=ov&&$('.card',ov);if(card&&!$('#tod36',card)){const d=document.createElement('div');d.id='tod36';
-  d.innerHTML=`<span class="lab">畫面的白天和晚上</span><div class="seg">${[['auto','跟著時間'],['day','固定白天'],['night','固定晚上']].map(([k,n])=>`<button type="button" data-t="${k}" aria-pressed="${cur()===k}">${n}</button>`).join('')}</div><p class="small">遊樂園、大地圖、我的家會跟著真的時間變成早上、白天、黃昏、晚上。首頁一直是晚上。</p>`;
+  d.innerHTML=`<span class="lab">畫面的白天和晚上</span><div class="seg">${[['auto','跟著時間'],['day','固定白天'],['night','固定晚上']].map(([k,n])=>`<button type="button" data-t="${k}" aria-pressed="${cur()===k}">${n}</button>`).join('')}</div><p class="small">首頁、遊樂園、大地圖、我的家會跟著真的時間變成早上、白天、黃昏、晚上。首頁不管什麼時間都是深色的，也都看得到星星。</p>`;
   const done=[...card.children].reverse().find(x=>x.tagName==='BUTTON')||null;done?card.insertBefore(d,done):card.appendChild(d);
   $$('[data-t]',d).forEach(b=>b.onclick=()=>{V2.tod36=b.dataset.t;try{save2()}catch(e){}$$('[data-t]',d).forEach(x=>x.setAttribute('aria-pressed',x===b));try{sfx('pop')}catch(e){}try{window.dispatchEvent(new Event('tod36'))}catch(e){}})}}catch(e){console.log('tod36 set',e)}return r}}}catch(e){}
 const css=document.createElement('style');css.id='r36css';css.textContent=`.r36c{max-width:min(calc(100vw - 32px),480px);text-align:center}.r36i{display:block;width:84px;height:84px;margin:0 auto 4px}.r36i svg{width:100%;height:100%}.r36c p{line-height:1.7}`;document.head.appendChild(css);
