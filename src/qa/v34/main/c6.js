@@ -1,0 +1,7 @@
+const L=require('/home/claude/w/s7/qa/v33/shots33/lib');(async()=>{const b=await L.chromium.launch();const O='/home/claude/w/s7/qa/v34/main/';
+for(const [hero,dev] of [['princess','ipad'],['prince','iphone']]){const p=await L.open(b,{dev,hero,owned:['full'],save:L.save55(hero,{look:{dress:hero==='prince'?'b_basic':'basic',pet:'unicorn'},progs:Array(75).fill(10),ch:5,chDone:75}),scale:.6});await L.clean(p);
+ console.log('==',hero,await L.ev(p,`(()=>{const P=__st19.capture(5),PL=__st19.plan(5,P);return PL.segs.map(s=>s.at+'['+s.pages.map(p=>(p.c36?'★':'')+(p.t||'').replace(/\\u2060/g,'')+' <'+(p.scene&&p.scene.querySelector('.actors')?p.scene.querySelectorAll('.actors>*').length+'人 '+p.scene.className:'沒圖')+'>').join('／')+']').join('\\n')})()`));
+ await L.ev(p,`(()=>{hush();going=false;S.ch=5;go('story19',{mode:'seg',c:5,k:0})})()`);await p.waitForTimeout(1800);await p.screenshot({path:O+`c6_${hero}.png`});
+ await L.ev(p,`(()=>{hush();going=false;S.ch=54;go('story19',{mode:'st33end',c:54,to:'park'})})()`);await p.waitForTimeout(1500);for(let q=0;q<5;q++){const t=await p.evaluate(()=>!!document.querySelector('.c36photo'));if(t)break;await p.evaluate(()=>{const b=[...document.querySelectorAll('#screen button')].find(b=>/下一頁|繼續|翻/.test(b.textContent+b.getAttribute('aria-label')));b&&b.click()});await p.waitForTimeout(1200)}await p.screenshot({path:O+`c6_${hero}_55.png`});
+ console.log('錯誤',p.errs.slice(0,4).join('|')||'沒有');await p.close()}
+await b.close()})()
