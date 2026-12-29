@@ -46,7 +46,7 @@ async function arrive(){if(busy||!st().q.length||S.screen!=='room')return;const 
   for(let i=0;i<q.length;i++){const o=st();o.l.push(q[i]);if(o.l.length>KEEP)o.l=o.l.slice(-KEEP);o.n=(+o.n||0)+1;sv();const la=mount();if(!la)break;
    const all=[...la.querySelectorAll('[data-c]')].filter(e=>!e.classList.contains('w36c'));const me=all[all.length-1];
    if(me){const r=me.getBoundingClientRect(),v=sc.getBoundingClientRect();const wx=v.left+v.width*.78,wy=v.top+v.height*.24;const fly=document.createElement('div');fly.className='w36fly';fly.innerHTML=star(q[i][0]);const z=Math.max(40,Math.min(r.width,120));if(me.ownerSVGElement)me.__top=r.bottom-z*1.1;fly.style.cssText=`left:${r.left}px;top:${me.__top||r.top}px;width:${z}px;height:${z}px`;document.body.appendChild(fly);me.style.opacity=0;
-    try{sfx('gem')}catch(e){}const sp=sayR([i?null:T.in,{pause:200},T[q[i][0]]].filter(Boolean));
+    try{sfx('gem')}catch(e){}const sp=sayR([i||q[i][0]==='gold'?null:T.in,{pause:200},T[q[i][0]]].filter(Boolean));
     if(RM()){await W(200)}else{try{await fly.animate([{transform:`translate(${wx-r.left}px,${wy-(me.__top||r.top)}px) rotate(-40deg)`,opacity:0},{transform:`translate(${(wx-r.left)*.72}px,${(wy-r.top)*.4-40}px) rotate(20deg)`,opacity:1,offset:.35},{transform:'translate(0,0) rotate(0)',opacity:1}],{duration:1700,easing:'cubic-bezier(.4,.1,.3,1)'}).finished}catch(e){await W(300)}}
     me.style.opacity='';fly.remove();try{if(!RM()&&typeof burstEl==='function')burstEl(me,14)}catch(e){}await Promise.race([sp,W(9000)])}
    if(S.screen!=='room')break}

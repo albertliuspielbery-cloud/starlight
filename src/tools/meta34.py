@@ -14,9 +14,9 @@ W('zh-Hant/release_notes.txt','''這次有三位新朋友加入，迷宮也變�
 ・故事、題目、我的家和小遊戲裡都會遇到他們，認識以後會送小禮物
 
 【迷宮大冒險】
-・30 關，從森林一路走到星空，每次的路都不一樣
+・30 關，走過森林、海底、糖果、冰雪、星空，每次的路都不一樣
 ・每 5 關有一座比畫面還大的迷宮；後面還要上樓下樓、照順序送禮物
-・岔路有腳印，寵物也會帶路，不怕走不出來
+・迷路了，按一下寵物就會帶路，不怕走不出來
 ・闖關的時候也會遇到迷宮
 
 【願望星】
@@ -43,7 +43,7 @@ t=t[:a]+'''【三位新朋友（3.4 新內容）】
 孩子好好吃飯、有禮貌、自己收玩具，爸媽可以在家長專區送他一顆願望星。六種顏色代表六件好事，掛在孩子的房間裡，十顆會連成一個星座。送出去的星星不會收回。
 
 【迷宮大冒險】
-30 關，從森林一路走到星空，每次的路都不一樣。每 5 關有一座比畫面還大的迷宮，路上要找對的注音、字母、數字鑰匙開門。岔路有腳印，寵物也會帶路，不怕走不出來。也可以自己畫一個迷宮，請爸爸媽媽走走看。
+30 關，走過森林、海底、糖果、冰雪、星空，每次的路都不一樣。每 5 關有一座比畫面還大的迷宮，路上要找對的注音、字母、數字鑰匙開門。迷路了，按一下寵物就會帶路。也可以自己畫一個迷宮，請爸爸媽媽走走看。
 
 '''+t[b:]
 t=rep(t,'・今天的小客人：','・白天和晚上：遊樂園、大地圖和自己的家會跟著時間變，晚上看得到星星和月亮。\n・今天的小客人：')
@@ -55,9 +55,9 @@ THREE NEW FRIENDS
 • Kids meet them in stories, questions, mini-games, and at home, and each brings a small gift
 
 MAZE ADVENTURE
-• 30 levels from the forest to the stars, with a new path every time
+• 30 levels through forest, sea, candy, snow, and stars, with a new path every time
 • Every fifth level is a maze bigger than the screen. Later ones add stairs and deliveries in order
-• Footprints at each fork and a helpful pet, so no one gets stuck
+• Tap the pet any time to see the way, so no one gets stuck
 • Mazes also appear in the story chapters
 
 WISH STARS
@@ -65,7 +65,7 @@ WISH STARS
 • Six colors for six good habits. Stars hang in your child's room, and ten make a constellation
 
 DAY AND NIGHT
-• The park, world map, and home change from morning to night with the clock. Parents can also set one time of day
+• The park, world map, and home change from morning to night with the clock. Parents can also keep it on day or night
 
 ALSO NEW
 • Six coloring pages and a paper puppet craft with all five friends

@@ -5,10 +5,11 @@
 (function(){if(typeof window.__ev!=='function')return;window.__ev('('+(function(){try{
 if(window.__c36off)return;
 const T={ruby:['早安！跑一圈，身體就醒了！','先喝水，再一起跑！'],mia:['我的小車車，輪子一直掉。沒關係，再試一次！','紙箱先不要丟，可以做房子喔！'],leo:['噓，你看！那一顆最亮。','星星都出來了。看完星星，就去睡覺喔。']};
+const DUSK=['太陽快下山了，我們再跑一圈！','先喝水，再一起跑！'];   // 黃昏不說早安
 const EN={ruby:"Hi! I'm Ruby.",mia:"Hi! I'm Mia.",leo:"Hi! I'm Leo."},NM={ruby:'露比',mia:'米亞',leo:'里歐'},NEED={ruby:2,mia:3,leo:4};
 const BOY=()=>{try{return !!ISBOY}catch(e){return window.HERO==='prince'}};
 const PRN=()=>{try{return NPCP}catch(e){return '公\u2060主'}};
-const TP=()=>BOY()?`${PRN()}說：「我來找你玩了！你在做什麼？」`:'王子說：「我來找你玩了！你在做什麼？」';
+const TP=()=>BOY()?`${PRN()}說：「我來找你玩了！你在做什麼？」`:'王子說：我來找你玩了！你在做什麼？';
 const phase=()=>{try{if(window.TOD36&&TOD36.phase)return TOD36.phase()}catch(e){}const h=new Date().getHours();return h>=5&&h<8?'dawn':h>=8&&h<16?'day':h>=16&&h<18?'dusk':'night'};
 const sayR=p=>{try{hush()}catch(e){}try{return Promise.resolve(say(p.filter(Boolean)))}catch(e){return Promise.resolve()}};
 const RM=()=>{try{return !!reduced||document.body.classList.contains('lite')}catch(e){return false}};
@@ -18,7 +19,7 @@ const know=id=>(S.chDone|0)>=NEED[id];
 /* 望遠鏡（架在地上） */
 const SCOPE='<svg viewBox="0 0 120 130" aria-hidden="true"><defs><linearGradient id="c36tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB4F0"/><stop offset="1" stop-color="#3A66B8"/></linearGradient></defs><path d="M58 72 L30 126 M58 72 L60 128 M58 72 L88 126" stroke="#8A5A34" stroke-width="6" stroke-linecap="round"/><g transform="rotate(-32 58 66)"><rect x="18" y="54" width="70" height="22" rx="9" fill="url(#c36tb)"/><rect x="82" y="49" width="16" height="32" rx="7" fill="#F2C04A"/><rect x="8" y="58" width="14" height="14" rx="5" fill="#2F4A86"/><rect x="24" y="58" width="52" height="5" rx="2.500" fill="#fff" opacity=".4"/></g><circle cx="58" cy="70" r="7" fill="#F2C04A"/></svg>';
 let k0={};
-const bind=(b,id)=>b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();try{sfx('pop')}catch(_){}const n=k0[id]=(k0[id]||0)+1;b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');if(id==='pal')return sayR([TP()]);sayR([n%3===0?{en:EN[id]}:T[id][(n-1)%3]])});
+const bind=(b,id)=>b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();try{sfx('pop')}catch(_){}const n=k0[id]=(k0[id]||0)+1;b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');if(id==='pal')return sayR([TP()]);sayR([n%3===0?{en:EN[id]}:(id==='ruby'&&phase()==='dusk'?DUSK:T[id])[(n-1)%3]])});
 /* 我的家外面：世界座標（高 600、地板 y=520） */
 function homeF(){const w=document.querySelector('#screen .h29w'),vp=document.querySelector('#screen .h29vp');if(!w||!vp)return;w.querySelectorAll('.c36h').forEach(x=>x.remove());const ph=phase();
  const L=ph==='dawn'||ph==='dusk'?[{id:'ruby',pose:'run',x:1000,run:1}]:ph==='day'?[{id:'mia',pose:'hold',x:1335}]:[{id:'leo',pose:'point',x:1660,sc:1}];

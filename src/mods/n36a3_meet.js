@@ -17,7 +17,7 @@ function open(id,opt){const bod=cast(id,'wave')||cast(id,'stand');if(!bod)return
  let k=0;const go=$('.m36go',ov);sayR([opt&&opt.again?null:T.owl,{pause:250},T[id]]);
  $('.m36k',ov).onclick=()=>{try{sfx('pop')}catch(e){}k++;sayR([k%2?{en:EN[id]}:T[id]])};
  go.onclick=()=>{try{sfx('pop')}catch(e){}if(!opt||!opt.again){const o=st();o.m[id]=md();o.d=day();try{save2()}catch(e){}}
-  if(it&&!(S.owned||[]).includes(it.id)&&!(opt&&opt.again)){try{S.owned.push(it.id);S.newPrize=[it.id];save()}catch(e){}let pic='';try{pic=itemPic(it.id)}catch(e){}$('.m36c',ov).innerHTML=`<h2>${it.name}</h2><div class="m36g">${pic}</div><button class="btn m36ok" type="button">好棒！</button>`;sayR([T.gift]);try{sfx('gem');if(!document.body.classList.contains('lite'))confetti()}catch(e){}$('.m36ok',ov).onclick=()=>{hush();ov.remove()}}else{hush();ov.remove()}};
+  if(it&&!(S.owned||[]).includes(it.id)&&!(opt&&opt.again)){try{S.owned.push(it.id);S.newSeen=[...new Set([...(S.newSeen||[]),it.id])];save()}catch(e){}let pic='';try{pic=itemPic(it.id)}catch(e){}$('.m36c',ov).innerHTML=`<h2>${it.name}</h2><div class="m36g">${pic}</div><button class="btn m36ok" type="button">好棒！</button>`;sayR([T.gift]);try{sfx('gem');if(!document.body.classList.contains('lite'))confetti()}catch(e){}$('.m36ok',ov).onclick=()=>{hush();ov.remove()}}else{hush();ov.remove()}};
  return ov}
 const itemPic=id=>{try{if(window.CASTART36&&CASTART36.item)return CASTART36.item(id)||''}catch(e){}try{return typeof thumb==='function'?thumb(id):''}catch(e){return ''}};
 window.MEET36={T,EN,NM,NEED,met:id=>!!st().m[id],next,open};
