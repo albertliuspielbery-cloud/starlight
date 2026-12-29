@@ -40,7 +40,11 @@ for f in os.listdir(SRC):
   if (f.endswith('.woff2') and f in h) or f.endswith(('.png','.webmanifest')):shutil.copy(SRC+'/'+f,DST+'/'+f)
 vi=re.search(r"const VOICE_INDEX='([^']+)'",h).group(1)
 j=json.load(open(SRC+'/voice/'+vi,encoding='utf-8'))
-shutil.copy(SRC+'/voice/'+vi,DST+'/voice/'+vi)
+# 用不到的錄音不放進 App（清單 voice_skip.txt；語音包本身不改）
+sk=[l.rstrip('\n') for l in open(HERE/'voice_skip.txt',encoding='utf-8') if l.strip() and not l.startswith('#')]
+gone=sum(1 for k in sk if j['clips'].pop(k,None) is not None)
+json.dump(j,open(DST+'/voice/'+vi,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+print('用不到的錄音',len(sk),'段，這次拿掉',gone,'段')
 packs={}
 n=0;tot=0;seen=set()
 for k,e in j['clips'].items():
