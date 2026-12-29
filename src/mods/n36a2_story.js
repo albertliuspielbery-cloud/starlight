@@ -40,7 +40,7 @@ const group=(base,photo)=>{const sc=scOf(base,five(),1);if(!sc)return null;sc.cl
 /* 第 6 章開頭第一句「找到王子以後，大家一起開舞會」：五個人都在 */
 /* 第 75 章最後的合照：大家回到城堡前面拍（背景是新首頁的城堡，跟著現在的時間） */
 const atCastle=sc=>{try{const H=window.HOME36;if(!sc||!H||!H.scene||(H.state&&H.state.off))return sc;const w=innerWidth,h=innerHeight,[W,K,art]=w>h&&h<520?[800,485,[215,16,370,238]]:w<h&&w/h<.52?[720,1000,[50,200,620,470]]:[1000,1000,[150,130,700,520]];
- const r=H.scene({W,H:K,ph:H.phase(),lite:document.body.classList.contains('lite'),art,pr:[-9999,0,1,1],zones:[[W*.1,K*.8,W*.8,K*.2]]}),d=document.createElement('div');d.innerHTML=r.svg;const g=d.firstElementChild,b=sc.querySelector('svg.bg');if(!g||!b)return sc;
+ const r=H.scene({W,H:K,ph:H.phase(),lite:document.body.classList.contains('lite'),nomush:1,art,pr:[-9999,0,1,1],zones:[[W*.1,K*.8,W*.8,K*.2]]}),d=document.createElement('div');d.innerHTML=r.svg;const g=d.firstElementChild,b=sc.querySelector('svg.bg');if(!g||!b)return sc;
  g.setAttribute('class','bg');g.removeAttribute('width');g.removeAttribute('height');g.setAttribute('preserveAspectRatio','xMidYMax slice');b.replaceWith(g)}catch(e){console.log('c36 castle',e)}return sc};
 const party=p0=>{let v=null,done=0;const o=Object.assign({},p0);delete o.scene;const old=p0.scene;Object.defineProperty(o,'scene',{configurable:true,enumerable:true,get(){if(!done){done=1;try{v=group(p0,0)||old}catch(e){v=old}}return v},set(x){done=1;v=x}});o.c36=1;return o};
 const has=(L,t)=>L.some(p=>p.t===t);
