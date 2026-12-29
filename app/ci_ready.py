@@ -53,6 +53,12 @@ if len(sys.argv) > 3 and sys.argv[3] == 'check':   # 只看狀態，什麼都不
         rel = lambda k: inc.get((lambda d: (d.get('type'), d.get('id')))((x['relationships'].get(k, {}).get('data') or {})), {})
         a = x['attributes']
         out.append(f'建置 {rel("preReleaseVersion").get("version")}（{a["version"]}）：{a["processingState"]}，TestFlight 內部 {rel("buildBetaDetail").get("internalBuildState")}，上傳 {a["uploadedDate"]}')
+    # 上傳紀錄：還沒變成建置以前（處理中、被退）只有這裡看得到
+    q = call('GET', f'/v1/apps/{app}/buildUploads?limit=50', soft=True) or {'data': []}
+    L = sorted(q['data'], key=lambda x: str(x['attributes'].get('uploadedDate') or x['attributes'].get('createdDate')), reverse=True)
+    for x in L[:3]:
+        a = x['attributes']; z = a.get('state') or {}
+        out.append(f'上傳紀錄 {a.get("cfBundleShortVersionString")}（{a.get("cfBundleVersion")}）：{z.get("state")}，{a.get("uploadedDate") or a.get("createdDate")}，錯誤 {json.dumps(z.get("errors") or [], ensure_ascii=False)[:900]}，提醒 {json.dumps(z.get("warnings") or [], ensure_ascii=False)[:600]}')
     for r in call('GET', f'/v1/reviewSubmissions?filter[app]={app}&filter[platform]=IOS&limit=10')['data']:
         s = r['attributes']
         if s.get('state') != 'COMPLETE':
