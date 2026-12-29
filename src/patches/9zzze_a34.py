@@ -80,7 +80,8 @@ r("await(k==='draw'?U.paper(","await(k==='adv36'?MZADV36.card(e,e.clientWidth,e.
 r("const k=b.dataset.k;if(u)return;if(k==='draw'){","const k=b.dataset.k;if(u)return;if(k==='adv36'){u=1;snd('pop');b.classList.add('sel');wk++;if(HA)HA.set('hop');setTimeout(()=>{if(live())MZADV36.map()},calm?20:240);return}if(k==='draw'){")
 # 11. 亮亮的小點：先放好 40 顆輪流用，不要一直加、刪元素（每加一個，整個畫面的樣式就重算一次，舊 iPad 會頓）。看起來一樣，原本五個地方也比較順
 r(" const spark=(x,y,n=8,cs)=>{if(calm)return;if(stg.childElementCount>130)return;cs=cs||['#FFE27A','#FFFFFF','#FF9FC4','#9FE0FF'];for(let i=0;i<n;i++){const s=document.createElement('i');s.className='mzsk';const a=i/n*Math.PI*2+Math.random()*.5,d=Z.p*(.5+Math.random()*.5);s.style.cssText=`left:${px(x)}px;top:${py(y)}px;--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d*.8).toFixed(0)}px;--c:${cs[i%cs.length]}`;stg.appendChild(s);setTimeout(()=>s.remove(),700)}};",' const spark=(x,y,n=8,cs)=>{if(calm)return;cs=cs||[\'#FFE27A\',\'#FFFFFF\',\'#FF9FC4\',\'#9FE0FF\'];if(!g.skp||!g.skp.isConnected){const d=document.createElement(\'div\');d.className=\'mzskb\';d.innerHTML=\'<i class="mzsk"></i>\'.repeat(40);g.skp=stg.appendChild(d);g.skn=0}for(let i=0;i<n;i++){const s=g.skp.children[g.skn++%40],a=i/n*Math.PI*2+Math.random()*.5,d=Z.p*(.5+Math.random()*.5);s.style.cssText=`left:${px(x)}px;top:${py(y)}px;--c:${cs[i%cs.length]}`;try{s.animate([{transform:\'translate(0,0)\',opacity:1},{transform:`translate(${(Math.cos(a)*d).toFixed(0)}px,${(Math.sin(a)*d*.8).toFixed(0)}px)`,opacity:0}],{duration:680,easing:\'ease-out\'})}catch(e){}}};')
-_f=_p.Path('mods/n34d_maze.js')
+import sys as _sy
+_f=_p.Path(_sy.argv[0] or '.').resolve().parent/'mods/n34d_maze.js'
 if not _f.exists(): _f=_p.Path(_os.path.abspath('.'))/'mods/n34d_maze.js'
 _t=_f.read_text(encoding='utf-8')
 for a,b,n in R: assert _t.count(a)==n,('patch9zzze_a34：n34d_maze.js 找不到或次數不對',a[:90],_t.count(a),'要',n)
