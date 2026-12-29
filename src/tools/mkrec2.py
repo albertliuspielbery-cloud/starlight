@@ -14,7 +14,7 @@ VO={'z':'zh-TW-HsiaoChenNeural','dz':'zh-TW-HsiaoYuNeural','pz':'zh-TW-YunJheNeu
 FILES=['v22_misc','v22_giftcore','v22_giftitems','v22_hands','s8_content_keys','s8_prince','s8_learn','s8_safe','p23','h23','b23','g23','v23_chend','s9_content_keys','s9_prince','s9_learn','s9_quest','s9_puzzle','s9w','bt24','h24','p24','vo24_fix','v25','V25C','H25','COL25','V26C','H26','ST26','G26','V27C','H27','ST27','G27','W29','GA29','GB29','GC29','H29','S10_keys','S10_content','S10_types','S10_hello','PS30_pass','ZN30_name','OG30_old','G30_v','G30_st','C30','H30_home','B30_books','T30_fix','S11_keys','S11_content','S11_types','HS31_hop','GM31_gems','TR31_treasure','MG31_games','G31_v','G31_st','H31_home','B31_books','V31R','T31_fix','S12_keys','DT32_keys','SH32_keys','DN32_keys','RK32_keys','MG32_keys','S12_content','S12_types','DT32_dentist','MG32_games','SH32_shop','DN32_dance','RK32_rocket','G32_v','ST32_st','H32_home','B32_books','GL32_globe','PM32_post','RC32_recycle','HM32_home','CAM32_photo','V32R','F91_fix','ST33','BD33_band','BT33_boat','RD33','DC33_dice','DX33','MV33','KP33','S13_keys','TW33_keys','SH33_keys','H33_home','B33_books','P33_play','P33_pets','A34_fix','MZ33_maze','CK33_cookie','E33_menus','W36_wish','C36_cast','M36_maze']
 ff=f'{H}/lines/force_{nn}.txt';FORCE=set(open(ff,encoding='utf-8').read().split('\n'))-{''} if os.path.exists(ff) else set()   # 已經有錄音、但要重錄的 key
 # 3.4：三位主角自己說的話用自己的聲音（台灣語音只有三種大人聲音，調高後再用 tools/kidvo.py 把整段往上移一點，聽起來像小朋友）
-SPK={'mi':('zh-TW-HsiaoYuNeural','+22%','+2%',1.07),'ru':('zh-TW-HsiaoChenNeural','+26%','+10%',1.03),'le':('zh-TW-YunJheNeural','+50%','-2%',1.16)}
+SPK={'mi':('zh-TW-HsiaoChenNeural','+18%','+4%',1.0),'ru':('zh-TW-HsiaoYuNeural','+30%','+10%',1.0),'le':('zh-TW-YunJheNeural','+38%','-4%',1.08)}   # Albert 12/29 12:22 選的（試聽檔裡的第 2 種）
 SPKE={'mi':('en-US-AnaNeural',1.0),'ru':('en-US-AnaNeural',.96),'le':('en-US-AnaNeural',.92)}
 KID={}
 out=[];ids={};seen=set();skip=0;nid=set()
@@ -54,6 +54,11 @@ for b in FILES:
           if m0=='還' and re.search(r'還(給|書|回|你|他|她|牠|老闆|我)',x):continue
           x=x.replace(m0,m1)
         seg[q]=x
+      sp=''.join(seg)
+    if pre in ('z','dz','pz') and int(nn)>=95:   # 3.4：露比念 ㄌㄨˋ（Albert 12/29 聽出來念成 ㄌㄡˋ）、睡覺的覺、數星星的數
+      seg=re.split(r'(<sub[^>]*>[^<]*</sub>|<phoneme[^>]*>[^<]*</phoneme>)',sp)
+      for q in range(0,len(seg),2):
+        for m0,m1 in (('露比','<sub alias="路">露</sub>比'),('睡覺','睡<sub alias="叫">覺</sub>'),('數星星','<sub alias="屬">數</sub>星星'),('數一數','<sub alias="屬">數</sub>一<sub alias="屬">數</sub>')):seg[q]=seg[q].replace(m0,m1)
       sp=''.join(seg)
     if int(nn)>90:i0=i;i=f'{i}_r{nn}';ids[i]=ids.pop(i0)   # 補錄另外取名，才不會被電腦上舊的同名錄音擋掉
     if pre=='z1':sp="<prosody rate='-35%'>"+sp+"</prosody>"
