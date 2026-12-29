@@ -259,7 +259,7 @@ function stepIcon(k){const u=uid('si');const W=s=>`<svg viewBox="0 0 64 64" aria
  if(k==='paste')return W(`<g transform="translate(36 34) scale(.42)">${paste(u,0)}</g><g transform="translate(10 52) scale(.3)">${brush(u,'star',{paste:1})}</g>`);
  return W('')}
 /* ===== 整張畫面（500×400）：遊戲和樣張共用 ===== */
-const NIGHT=()=>{try{const h=new Date().getHours();return h>=18||h<6}catch(e){return false}};
+const NIGHT=()=>{try{if(window.TOD36&&TOD36.phase)return TOD36.phase()==='night';const h=new Date().getHours();return h>=18||h<5}catch(e){return false}};
 const GEO={tub:{x:250,y:250,w:330},head:{x:236,y:150,s:1.1},faucet:{x:388,y:176},showerHome:{x:452,y:222},shelf:{y:140},
  sham:{x:420,y:126},body:{x:462,y:126},duck:{x:344,y:234},mat:{x:250,y:368},matHome:{x:96,y:372}};
 const hoseD=(x,y,fx=GEO.faucet.x,fy=GEO.faucet.y+8)=>`M${fx} ${fy} Q${f1((x+fx)/2+30)} ${f1(Math.max(y,fy)+70)} ${f1(x+16)} ${f1(y+26)}`;

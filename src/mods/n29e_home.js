@@ -193,6 +193,7 @@ function placeArt(p,u){if(p.kind==='door')return door(p,u);if(p.kind==='pig')ret
 window.__H29ART={scene,placeArt,PL,iconOf};
 /* ---------- 收藏櫃 ---------- */
 const GROUPS=[
+ {id:'wish36',n:'願望星',cats:['wish36'],c:'#8E7BE0'},   // 3.4：資料由 n36a_wish.js 的 WISH36.cab() 給
  {id:'write',n:'字卡',cats:['write','english'],c:'#FF8FB8'},
  {id:'photo',n:'照片',cats:['photo'],c:'#7FC8FF'},
  {id:'fossil',n:'化石',cats:['fossil'],c:'#E0B07A'},
@@ -203,6 +204,7 @@ const GROUPS=[
  {id:'gift',n:'紀念品',cats:['shop','float','recycle','dance','stage','puzzle'],c:'#FF9A7A'}];
 const grpOf=cat=>GROUPS.find(g=>g.cats.includes(cat))||GROUPS[GROUPS.length-1];
 function gIcon(id){const I={
+ wish36:`<path d="M0 -28 V-22" stroke="#FFE9B0" stroke-width="3" stroke-linecap="round"/><path d="M0 -22 Q3.500 -22 5.500 -17 L9 -9 L18 -8 Q24 -7 20 -2 L13 5 L15 14 Q16 21 10 18 L0 12.500 L-10 18 Q-16 21 -15 14 L-13 5 L-20 -2 Q-24 -7 -18 -8 L-9 -9 L-5.500 -17 Q-3.500 -22 0 -22Z" fill="#FFE27A" stroke="#FFFFFF" stroke-width="2.400" stroke-linejoin="round"/>`,
  write:`<rect x="-20" y="-24" width="40" height="48" rx="8" fill="#FFF"/><path d="M-6 -13 v9 h13 q0 11 -9 17" fill="none" stroke="#FF6FA8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
  photo:`<rect x="-24" y="-16" width="48" height="36" rx="8" fill="#FFF"/><rect x="-10" y="-22" width="16" height="8" rx="3" fill="#FFF"/><circle cx="0" cy="2" r="11" fill="#5AA8E8"/><circle cx="-3" cy="-1" r="4" fill="#D8F0FF"/>`,
  fossil:`<ellipse cx="0" cy="0" rx="22" ry="20" fill="#FFF3DC"/><path d="M-10 6 q10 -24 20 0 M-6 0 h12 M-8 6 h16" stroke="#B07A4A" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,
@@ -215,8 +217,9 @@ function gIcon(id){const I={
 const clean=s=>String(s||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/(href|xlink:href)\s*=\s*("(?!#|data:image\/(?:jpeg|png|webp);base64,)[^"]*"|'(?!#|data:image\/(?:jpeg|png|webp);base64,)[^']*')/gi,'');
 const NOPIC=`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#FFF3B0"/><path d="M30 14 l5 10 l11 2 l-8 8 l2 11 l-10 -5 l-10 5 l2 -11 l-8 -8 l11 -2Z" fill="#FFC94A"/></svg>`;
 let cabG='write';
+const WQ=()=>{try{return window.WISH36&&WISH36.cab?WISH36.cab():[]}catch(e){return []}};
 function openCab(){const host=document.querySelector('#screen .h29');if(!host||host.querySelector('.h29cab'))return;
- const K=window.KEEP29;const all=K?K.list():[];
+ const K=window.KEEP29;const all=(K?K.list():[]).concat(WQ());
  const firstWith=GROUPS.find(g=>all.some(x=>g.cats.includes(x.cat)||(g.id==='gift'&&!GROUPS.some(G=>G.cats.includes(x.cat)))));
  if(firstWith&&!all.some(x=>grpOf(x.cat).id===cabG))cabG=firstWith.id;
  const d=document.createElement('div');d.className='h29cab';d.innerHTML=`<div class="h29cabp" role="dialog" aria-label="收藏櫃"><div class="h29cabh"><b>收藏櫃</b><button class="h29x" type="button" aria-label="關上">✕</button></div>
@@ -227,10 +230,10 @@ function openCab(){const host=document.querySelector('#screen .h29');if(!host||h
   b.innerHTML=`<span class="ti">${gIcon(G.id)}</span><span class="tn">${G.n}</span>${n?`<i class="tc">${n}</i>`:''}${nf?'<i class="tf"></i>':''}`;
   b.onclick=()=>{cabG=G.id;tabs.querySelectorAll('.h29tab').forEach(x=>x.classList.toggle('on',x===b));SX('pop');fill()};tabs.appendChild(b)});
  d.querySelector('.h29x').onclick=closeCab;d.addEventListener('click',e=>{if(e.target===d)closeCab()});
- function fill(){const sh=d.querySelector('.h29shelf');const K=window.KEEP29;const its=(K?K.list():[]).filter(x=>grpOf(x.cat).id===cabG);
-  if(!its.length){sh.innerHTML=`<div class="h29empty">${[0,1,2].map(()=>`<span class="h29sil">${gIcon(cabG)}</span>`).join('')}<p>玩遊戲就會得到寶貝喔！</p></div>`;sayL('cabnone');return}
+ function fill(){const sh=d.querySelector('.h29shelf');const K=window.KEEP29;const its=(K?K.list():[]).concat(WQ()).filter(x=>grpOf(x.cat).id===cabG);const wq=cabG==='wish36'&&window.WISH36;
+  if(!its.length){sh.innerHTML=`<div class="h29empty">${[0,1,2].map(()=>`<span class="h29sil">${gIcon(cabG)}</span>`).join('')}<p>${wq?'你的願望星，都會收在這裡！':'玩遊戲就會得到寶貝喔！'}</p></div>`;if(wq&&WISH36.cabNone)WISH36.cabNone();else sayL('cabnone');return}
   sh.innerHTML='<div class="h29grid">'+its.map((x,i)=>`<button type="button" class="h29it" data-i="${i}"><span class="pic${x.svg?'':' gi'}" style="--c:${grpOf(x.cat).c}">${x.svg?clean(x.svg):gIcon(grpOf(x.cat).id)}</span><span class="nm">${esc(x.name||'寶貝')}</span>${x.fresh?'<i class="nw">新</i>':''}</button>`).join('')+'</div>';
-  sh.querySelectorAll('.h29it').forEach(b=>b.onclick=()=>{const x=its[+b.dataset.i];big(x);try{K.seen(x.cat,x.id)}catch(e){}const nw=b.querySelector('.nw');if(nw)nw.remove();updNew()});
+  sh.querySelectorAll('.h29it').forEach(b=>b.onclick=()=>{const x=its[+b.dataset.i];big(x);if(wq&&WISH36.cabTap)WISH36.cabTap(x.id);try{K.seen(x.cat,x.id)}catch(e){}const nw=b.querySelector('.nw');if(nw)nw.remove();updNew()});
   if(its.some(x=>x.fresh))sayL('cabnew')}
  function big(x){const v=document.createElement('div');v.className='h29big';v.innerHTML=`<div class="h29bigc"><span class="pic${x.svg?'':' gi'}" style="--c:${grpOf(x.cat).c}">${x.svg?clean(x.svg):gIcon(grpOf(x.cat).id)}</span><b>${esc(x.name||'寶貝')}</b><button type="button" class="btn2 h29ok">好</button></div>`;
   d.appendChild(v);SX('ding22');const cl=()=>{v.remove();SX('pop')};v.onclick=cl}
@@ -284,6 +287,8 @@ SCREENS.home29=function(){const my=++tok;const live=()=>my===tok&&S.screen==='ho
  layout();vp.addEventListener('scroll',()=>{vp.scrollLeft=0;vp.scrollTop=0});
  try{if(window.PET28&&PET28.follow)PET28.follow(pet,{ref:w})}catch(e){}
  const ro=()=>{if(!live()){window.removeEventListener('resize',ro);return}layout()};window.addEventListener('resize',ro);
+ // 標題列晚一點才排好，框變高的話重排一次（手機直放最下面會露出一條天空的顏色）
+ if(window.ResizeObserver){let H0=vp.clientHeight;const o=new ResizeObserver(()=>{if(!live()){o.disconnect();return}if(Math.abs(vp.clientHeight-H0)>1){H0=vp.clientHeight;layout()}});o.observe(vp)}
  // 從某個地方回來：門先開著，再關上
  if(last){const g=root.querySelector(`.h29pl .h29dr[data-k="${last}"]`);if(g){g.classList.add('open');setTimeout(()=>{if(live())g.classList.remove('open')},RM()?50:500)}}
  updNew();

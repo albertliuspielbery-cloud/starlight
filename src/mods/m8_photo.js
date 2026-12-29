@@ -150,8 +150,9 @@ function albumPut(a){a=a.slice(-MAXP);for(let i=0;i<8;i++){try{const v=JSON.stri
 function albumAdd(p){const a=albumGet();a.push(p);return albumPut(a)}
 // 刪掉一個小朋友時，他的照片一起刪（家長 2026-11-24 決定）：包 profDel；開機時也清掉已經沒有這位小朋友的照片
 const photoKeyOf=id=>'pp4photo8'+(id==='c1'?'':'@'+id);
-function photoSweep(){try{const P=window.PROF;if(!P||!Array.isArray(P.kids)||!window.__rawLS)return;const ids=new Set(P.kids.map(k=>k.id));const LS=window.localStorage;const del=[];
- for(let i=0;i<LS.length;i++){const k=LS.key(i);const m=k&&k.match(/^pp4photo8@(.+)$/);if(m&&!ids.has(m[1]))del.push(k)}del.forEach(k=>__rawLS.del(k))}catch(e){console.log('photo8 sweep',e)}}
+function photoSweep(){try{const P=window.PROF;if(!P||!Array.isArray(P.kids)||!window.__rawLS)return;const ids=new Set(P.kids.map(k=>k.id));let kp={};try{kp=(JSON.parse(__rawLS.get('pp4icloud')||'{}')||{}).kp||{}}catch(e){}   // 從 iCloud 接回時少掉的那一位：照片留 60 天，還可以回到還原前
+ const LS=window.localStorage;const del=[];
+ for(let i=0;i<LS.length;i++){const k=LS.key(i);const m=k&&k.match(/^pp4photo8@(.+)$/);if(m&&!ids.has(m[1])&&!(Date.now()-(+kp[m[1]]||0)<60*864e5))del.push(k)}del.forEach(k=>__rawLS.del(k))}catch(e){console.log('photo8 sweep',e)}}
 try{if(typeof profDel==='function'){const _pd=profDel;profDel=async function(id){const r=await _pd.apply(this,arguments);try{const P=window.PROF;if(id&&P&&!P.kids.some(k=>k.id===id)&&window.__rawLS)__rawLS.del(photoKeyOf(id))}catch(e){}return r}}}catch(e){console.log('photo8 profDel',e)}
 photoSweep();
 /* ---------- 收集：我的動物園 ---------- */

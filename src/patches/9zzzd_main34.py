@@ -12,3 +12,5 @@ rep(" [/減少動態/,'av',50,''],"," [/減少動態/,'av',50,''],\n [/白天和
 rep("function show(){draw();const st=steps[i];if(st.say!==false)","function show(){draw();const st=steps[i];if(!st)return;if(st.say!==false)",1)
 # 取名字的畫面：王子版寫「他」
 rep("遊戲裡會用名字叫她，例如","遊戲裡會用名字叫${typeof ISBOY!=='undefined'&&ISBOY?'他':'她'}，例如")
+# 小小農場的晚上：跟大門、大地圖同一個時段（家長選固定白天／固定晚上也一樣）
+rep("const fmNight=()=>{const h=new Date().getHours();return h>=19||h<6};","const fmNight=()=>{try{if(window.TOD36&&TOD36.phase)return TOD36.phase()==='night'}catch(e){}const h=new Date().getHours();return h>=18||h<5};")

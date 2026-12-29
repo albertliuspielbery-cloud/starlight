@@ -368,7 +368,7 @@ SCREENS.craft23=function(){const my=++tok;const live=()=>my===tok&&S.screen==='c
  function stGlue(){const c=CUR.c;const tools=$i('cr23tools');const ids=Object.keys(c.parts);const miss={};
   const draw=()=>{const left=ids.filter(id=>!CUR.glued.includes(id));canv().innerHTML=`<svg viewBox="0 0 200 200" id="cr23svg" class="cr23glue">${workInner(CUR.w,{parts:CUR.glued})}
    ${left.map(id=>{const a=c.parts[id].at;return `<g class="cr23tg" data-id="${id}"><circle cx="${a[0]}" cy="${a[1]}" r="20" fill="#FFF3A0" opacity=".55" class="cr23pulse"/><circle cx="${a[0]}" cy="${a[1]}" r="20" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-dasharray="4 4"/></g>`}).join('')}</svg>`;
-   tools.innerHTML=`<div class="cr23lab">拖到發亮的地方</div><div class="cr23tray">${left.map(id=>{const p=c.parts[id],b=p.box,v=uid('pt');return `<button type="button" class="cr23part" data-id="${id}" aria-label="拖到發亮的地方"><svg viewBox="${b[0]-4} ${b[1]-4} ${b[2]+8} ${b[3]+8}" aria-hidden="true"><defs>${partDefs(v)}</defs>${p.d(v)}</svg></button>`}).join('')}</div>`;
+   tools.innerHTML=`<div class="cr23lab">拖到發亮的地方</div><div class="cr23tray${ids.length>4?' n5':''}">${left.map(id=>{const p=c.parts[id],b=p.box,v=uid('pt');return `<button type="button" class="cr23part" data-id="${id}" aria-label="拖到發亮的地方"><svg viewBox="${b[0]-4} ${b[1]-4} ${b[2]+8} ${b[3]+8}" aria-hidden="true"><defs>${partDefs(v)}</defs>${p.d(v)}</svg></button>`}).join('')}</div>`;
    tools.querySelectorAll('.cr23part').forEach(bindDrag);fit()};
   function bindDrag(btn){const id=btn.dataset.id;let ghost=null,sx=0,sy=0,mv=false;
    btn.onpointerdown=e=>{e.preventDefault();try{btn.setPointerCapture(e.pointerId)}catch(_){}sx=e.clientX;sy=e.clientY;mv=false;const r=btn.getBoundingClientRect();

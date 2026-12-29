@@ -243,7 +243,7 @@ GC.ready=1;
 const GC=window.GC29;if(!GC||!GC.ready||typeof SCREENS==='undefined')return;
 const icon=GC.icon,PIC=GC.PIC;const sayS=p=>{try{return say(p)}catch(e){return Promise.resolve()}};
 const calm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches||!!S.lite||document.body.classList.contains('lite')}catch(e){return false}};
-const hr=()=>new Date().getHours();
+const dusk29=()=>{try{if(window.TOD36&&TOD36.phase)return TOD36.phase()==='dusk'}catch(e){}const h=new Date().getHours();return h>=16&&h<18};
 const sunPic=()=>PIC('#7CCBFF','#D8F2FF',['#9BE07A','#5FBF62'],`<circle cx="96" cy="18" r="10" fill="#FFE680"/><rect x="22" y="34" width="26" height="20" rx="2" fill="#FFE6D0"/><path d="M19 35 L35 22 L51 35Z" fill="#E88A7A"/><rect x="31" y="44" width="8" height="10" rx="3" fill="#4F8FE8"/><g transform="translate(64 30) scale(.4)">${GC.icon?'':''}<rect x="0" y="0" width="60" height="40" rx="5" fill="#fff"/><path d="M2 2 L30 22 L58 2" stroke="#C8D2E8" stroke-width="3" fill="none"/><circle cx="46" cy="26" r="9" fill="#FF8FA8"/></g>`);
 const rainPic=()=>PIC('#9AB0D0','#D4E0EE',['#8FC88A','#5A9F62'],`${[10,26,42,58,74,90,106].map((x,i)=>`<path d="M${x} ${6+i%3*6} l-3 8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`).join('')}<g transform="translate(36 14) scale(.75)">${'<path d="M8 32 Q10 10 32 9 Q54 10 56 32 Q50 27 44 32 Q38 27 32 32 Q26 27 20 32 Q14 27 8 32Z" fill="#FF9EC4"/><path d="M32 9 V48 Q32 55 26 54" stroke="#8A6AB8" stroke-width="3" fill="none" stroke-linecap="round"/>'}</g>`);
 const boxPic=()=>PIC('#FFD6A0','#FFF3DA',['#9BE07A','#5FBF62'],`<g transform="translate(34 8) scale(.8)"><path d="M10 22 L32 12 L54 22 V46 L32 56 L10 46Z" fill="#E8B878"/><path d="M10 22 L32 32 L54 22 M32 32 V56" stroke="#C08446" stroke-width="1.6" fill="none"/><path d="M21 17 L43 27 V35" stroke="#FFF3DA" stroke-width="5" fill="none"/></g>`);
@@ -252,13 +252,13 @@ const boxPic=()=>PIC('#FFD6A0','#FFF3DA',['#9BE07A','#5FBF62'],`<g transform="tr
 const UMB=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 30 Q6 6 32 5 Q58 6 60 30 Q53 25 46 30 Q39 25 32 30 Q25 25 18 30 Q11 25 4 30Z" fill="#FF9EC4"/><path d="M14 14 Q22 8 30 8" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7" stroke-linecap="round"/><path d="M32 6 V60" stroke="#8A6AB8" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 if(SCREENS.postgame){const _p=SCREENS.postgame;SCREENS.postgame=function(){
  if(GC.goPP){GC.goPP=0;const r=_p.apply(this,arguments);try{ppPost()}catch(e){console.log('gc29 pp',e)}return r}
- const day=hr()>=17&&hr()<19?'dusk':'day';
+ const day=dusk29()?'dusk':'day';
  GC.menu({game:'postgame',title:'小小郵差',icon:icon('pigeon'),cards:[{v:'sun',name:'晴天送信',pic:sunPic(),line:'晴天送信'},{v:'rain',name:'下雨天送信',pic:rainPic(),line:'下雨天送信，記得撐傘！'},{v:'box',name:'送包裹',pic:boxPic(),line:'幫大家送包裹！'}],
   bg:`<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice">${GC.scene(day)}</svg>`,amb:{cloud:3,fly:['bird','butterfly']},
   onPick:()=>{GC.goPP=1;SCREENS.postgame()}})};}
 function ppPost(){const v=GC.v.postgame||'sun';const tok=S.screen;const live=()=>S.screen==='postgame'&&document.contains(sc);
  const root=document.querySelector('.postgame'),sc=document.querySelector('.ppscene');if(!root||!sc)return;root.classList.add('gc9pp','gc9pp-'+v);
- const bg=sc.querySelector('svg.bg');const kind=v==='rain'?'rain':(hr()>=17&&hr()<19?'dusk':'day');if(bg)bg.innerHTML=GC.scene(kind);
+ const bg=sc.querySelector('svg.bg');const kind=v==='rain'?'rain':(dusk29()?'dusk':'day');if(bg)bg.innerHTML=GC.scene(kind);
  GC.amb(sc,v==='rain'?{cloud:4,rain:1,walk:['duck']}:{cloud:3,fly:['bird','butterfly'],walk:['bunny']},{after:'svg.bg',ground:97,walkW:8});
  if(v==='rain'){const me=sc.querySelector('.ppme');if(me&&!me.querySelector('.gc9umb')){const u=document.createElement('span');u.className='gc9umb';u.innerHTML=UMB;me.appendChild(u)}}
  GC.guest(sc,live,{who:v==='rain'?['duck','frog','turtle']:['kitten','dog','hedgehog','squirrel'],gift:v==='box'?'box':'heart',y:96,w:10,end:30});

@@ -21,8 +21,11 @@ function open(id,opt){const bod=cast(id,'wave')||cast(id,'stand');if(!bod)return
  return ov}
 const itemPic=id=>{try{if(window.CASTART36&&CASTART36.item)return CASTART36.item(id)||''}catch(e){}try{return typeof thumb==='function'?thumb(id):''}catch(e){return ''}};
 window.MEET36={T,EN,NM,NEED,met:id=>!!st().m[id],next,open};
-{const _p=SCREENS.park;if(typeof _p==='function'){const f=function(){const r=_p.apply(this,arguments);const go=t=>setTimeout(()=>{try{if(S.screen!=='park')return;if(document.querySelector('#screen .overlay,.coach,.g8guide')){if(t<8)go(t+1);return}const id=next();if(id)open(id)}catch(e){console.log('m36',e)}},t?1500:1100);go(0);return r};Object.assign(f,_p);SCREENS.park=f}}
+/* 換主角（公主、王子各有自己的衣櫃）：認識過的朋友送的配件，另一位主角也要有 */
+const fill=()=>{try{let n=0;ORD.forEach(id=>{const k=GIFT[id];if(st().m[id]&&typeof ITEM!=='undefined'&&ITEM[k]&&Array.isArray(S.owned)&&!S.owned.includes(k)){S.owned.push(k);S.newSeen=[...new Set([...(S.newSeen||[]),k])];n++}});if(n)save()}catch(e){console.log('m36 fill',e)}};
+setTimeout(fill,1200);
+{const _p=SCREENS.park;if(typeof _p==='function'){const f=function(){const r=_p.apply(this,arguments);const go=t=>setTimeout(()=>{try{if(S.screen!=='park')return;if(!t)fill();if(document.querySelector('#screen .overlay,.coach,.g8guide')){if(t<8)go(t+1);return}const id=next();if(id)open(id)}catch(e){console.log('m36',e)}},t?1500:1100);go(0);return r};Object.assign(f,_p);SCREENS.park=f}}
 const css=document.createElement('style');css.id='m36css';css.textContent=`
-.m36c{width:min(calc(100vw - 28px),520px);text-align:center}.m36s{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:6px;height:min(46vh,340px);margin:4px 0;border-radius:20px;background:radial-gradient(ellipse at 50% 96%,#BFE6A8 0 34%,#0000 35%),linear-gradient(#DDF1FF,#F6FBE8)}
+.m36c{width:min(calc(100vw - 28px),520px);text-align:center}.m36s{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:6px;height:min(46vh,340px);margin:4px 0;border-radius:20px;background:radial-gradient(120% 60% at 50% 118%,#AEDF95 0 65%,#C6EBB0 65.6% 70%,#0000 70.6%),linear-gradient(#CFEBFF,#F6FBE8 82%)}
 .m36o{height:44%;align-self:flex-end;margin-bottom:6%}.m36o svg,.m36k svg{height:100%;width:auto;display:block}.m36k{height:92%;margin-bottom:3%;border:0;background:none;padding:0;cursor:pointer}.m36n{display:block;font-size:24px;margin:4px 0 8px}.m36n small{font-size:16px;margin-left:8px;opacity:.75}.m36g{width:min(46vw,200px);height:min(46vw,200px);margin:6px auto}.m36g svg{width:100%;height:100%}`;document.head.appendChild(css);
 }catch(e){console.log('n36a3',e)}}).toString()+')()')})();

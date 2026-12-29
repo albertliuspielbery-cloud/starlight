@@ -77,7 +77,7 @@ const byNear=()=>{const t=cur.wb.scrollTop,h=cur.wb.clientHeight;return cur.arcs
 const later=ms=>{if(!tmP)tmP=setTimeout(pump,ms)};
 function pump(){tmP=0;if(busy||!cur||!cur.w.isConnected)return;if(!cur.ok){cur.ok=1;if(Math.abs(cur.wb.clientWidth-cur.W)>1){const w=cur.w;for(const k in WC)delete WC[k];leave();return w.isConnected&&lay()}}const L=byNear(),N=Math.max(3,Math.floor(BUD/cur.px));L.slice(N).forEach(q=>{if(q.d>0&&q.a.__on)offCv(q.a)});const J=L.slice(0,N).find(q=>!q.a.__on);if(!J)return;
  const idle=performance.now()-lastS;if(idle<170&&!(J.d===0&&spd<.9))return later(180-idle);
- const a=J.a,c=cur,m=c.m,k=+a.dataset.a,v=a.__cv,w=a.__w,h=a.__bh;if(!v||w<4||h<4)return;busy=true;
+ const a=J.a,c=cur,m=c.m,k=+a.dataset.a,v=a.__cv,w=a.__w,h=a.__bh;if(!v||w<4||h<4)return;busy=true;try{v.__ph=window.TOD36?TOD36.phase():''}catch(e){}
  toCv(v,MENU34.svg(art(k,m,a.dataset.dim||'','d'),w,h),w,h).then(ok=>{busy=false;if(cur!==c){if(!KEEP.some(q=>q.v===v)){v.width=0;v.height=0}return later(20)}a.__on=ok?1:2;if(ok&&J.d===0&&v.animate&&!MENU34.LITE()&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});later(J.d===0?16:70)})}
 const onScr=()=>{const t=performance.now(),y=cur?cur.wb.scrollTop:0;spd=Math.abs(y-lastY)/Math.max(1,t-lastS);lastS=t;lastY=y;later(60)};
 const keyOf=a=>[a.dataset.a,cur.m===PT?'p':'w',cur.W,cur.sc,a.dataset.dim||''].join('|');

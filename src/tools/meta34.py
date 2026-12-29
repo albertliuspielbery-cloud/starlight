@@ -21,7 +21,7 @@ W('zh-Hant/release_notes.txt','''這次有三位新朋友加入，迷宮也變�
 
 【願望星】
 ・孩子好好吃飯、有禮貌、自己收玩具，爸媽可以在家長專區送他一顆願望星
-・六種顏色代表六件好事，掛在孩子的房間裡，十顆會連成一個星座
+・九種顏色代表九件好事，掛在孩子的房間裡，也收進收藏櫃；十顆會連成一個星座
 
 【首頁重新畫過，還會跟著時間變】
 ・新的城堡、花園和小村莊
@@ -45,7 +45,7 @@ t=t[:a]+'''【三位新朋友（3.4 新內容）】
 米亞愛做東西，做壞了就再試一次。里歐愛看星星，喜歡安靜地慢慢看。露比跑得很快，也願意停下來等慢的人。他們從第 2 章開始加入，故事、題目、我的家和小遊戲裡都會遇到。
 
 【願望星】
-孩子好好吃飯、有禮貌、自己收玩具，爸媽可以在家長專區送他一顆願望星。六種顏色代表六件好事，掛在孩子的房間裡，十顆會連成一個星座。送出去的星星不會收回。
+孩子好好吃飯、有禮貌、自己收玩具，爸媽可以在家長專區送他一顆願望星。九種顏色代表九件好事，掛在孩子的房間裡，也收進收藏櫃，十顆會連成一個星座。送出去的星星不會收回。
 
 【迷宮大冒險】
 30 關，走過森林、海底、糖果、冰雪、星空，每次的路都不一樣。每 5 關有一座比畫面還大的迷宮，路上要找對的注音、字母、數字鑰匙開門。迷路了，按一下寵物就會帶路。也可以自己畫一個迷宮，請爸爸媽媽走走看。
@@ -69,7 +69,7 @@ MAZE ADVENTURE
 
 WISH STARS
 • When your child eats well, is polite, or tidies up, send a wish star from the Parents' Area
-• Six colors for six good habits. Stars hang in your child's room, and ten make a constellation
+• Nine colors for nine good habits. Stars hang in your child's room and in the collection cabinet, and ten make a constellation
 
 A NEW HOME SCREEN, DAY AND NIGHT
 • A new castle, garden, and little village

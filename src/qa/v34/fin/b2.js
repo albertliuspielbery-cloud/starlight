@@ -1,0 +1,4 @@
+const R=require('./lib.js');(async()=>{const b=await R.chromium.launch();
+for(const k of ['c','d','b','a','e'])for(const s of ['park','home29']){const p=await R.open(b,k,{ph:'day'});await R.ev(p,`WISH36&&(()=>{const o=V2.wish36=V2.wish36||{l:[],n:0,c:{},q:[],d:'',k:0};o.q=['y','g'];try{WISH36.note&&WISH36.note()}catch(e){}})()`);await R.go(p,s);await R.w(p,2200);await R.clean(p);await R.w(p,200);
+ console.log(k,s,await p.evaluate(()=>{const r=e=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.left,q.right,q.top,q.bottom].map(Math.round)};return JSON.stringify({b:[...document.querySelectorAll('.w36n')].map(r),n:document.querySelectorAll('.w36n').length,st:document.querySelector('.w36n')&&document.querySelector('.w36n').getAttribute('style'),chip:r(document.querySelector('.rvchip')),gzc:r(document.querySelector('.gzc'))})}));await R.shot(p,`bg_${k}_${s}`);await p.ctx.close()}
+await b.close()})();

@@ -20,15 +20,15 @@ IAP={'zh':'第 6 章以後的內容，需由家長在家長專區購買完整版
 # 裁切框用 iPhone 畫面的 CSS 座標（440×956，原始圖 ×3）
 CHIPS=[('zyb',(95,295,345,545),'注音','Zhuyin'),('help',(58,308,268,518),'英文','ABC'),('clk',(120,295,320,495),'數學','Math')]
 GAMES=[('tower',(20,770,1012,1350),'蓋積木塔','Block tower'),('cookie',(180,556,852,1092),'做愛心餅乾','Heart cookies'),('dent',(90,350,942,1000),'當小牙醫','Little dentist')]  # iPad 畫面的 CSS 座標（1032×1376，原始圖 ×2）
-HERO_CROP={'iphone':(24,196,416,622),'ipad':(26,330,1006,1092)}  # 3.4：少一點天空，五個人大一點
-HERO_CS={'iphone':(0.27,0.1),'ipad':(0.2,0.06)}
+HERO_CROP={'iphone':(33,92,407,632),'ipad':(36,94,996,1107)}  # 3.4：五個人在新城堡前面（第 75 章合照）
+HERO_CS={'iphone':(0.27,0.1),'ipad':(0.17,0.08)}
 PARENT=[('report',(28,195,412,423),'學習報告','Learning report'),('focus',(40,444,400,637),'指定加強練習','Focus practice'),('time',(52,326,390,612),'每天玩多久','Screen time')]
 SPEC={
  1:('hero','five',0,'五個好朋友，一起去冒險\n{邊玩邊學注音、英文、數學}','給 4～6 歲・沒有廣告・可以離線玩','Five friends, one adventure\n{Zhuyin, ABCs & math}','In Traditional Chinese · No ads · Ages 4–6'),
  2:('single','write',1,'注音筆順\n照{教育部手冊}','先看示範、描一描，再自己寫','{Zhuyin stroke order},\nstep by step','Follows Taiwan\'s Ministry of Education handbook'),
  3:('cards',PARENT,0,'學了什麼、玩多久\n{爸媽都看得到}','學習報告・指定加強練習・每天最多玩幾分鐘','See what they learn\n{and how long they play}','Learning report · focus practice · daily limit'),
  4:('wish',('wish','wpar',None,'爸媽送的願望星','A star from you'),1,'做到了，就送他\n一顆{願望星}','好好吃飯、有禮貌、自己收玩具，星星掛在他的房間裡','Good job today?\n{Send a wish star}','For eating well, being polite and tidying up'),
- 5:('duo',('mzbig','mzmap',{'iphone':(8,98,434,946),'ipad':(6,110,1028,1372)},'30 關大冒險','30 levels'),1,'迷宮大冒險\n{越走越大，越走越好玩}','每次的路都不一樣，岔路有腳印、寵物會帶路','Maze Adventure\n{gets bigger as you go}','A new path every time, with footprints to help'),
+ 5:('duo',('mzbig','mzmap',{'iphone':(8,98,434,946),'ipad':(6,110,1028,1372)},'30 關大冒險','30 levels'),1,'迷宮大冒險\n{越走越大，越走越好玩}','每次的路都不一樣，迷路了寵物會帶路','Maze Adventure\n{gets bigger as you go}','A new path every time, and your pet can show the way'),
  6:('collage',GAMES,1,'闖關之外\n{還有好多小遊戲}','蓋高高、做餅乾、刷牙齒，每一局都不一樣','{So many mini-games},\nnew every time','Build towers, bake cookies, brush teeth'),
  7:('single','help',0,'每一題都{念給孩子聽}\n答錯再試就好','不識字也能自己玩・沒有輸、不扣分','Every question\n{is read aloud}','Even pre-readers can play alone · No losing'),
  8:('single','play33',0,'寵物陪孩子\n{一起慢慢長大}','新的寵物遊戲室：溜滑梯、彈跳床、大球池','A pet that\n{grows up with them}','Slides, a trampoline and a ball pit to share'),
@@ -139,17 +139,17 @@ def compose(dev,lang,n):
         framed(im,inset.resize((iw,ih),Image.LANCZOS),ix,iy,int(iw*0.06),max(8,W//130),rot=-3)
         pill(im,ix+iw*0.5,iy-int(fs*0.42),(lz,le)[li],int(fs*0.46),'c')
     elif kind=='wish':  # 3.4 第 4 張：晚上的房間掛著願望星（iPad 畫面整間）＋爸媽送星星的卡片（iPhone 畫面）
-        mk,ik,_,lz,le=what;b=max(8,W//130);a=crop3(mk,(17,142,1015,1312),'ipad');q=crop3(ik,(28,166,412,592));bottom=H-int(H*0.03)
+        mk,ik,_,lz,le=what;b=max(8,W//130);a=crop3(mk,(17,142,1015,1312),'ipad');q=crop3(ik,(32,103,408,632));bottom=H-int(H*0.03)
         if dev=='iphone':
-            avail=bottom-y0;h2=int(avail*0.42);w2=int(q.width*h2/q.height);h1=int(avail*0.62);w1=int(a.width*h1/a.height)
+            avail=bottom-y0;h2=int(avail*0.47);w2=int(q.width*h2/q.height);h1=int(avail*0.62);w1=int(a.width*h1/a.height)
             if w1>W*0.92:w1=int(W*0.92);h1=int(a.height*w1/a.width)
             framed(im,a.resize((w1,h1),Image.LANCZOS),(W-w1)//2,y0,int(w1*0.04),b,rot=-1)
-            x2,y2=W-int(W*0.05)-w2,bottom-h2
+            x2,y2=int(W*0.045),bottom-h2
         else:
             h1=bottom-y0;w1=int(a.width*h1/a.height)
             if w1>W*0.82:w1=int(W*0.82);h1=int(a.height*w1/a.width)
             framed(im,a.resize((w1,h1),Image.LANCZOS),W-int(W*0.04)-w1,y0,int(w1*0.04),b)
-            w2=int(W*0.42);h2=int(q.height*w2/q.width);x2,y2=int(W*0.035),bottom-h2-int(H*0.005)
+            w2=int(W*0.41);h2=int(q.height*w2/q.width);x2,y2=int(W*0.035),bottom-h2-int(H*0.005)
         framed(im,q.resize((w2,h2),Image.LANCZOS),x2,y2,int(w2*0.05),b,rot=1.2)
         pill(im,x2+w2/2,y2-int(fs*0.42),(lz,le)[li],int(fs*0.46),'c')
     elif kind=='duo2':  # 3.4 第 9 張：白天的家、晚上的後院

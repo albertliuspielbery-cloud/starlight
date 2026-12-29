@@ -1,0 +1,7 @@
+// 真的預設打扮（從第一次打開選主角後的 S.look 抄來）
+const G={dress:'star',head:'crown',prop:'wand',hair:'brown',neck:'pearl',ear:'',clip:'',back:'',pet:'unicorn',hs:'long',skin:'light',eye:'violet',shoe:'',wrist:'',petacc:''};
+const B={dress:'b_royal',head:'b_crown',prop:'',hair:'brown',neck:'',ear:'',clip:'',back:'',pet:'unicorn',hs:'b_side',skin:'light',eye:'blue',shoe:'',wrist:'',petacc:''};
+const g=o=>Object.assign({},G,o),b=o=>Object.assign({},B,o);
+module.exports={G,B,g,b,of:h=>h==='prince'?B:G,
+ GL:[g({dress:'cloudgown',back:'rwings',head:'unihorn',prop:'hballoon',pet:'camel9'}),g({dress:'rosetrain',back:'starcape',head:'bunnyear',prop:'parasol',pet:'dragon',petacc:'pcape'}),g({dress:'starqueen',back:'angel',head:'moon',prop:'starscepter',pet:'stardrake',hs:'long',hair:'gold'}),g({dress:'candygown',back:'bowback',head:'explorerhat9',prop:'lollipop',pet:'swan'}),g({dress:'pearlmaid',back:'bwings',head:'snowcrown',prop:'redlantern',pet:'dino',petacc:'phat'}),g({dress:'coat9',back:'petalcape',head:'firehat46',prop:'globeprop',pet:'cloudy'})],
+ BL:[b({dress:'b_wizard',back:'starcape',head:'b_wizhat',prop:'b_kite',pet:'camel9'}),b({dress:'b_king',back:'b_dwing',head:'b_kingcrown',prop:'starscepter',pet:'stardrake'}),b({dress:'b_chef',back:'b_shell',head:'b_chefhat',prop:'b_ball',pet:'dino'}),b({dress:'b_cowboy',back:'b_starwing',head:'b_cowhat',prop:'redlantern',pet:'swan'}),b({dress:'b_astro',back:'b_jet',head:'b_spacehelm',prop:'b_rocket',pet:'dragon'}),b({dress:'b_shark',back:'b_redcape',head:'knit33',prop:'b_net',pet:'cloudy'})]};

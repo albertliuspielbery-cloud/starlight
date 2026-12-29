@@ -1,32 +1,38 @@
 /* ================= 3.4 願望星（n36a_wish.js）—— 2026-12-29 星光工作室 Starlight Studio（全部原創，著作權與 IP 屬於星光工作室） =================
- * 家長 12/28～12/29 定案：爸媽在家長專區送（好好吃飯、不挑食、有禮貌、好好說話、收玩具、準時刷牙、睡覺），掛在房間看得到；也可以用 10 顆大寶石換一顆金色的。
- *  - 每位小朋友一份：V2.wish36={l:[[顏色,'月/日']…最近 60 顆], n:總共幾顆, q:[還沒飛進房間的], d:今天日期, k:今天送了幾顆}。送了不收回、沒有扣掉的功能。
+ * 家長 12/28～12/29 定案：爸媽在家長專區送（好好吃飯、不挑食、有禮貌、好好說話、收玩具、準時刷牙、睡覺；12/29 19:07 再加勇敢、幫忙做家事、和別人分享），掛在房間看得到；也可以用 10 顆大寶石換一顆金色的。
+ *  - 每位小朋友一份：V2.wish36={l:[[顏色,'月/日']…最近 60 顆], n:總共幾顆, c:{顏色:各幾顆}, q:[還沒飛進房間的], d:今天日期, k:今天送了幾顆}。送了不收回、沒有扣掉的功能。
  *  - 爸媽一天最多送 3 顆；金色的不算在裡面。
  *  - 孩子下次進房間：星星從窗戶飛進來掛好，說「叮！有人送你一顆願望星！」＋是哪一件事。每 10 顆窗外多一個星座。
+ *  - 收藏櫃（n29e_home.js）第一格「願望星」：每一種拿了幾顆、拿到哪些星座；點了會說是因為哪一件事。資料由 WISH36.cab() 給，不存進 KEEP29。
  *  - 圖：B34 的 WISHART36（star、room、constel）；還沒有就用這裡簡單的星星，不會壞。
  * window.WISH36={list(),count(),pend(),give(c),left(),gold(),openParent(),NAMES}。台詞 lines/W36_wish.tsv。window.__w36off=1 整個關掉。 */
 (function(){if(typeof window.__ev!=='function')return;window.__ev('('+(function(){try{
 if(window.__w36off||typeof SCREENS==='undefined')return;
-const T={in:'叮！有人送你一顆願望星！',y:'黃色願望星，是因為你好好吃飯。',g:'綠色願望星，是因為每樣菜你都吃一口。',p:'粉紅色願望星，是因為你很有禮貌。',b:'藍色願望星，是因為你好好說話。',o:'橘色願望星，是因為你自己收玩具。',v:'紫色願望星，是因為你準時刷牙、睡覺。',gold:'金色願望星，是你自己存寶石換來的。',
+const T={in:'叮！有人送你一顆願望星！',y:'黃色願望星，是因為你好好吃飯。',g:'綠色願望星，是因為每樣菜你都吃一口。',p:'粉紅色願望星，是因為你很有禮貌。',b:'藍色願望星，是因為你好好說話。',o:'橘色願望星，是因為你自己收玩具。',v:'紫色願望星，是因為你準時刷牙、睡覺。',r:'紅色願望星，是因為你很勇敢。',w:'白色願望星，是因為你幫忙做家事。',n:'彩虹願望星，是因為你和別人分享。',gold:'金色願望星，是你自己存寶石換來的。',cab:'你的願望星，都會收在這裡！',
  hang:'掛在房間裡，一閃一閃的，好漂亮！',ten:'十顆願望星，連成一個新的星座！',q:'十顆大寶石，換一顆金色願望星，好嗎？',few:'大寶石還不夠，慢慢存就可以了。'};
 const CON=['小船座','風箏座','小傘座','鯨魚座','茶壺座','蝴蝶座','火車座','皇冠座'];
-const WHY={y:'好好吃飯',g:'不挑食',p:'有禮貌',b:'好好說話、不吵鬧',o:'自己收玩具',v:'準時刷牙、睡覺'};
-const COL={y:['#FFF0A8','#FFC83A','#C98A10'],g:['#D2F5C0','#6CC86A','#2F8A42'],p:['#FFD8E8','#FF8FB8','#C84A80'],b:['#CFE8FF','#5FA8F0','#2A68B8'],o:['#FFDDBB','#FF9A48','#C2601A'],v:['#E6D8FF','#A07AE8','#6040B0'],gold:['#FFFBE0','#FFD24D','#B8860B']};
-const KEY=['y','g','p','b','o','v'],DAYMAX=3,KEEP=60,HANG=12;
+const WHY={y:'好好吃飯',g:'不挑食',p:'有禮貌',b:'好好說話、不吵鬧',o:'自己收玩具',v:'準時刷牙、睡覺',r:'勇敢',w:'幫忙做家事',n:'和別人分享'};
+const CN={y:'黃色',g:'綠色',p:'粉紅',b:'藍色',o:'橘色',v:'紫色',r:'紅色',w:'白色',n:'彩虹',gold:'金色'};
+const COL={y:['#FFF0A8','#FFC83A','#C98A10'],g:['#D2F5C0','#6CC86A','#2F8A42'],p:['#FFD8E8','#FF8FB8','#C84A80'],b:['#CFE8FF','#5FA8F0','#2A68B8'],o:['#FFDDBB','#FF9A48','#C2601A'],v:['#E6D8FF','#A07AE8','#6040B0'],r:['#FFD0CC','#F0605A','#A82424'],w:['#FFFFFF','#DCE4F8','#8492BE'],n:['#FFE0F0','#B9A0FF','#7E5CC4'],gold:['#FFFBE0','#FFD24D','#B8860B']};
+const KEY=['y','g','p','b','o','v','r','w','n'],DAYMAX=3,KEEP=60,HANG=12;
 const day=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
 const md=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()}`};
-const st=()=>{let o=V2.wish36;if(!o||typeof o!=='object'||Array.isArray(o))o=V2.wish36={l:[],n:0,q:[],d:'',k:0};if(!Array.isArray(o.l))o.l=[];if(!Array.isArray(o.q))o.q=[];if(!(+o.n>=0))o.n=o.l.length;if(o.d!==day()){o.d=day();o.k=0}return o};
+const st=()=>{let o=V2.wish36;if(!o||typeof o!=='object'||Array.isArray(o))o=V2.wish36={l:[],n:0,q:[],d:'',k:0};if(!Array.isArray(o.l))o.l=[];if(!Array.isArray(o.q))o.q=[];if(!(+o.n>=0))o.n=o.l.length;if(!o.c||typeof o.c!=='object'||Array.isArray(o.c)){o.c={};o.l.forEach(x=>{if(x&&x[0])o.c[x[0]]=(o.c[x[0]]||0)+1})}if(o.d!==day()){o.d=day();o.k=0}return o};
 const sv=()=>{try{save()}catch(e){}try{save2()}catch(e){}};
 const RM=()=>{try{return !!reduced||!!S.lite||document.body.classList.contains('lite')}catch(e){return false}};
 const sayR=p=>{try{hush()}catch(e){}try{return Promise.resolve(say(p.filter(Boolean)))}catch(e){return Promise.resolve()}};
 const W=ms=>new Promise(r=>setTimeout(r,ms));
-let gk=0;const star=(c,a='')=>{try{if(window.WISHART36&&WISHART36.star){const s=WISHART36.star(c,{lit:0,plain:1});if(s)return s}}catch(e){}
+let gk=0;const star=(c,a='',pic=0)=>{try{if(window.WISHART36&&WISHART36.star){const s=WISHART36.star(c,{lit:0,plain:pic?0:1});if(s)return s}}catch(e){}
  const C=COL[c]||COL.y,g='w36g'+(++gk).toString(36);return `<svg viewBox="0 0 100 100" ${a} aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient></defs><path d="M50 8 Q55 8 58 16 L66 33 Q68 37 73 38 L90 41 Q99 43 93 51 L81 63 Q78 66 79 71 L82 88 Q83 97 74 93 L55 84 Q50 82 45 84 L26 93 Q17 97 18 88 L21 71 Q22 66 19 63 L7 51 Q1 43 10 41 L27 38 Q32 37 34 33 L42 16 Q45 8 50 8Z" fill="url(#${g})"/><ellipse cx="40" cy="36" rx="9" ry="5" fill="#fff" opacity=".6" transform="rotate(-30 40 36)"/></svg>`};
 const night=()=>{try{if(window.TOD36&&TOD36.phase)return TOD36.phase()==='night'}catch(e){}const h=new Date().getHours();return h<5||h>=18};
 const W36=window.WISH36={T,WHY,KEY,CON,DAYMAX,star,
  list:()=>st().l.slice(),count:()=>+st().n||0,pend:()=>st().q.slice(),left:()=>Math.max(0,DAYMAX-(+st().k||0)),
  give(c){if(!WHY[c]||W36.left()<=0)return false;const o=st();o.q.push([c,md()]);o.k=(+o.k||0)+1;sv();return true},
- gold(){const o=st();o.q.push(['gold',md()]);sv();return true}};
+ gold(){const o=st();o.q.push(['gold',md()]);sv();return true},
+ /* 收藏櫃：每一種幾顆、拿到的星座 */
+ cab(){const o=st(),L=[];KEY.concat('gold').forEach(k=>{const n=+o.c[k]||0;if(n>0)L.push({cat:'wish36',id:k,name:`${CN[k]} ${n} 顆`,svg:star(k,'',1),t:'',fresh:false})});
+  const nc=Math.min(CON.length,Math.floor((+o.n||0)/10));for(let i=0;i<nc;i++){let s='';try{s=window.WISHART36&&WISHART36.constel?WISHART36.constel(i,{night:true}):''}catch(e){}if(s)L.push({cat:'wish36',id:'c'+i,name:CON[i],svg:`<svg viewBox="0 0 124 124" aria-hidden="true"><rect x="3" y="3" width="118" height="118" rx="26" fill="#2B2570"/><rect x="7" y="7" width="110" height="110" rx="22" fill="none" stroke="#6E62C8" stroke-width="2"/>${s.replace('<svg ','<svg x="6" y="20" width="112" height="84" ')}</svg>`,t:'',fresh:false})}return L},
+ cabTap(id){const m=/^c(\d)$/.exec(id);sayR([m?CON[+m[1]]+'！':T[id]||T.hang])},cabNone(){sayR([T.cab])}};
 /* ---------- 房間：掛起來 ---------- */
 const scene=()=>document.querySelector('#screen .rscene2');
 // 沒有 B34 的圖時：12 個位置（場景寬高的百分比），避開窗戶、床、主角的頭
@@ -42,8 +48,8 @@ function tap(ev){const t=ev.target.closest&&ev.target.closest('.w36l [data-c],.w
 document.addEventListener('click',tap,true);
 let busy=false;
 async function arrive(){if(busy||!st().q.length||S.screen!=='room')return;const sc=scene();if(!sc)return;if(document.querySelector('#screen .overlay')){setTimeout(arrive,1500);return}busy=true;
- try{const n0=+st().n||0;const q=st().q.splice(0,3);
-  for(let i=0;i<q.length;i++){const o=st();o.l.push(q[i]);if(o.l.length>KEEP)o.l=o.l.slice(-KEEP);o.n=(+o.n||0)+1;sv();const la=mount();if(!la)break;
+ try{const n0=+st().n||0;const q=st().q.slice(0,3);   // 一顆一顆拿：存進去的同時才從等待的清單拿掉，中途離開或關掉都不會少
+  for(let i=0;i<q.length&&S.screen==='room';i++){const o=st();if(!o.q.length)break;q[i]=o.q.shift();o.l.push(q[i]);if(o.l.length>KEEP)o.l=o.l.slice(-KEEP);o.n=(+o.n||0)+1;o.c[q[i][0]]=(+o.c[q[i][0]]||0)+1;sv();const la=mount();if(!la)break;
    const all=[...la.querySelectorAll('[data-c]')].filter(e=>!e.classList.contains('w36c'));const me=all[all.length-1];
    if(me){const r=me.getBoundingClientRect(),v=sc.getBoundingClientRect();const wx=v.left+v.width*.78,wy=v.top+v.height*.24;const fly=document.createElement('div');fly.className='w36fly';fly.innerHTML=star(q[i][0]);const z=Math.max(40,Math.min(r.width,120));if(me.ownerSVGElement)me.__top=r.bottom-z*1.1;fly.style.cssText=`left:${r.left}px;top:${me.__top||r.top}px;width:${z}px;height:${z}px`;document.body.appendChild(fly);me.style.opacity=0;
     try{sfx('gem')}catch(e){}const sp=sayR([i||q[i][0]==='gold'?null:T.in,{pause:200},T[q[i][0]]].filter(Boolean));
@@ -54,17 +60,19 @@ async function arrive(){if(busy||!st().q.length||S.screen!=='room')return;const 
  }catch(e){console.log('w36 arrive',e)}busy=false;if(st().q.length)setTimeout(arrive,600)}
 {const _r=SCREENS.room;if(typeof _r==='function'){const f=function(){const r=_r.apply(this,arguments);try{mount();setTimeout(()=>{try{if(S.screen==='room'){if(!scene()?.querySelector('.w36l'))mount();arrive()}}catch(e){}},1200)}catch(e){console.log('w36 mount',e)}return r};Object.assign(f,_r);SCREENS.room=f}}
 /* ---------- 遊樂園大門、我的家：有星星在等的小牌子（點了去房間） ---------- */
-function note(){document.querySelectorAll('.w36n').forEach(x=>x.remove());const n=st().q.length;if(!n)return;const h=document.getElementById('screen');if(!h)return;const b=document.createElement('button');b.type='button';b.className='w36n';b.setAttribute('aria-label',`有 ${n} 顆願望星在房間等你`);b.innerHTML=star(st().q[0][0])+(n>1?`<b>${n}</b>`:'');b.onclick=()=>{try{sfx('pop')}catch(e){}b.remove();S.from=S.screen==='home29'?'home29':'park';go('room')};h.appendChild(b)}
+const notePos=b=>{try{if(!b.isConnected)return;b.classList.remove('sm');b.style.right=b.style.top='';const c=document.querySelector('#screen .rvchip'),g=document.querySelector('#screen .gzc');if(S.screen!=='park'||!c||!g)return;const r=b.getBoundingClientRect(),q=g.getBoundingClientRect(),k=c.getBoundingClientRect(),o=(b.offsetParent||document.body).getBoundingClientRect();if(!q.width||!k.width||r.left>=q.right+4||r.top>=q.bottom)return;b.classList.add('sm');b.style.right=Math.round(o.right-k.left+10)+'px';b.style.top=Math.round((k.top+k.bottom)/2-24-o.top)+'px'}catch(e){}};
+addEventListener('resize',()=>setTimeout(()=>{const b=document.querySelector('#screen .w36n');if(b)notePos(b)},260));
+function note(){document.querySelectorAll('.w36n').forEach(x=>x.remove());const n=st().q.length;if(!n)return;const h=document.getElementById('screen');if(!h)return;const b=document.createElement('button');b.type='button';b.className='w36n';b.setAttribute('aria-label',`有 ${n} 顆願望星在房間等你`);b.innerHTML=star(st().q[0][0])+(n>1?`<b>${n}</b>`:'');b.onclick=()=>{try{sfx('pop')}catch(e){}b.remove();S.from=S.screen==='home29'?'home29':'park';go('room')};h.appendChild(b);[0,300,1000].forEach(t=>setTimeout(()=>notePos(b),t))}
 ['park','home29'].forEach(k=>{const _s=SCREENS[k];if(typeof _s!=='function')return;const f=function(){const r=_s.apply(this,arguments);setTimeout(()=>{try{if(S.screen===k)note()}catch(e){}},350);return r};Object.assign(f,_s);SCREENS[k]=f});
 /* ---------- 10 顆大寶石換一顆金色的（寶石袋、咚咚旁邊的「用大寶石換」） ---------- */
 try{if(window.BIG31)BIG31.SHOP.wish36={id:'wish36',grp:'home',cost:10,name:'金色願望星',kind:'wish',need:T.few,ask:T.q,yay:T.gold,art:()=>star('gold'),owned:()=>false,give(){W36.gold()}}}catch(e){}
 /* ---------- 家長專區：送願望星 ---------- */
 W36.openParent=function(){const nm=(()=>{try{return (S.name||'').trim()}catch(e){return ''}})();const L=st().q.concat(st().l.slice().reverse()).slice(0,8);
- const ov=overlay(screen,`<div class="card left w36p"><h2>送願望星</h2><p class="small">孩子做到了，就送一顆。下次打開房間，星星會飛進來掛好，告訴他是因為哪一件事。</p>
-  <div class="w36g">${KEY.map(k=>`<button class="w36b" type="button" data-c="${k}"><span>${star(k)}</span><b>${WHY[k]}</b></button>`).join('')}</div>
-  <p class="w36t"></p><div><span class="lab">最近送的</span><p class="w36r">${L.length?L.map(([c,d])=>`<span>${star(c)}<small>${d||''}</small></span>`).join(''):'<small>還沒有送過</small>'}</p></div>
+ const ov=overlay(screen,`<div class="card left w36p"><h2>送願望星</h2><p class="small">孩子做到了，就送一顆。下次打開房間，星星會飛進來掛好，告訴他是因為哪一件事。</p><p class="w36t"></p>
+  <div class="w36g">${KEY.map(k=>`<button class="w36b" type="button" data-c="${k}"><span>${star(k,'',1)}</span><b>${WHY[k]}</b></button>`).join('')}</div>
+  <div><span class="lab">最近送的</span><p class="w36r">${L.length?L.map(([c,d])=>`<span>${star(c)}<small>${d||''}</small></span>`).join(''):'<small>還沒有送過</small>'}</p></div>
   <p class="small">一天最多 ${DAYMAX} 顆，送了就是孩子的，不會收回。孩子也可以用 10 顆大寶石換一顆金色的。目前總共 <b class="w36tot"></b> 顆。</p>
-  <div class="row"><button class="btn2" id="w36hb" type="button">回家長專區</button></div></div>`);
+  <div class="row w36bt"><button class="btn2" id="w36hb" type="button">回家長專區</button></div></div>`);
  const tip=$('.w36t',ov);const upd=()=>{const n=W36.left();tip.textContent=n?`今天還可以送 ${n} 顆`:'今天的 3 顆都送出了，明天再送';$('.w36tot',ov).textContent=W36.count()+st().q.length;$$('.w36b',ov).forEach(b=>b.disabled=!n)};upd();
  $$('.w36b',ov).forEach(b=>b.onclick=()=>{if(b.__w)return;b.__w=1;setTimeout(()=>b.__w=0,700);if(!W36.give(b.dataset.c))return;try{sfx('gem')}catch(e){}try{toast(`送出一顆：${WHY[b.dataset.c]}`)}catch(e){}const r=$('.w36r',ov);const e=r.querySelector(':scope>small');if(e)e.remove();r.insertAdjacentHTML('afterbegin',`<span>${star(b.dataset.c)}<small>${md()}</small></span>`);while(r.children.length>8)r.lastChild.remove();upd()});
  $('#w36hb',ov).onclick=()=>{ov.remove();try{homeHub()}catch(e){}};return ov};
@@ -78,8 +86,8 @@ const css=document.createElement('style');css.id='w36css';css.textContent=`
 .w36l .tp{animation:w36tp .5s ease-out}@keyframes w36tp{30%{filter:brightness(1.35) drop-shadow(0 0 10px #FFF3B0)}}
 .w36c{position:absolute;left:71.3%;top:15.3%;width:13.9%;height:20.9%}.w36c svg{width:100%;height:100%}
 .w36fly{position:fixed;z-index:60;pointer-events:none}.w36fly svg{width:100%;height:100%;filter:drop-shadow(0 0 10px #FFE27A)}
-.w36n{position:absolute;right:max(12px,env(safe-area-inset-right));top:72px;width:64px;height:64px;border:0;padding:6px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFFFFF,#FFF3D0);box-shadow:0 3px 10px #4A2A7A40;z-index:6;animation:w36nb 2.4s ease-in-out infinite}.w36n svg{width:100%;height:100%;display:block}.w36n b{position:absolute;right:-2px;top:-2px;min-width:24px;height:24px;border-radius:12px;background:#FF6FA8;color:#fff;font-size:15px;line-height:24px;text-align:center}@keyframes w36nb{50%{transform:translateY(-6px)}}body.lite .w36n{animation:none}
-.w36p .w36g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}.w36b{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:92px;padding:8px 4px;border:2px solid #E6D8F4;border-radius:16px;background:#FFFDF8;color:#4A2F6E;font:inherit;cursor:pointer}.w36b span{width:48px;height:48px}.w36b svg{width:100%;height:100%}.w36b b{font-size:15px;line-height:1.25;text-align:center}.w36b:disabled{opacity:.45}.w36b:active{background:#FFF3D0}
-.w36t{font-weight:700;margin:2px 0 6px}.w36r{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;margin:4px 0}.w36r span{display:flex;flex-direction:column;align-items:center;width:40px}.w36r svg{width:30px;height:30px}.w36r small{font-size:12px}
+.w36n{position:absolute;right:max(12px,env(safe-area-inset-right));top:72px;width:64px;height:64px;border:0;padding:6px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFFFFF,#FFF3D0);box-shadow:0 3px 10px #4A2A7A40;z-index:6;animation:w36nb 2.4s ease-in-out infinite}.w36n svg{width:100%;height:100%;display:block}.w36n.sm{width:48px;height:48px;padding:4px}.w36n.sm b{min-width:20px;height:20px;font-size:13px;line-height:20px;right:-5px;top:-4px}.w36n b{position:absolute;right:-2px;top:-2px;min-width:24px;height:24px;border-radius:12px;background:#FF6FA8;color:#fff;font-size:15px;line-height:24px;text-align:center}@keyframes w36nb{50%{transform:translateY(-6px)}}body.lite .w36n{animation:none}
+.w36p .w36g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}.w36b{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;padding:6px 4px 8px;border:2px solid #E6D8F4;border-radius:16px;background:#FFFDF8;color:#4A2F6E;font:inherit;cursor:pointer}.w36b span{width:54px;height:60px}.w36b svg{width:100%;height:100%}.w36b b{font-size:15px;line-height:1.25;text-align:center;word-break:keep-all}@media (max-width:400px){.w36b{padding:5px 1px 7px}.w36b b{font-size:13px}}.w36b:disabled{opacity:.45}.w36b:active{background:#FFF3D0}
+.w36t{text-wrap:balance;font-weight:700;margin:4px 0 2px;color:#FFE27A;font-size:18px}.w36p.w36p{padding-bottom:0!important}.w36bt{position:sticky;bottom:0;z-index:3;margin:0 -6px!important;padding:14px 6px max(12px,env(safe-area-inset-bottom));justify-content:center!important;background:linear-gradient(#251F6400,#251F64 34%)}.w36bt .btn2{margin:0}@media (max-height:900px) and (orientation:landscape){.w36b{min-height:80px;padding:4px 4px 6px;gap:2px}.w36b span{width:46px;height:50px}}@media (max-height:500px){.w36p.w36p{gap:6px;padding-top:14px!important}.w36p h2{line-height:44px}.w36p p.small{margin:0;font-size:14px;line-height:1.4}.w36bt{order:-1;position:sticky;top:0;bottom:auto;align-self:flex-end;margin:0 -8px -50px!important;padding:0;background:none}.w36p .w36g{margin:2px 0 8px}}.w36r{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;margin:4px 0}.w36r span{display:flex;flex-direction:column;align-items:center;width:40px}.w36r svg{width:30px;height:30px}.w36r small{font-size:12px}
 @media (prefers-reduced-motion:reduce){.w36s,.w36n{animation:none}}`;document.head.appendChild(css);
 }catch(e){console.log('n36a',e)}}).toString()+')()')})();

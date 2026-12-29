@@ -1,0 +1,21 @@
+// iCloud 之七：壞掉的資料（全壞、一位壞）、空間滿了、兩台同時存、沒登入 iCloud、原生沒回應：本機進度都不能動
+const I=require('./iclib.js');const {T}=I;const pk=r=>{const o={};Object.keys(r).filter(k=>/^pp4(v2|bag|prof)?(@c\d)?(:prince)?$/.test(k)).sort().forEach(k=>o[k]=r[k]);return o};
+const same=(A,B)=>I.cmp(A,B).filter(d=>d[1]!==undefined&&!/pp4v2(@c2)?\.(quest|sos|once|gcap|g25|rv181|gzRecent|p19rv_|bt33|dc33|clk30|pig|big31\.d|wkDays)/.test(d[0]));
+const say=g=>g.page.evaluate(()=>[...document.querySelectorAll('.ic36s,.s8dlg')].map(x=>x.innerText.replace(/\s+/g,' ')).join('||'));
+(async()=>{const b=await I.chromium.launch();const two=(n,nm)=>({pp4prof:JSON.stringify({cur:'c1',next:3,kids:[{id:'c1',hero:'princess',chosen:1},{id:'c2',hero:'prince',chosen:1}]}),'pp4@c2:prince':I.save(n,'prince',{name:nm}),'pp4v2@c2':I.v2()});
+ const cloud=new I.Cloud();let a=await I.device(b,cloud,I.mk(30,'雲端姊',undefined,{ls:two(20,'雲端弟')}),{dev:'iPad'});await I.on(a);const id=await I.id(a);await a.ctx.close();
+ const g=await I.device(b,cloud,I.mk(12,'這台姊',undefined,{ls:two(9,'這台弟')}),{dev:'iPhone'});await I.on(g);const me=await I.id(g);const A=pk(await g.raw());const good=new Map(cloud.m);
+ // 全部壞掉
+ for(const [n,f] of [['被截斷',v=>v.subarray(0,v.length>>1)],['亂碼',v=>Buffer.from(v.map((x,i)=>i%7?x:x^0x5a))],['空的',()=>Buffer.alloc(0)]]){for(const k of ['c1','c2'])cloud.m.set(`sl1.${id}.${k}`,f(good.get(`sl1.${id}.${k}`)));await I.openTake(g);await g.page.click(`.ic36l section[data-id="${id}"] [data-g="1"]`);await g.W(900);const t=await say(g);T(`雲端資料${n}：說壞掉、不接、本機兩位都沒動`,/壞掉了，接不回來/.test(t)&&!same(A,pk(await g.raw())).length,t.slice(0,70))}
+ // 說明壞掉
+ cloud.m.set('sl1.'+id,'{"v":1,"kids":');await I.openTake(g);T('雲端的說明壞掉：那一份不列出來',!(await g.page.$(`.ic36l section[data-id="${id}"]`)));for(const [k,v] of good)cloud.m.set(k,v);
+ // 只有弟弟的壞掉：確認視窗怎麼說、接下去以後這台原本的弟弟
+ cloud.m.set(`sl1.${id}.c2`,Buffer.from('xx'));const t=await I.take(g,id);let r=await g.raw();const prof=JSON.parse(r.pp4prof).kids.map(k=>k.id).join();console.log('   只有弟弟的壞掉，還是按下去：名單剩',prof,'；視窗：',(t.q||[''])[0].slice(20,200));const u=await I.undo(g);T('按「回到還原前」：這台的兩位都回來',!same(A,pk(await g.raw())).length,I.short(same(A,pk(await g.raw())),4));for(const [k,v] of good)cloud.m.set(k,v);
+ // 空間滿了：別台很大
+ cloud.m.set('sl1.oldone0001',JSON.stringify({v:1,t:1000,dev:'iPad',ver:'7.4.0',kids:[{id:'c1',n:'舊的',h:'princess',c:9,l:1,d:8,w:1}],prof:{cur:'c1',next:2,kids:[{id:'c1',hero:'princess'}]}}));cloud.m.set('sl1.oldone0001.c1',Buffer.alloc(897*1024,1));let x=await g.J('__ic36.backup(true)');console.log('   總共',cloud.log.slice(-3).map(z=>z[0]+':'+z[1]+':'+z[2]).join('  '),'各',[...cloud.m].map(([k,v])=>k.slice(4,20)+'='+(v.length)).join(' '));T('iCloud 快滿：先刪最舊的別台，自己的和比較新的那台都在',x.ok===true&&cloud.m.has('sl1.'+me)&&cloud.m.has('sl1.'+id)&&!cloud.m.has('sl1.oldone0001'),[x.ok,x.drop]);
+ const keep=cloud.m.get('sl1.'+me);g.ctx.dev.fail='';const h0=g.ctx.dev.handle.bind(g.ctx.dev);g.ctx.dev.handle=m=>m.op==='save'?{ok:false,err:'big',bytes:1e6}:h0(m);x=await g.J('__ic36.backup(true)');T('存不下（太大）：iCloud 裡上一次的還在、本機沒動',x.ok===false&&cloud.m.get('sl1.'+me)===keep&&!same(A,pk(await g.raw())).length,x);g.ctx.dev.handle=h0;
+ // 兩台同時存
+ const h=await I.device(b,cloud,I.mk(44,'第二台'),{dev:'iPad'});await h.ev(`(()=>{__ic36.st().on=1;return 1})()`);const [p,q]=await Promise.all([g.J('__ic36.backup(true)'),h.J('__ic36.backup(true)')]);const names=[...cloud.m].filter(([k,v])=>!Buffer.isBuffer(v)).map(([k,v])=>JSON.parse(v).kids.map(z=>z.n+z.d).join('+')).sort();T('兩台同時存：各存各的，誰都沒蓋掉誰',p.ok&&q.ok&&names.length===3&&names.some(z=>/這台姊12\+這台弟9/.test(z))&&names.some(z=>/第二台44/.test(z)),names);await h.ctx.close();
+ // 沒登入、原生沒回應
+ const n=await I.device(b,new I.Cloud(),I.mk(25,'沒登入'),{signed:false});x=await I.on(n);await n.ev(`__ic36.page()`);await n.W(600);const w=await n.page.evaluate(()=>document.querySelector('.ic36c').innerText.replace(/\s+/g,' '));T('沒登入 iCloud：有提醒、進度沒動、照常玩',(await I.see(n)).done===25&&/沒有登入 iCloud/.test(w),w.slice(-150));n.ctx.dev.fail='throw';await n.ev(`(async()=>{await __ic36.backup(true);return 1})()`).catch(()=>{});T('原生接口出錯：進度沒動',(await I.see(n)).done===25&&!n.errs.length,n.errs.slice(0,2));
+ T('沒有錯誤',!g.errs.length,g.errs.slice(0,3));I.sum();await b.close()})().catch(e=>{console.log('FAIL',e);process.exit(1)});

@@ -1,0 +1,24 @@
+// 願望星：中途離開不會少、十種、收藏櫃、換主角配件、還沒認識不出現在我的家
+const L=require('/home/claude/w/s7/qa/v33/shots33/lib');(async()=>{const b=await L.chromium.launch();const O='/home/claude/w/s7/qa/v34/main/w2_';let bad=0;const T=(n,ok,x)=>{if(!ok)bad++;console.log(ok?'✓':'✗',n,x==null?'':typeof x==='string'?x:JSON.stringify(x))};
+const p=await L.open(b,{dev:'ipad',save:L.save55('princess',{progs:Array(75).fill(10),ch:74,chDone:75}),v2:{gateTour:1,parkTour:1,festAutoOff:true}});await L.clean(p);const ev=c=>L.ev(p,c);
+const clear=()=>p.evaluate(()=>document.querySelectorAll('.overlay').forEach(x=>x.remove()));const go=async(n,t=2200)=>{await clear();await ev(`(()=>{hush();going=false;S.from='park';go('${n}')})()`);await p.waitForTimeout(t);await clear()};
+// 1. 送 3 顆 → 第一顆飛出來就離開 → 再進來
+await ev(`(()=>{V2.wish36=null;WISH36.give('r');WISH36.give('w');WISH36.give('n')})()`);await go('room',1900);await p.waitForFunction(()=>document.querySelector('.w36fly'),null,{timeout:15000}).catch(()=>{});const a=await p.evaluate(()=>[WISH36.count(),WISH36.pend().length]);
+await go('park',1500);const c=await p.evaluate(()=>[WISH36.count(),WISH36.pend().length]);T('飛到一半離開，總數不變',c[0]+c[1]===3&&a[0]+a[1]===3,{a,c});
+await go('room',1000);await p.waitForFunction(()=>!WISH36.pend().length,null,{timeout:60000}).catch(()=>{});await p.waitForTimeout(6000);const d=await p.evaluate(()=>[WISH36.count(),WISH36.pend().length,document.querySelectorAll('.w36l [data-c]').length,JSON.stringify(V2.wish36.c)]);T('再進來三顆都在',d[0]===3&&d[1]===0&&d[2]===3,d);
+// 2. 兩顆金色，飛到一半重新整理
+await ev(`(()=>{WISH36.gold();WISH36.gold()})()`);await go('park',600);await go('room',1200);await p.waitForFunction(()=>document.querySelector('.w36fly'),null,{timeout:15000}).catch(()=>{});await p.reload();await p.waitForTimeout(4500);await clear();T('飛到一半重開，總數不變',await p.evaluate(()=>WISH36.count()+WISH36.pend().length)===5,await p.evaluate(()=>[WISH36.count(),WISH36.pend().length]));
+// 3. 十種都掛起來＋收藏櫃
+await ev(`(()=>{V2.wish36={l:['y','g','p','b','o','v','r','w','n','gold','r','n'].map((c,i)=>[c,'12/'+(18+i)]),n:32,q:[],d:'',k:0};save2()})()`);await go('room',2600);await p.waitForTimeout(1200);await clear();T('房間掛 12 顆',await p.evaluate(()=>document.querySelectorAll('.w36l .w36h').length)===12);await p.screenshot({path:O+'room.png'});
+await ev(`window.__TOD36='night'`);await go('room',2600);await clear();await p.screenshot({path:O+'room_n.png'});await ev(`window.__TOD36='day'`);
+await go('home29',2400);await p.evaluate(()=>{const b=document.querySelector('.h29hit[data-k="cab"]');b&&b.click()});await p.waitForTimeout(2600);if(!await p.evaluate(()=>!!document.querySelector('.h29cab')))await p.waitForTimeout(2500);
+T('收藏櫃打開',await p.evaluate(()=>!!document.querySelector('.h29cab')));await p.evaluate(()=>document.querySelector('.h29tab[data-g="wish36"]').click());await p.waitForTimeout(900);T('收藏櫃願望星',true,await p.evaluate(()=>[...document.querySelectorAll('.h29it .nm')].map(x=>x.textContent).join('、')));await p.screenshot({path:O+'cab.png'});
+await p.evaluate(()=>{window.__said=[];const _s=window.VOICE&&VOICE.play});await p.evaluate(()=>document.querySelectorAll('.h29it')[8].click());await p.waitForTimeout(900);await p.screenshot({path:O+'big.png'});await p.evaluate(()=>{const x=document.querySelector('.h29big');x&&x.click()});await p.waitForTimeout(300);await p.evaluate(()=>[...document.querySelectorAll('.h29it')].pop().click());await p.waitForTimeout(700);await p.screenshot({path:O+'big2.png'});
+await ev(`(()=>{V2.wish36=null;save2()})()`);await go('home29',2400);await p.evaluate(()=>document.querySelector('.h29hit[data-k="cab"]').click());await p.waitForTimeout(4500);await p.evaluate(()=>{const t=document.querySelector('.h29tab[data-g="wish36"]');t&&t.click()});await p.waitForTimeout(600);T('空的時候的字',await p.evaluate(()=>{const e=document.querySelector('.h29empty p');return !!e&&/願望星/.test(e.textContent)}));await p.screenshot({path:O+'empty.png'});
+// 4. 家長頁 3×3
+await clear();await go('park',1500);await ev('WISH36.openParent()');await p.waitForTimeout(700);T('家長頁 9 種',await p.evaluate(()=>document.querySelectorAll('.w36b').length)===9);await p.screenshot({path:O+'par.png'});await clear();
+// 5. 我的家：沒認識不出現
+await ev(`(()=>{V2.cast36={m:{},d:''}})()`);await go('home29',2200);T('沒認識，我的家看不到',await p.evaluate(()=>document.querySelectorAll('.c36h').length)===0);await ev(`(()=>{V2.cast36={m:{mia:'12/29'},d:''}})()`);await go('park',800);await go('home29',2200);T('認識米亞以後，白天看得到她',await p.evaluate(()=>[...document.querySelectorAll('.c36h')].map(x=>x.getAttribute('aria-label')).join())==='米亞');
+// 6. 換主角的配件
+await ev(`(()=>{S.owned=S.owned.filter(x=>x!=='gog36');save()})()`);await go('park',1700);T('認識過的朋友送的配件會補上',await ev(`S.owned.includes('gog36')`)===true);
+console.log('錯誤',p.errs.slice(0,3).join('|')||'沒有','｜不對的',bad);await b.close()})()

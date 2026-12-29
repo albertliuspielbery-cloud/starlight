@@ -7,7 +7,7 @@
 if(!window.MENU34||!MENU34.e5lay||!window.__pig31||typeof SCREENS.piggy5!=='function'){if(TRY<60)setTimeout(()=>MAIN(TRY+1),TRY<3?0:100);else console.log('n34dc: 少了要用的東西');return}
 const M=window.MENU34,K=M.K,D=M.e5;const {n,E,C,R,P,L,T,G,GX,GR,GW,OP,SH,rng,lt,rope}=K,star=K.star;
 const $1=(s,r)=>(r||document).querySelector(s),$a=(s,r)=>[...(r||document).querySelectorAll(s)];
-const night=()=>{const h=new Date().getHours();return h<6||h>=18};
+const night=()=>{try{if(window.TOD36&&TOD36.phase)return TOD36.phase()==='night'}catch(e){}const h=new Date().getHours();return h<5||h>=18};
 /* ---------- 房間：牆、金庫門、窗戶、架子、地板、圓墊子 ---------- */
 const jar=(x,y,k,c)=>T(x,y,k,E(0,0,13,2.4,'#7A4A2A',OP(.16))+R(-12,-25,24,25,'#F4FBFF',7,OP(.95))+[[-6,-4],[1,-4],[7,-4],[-3,-9.5],[4,-9.5],[0,-15]].map(([a,b],i)=>P(`M${a-3.4} ${b-1.4}L${a-1.8} ${b-3.4}H${a+1.8}L${a+3.4} ${b-1.4}L${a} ${b+3}Z`,i%3?c:lt(c,.35))).join('')+R(-10,-29,20,5,'#F4B860',2.4)+L('M-8 -21V-8','#FFFFFF',2,OP(.9)));
 const book=(x,y,k,c)=>T(x,y,k,R(-5,-26,10,26,c,2)+R(-5,-21,10,3,'#FFFFFF',0,OP(.6))+R(-5,-8,10,2,'#FFFFFF',0,OP(.6)));
