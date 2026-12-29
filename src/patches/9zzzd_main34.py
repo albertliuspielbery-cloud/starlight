@@ -10,3 +10,5 @@ rep("(c.levels||[]).some(l=>l.helper===k)","(c.levels||[]).some(l=>(l.h0||l.help
 rep(" [/減少動態/,'av',50,''],"," [/減少動態/,'av',50,''],\n [/白天和晚上/,'av',45,''],")
 # 衣櫃導覽：最後一步的東西不在畫面上時，draw() 會自己走到結束，這裡就不要再唸
 rep("function show(){draw();const st=steps[i];if(st.say!==false)","function show(){draw();const st=steps[i];if(!st)return;if(st.say!==false)",1)
+# 取名字的畫面：王子版寫「他」
+rep("遊戲裡會用名字叫她，例如","遊戲裡會用名字叫${typeof ISBOY!=='undefined'&&ISBOY?'他':'她'}，例如")

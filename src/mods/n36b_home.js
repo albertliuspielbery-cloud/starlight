@@ -377,7 +377,7 @@ function firstO(q){const {W,H}=q,land=W>H,low=land&&H<470,u=land?H/683:Math.min(
   if(land)o.lp=[[W*(low?.1:.05),fy-8*u,1.050,1],[W*(low?.9:.95),fy-8*u,1.050,-1]];else o.lp=[[cx-34*u-30*sc,base+34*sc+8*u,.6,1],[cx+34*u+30*sc,base+34*sc+8*u,.6,-1]]}
  else{const c=q.card,h=q.hero[0],t=q.pet,fy=h[1]+h[3]*.968;let base,sc,cx;o.zones.push(grow(c,2,2,8));
   if(!land){const x0=h[0]+h[2]*.8;base=t?t[1]+t[3]*.1:h[1]+h[3]*.5;sc=Math.min((base-bot(c)-5*u)/367,(W-x0-8)/440,1.020);cx=Math.min(x0+(W-x0-8)/2,W-8-232*sc)}
-  else if(t){base=t[1]-PDN+t[3]*.04;sc=Math.min((base-14)/367,(c[0]-h[0]-h[2]*.62)*1.330/404);cx=(h[0]+h[2]+c[0])/2}
+  else if(t){base=t[1]+t[3]-PDN-(q.pet0||t[3])*.96;sc=Math.min((base-14)/367,(c[0]-h[0]-h[2]*.62)*1.330/404);cx=(h[0]+h[2]+c[0])/2}
   else{const x1=h[0]+h[2]*.2;sc=Math.max(.22,(x1-7)/404);cx=x1/2+1;base=H*.62}
   at={s:sc,cx,base,fy,u};const xm=t?(h[0]+h[2]*.92+t[0]+t[2]*.12)/2:cx+(h[0]+h[2]*.2-cx)*.8;
   way=!land?[[cx,base+7*sc,34*sc],[cx-7*u,base+26*sc,46*sc],[(cx+xm)/2-4*u,base+(fy-base)*.52,44*u],[xm,fy,70*u],[xm+12*u,(fy+H)/2+4*u,98*u],[W*.54,H+20,128*u]]:t?[[cx,base+7*sc,34*sc],[cx-4*u,base+26*sc,46*sc],[cx-16*u,base+(fy-base)*.5,70*u],[cx-6*u,fy,112*u],[cx+34*u,H+20,176*u]]:[[cx,base+7*sc,34*sc],[cx-7*u,base+(fy-base)*.3,22*u],[cx+10*u,base+(fy-base)*.68,40*u],[xm,fy+14*u,64*u],[xm+64*u,H+20,104*u]];
@@ -387,17 +387,19 @@ function firstO(q){const {W,H}=q,land=W>H,low=land&&H<470,u=land?H/683:Math.min(
   if(land&&!low)o.lp=[[W*.955,fy-6*u,1.050,-1]]}
  o.at=at;o.way=way;return o}
 const Y0=at=>at.base-346*at.s;
-const F36={bg:null};
+// 橫放：小寵物的角、耳朵離卡片下緣大約 12px。放不下的（長得高的寵物）才縮小一點，腳的位置不變
+function petFit(ov,off){const i=ov.querySelector('.f34h i'),s=i&&i.querySelector('svg'),c=ov.querySelector(':scope>.card');if(!s||!c)return;i.style.transform='';const b=s.getBoundingClientRect(),d=c.getBoundingClientRect(),v=s.viewBox.baseVal;i.__h0=b.height;if(off||b.height<3||innerWidth<=innerHeight)return;
+ let up=0;try{const g=s.getBBox();up=(g.y-v.y)/v.height;if(!(up>-.1&&up<.7))up=0}catch(e){up=0}const k=(b.bottom-d.bottom-12)/(b.height*(1-up));if(k<.995){i.style.transformOrigin='50% 100%';i.style.transform=`scale(${Math.max(.6,k).toFixed(3)})`}}
 function firstQ(el){const B=el.getBoundingClientRect(),ov=el.parentElement,W=Math.round(el.clientWidth||B.width),H=Math.round(el.clientHeight||B.height);if(!ov||W<60||H<60)return null;const k=W/(B.width||W),r=e=>{if(!e)return null;const b=e.getBoundingClientRect();return b.width>2&&b.height>2?[(b.left-B.left)*k,(b.top-B.top)*k,b.width*k,b.height*k]:null},$=(x)=>r(ov.querySelector(x)),A=x=>[...ov.querySelectorAll(x)].map(r).filter(Boolean),pick=ov.classList.contains('pick');
- const q={W,H,pick,h2:$('.card h2'),small:pick?$('.card p.small'):null,lab:A('.herocard b'),hero:pick?A('.herocard>svg'):A('.f34h span svg'),card:$(':scope>.card'),pet:pick?null:$('.f34h i svg'),ph:phase(),lite:isLite()};return q.hero.length>=(pick?2:1)&&(pick||q.card)?q:null}
+ const q={W,H,pick,h2:$('.card h2'),small:pick?$('.card p.small'):null,lab:A('.herocard b'),hero:pick?A('.herocard>svg'):A('.f34h span svg'),card:$(':scope>.card'),pet:pick?null:$('.f34h i svg'),pet0:pick?0:((ov.querySelector('.f34h i')||{}).__h0||0)*k,ph:phase(),lite:isLite()};return q.hero.length>=(pick?2:1)&&(pick||q.card)?q:null}
 // 一張大圖分成好幾條，一個畫面畫一條（一次畫完會讓卡片淡入頓一下）；畫好才放上去
 const nextF=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};requestAnimationFrame(f);setTimeout(f,90)});
 async function drawF(el,s,W,H,ok){const D=MENU34.DPR(),w=Math.round(W*D),h=Math.round(H*D),im=new Image();s=s.replace(/^<svg [^>]*>/,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${w}" height="${h}">`);
  if(!await new Promise(r=>{im.onload=()=>r(1);im.onerror=()=>r(0);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}))return 0;await nextF();if(!ok())return 1;
  const c=document.createElement('canvas');c.width=w;c.height=h;c.className='m34cv';const x=c.getContext('2d'),k=Math.max(1,Math.min(16,Math.ceil(w*h/260000)));for(let i=0;i<k;i++){const y0=Math.round(h*i/k),y1=Math.round(h*(i+1)/k);x.save();x.beginPath();x.rect(0,y0,w,y1-y0);x.clip();x.drawImage(im,0,0,w,h);x.restore();if(i<k-1)await nextF();if(!ok())return 1}
  const old=[...el.querySelectorAll('.m34cv')];el.insertBefore(c,old.length?old[old.length-1].nextSibling:el.firstChild);const z=()=>old.forEach(v=>v.remove()),turn=old.length&&(old[0].width!==w||old[0].height!==h);if(c.animate&&!RM()&&!turn)c.animate([{opacity:0},{opacity:1}],{duration:old.length?1200:260,easing:'ease-out'}).onfinish=z;else z();return 1}
-function firstPaint(el,old){const ov=el.parentElement;const no=e=>{if(e)console.log('n36b_home first',e);ov&&ov.classList.remove('h36f');el.__h36=0;el.querySelectorAll('.m34cv').forEach(x=>x.remove());el.__m34k='';return old()};
- try{if(M.off||window.__hm36old||!window.MENU34)return old();ov.classList.add('h36f');const q=firstQ(el);if(!q)return no();if(window.__hm36boom)throw new Error('測試退回舊背景');ov.dataset.h36=q.ph;const o=firstO(q),key='h36f|'+q.ph+(q.lite?'L':'')+'|'+[q.h2,q.card,q.pet,...q.hero,...q.lab].flat().map(v=>Math.round((v||0)/5)).join();if(el.__h36&&el.__h36.k===key&&!el.__h36.bad)return el.__h36.p;const tk=el.__h36={k:key};
+function firstPaint(el,old){const ov=el.parentElement;const no=e=>{if(e)console.log('n36b_home first',e);if(ov){ov.classList.remove('h36f');petFit(ov,1)}el.__h36=0;el.querySelectorAll('.m34cv').forEach(x=>x.remove());el.__m34k='';return old()};
+ try{if(M.off||window.__hm36old||!window.MENU34)return old();ov.classList.add('h36f');petFit(ov);const q=firstQ(el);if(!q)return no();if(window.__hm36boom)throw new Error('測試退回舊背景');ov.dataset.h36=q.ph;const o=firstO(q),key='h36f|'+q.ph+(q.lite?'L':'')+'|'+[q.h2,q.card,q.pet,...q.hero,...q.lab].flat().map(v=>Math.round((v||0)/5)).join();if(el.__h36&&el.__h36.k===key&&!el.__h36.bad)return el.__h36.p;const tk=el.__h36={k:key};
   return tk.p=drawF(el,scene(o).svg,q.W,q.H,()=>el.isConnected&&el.__h36===tk).then(v=>v||el.__h36!==tk?v:no('沒有畫出來')).catch(e=>el.__h36===tk?no(e):0)}catch(e){return no(e)}}
 function hookFirst(k){const N=window.MENU34;if(!N||!N.paint){if(k<60)setTimeout(()=>hookFirst(k+1),100);return}if(N.paint.__h36p)return;const _p=N.paint,f=function(el,name,o){if(el&&el.classList&&el.classList.contains('f34bg')&&o&&o.key==='n34cas'){const a=arguments;return firstPaint(el,()=>_p.apply(N,a))}return _p.apply(this,arguments)};f.__t36=_p.__t36;f.__h36p=1;N.paint=f}
 hookFirst(0);
