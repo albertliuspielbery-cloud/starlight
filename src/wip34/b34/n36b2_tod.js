@@ -11,28 +11,28 @@ const n=v=>{const x=Math.round(+v*100)/100;return Object.is(x,-0)?'0':String(x)}
 const op=o=>` opacity="${n(o)}"`;
 /* ---------- 1. 顏色 ---------- */
 const SKY={// 天空的三段、窗戶裡的兩段
- dawn:{'#7CCBF6':'#9CC0F2','#8FD3F6':'#8DB9F0','#6FBFF2':'#8DB9F0','#79C8F4':'#8DB9F0','#BFE4FA':'#F8CBDA','#CBEAFB':'#F8CBDA','#FFF1DC':'#FFE7B4','#FFF3DC':'#FFE7B4','#7CC8F4':'#A9C6F2','#DDF3FF':'#FFDCCB'},
- dusk:{'#6FBFF2':'#5F64BC','#79C8F4':'#5F64BC','#BFE4FA':'#EE93A6','#CBEAFB':'#EE93A6','#FFF1DC':'#FFD28A','#FFF3DC':'#FFD28A','#7CC8F4':'#8A78C8','#DDF3FF':'#FFB48E'},
- night:{'#8FD3F6':'#11143F','#6FBFF2':'#11143F','#79C8F4':'#11143F','#BFE4FA':'#2B2F80','#CBEAFB':'#2B2F80','#FFF1DC':'#7C69C2','#FFF3DC':'#7C69C2','#7CC8F4':'#1A1F5E','#DDF3FF':'#5450A6'}};
+ dawn:{'#84CEF8':'#A9C6F2','#DDF4FF':'#FFDCCB','#9ED8F8':'#A9C6F2','#E6F7FF':'#FFDCCB','#7CCBF6':'#9CC0F2','#8FD3F6':'#8DB9F0','#6FBFF2':'#8DB9F0','#79C8F4':'#8DB9F0','#BFE4FA':'#F8CBDA','#CBEAFB':'#F8CBDA','#FFF1DC':'#FFE7B4','#FFF3DC':'#FFE7B4','#7CC8F4':'#A9C6F2','#DDF3FF':'#FFDCCB'},
+ dusk:{'#84CEF8':'#8A78C8','#DDF4FF':'#FFB48E','#9ED8F8':'#8A78C8','#E6F7FF':'#FFB48E','#6FBFF2':'#5F64BC','#79C8F4':'#5F64BC','#BFE4FA':'#EE93A6','#CBEAFB':'#EE93A6','#FFF1DC':'#FFD28A','#FFF3DC':'#FFD28A','#7CC8F4':'#8A78C8','#DDF3FF':'#FFB48E'},
+ night:{'#84CEF8':'#1A1F5E','#DDF4FF':'#5450A6','#9ED8F8':'#1A1F5E','#E6F7FF':'#5450A6','#8FD3F6':'#11143F','#6FBFF2':'#11143F','#79C8F4':'#11143F','#BFE4FA':'#2B2F80','#CBEAFB':'#2B2F80','#FFF1DC':'#7C69C2','#FFF3DC':'#7C69C2','#7CC8F4':'#1A1F5E','#DDF3FF':'#5450A6'}};
 // 每個時段：戶外、門框、室內各一種調法 [乘, 加, 鮮豔]
-const TONE={dawn:{out:[[1,.965,.96],[0,.012,.02],.9],frame:[[1,.99,.98],[0,0,0],1],in:[[1,.97,.94],[0,0,0],1]},
- dusk:{out:[[.97,.83,.74],[.02,.005,.05],1],frame:[[1,.92,.88],[0,0,0],1.05],in:[[1,.92,.82],[0,0,0],1.04]},
- night:{out:[[.39,.51,.67],[.02,.035,.12],1.02],frame:[[.97,.9,.97],[.01,.01,.03],1.08],in:[[.97,.86,.72],[0,0,0],1.06]}};
+const TONE={dawn:{out:[[1,.965,.96],[0,.012,.02],.9],map:[[1,.965,.96],[0,.012,.02],.9],frame:[[1,.99,.98],[0,0,0],1],in:[[1,.98,.955],[0,0,0],1],hall:[[1,.98,.955],[0,0,0],1]},
+ dusk:{out:[[.97,.83,.74],[.02,.005,.05],1],map:[[.97,.83,.74],[.02,.005,.05],1],frame:[[1,.92,.88],[0,0,0],1.05],in:[[1,.94,.87],[0,0,0],1.03],hall:[[1,.93,.86],[0,0,0],1.03]},
+ night:{out:[[.39,.51,.67],[.02,.035,.12],1.02],map:[[.4,.55,.66],[.015,.03,.12],1.55,1.45],frame:[[.97,.9,.97],[.01,.01,.03],1.08],in:[[.95,.875,.8],[0,0,.01],1.05],hall:[[.84,.77,.86],[.03,.01,.03],1.05]}};
 const INR={night:{'#9AD684':'#3B5A78','#5FBC62':'#4E9A5C'},dusk:{'#9AD684':'#A8A468'}};   // 室內窗戶外面的草地
-const LIT={'#FFF9DC':1,'#FFF3B0':1};   // 拱門邊上的小燈：不變暗
+const LIT={'#FFE58E':1,'#FFF9DC':1,'#FFF3B0':1};   // 拱門邊上的小燈：不變暗
 const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255);
 const toH=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('').toUpperCase();
 const CC={};
 function tone(c,ph,kind){c=String(c||'');if(/^#[0-9a-f]{3}$/i.test(c))c='#'+[1,2,3].map(i=>c[i]+c[i]).join('');if(!/^#[0-9a-f]{6}$/i.test(c))return c;c=c.toUpperCase();const k=c+ph+kind;if(CC[k])return CC[k];
- if(SKY[ph]&&SKY[ph][c])return CC[k]=SKY[ph][c];if(LIT[c])return c;if(kind==='in'&&INR[ph]&&INR[ph][c])return CC[k]=INR[ph][c];const t=(TONE[ph]||{})[kind];if(!t)return c;const a=hx(c),l=a[0]*.3+a[1]*.59+a[2]*.11;return CC[k]=toH(a.map((v,i)=>(l+(v-l)*t[2])*t[0][i]+t[1][i]))}
+ if(SKY[ph]&&SKY[ph][c])return CC[k]=SKY[ph][c];if(LIT[c])return c;if(kind==='in'&&INR[ph]&&INR[ph][c])return CC[k]=INR[ph][c];const t=(TONE[ph]||{})[kind];if(!t)return c;const a=hx(c),l=a[0]*.3+a[1]*.59+a[2]*.11,f=t[3]&&l>.62?1-(l-.62)*t[3]:1;return CC[k]=toH(a.map((v,i)=>(l+(v-l)*t[2])*f*t[0][i]+t[1][i]))}
 /* ---------- 2. 小零件 ---------- */
 let UN=0;function Ink(){const u='t36'+(++UN).toString(36)+'_',D=[],K={};const add=(k,f)=>{if(!K[k]){K[k]=u+Object.keys(K).length;D.push(f(K[k]))}return `url(#${K[k]})`},st=a=>a.map(q=>`<stop offset="${q[0]}" stop-color="${q[1]}"${q[2]!=null?` stop-opacity="${n(q[2])}"`:''}/>`).join('');
  return {W:(c,a=.6)=>add('w'+c+a,i=>`<radialGradient id="${i}">${st([[0,c,a],[.35,c,a*.55],[.7,c,a*.14],[1,c,0]])}</radialGradient>`),R:(a,b)=>add('r'+a+b,i=>`<radialGradient id="${i}" cx=".38" cy=".3" r=".8">${st([[0,a],[1,b]])}</radialGradient>`),L:(...a)=>add('l'+JSON.stringify(a),i=>`<linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1">${st(a)}</linearGradient>`),def:()=>D.length?`<defs>${D.join('')}</defs>`:''}}
-const C=(x,y,r,f,e='')=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${f}"${e}/>`,E=(x,y,a,b,f,e='')=>`<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(a)}" ry="${n(b)}" fill="${f}"${e}/>`,P=(d,f,e='')=>`<path d="${d}" fill="${f}"${e}/>`,S=(d,c,w,o=1)=>`<path d="${d}" stroke="${c}" stroke-width="${n(w)}" fill="none" stroke-linecap="round"${o<1?op(o):''}/>`;
+const C=(x,y,r,f,e='')=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${f}"${e}/>`,E=(x,y,a,b,f,e='')=>`<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(a)}" ry="${n(b)}" fill="${f}"${e}/>`,P=(d,f,e='')=>`<path d="${d}" fill="${f}"${e}/>`,Sk=(d,c,w,o=1)=>`<path d="${d}" stroke="${c}" stroke-width="${n(w)}" fill="none" stroke-linecap="round"${o<1?op(o):''}/>`;
 const spk=(x,y,r,c='#FFFFFF',o=1)=>P(`M${n(x)} ${n(y-r)}Q${n(x+r*.14)} ${n(y-r*.14)} ${n(x+r)} ${n(y)}Q${n(x+r*.14)} ${n(y+r*.14)} ${n(x)} ${n(y+r)}Q${n(x-r*.14)} ${n(y+r*.14)} ${n(x-r)} ${n(y)}Q${n(x-r*.14)} ${n(y-r*.14)} ${n(x)} ${n(y-r)}Z`,c,o<1?op(o):'');
 const rng=sd=>{let x=sd*7919+13;return ()=>{x=(x*16807)%2147483647;return x/2147483647}};
 /* 月亮：胖胖的彎月，暗的那一面看得到一點點 */
-const moon=(I,x,y,r)=>C(x,y,r*4.600,I.W('#C9D4FF',.42))+C(x,y,r*2.200,I.W('#FFF6CC',.62))+C(x,y,r,'#6A6CBC',op(.38))+`<g transform="translate(${n(x)} ${n(y)}) rotate(-24) scale(${n(r)})">`+P('M.61 -.792A1 1 0 1 0 .61 .792A.8 .8 0 0 1 .61 -.792Z',I.L([0,'#FFFCE6'],[1,'#FFD36A']))+C(-.66,-.12,.13,'#EDB850',op(.5))+C(-.4,.5,.1,'#EDB850',op(.45))+C(-.42,-.56,.075,'#EDB850',op(.4))+S('M-.86 -.2Q-.8 -.56 -.5 -.76','#FFFFFF',.07,.8)+'</g>';
+const moon=(I,x,y,r)=>C(x,y,r*4.600,I.W('#C9D4FF',.42))+C(x,y,r*2.200,I.W('#FFF6CC',.62))+C(x,y,r,'#6A6CBC',op(.38))+`<g transform="translate(${n(x)} ${n(y)}) rotate(-24) scale(${n(r)})">`+P('M.61 -.792A1 1 0 1 0 .61 .792A.8 .8 0 0 1 .61 -.792Z',I.L([0,'#FFFCE6'],[1,'#FFD36A']))+C(-.66,-.12,.13,'#EDB850',op(.5))+C(-.4,.5,.1,'#EDB850',op(.45))+C(-.42,-.56,.075,'#EDB850',op(.4))+Sk('M-.86 -.2Q-.8 -.56 -.5 -.76','#FFFFFF',.07,.8)+'</g>';
 /* 星空：小點、大一點的四角星、淡淡的銀河 */
 const stars=(I,W,H,u,k,sd=3)=>{const r=rng(sd);let s='';for(let i=0;i<k;i++){const x=r()*W,y=Math.pow(r(),1.250)*H,q=r();s+=C(x,y,(.55+q*.85)*u,['#FFFFFF','#FFF4C8','#D3E0FF'][i%3],op(.45+q*.55))}for(let i=0;i<k/7;i++){const x=(i+.2+r()*.6)/(k/7)*W,y=(.04+r()*.8)*H,q=(2.200+r()*2.400)*u;s+=C(x,y,q*1.700,I.W('#DCE6FF',.5))+spk(x,y,q,i%2?'#FFFFFF':'#FFF3BF')}return s};
 const milky=(I,W,H)=>{let s='';const r=rng(8);for(let i=0;i<9;i++){const t=(i+.5)/9;s+=E(W*(.02+t*.96),H*(.86-t*.72+(r()-.5)*.12),W*(.1+r()*.05),H*(.13+r()*.07),I.W(i%2?'#A99BFF':'#8FB4FF',.24))}return s};
@@ -41,13 +41,14 @@ const fly=(I,x,y,u)=>C(x,y,7*u,I.W('#F2FF9A',.75))+C(x,y,1.700*u,'#FCFFD6');
 /* ---------- 3. 整段場景換時段 ----------
  * 直接在字串上換顏色（不拆成網頁元素，舊手機也快）。inner：MENU34.body 的結果（最前面一段 <defs> 是漸層）。
  * o.k：'out' 戶外／'in' 室內／'frame' 門框；o.cut(s) → [[哪一種, 字串],…] 分段用不同調法；o.sun(x,y,r,哪一種) → 新位置或 null；o.back(I)、o.front(I)：加在天空後面、最上面 */
+const SKY3={dawn:['#8DB9F0','#F8CBDA','#FFE7B4'],dusk:['#5F64BC','#EE93A6','#FFD28A'],night:['#11143F','#2B2F80','#7C69C2']},mixH=(a,b,t)=>{const A=hx(a),B=hx(b);return toH(A.map((v,i)=>v+(B[i]-v)*t))};
 const HEX=/#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b/g,GLASS={'#A4D4F2':1,'#A8DAF6':1,'#BFE9FF':1};
 const recolor=(s,ph,k)=>s.replace(HEX,c=>tone(c,ph,k));
 const num=(t,a)=>{const m=new RegExp('(?:^|\\s)'+a+'="(-?[\\d.]+)').exec(t);return m?+m[1]:0};
 function svg(inner,ph,o={}){if(ph==='day'||!PH.includes(ph))return inner;try{
  const I=Ink(),night=ph==='night',lamp=night||ph==='dusk';let defs='',s=String(inner);const m=/^\s*<defs>([\s\S]*?)<\/defs>/.exec(s);if(m){defs=m[1];s=s.slice(m[0].length)}
  const sunG={},glowG={};defs.replace(/<radialGradient id="([^"]+)"[^>]*>([\s\S]*?)<\/radialGradient>/g,(a,id,b)=>{if(b.includes('stop-color="#FFF8DC"'))sunG[id]=1;else if(b.includes('stop-color="#FFF3C4"'))glowG[id]=1;return a});
- const P0=o.cut?o.cut(s):[[o.k||'out',s]];const used={};
+ const P0=o.cut?o.cut(s):[[o.k||'out',s]];const used={};let skyId='';if(!o.cut&&(o.k||'out')==='out'){const f=/^\s*<rect [^>]*fill="url\(#([^)]+)\)"/.exec(s),g=f&&new RegExp('id="'+f[1]+'"[^>]*>([\\s\\S]*?)</linearGradient>').exec(defs),c=g&&/stop-color="(#[0-9A-Fa-f]{6})"/.exec(g[1]);if(c){const q=hx(c[1]);if(q[2]>q[0]+.08&&q[2]>.55)skyId=f[1]}}
  const out=P0.map(([k,t])=>{if(!k)return [k,t];used[k]=1;
   if(k!=='frame'){
    // 太陽（後面有一圈光暈）：晚上變成月亮；早上、黃昏換位置和顏色
@@ -56,6 +57,7 @@ function svg(inner,ph,o={}){if(ph==='day'||!PH.includes(ph))return inner;try{
    if(lamp&&k==='out')t=t.replace(/<rect ([^>]*)fill="(#[0-9A-F]{6})"([^>]*)\/>/g,(a,p,c,q)=>{if(!GLASS[c])return a;const w=num(p,'width'),h=num(p,'height');return '\u0001'+`<rect ${p}fill="#FFE07A"${q}/>`+C(num(p,'x')+w/2,num(p,'y')+h/2,w*(night?2.300:1.500),I.W('#FFD774',night?.75:.45))+'\u0002'})}
   t=t.split(/(\u0001[\s\S]*?\u0002)/).map(q=>q[0]==='\u0001'?q.slice(1,-1):recolor(q,ph,k).replace(/url\(#([^)]+)\)/g,(a,id)=>defs.includes(`id="${id}"`)?`url(#${id}_${k})`:a)).join('');return [k,t]});
  let d='';if(defs)for(const k in used)d+=recolor(defs,ph,k).replace(/ id="([^"]+)"/g,(a,id)=>` id="${id}_${k}"`);
+ if(skyId)d=d.replace(new RegExp('(id="'+skyId+'_out"[^>]*>)([\\s\\S]*?)(</linearGradient>)'),(a,x,b,z)=>{const m=b.match(/<stop [^>]*>/g)||[],T3=SKY3[ph];return x+m.map((t,i)=>{const v=m.length<2?0:i/(m.length-1);const c=v<=.5?mixH(T3[0],T3[1],v*2):mixH(T3[1],T3[2],v*2-1);return t.replace(/stop-color="[^"]*"/,`stop-color="${c}"`)}).join('')+z});
  let b=out.map(q=>q[1]).join('');
  if(o.back){const e=b.indexOf('/>')+2;b=b.slice(0,e)+o.back(I)+b.slice(e)}
  if(o.front)b+=o.front(I);
@@ -114,7 +116,7 @@ try{const _g=SCREENS.park;if(typeof _g==='function')SCREENS.park=function(){cons
 /* ---------- 7. 其他畫面 ---------- */
 /* 小遊戲選單的大背景、遊樂園四區（卡片不動，像掛著的照片） */
 const BGK={pk_home:'out',pt_home:'out',pl_home0:'out',pl_home1:'out',pk_games:'out',pt_games:'out',pl_games0:'out',pl_games1:'out',pl_games2:'out',pl_nook:'out',pl_nook2:'out',pk_story:'in',pt_story:'in',pl_rug:'in',
- hp_menu:'out',rc_menu:'out',po_menu:'out',bg_street:'out',bg_pond:'out',bg_dig:'out',bg_base:'out',st_menu:'in',dh_menu:'in',ba_room:'in',bg_kit:'in',bg_craft:'in',bg_globe:'in',pcroom:'in',pcwall:'in',m6bgvine:'out',m6bgphoto:'out',m6bgbike:'out',m6bgpuzzle:'in',m6bgdent:'in'};
+ hp_menu:'out',rc_menu:'out',po_menu:'out',bg_street:'out',bg_pond:'out',bg_dig:'out',ba_room:'in',bg_kit:'in',bg_craft:'in',pcroom:'in',pcwall:'in',m6bgvine:'out',m6bgphoto:'out',m6bgbike:'out',m6bgpuzzle:'in',m6bgdent:'in'};
 const kindBG=(name,key)=>{const m=/^(m6bg[a-z]+)/.exec(key);if(m)return BGK[m[1]]?[m[1],BGK[m[1]]]:null;return typeof name==='string'&&BGK[name]?[name,BGK[name]]:null};
 const BULB=['#FFE27A','#FFB3CF','#A9DCFF','#BDF0C4'];
 const bulb=(I,x,y,r,i,a=1)=>C(x,y,r*3.400,I.W(BULB[i%4],.8*a))+C(x,y,r,BULB[i%4])+C(x-r*.3,y-r*.3,r*.34,'#FFFFFF');
@@ -137,8 +139,8 @@ function scene(inner,W,H,nm,k,ph){const night=ph==='night',dusk=ph==='dusk',a=ni
 /* 星光王國大地圖：地面變成晚上，小路亮起來，每一章的地標腳下有燈光 */
 function worldS(inner,W,H,ph){const night=ph==='night',a=night?1:ph==='dusk'?.55:0;const m=/<path d="(M[^"]+)"[^>]*stroke="#FFF1D0"/.exec(inner);let pts=[];if(m){const q=m[1].split(/[MC]/).filter(Boolean).map(t=>t.trim().split(/[\s,]+/).map(Number).slice(-2));pts=q.length===9?q.slice(2,7):q.slice(1,6)}
  const LM=[];if(!m)inner.replace(/<ellipse ([^>]*)fill="#FFFFFF" opacity="\.26"[^>]*\/>/g,(z,q)=>{LM.push([num(q,'cx'),num(q,'cy'),num(q,'rx')]);return z});
- let r=svg(inner,ph,{k:'out'});const I=Ink();let s='';
- if(m){if(a)s+=pts.map(q=>E(q[0],q[1]+30,150,92,I.W('#FFD98A',.55*a))).join('')+S(m[1],'#FFE9A8',11,.2*a)+`<path d="${m[1]}" stroke="#FFF3C0" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1 13"/>`;else s+=pts.map(q=>E(q[0]+60,q[1],190,60,I.W('#FFFFFF',.35))).join('')}
+ let r=svg(inner,ph,{k:m?'map':'out'});const I=Ink();let s='';
+ if(m){if(a)s+=pts.map(q=>E(q[0],q[1]+30,150,92,I.W('#FFD98A',.55*a))).join('')+Sk(m[1],'#FFE9A8',11,.2*a)+`<path d="${m[1]}" stroke="#FFF3C0" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1 13"/>`;else s+=pts.map(q=>E(q[0]+60,q[1],190,60,I.W('#FFFFFF',.35))).join('')}
  else if(a){s+=LM.map(q=>E(q[0],q[1]-34,q[2]*1.200,84,I.W('#FFE2A0',.42*a))+E(q[0],q[1]+2,q[2]*1.100,22,I.W('#FFE7B0',.6*a))).join('');if(night){const R0=rng(Math.round((LM[0]||[7])[0])+LM.length);const w=W/(+(/scale\(([\d.]+)\)/.exec(inner)||[0,1])[1]),h=H/(+(/scale\(([\d.]+)\)/.exec(inner)||[0,1])[1]);for(let i=0;i<14;i++)s+=fly(I,R0()*w,h*.1+R0()*h*.86,1.100)}}
  const e=r.lastIndexOf('</g>');return e<0?r:I.def()+r.slice(0,e)+s+r.slice(e)}
 /* MENU34.svg：大地圖、四區的地面是直接拿字串去畫的 */
@@ -154,7 +156,7 @@ function hookMaze(TRY){const Z=window.MZMENU34;if(!Z||!Z.park){if(TRY<60)setTime
   x.restore();return r};f.__t36=1;Z.park=f}
 /* 我的家外面：網頁裡的圖，直接換顏色（換時段時整個畫面重畫，不用記原本的顏色） */
 const SKH={night:['#11143F','#3A3A90'],dusk:['#6A6AC0','#FFB79A'],dawn:['#9CC0F2','#FFDCCB']},SKT=['#8FD8FF','#8FD4FB'],SKB=['#DDF4FF','#E4F6FF','#E8F8FF'];
-function paintDOM(root,ph,kindOf){const at=['fill','stroke','stop-color'];root.querySelectorAll('*').forEach(e=>{if(e.__t36p)return;e.__t36p=1;const k=kindOf(e);if(!k)return;for(const a of at){const v=e.getAttribute(a);if(!v||v[0]!=='#')continue;const V=(v.length===4?'#'+[1,2,3].map(i=>v[i]+v[i]).join(''):v).toUpperCase();const q=a==='stop-color'&&SKT.includes(V)?SKH[ph][0]:a==='stop-color'&&SKB.includes(V)?SKH[ph][1]:tone(V,ph,k);if(q!==v)e.setAttribute(a,q)}})}
+function paintDOM(root,ph,kindOf){const at=['fill','stroke','stop-color'];root.querySelectorAll('*').forEach(e=>{if(e.__t36p)return;e.__t36p=1;const k=kindOf(e);if(!k)return;for(const a of at){const v=e.getAttribute(a);if(!v||v[0]!=='#')continue;const V=(v.length===4?'#'+[1,2,3].map(i=>v[i]+v[i]).join(''):v).toUpperCase();const q=a==='stop-color'&&SKT.includes(V)?SKH[ph][0]:a==='stop-color'&&SKB.includes(V)?SKH[ph][1]:tone(V,ph,k);if(q!==v)e.setAttribute(a,q);if(a==='stop-color'&&SKB.includes(V)&&e.previousElementSibling&&!e.previousElementSibling.previousElementSibling){const m=e.cloneNode();m.__t36p=1;m.setAttribute('offset','.52');m.setAttribute('stop-color',{night:'#232869',dusk:'#D98AAE',dawn:'#F6CBDD'}[ph]);e.before(m)}}})}
 const NS='http://www.w3.org/2000/svg';const gx=(h,cls)=>{const t=document.createElement('template');t.innerHTML=`<svg xmlns="${NS}"><g${cls?` class="${cls}"`:''}>${h}</g></svg>`;return t.content.firstChild.firstChild};
 function homeP(){const w=document.querySelector('#screen .h29w'),ph=phase();if(!w||ph==='day')return;const night=ph==='night',a=night?1:.55;const HO=1560;
  const yardX=(I,x0,x1,y0,hz,mx,my,u)=>{let s='';if(night){const r=rng(5);s+=`<g transform="translate(${n(x0)} ${n(y0)})">`+milky(I,x1-x0,hz-y0)+stars(I,x1-x0,(hz-y0)*.92,u,Math.round((x1-x0)/11),4)+'</g>'+moon(I,mx,my,44)+E((x0+x1)/2,hz,(x1-x0)*.7,90,I.W('#C49BFF',.4))}else s+=sunD(I,ph==='dusk'?mx:x0+(x1-x0)*.14,my+(ph==='dusk'?60:50),40,ph)+E(mx,hz,(x1-x0)*.7,130,I.W(ph==='dusk'?'#FFC878':'#FFF0BE',.6));return s};
@@ -165,7 +167,7 @@ function homeP(){const w=document.querySelector('#screen .h29w'),ph=phase();if(!
   const sk=top.find(e=>e.tagName==='rect'&&+e.getAttribute('x')===HO);const I=Ink();const sun=bg.querySelector(':scope>g[transform="translate(2700 70)"]');if(sun)sun.remove();
   bg.querySelectorAll('.h29bird').forEach(e=>e.remove());if(night)bg.querySelectorAll('.h29bf').forEach(e=>e.remove());
   if(night)[...bg.querySelectorAll('g[opacity=".55"]')].filter(e=>/A520 520/.test(e.innerHTML)).forEach(e=>e.remove());
-  paintDOM(bg,ph,e=>{const q=T0(e);if(q.tagName==='defs')return 'in';return !hs.has(q)||isY(q)?'out':'in'});
+  paintDOM(bg,ph,e=>{const q=T0(e);if(q.tagName==='defs')return 'hall';return !hs.has(q)||isY(q)?'out':'hall'});
   {const g=bg.querySelector('linearGradient[id$="gr"]');if(g){const c=ph==='night'?['#4E7C78','#33605F']:ph==='dusk'?['#A8B872','#83A05E']:['#A6DE8C','#7CC86C'];[...g.children].forEach((x,i)=>x.setAttribute('stop-color',c[i]))}}
   if(sk){const x=yardX(I,HO,2900,-240,FYH-90,2560,60,2.200);sk.after(gx(x))}
   let L='';if(night||ph==='dusk'){[320,800,1300].forEach(x=>{L+=C(x,86,150,I.W('#FFE6A0',.62*a))+E(x,FYH+10,200,46,I.W('#FFE6A0',.45*a))});L+=E(1690,FYH+20,190,60,I.W('#FFE0A0',.6*a));if(night)L+=flies(I,HO+80,2880,FYH-150,FYH+50,12)}
@@ -176,12 +178,12 @@ function homeP(){const w=document.querySelector('#screen .h29w'),ph=phase();if(!
   const pY=sy[0]?P1(sy[0]):[bx[0]+bx[2]*.84,bx[1]+70],pH=sh[0]?P1(sh[0]):null;sy.concat(sh).forEach(c=>c.remove());
   if(night)[...yd.querySelectorAll(':scope>path[opacity=".62"]')].forEach(e=>e.remove());
   const hk=[...hs.children].filter(e=>e.tagName!=='defs'),wallI=hk.findIndex(e=>e.getAttribute('fill')==='#FFF6E8');const outS=new Set(hk.slice(0,wallI<0?6:wallI));const T1=(e,g)=>{let q=e;while(q.parentNode&&q.parentNode!==g)q=q.parentNode;return q};const lastS=new Set(hk.slice(-12));
-  paintDOM(yd,ph,()=>'out');paintDOM(hs,ph,e=>{const q=T1(e,hs);if(q.tagName==='defs'){const id=(e.closest('linearGradient,radialGradient')||{}).id||'';return /(s|r|g)$/.test(id)?'out':'in'}return outS.has(q)||lastS.has(q)?'out':'in'});
-  rk.after(gx(I.def()+yardX(I,bx[0],bx[0]+bx[2],bx[1],bx[1]+bx[3]*.36,pY[0],pY[1],1.800)));
+  paintDOM(yd,ph,()=>'out');paintDOM(hs,ph,e=>{const q=T1(e,hs);if(q.tagName==='defs'){const id=(e.closest('linearGradient,radialGradient')||{}).id||'';return /(s|r|g)$/.test(id)?'out':'hall'}return outS.has(q)||lastS.has(q)?'out':'hall'});
+  rk.after(gx((s=>I.def()+s)(yardX(I,bx[0],bx[0]+bx[2],bx[1],bx[1]+bx[3]*.36,pY[0],pY[1],1.800))));
   const h0=hs.querySelector(':scope>rect');if(h0&&pH){const J=Ink(),X0=+h0.getAttribute('x'),Y0=+h0.getAttribute('y'),WW=+h0.getAttribute('width');h0.after(gx((s=>J.def()+s)(night?`<g transform="translate(${n(X0)} ${n(Y0)})">`+stars(J,WW,420,1.800,60,6)+'</g>'+moon(J,pH[0]-6,pH[1]+4,34):sunD(J,ph==='dusk'?pH[0]:X0+90,pH[1]+14,28,ph))))}
   if(night||ph==='dusk'){const K=Ink(),L=[...hs.querySelectorAll('ellipse')].filter(e=>/^#FFF6C8$/i.test(e.getAttribute('fill')||'')).map(e=>C(+e.getAttribute('cx'),+e.getAttribute('cy'),96,K.W('#FFE6A0',.55*a))).join('');const at=[...hs.querySelectorAll('circle')].find(e=>/^#FFE58E$/i.test(e.getAttribute('fill')||''));const s=L+(at?C(+at.getAttribute('cx'),+at.getAttribute('cy'),+at.getAttribute('r')*2.200,K.W('#FFE58E',.8*a)):'');hs.appendChild(gx(K.def()+s));if(night){const J=Ink(),f=flies(J,bx[0]+30,bx[0]+bx[2]-30,300,580,10);yd.appendChild(gx(J.def()+f))}}}
  // 門、農場、寵物小屋
- const pl=w.querySelector(':scope>svg.h29pl');if(pl&&!pl.querySelector('.t36pl')){paintDOM(pl,ph,e=>{const g=e.closest('.h29dr');const k=g&&g.dataset.k;return /^(pethouse|farm|play33)$/.test(k||'')?(e.closest('linearGradient')&&!g?'out':'out'):g?'in':'out'});const I=Ink();let s='';if(night||ph==='dusk'){pl.querySelectorAll('.h29dr[data-k="pethouse"] rect[fill],.h29dr[data-k="play33"] rect[fill]').forEach(()=>{});
+ const pl=w.querySelector(':scope>svg.h29pl');if(pl&&!pl.querySelector('.t36pl')){paintDOM(pl,ph,e=>{const g=e.closest('.h29dr');const k=g&&g.dataset.k;return /^(pethouse|farm|play33)$/.test(k||'')?'out':g?'hall':'out'});const I=Ink();let s='';if(night||ph==='dusk'){pl.querySelectorAll('.h29dr[data-k="pethouse"] rect[fill],.h29dr[data-k="play33"] rect[fill]').forEach(()=>{});
    pl.querySelectorAll('.h29dr').forEach(g=>{if(/^(pethouse|play33)$/.test(g.dataset.k))g.querySelectorAll('rect').forEach(r=>{const f=(r.__t36o||'');if(+r.getAttribute('width')===44&&+r.getAttribute('height')===44){r.setAttribute('fill','#FFE07A');const J=Ink(),c=C(+r.getAttribute('x')+22,+r.getAttribute('y')+22,62,J.W('#FFD774',.8*a));r.after(gx(J.def()+c))}})})}
   pl.appendChild(gx(I.def()+s,'t36pl'))}}
 const FYH=520;
@@ -211,7 +213,7 @@ body.t36-night .gt34bg .m34life .a,body.t36-night .gt34bg .m34life .b{opacity:.2
 body.t36gate #sky>svg circle[mask],body.t36gate #sky>svg circle[filter]{opacity:0}
 body.t36-night .gt34{background:#3F5C74}body.t36-dusk .gt34{background:#A9A56E}
 .t36fy{animation:t36bk 3s ease-in-out infinite}.t36veil{position:fixed;inset:0;z-index:99990;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(circle at 20% 30%,#FFF6CC 0 1.500px,#0000 2.500px),radial-gradient(circle at 70% 20%,#FFFFFF 0 1.500px,#0000 2.500px),radial-gradient(circle at 48% 62%,#FFE9A8 0 2px,#0000 3px),radial-gradient(circle at 84% 72%,#FFFFFF 0 1.500px,#0000 2.500px),linear-gradient(180deg,#141A4E,#4A3288)}.t36veil.on{opacity:1}.t36veil.out{opacity:0;transition-duration:.8s}
-.world.w6.t36w-night>.wbody{background:#4E7F86}.world.w6.t36w-dusk>.wbody{background:#B5B47C}#screen>.park.m34pk[data-m34="games"]>.pgrid.pgrid,#screen>.park.m34pk[data-m34="home"]>.pgrid.pgrid{transition:background-color .6s}body.t36-night #screen>.park.m34pk:is([data-m34="games"],[data-m34="home"])>.pgrid.pgrid{background-color:#4A7A80}
+.world.w6.t36w-night>.wbody{background:#3F5A72}.world.w6.t36w-dusk>.wbody{background:#B5B47C}#screen>.park.m34pk[data-m34="games"]>.pgrid.pgrid,#screen>.park.m34pk[data-m34="home"]>.pgrid.pgrid{transition:background-color .6s}body.t36-night #screen>.park.m34pk:is([data-m34="games"],[data-m34="home"])>.pgrid.pgrid{background-color:#4A7A80}
 body.lite .t36fy{animation:none}body.lite .t36fx{display:none}@media (prefers-reduced-motion:reduce){.t36fx{display:none}}`;document.head.appendChild(s)}
 hook(0);last=phase();
 }catch(e){console.log('n36b2',e);window.__t36err=String(e&&e.stack||e)}}).toString()+')()')})();

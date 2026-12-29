@@ -36,6 +36,8 @@ function enter(o){const lv=clamp(o.adv|0,1,30),q=LV[lv],s=st();o.place=q.place;o
  AV.gl=k=>{const x=P0.g.find(x=>x[0]===k);return x?x[1]:'spring'};AV.guide=f=>AV.leo?CAST36.svg('leo',{pose:'point',face:'smile'}):f;
  AV.evs=next=>{const a=[[],[],[]],L=[];for(let i=0;i<q.nfun;i++){const k=next();if(k)L.push(k)}a[q.tone]=L;return a};
  AV.bind=k=>{K=k;AV.K=k};
+ // 還沒錄音的新句子：字幕至少留 2 秒，別的說明等一下再出來（有錄音就看有沒有在說話）
+ AV.show=t=>{AV.hold=NEW.has(t)&&!has(t)?performance.now()+2000:0};AV.held=()=>performance.now()<(AV.hold||0);
  AV.make=(Z,fun,seed)=>{const fam=G36.famOf(Z.w,Z.h);const sd=seed!=null?seed:(s.s*31+lv*7919+(s.d[lv-1]|0)*104729)>>>0;let r=null;for(let i=0;i<6&&!r;i++)r=G36.make(G36.spec(lv,fam,(sd+i*977)>>>0,fun));m=AV.m=r;AV.foot=q.big||AV.two?footOf(m,q.big?.75:.6):[];return m};
  /* ----- 鏡頭 ----- */
  AV.camSet=(Z,mm,g1)=>{const F=mm.fl[0];if(!AV.two&&!AV.big&&Z.p>=46)return false;const vw=Z.w,vh=Z.h;let p;if(AV.big)p=vw<vh?(vw>=700?clamp(Math.min(vw/9.4,vh/12),58,88):clamp(Math.min(vw/6.7,vh/9.5),50,70)):clamp(Math.min(vw/13,vh/(vh<450?6:8.4)),50,92);else p=clamp(Z.p,54,104);p=Math.round(p/2)*2;
@@ -43,7 +45,7 @@ function enter(o){const lv=clamp(o.adv|0,1,30),q=LV[lv],s=st();o.place=q.place;o
  const flOf=(x,y)=>m.fl.findIndex(f=>x>=f.x-.01&&x<=f.x+f.w&&y>=f.y-.01&&y<=f.y+f.h);
  AV.camTo=(Z,g,k,stg)=>{const c=Z.cam,p=Z.p;let vx=g.vx,vy=g.vy;if(!(vx>=0)){vx=m.start%m.cols+.5;vy=(m.start/m.cols|0)+.5}if(AV.two){const i=flOf(vx,vy);if(i>=0&&i!==AV.flr){AV.flr=i;k=1;if(AV.mini)AV.mini.floor(i)}}const r=Z.rg[AV.flr];if(AV.snap){k=1;AV.snap=0}
   const hx=Z.ox+vx*p,hy=Z.oy+vy*p,x=clamp(hx-c.vw/2,r.x,r.x+r.w-c.vw),y=clamp(hy-c.vh*.54,r.y,r.y+r.h-c.vh);c.x+=(x-c.x)*k;c.y+=(y-c.y)*k;const D=Math.min(3,window.devicePixelRatio||1),s=`translate3d(${(-Math.round(c.x*D)/D).toFixed(3)}px,${(-Math.round(c.y*D)/D).toFixed(3)}px,0)`;if(s!==AV.ls){AV.ls=s;stg.style.transform=s}
-  const ck=Math.round(c.x/(p*.8))+'_'+Math.round(c.y/(p*.8))+'_'+AV.flr,n=performance.now();if(ck!==AV.ck||n-(AV.ct||0)>900){AV.ck=ck;AV.ct=n;cull(Z,g)}if(AV.mini)AV.mini.at(vx,vy,hx-c.x,hy-c.y,c.vw);return true};
+  const ck=Math.round(c.x/(p*.8))+'_'+Math.round(c.y/(p*.8))+'_'+AV.flr,n=performance.now();if(ck!==AV.ck||n-(AV.ct||0)>900||AV.B&&AV.B.dirty){if(AV.B)AV.B.dirty=0;AV.ck=ck;AV.ct=n;cull(Z,g)}if(AV.mini)AV.mini.at(vx,vy,hx-c.x,hy-c.y,c.vw);return true};
  // 看不到的東西收起來（動畫也停）
  function cull(Z,g){const c=Z.cam;if(!c)return;if(AV.B)AV.B.cull(c,AV.flr);const a=c.x-Z.p*1.6,b=c.x+c.vw+Z.p*1.6,t=c.y-Z.p*2,u=c.y+c.vh+Z.p*2.4;K&&K.stg.querySelectorAll('.mzit').forEach(e=>{const s=e.style;if(s.transform)return;const x=parseFloat(s.left),y=parseFloat(s.top),off=!(x<b&&x+parseFloat(s.width)>a&&y<u&&y+parseFloat(s.height)>t)||AV.two&&!inF(Z,x+parseFloat(s.width)/2,y+parseFloat(s.height));if(off!==e.__o){e.__o=off;e.classList.toggle('mzoff',off)}});(g.fr||[]).forEach(f=>{const w=f.m==='wait',x=Z.ox+f.x*Z.p,y=Z.oy+f.y*Z.p,off=w&&(x<a||x>b||y<t||y>u||AV.two&&!inF(Z,x,y));if(off!==f.__o){f.__o=off;f.el.classList.toggle('mzoff',off)}})}
  const inF=(Z,x,y)=>{const f=m.fl[AV.flr],gx=(x-Z.ox)/Z.p,gy=(y-Z.oy)/Z.p;return gx>f.x-2.4&&gx<f.x+f.w+2.4&&gy>f.y-2.4&&gy<f.y+f.h+1.4};

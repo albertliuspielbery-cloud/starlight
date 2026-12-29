@@ -27,6 +27,7 @@ function one(o,R){const fw=o.cols,fh=o.rows,two=o.floors===2,gap=o.gap||4,port=o
  // 起點、小屋：橫的從左到右、直的從下到上；兩層都在一樓
  if(port){m.start=at(0,pickI(fw),fh-1);m.goal=at(0,pickI(fw),0)}else{m.start=at(0,0,pickI(fh));m.goal=at(0,fw-1,pickI(fh))}
  const keep=new Set();   // 不能再多開路的格子
+ const part=new Int8Array(n);   // 兩層的時候：0 一樓前半、1 二樓、2 一樓後半（多開的路、傳送門、氣球都不能跨過去，不然就不用走樓梯了）
  if(!two){if(!carve(m,R,br,straight,cellsOf(0)))return null}
  else{// 兩道樓梯：上下對齊、都在死路裡
   const pos=()=>[pickI(fw),pickI(fh)];const a=pos(),b=pos();const A0=at(0,...a),B0=at(0,...b),A1=at(1,...a),B1=at(1,...b);if(man(A0,B0)<Math.max(4,(fw+fh)*.36)||[A0,B0].some(c=>c===m.start||c===m.goal)||man(A0,m.start)<2||man(B0,m.goal)<2)return null;
@@ -34,7 +35,7 @@ function one(o,R){const fw=o.cols,fh=o.rows,two=o.floors===2,gap=o.gap||4,port=o
   for(const [f,z] of [[0,[A0,B0]],[1,[A1,B1]]]){if(!carve(m,R,br,straight,cellsOf(f,z)))return null;for(const c of z)if(!leaf(c,z))return null}
   // 一樓切成兩半：一半有起點和上樓的樓梯，一半有下樓的樓梯和小屋
   const p0=path(m,m.start,m.goal),pa=path(m,m.start,A0),pb=path(m,m.start,B0);if(!p0||!pa||!pb)return null;const ix=q=>{let i=0;while(i+1<p0.length&&i+1<q.length&&p0[i+1]===q[i+1])i++;return i};const ia=ix(pa),ib=ix(pb);if(ib-ia<1)return null;
-  let bst=null;for(let i=ia;i<ib;i++){cut(m,p0[i],p0[i+1]);const D=bfs(m,m.start).D;let k=0;for(const c of cellsOf(0))if(D[c]>=0)k++;join(m,p0[i],p0[i+1]);const v=-Math.abs(k/(fw*fh)-.5)+R()*.1;if(!bst||v>bst.v)bst={i,v,k}}if(bst.k<7||fw*fh-bst.k<5)return null;cut(m,p0[bst.i],p0[bst.i+1]);m.portals.push([A0,A1],[B0,B1]);m.stair=2;[A0,A1,B0,B1].forEach(c=>keep.add(c))}
+  let bst=null;for(let i=ia;i<ib;i++){cut(m,p0[i],p0[i+1]);const D=bfs(m,m.start).D;let k=0;for(const c of cellsOf(0))if(D[c]>=0)k++;join(m,p0[i],p0[i+1]);const v=-Math.abs(k/(fw*fh)-.5)+R()*.1;if(!bst||v>bst.v)bst={i,v,k}}if(bst.k<7||fw*fh-bst.k<5)return null;cut(m,p0[bst.i],p0[bst.i+1]);{const D=bfs(m,m.start).D;cellsOf(0).forEach(c=>part[c]=D[c]>=0?0:2);cellsOf(1).forEach(c=>part[c]=1)}m.portals.push([A0,A1],[B0,B1]);m.stair=2;[A0,A1,B0,B1].forEach(c=>keep.add(c))}
  const p=path(m,m.start,m.goal);if(!p)return null;const len=p.length-1,N=two?fw*fh*2:n;if(len<(o.big?22:7))return null;
  const link=(a,b)=>m.portals.some(e=>isE(e,a,b));if(longest(m,p)>(straight?7:o.big?6:5))return null;
  const used=new Set([m.start,m.goal,...keep]);
@@ -54,7 +55,7 @@ function one(o,R){const fw=o.cols,fh=o.rows,two=o.floors===2,gap=o.gap||4,port=o
  const sub=new Set();   // 藍門裡面
  for(let z=0;z<ch.length;z++){const c=ch[z];
   if(c.k==='spring'){cut(m,...c.e);m.spring.push(c.e.slice());m.must.push({k:'spring',i:m.spring.length-1})}
-  else if(c.k==='portal'){cut(m,...c.e);const La=[],Lb=[];for(let x=0;x<n;x++){if(used.has(x)&&x!==c.e[0]&&x!==c.e[1]||keep.has(x)||zone[x]<0||deg(m,x)!==1||x===m.start||x===m.goal||ch.some((q,i)=>i!==z&&q.e&&q.e.includes(x)))continue;if(zone[x]===z)La.push(x);else if(zone[x]===z+1)Lb.push(x)}let b=null;for(const x of La)for(const y of Lb){const d=man(x,y);if(d<3||flo(x)!==flo(y)||x===m.start)continue;const v=Math.min(d,9)+R()*4;if(!b||v>b.v)b={x,y,v}}if(!b)return null;m.portals.push([b.x,b.y]);[b.x,b.y].forEach(x=>{used.add(x);keep.add(x)});m.must.push({k:'portal',i:m.portals.length-1})}
+  else if(c.k==='portal'){cut(m,...c.e);const La=[],Lb=[];for(let x=0;x<n;x++){if(used.has(x)&&x!==c.e[0]&&x!==c.e[1]||keep.has(x)||zone[x]<0||deg(m,x)!==1||x===m.start||x===m.goal||ch.some((q,i)=>i!==z&&q.e&&q.e.includes(x)))continue;if(zone[x]===z)La.push(x);else if(zone[x]===z+1)Lb.push(x)}let b=null;for(const x of La)for(const y of Lb){const d=man(x,y);if(d<3||part[x]!==part[y]||x===m.start)continue;const v=Math.min(d,9)+R()*4;if(!b||v>b.v)b={x,y,v}}if(!b)return null;m.portals.push([b.x,b.y]);[b.x,b.y].forEach(x=>{used.add(x);keep.add(x)});m.must.push({k:'portal',i:m.portals.length-1})}
   else if(c.k==='button'){if(m.gates.length)return null;   // 只放一組按鈕（兩組同色的會互相影響）
    // 藍門：這一段裡旁邊的小岔路（裡面放寶物）；紅、藍按鈕都在兩道門外面
    const Z=[];for(let x=0;x<n;x++)if(zone[x]===z)Z.push(x);const inZ=new Set(Z),lk=new Set(ch.filter((q,i)=>i!==z&&q.e).flatMap(q=>q.e));const P=new Set(p);const flood=(s,no)=>{const S=new Set([s]),q=[s];for(let i=0;i<q.length;i++)for(const [y] of steps(m,q[i]))if(inZ.has(y)&&!S.has(y)&&!(q[i]===s&&y===no)){S.add(y);q.push(y)}return S};
@@ -68,12 +69,12 @@ function one(o,R){const fw=o.cols,fh=o.rows,two=o.floors===2,gap=o.gap||4,port=o
  if(m.runs.length){const dead=[];for(let c=0;c<n;c++)if(zone[c]>=0&&deg(m,c)===1&&!used.has(c))dead.push(c);const mx=m.runs.length+(o.big?2:N>70?1:0);const on=new Set(p);for(let t=0;t<24&&m.runs.length<mx&&dead.length;t++){const x=pick(dead),L=path(m,x,m.start);if(!L)continue;const j=L.findIndex(y=>on.has(y)),q=L.slice(0,Math.max(0,j+1)),c=[];for(let i=1;i<q.length;i++)for(let k=3;k<=5&&i+k<q.length;k++){const r=q.slice(i,i+k+1);if(r.slice(1,-1).some(y=>deg(m,y)!==2)||r.some(y=>used.has(y)||keep.has(y)||zone[y]!==zone[r[0]])||r.some((y,u)=>u&&link(r[u-1],y))||straight&&r.some((y,u)=>u&&y-r[u-1]!==r[1]-r[0]))continue;c.push(r)}if(c.length){const r=pick(c);m.runs.push(r);r.forEach(y=>{used.add(y);keep.add(y)})}}}
  /* ----- 多開幾條路：同一段裡面的。先打通太深的死路，再隨便開幾條 ----- */
  const offD=()=>{const on=new Int16Array(n).fill(-1),q=path(m,m.start,m.goal)||[];q.forEach(c=>on[c]=0);for(let i=0;i<q.length;i++)for(const [x] of steps(m,q[i]))if(on[x]<0){on[x]=on[q[i]]+1;q.push(x)}return on};
- const can=(a,b)=>b>=0&&zone[a]===zone[b]&&zone[a]>=0&&flo(a)===flo(b)&&!keep.has(a)&&!keep.has(b)&&!(m.open[a]&BIT[dirOf(m,a,b)])&&deg(m,a)<3&&deg(m,b)<3&&!m.spring.some(e=>isE(e,a,b))&&!m.gates.some(x=>isE(x.e,a,b));
+ const can=(a,b)=>b>=0&&zone[a]===zone[b]&&zone[a]>=0&&part[a]===part[b]&&!keep.has(a)&&!keep.has(b)&&!(m.open[a]&BIT[dirOf(m,a,b)])&&deg(m,a)<3&&deg(m,b)<3&&!m.spring.some(e=>isE(e,a,b))&&!m.gates.some(x=>isE(x.e,a,b));
  const L0=(path(m,m.start,m.goal)||p).length;const tryJ=(a,b,lo)=>{const q=path(m,a,b);if(!q||q.length<(lo||7))return false;join(m,a,b);const z=path(m,m.start,m.goal);if(!z||z.length<L0*(o.big?.8:.62)){cut(m,a,b);return false}return true};
  const MO=o.maxOff||6,no=new Set();for(let t=0;t<70;t++){const on=offD();let w=null;for(let a=0;a<n;a++)if(on[a]>MO)for(let d=0;d<4;d++){const b=nb(m,a,d);if(!can(a,b)||on[a]-on[b]<4||no.has(a*n+b))continue;const v=on[a]-on[b]+(deg(m,a)===1?2:0)+R()*2;if(!w||v>w.v)w={a,b,v}}if(!w)break;if(!tryJ(w.a,w.b,5))no.add(w.a*n+w.b)}
  const loops=Math.round(N/(o.big?20:26))+(o.loops||0);for(let t=0,k=0;t<90&&k<loops;t++){const a=pickI(n),b=nb(m,a,1+pickI(2));if(!can(a,b))continue;const q=path(m,a,b);if(!q||q.length<7||q.length>(o.big?19:15))continue;if(tryJ(a,b))k++}
  // 大迷宮有彈簧：再放一、兩組當捷徑
- if(m.gads.includes('spring')&&N>=100)for(let t=0,k=0;t<60&&k<(o.big?2:1);t++){const a=pickI(n),b=nb(m,a,1+pickI(2));if(b<0||zone[a]<0||zone[a]!==zone[b]||flo(a)!==flo(b)||m.open[a]&BIT[dirOf(m,a,b)]||used.has(a)||used.has(b)||keep.has(a)||keep.has(b))continue;const q=path(m,a,b);if(!q||q.length<9)continue;m.spring.push([a,b]);const z=path(m,m.start,m.goal);if(z.length<L0*.8){m.spring.pop();continue}used.add(a);used.add(b);k++}
+ if(m.gads.includes('spring')&&N>=100)for(let t=0,k=0;t<60&&k<(o.big?2:1);t++){const a=pickI(n),b=nb(m,a,1+pickI(2));if(b<0||zone[a]<0||zone[a]!==zone[b]||part[a]!==part[b]||m.open[a]&BIT[dirOf(m,a,b)]||used.has(a)||used.has(b)||keep.has(a)||keep.has(b))continue;const q=path(m,a,b);if(!q||q.length<9)continue;m.spring.push([a,b]);const z=path(m,m.start,m.goal);if(z.length<L0*.8){m.spring.pop();continue}used.add(a);used.add(b);k++}
  /* ----- 放東西 ----- */
  m.path=path(m,m.start,m.goal);m.len=m.path.length-1;const on=m.off=offD(),D0=bfs(m,m.start).D;const pg=new Float32Array(n).fill(-1);{// 每一格在路的前面還是後面（0～1）
   const q=m.path.slice();q.forEach((c,i)=>pg[c]=i/m.len);for(let i=0;i<q.length;i++)for(const [x] of steps(m,q[i]))if(pg[x]<0){pg[x]=pg[q[i]];q.push(x)}}
@@ -88,7 +89,7 @@ function one(o,R){const fw=o.cols,fh=o.rows,two=o.floors===2,gap=o.gap||4,port=o
  m.fun={};const F=o.fun||[],near=m.path.filter((c,i)=>i>=2&&i<=6&&!used.has(c)&&man(c,m.start)>=2&&!runOf(m,c));let first=true;const mark=x=>{used.add(x);put.push(x)};
  F.forEach((f,i)=>{const N1=first&&near.filter(x=>!used.has(x)),slot=c=>F.length<2||pg[c]>=i/F.length-.1&&pg[c]<=(i+1)/F.length+.1;
   if(f==='hog'){const c=(N1&&N1.length?N1:m.path.filter(slot)).filter(x=>!used.has(x)&&!runOf(m,x)&&steps(m,x).length<=3&&!m.spring.some(e=>e.includes(x))&&x!==m.goal);if(c.length){const x=pick(c);mark(x);m.fun.hog=x;first=false}return}
-  if(f==='balloon'){const c=(N1&&N1.length?N1:free(x=>A[x]&&on[x]>=0&&slot(x))).filter(x=>zone[x]!==100);let ok=null;for(let t=0;t<20&&c.length&&!ok;t++){const x=pick(c);const L=m.path.filter((y,j)=>A[y]&&!used.has(y)&&y!==x&&!runOf(m,y)&&flo(y)===flo(x)&&(!m.gates.length||zone[y]===zone[x])&&pg[y]>pg[x]&&(()=>{const q=path(m,x,y,1);return q&&q.length>=5&&q.length<=(o.big?20:99)})());if(L.length)ok=[x,L[L.length-1]]}if(ok){mark(ok[0]);m.fun.balloon=ok;first=false}return}
+  if(f==='balloon'){const c=(N1&&N1.length?N1:free(x=>A[x]&&on[x]>=0&&slot(x))).filter(x=>zone[x]!==100);let ok=null;for(let t=0;t<20&&c.length&&!ok;t++){const x=pick(c);const L=m.path.filter((y,j)=>A[y]&&!used.has(y)&&y!==x&&!runOf(m,y)&&part[y]===part[x]&&(!m.gates.length||zone[y]===zone[x])&&pg[y]>pg[x]&&(()=>{const q=path(m,x,y,1);return q&&q.length>=5&&q.length<=(o.big?20:99)})());if(L.length)ok=[x,L[L.length-1]]}if(ok){mark(ok[0]);m.fun.balloon=ok;first=false}return}
   if(N1&&N1.length){const x=pick(N1);m.fun[f]=x;mark(x);first=false;return}
   let L=free(x=>on[x]<=2&&zone[x]!==100&&slot(x));if(!L.length)L=free(x=>on[x]<=2&&zone[x]!==100);const x=take(L,q=>on[q]===0?1.2:0);if(x!=null)m.fun[f]=x});
  for(const f of F)if(m.fun[f]==null){const c=near.find(x=>!used.has(x))||free(x=>on[x]<=2)[0];if(c!=null){m.fun['_'+f]=c;used.add(c)}}

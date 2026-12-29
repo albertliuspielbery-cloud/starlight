@@ -16,6 +16,9 @@ r("CU?CU.back():menu()};$1('#mzback')","CU?CU.back():AV?AV.back():menu()};$1('#m
 r("const evs=CU?[[],[],[]]:","const evs=AV?AV.evs(nextEv):CU?[[],[],[]]:")
 # 2. 沒錄音的新句子不念
 r("function sayL(list){const q=[];","function sayL(list){if(window.MZADV36)list=MZADV36.rec(list);const q=[];")
+r("const t=CL[k]||k;if(!t)return Promise.resolve();","const t=CL[k]||k;if(!t)return Promise.resolve();if(AV)AV.show(t);")
+r("if(talking()&&Date.now()-t0<(max||3600))","if((talking()||AV&&AV.held())&&Date.now()-t0<(max||3600))")
+r("if(!talking())tip('MZ33_door',[symSay(","if(!talking()&&!(AV&&AV.held()))tip('MZ33_door',[symSay(")
 # 3. 大小、鏡頭
 r("const C=m?m.cols:f.cols,W=m?m.rows:f.rows,","const C=m?(m.fl?m.fl[0].w:m.cols):f.cols,W=m?(m.fl?m.fl[0].h:m.rows):f.rows,")
 r("cx=px(m.cols)+p*.14+w/2;","cx=px(m.fl?m.fl[0].w:m.cols)+p*.14+w/2;")
