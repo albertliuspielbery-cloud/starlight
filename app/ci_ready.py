@@ -46,6 +46,13 @@ if len(sys.argv) > 3 and sys.argv[3] == 'check':   # 只看狀態，什麼都不
     for x in vs[:3]:
         b = call('GET', f'/v1/appStoreVersions/{x["id"]}/build')
         out.append(f'{x["attributes"]["versionString"]}：{x["attributes"].get("appStoreState")}，建置 {(b.get("data") or {}).get("attributes", {}).get("version")}')
+    # 最近上傳的建置：Apple 處理好了沒、TestFlight 內部測試能不能裝
+    q = call('GET', f'/v1/builds?filter[app]={app}&sort=-uploadedDate&limit=3&include=buildBetaDetail,preReleaseVersion', soft=True) or {'data': []}
+    inc = {(i['type'], i['id']): i.get('attributes', {}) for i in q.get('included', [])}
+    for x in q['data']:
+        rel = lambda k: inc.get((lambda d: (d.get('type'), d.get('id')))((x['relationships'].get(k, {}).get('data') or {})), {})
+        a = x['attributes']
+        out.append(f'建置 {rel("preReleaseVersion").get("version")}（{a["version"]}）：{a["processingState"]}，TestFlight 內部 {rel("buildBetaDetail").get("internalBuildState")}，上傳 {a["uploadedDate"]}')
     for r in call('GET', f'/v1/reviewSubmissions?filter[app]={app}&filter[platform]=IOS&limit=10')['data']:
         s = r['attributes']
         if s.get('state') != 'COMPLETE':
