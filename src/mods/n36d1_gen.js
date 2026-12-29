@@ -41,7 +41,8 @@ function one(o,R){const fw=o.cols,fh=o.rows,two=o.floors===2,gap=o.gap||4,port=o
  const used=new Set([m.start,m.goal,...keep]);
  /* ----- 關口：照順序分在主要的路上 ----- */
  const g=o.gads.slice();if(!o.keepG)for(let i=g.length-1;i>0;i--){const j=pickI(i+1);[g[i],g[j]]=[g[j],g[i]]}
- let plan;const D=['door'];if(g.length===1&&!o.big)plan=[[g[0],.1,.5],[D[0],.45,.82]];
+ let plan;const D=['door'];if(!g.length)plan=[[D[0],.42,.82]];   // 闖關裡的小迷宮：可以沒有機關
+ else if(g.length===1&&!o.big)plan=[[g[0],.1,.5],[D[0],.45,.82]];
  else if(!o.big)plan=R()<.62?[[g[0],.08,.36],[g[1],.34,.6],[D[0],.58,.86]]:[[g[0],.08,.4],[D[0],.42,.64],[g[1],.66,.92]];
  else{const g3=pick(g.filter(k=>k!=='button'))||'spring';plan=R()<.5?[[g[0],.06,.24],[g[1]||g[0],.27,.46],[D[0],.5,.68],[g3,.72,.92]]:[[g[0],.06,.24],[D[0],.3,.5],[g[1]||g[0],.53,.7],[g3,.74,.93]]}
  const ch=[];let from=1;

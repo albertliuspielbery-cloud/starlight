@@ -8,12 +8,26 @@ def rep(a,b,n=1):
 R=[]
 def r(a,b,n=1): R.append([a,b,n])
 # 1. 進入：{adv:n} → 地方、顏色；標題、返回
-r("o=o&&(o.place||o.custom||o.seed)?o:{};if(gate())","o=o&&(o.place||o.custom||o.seed||o.adv)?o:{};if(gate())")
-r(" if(!o.place&&!o.custom){if(o.seed)o.place='forest';else return menu()}"," const AV=o.adv&&window.MZADV36?MZADV36.enter(o):null;\n if(!o.place&&!o.custom){if(o.seed)o.place='forest';else return menu()}")
+r("o=o&&(o.place||o.custom||o.seed)?o:{};if(gate())","o=o&&(o.place||o.custom||o.seed||o.adv||o.q36)?o:{};if(!o.q36&&gate())")
+r(" if(!o.place&&!o.custom){if(o.seed)o.place='forest';else return menu()}"," const AV=(o.adv||o.q36)&&window.MZADV36?MZADV36.enter(o):null,EM=AV&&AV.emb||null;\n if(!o.place&&!o.custom){if(o.seed)o.place='forest';else return menu()}")
 r("${CU?'回我畫的':'回選單'}</button><h2 class=\"gtitle\">${CU?","${CU?'回我畫的':AV?'回地圖':'回選單'}</button><h2 class=\"gtitle\">${AV?AV.title:CU?")
 r("aria-label=\"請寵物帶路\"><span>${petSVG(petKind(),'')}</span>","aria-label=\"${AV?'看路':'請寵物帶路'}\"><span>${AV?AV.guide(petSVG(petKind(),'')):petSVG(petKind(),'')}</span>")
+#    放進闖關題目裡（EM）：畫在題目區，不要自己的標題列和返回鍵
+r("const live=()=>my===tok&&S.screen==='maze33';const sv0=st(),calm=RM();\n screen.innerHTML=","const live=()=>my===tok&&(EM?EM.host.isConnected&&S.screen==='stage':S.screen==='maze33');const sv0=st(),calm=RM();\n (EM?EM.host:screen).innerHTML=")
+r("const root=$1('.mz33'),sc=$1('#mzsc'),","const root=EM?EM.host.querySelector('.mz33'):$1('.mz33');if(EM)root.classList.add('mzq6');const sc=$1('#mzsc'),")
+r("$1('#mzback').onclick=()=>{snd('pop');back1()};","$1('#mzback').onclick=()=>{snd('pop');back1()};if(EM){const h=root.querySelector('.phead');if(h)h.remove()}")
+r("leave(){tok++;","leave(){if(EM)return;tok++;")
+r("const to=tipMQ.matches?root:sc;","const to=tipMQ.matches&&!EM?root:sc;")
+r("const FR=shuf(known());","const FR=AV&&AV.fr?AV.fr.slice():shuf(known());")
+r("const on=!!sv0.nt&&!CU;","const on=!!sv0.nt&&!CU&&!EM;")
+r("sy=symbols(kd,m.keys.length);if(!sy||sy.length<m.keys.length)","if(EM){kd=EM.sym.k;sy=EM.sym.s.slice(0,m.keys.length)}else sy=symbols(kd,m.keys.length);if(!sy||sy.length<m.keys.length)")
+r("if(!x.bonus)keep(x.id);else starHud();","if(EM);else if(!x.bonus)keep(x.id);else starHud();")
+r("const symSay=(kind,s)=>{try{","const symSay=(kind,s)=>{try{if(kind==='ab'&&/^[a-z]$/.test(s))return {en:typeof voHas==='function'&&voHas('e1|'+s)?s:s.toUpperCase(),slow:1};")
+r("document.body.classList.add('mz33on');requestAnimationFrame(frame)};","if(!EM)document.body.classList.add('mz33on');requestAnimationFrame(frame)};")
+r("function friendFrames(k,px){const key=k+px;if(FC[key])return FC[key];","function friendFrames(k,px){if(!HAVE[k]&&window.MZLV36&&MZLV36.has(k))return MZLV36.frames(k,px,{FC,raster,DPR,wt,FV,bodyS});const key=k+px;if(FC[key])return FC[key];")
 r("CU?CU.back():menu()};$1('#mzback')","CU?CU.back():AV?AV.back():menu()};$1('#mzback')")
 r("const evs=CU?[[],[],[]]:","const evs=AV?AV.evs(nextEv):CU?[[],[],[]]:")
+r("tipAt();try{tipMQ.addEventListener('change',tipAt)}catch(e){}","tipAt();if(window.MZADV36)MZADV36.tipWatch(root,tipE);try{tipMQ.addEventListener('change',tipAt)}catch(e){}")
 # 2. 沒錄音的新句子不念
 r("function sayL(list){const q=[];","function sayL(list){if(window.MZADV36)list=MZADV36.rec(list);const q=[];")
 r("const t=CL[k]||k;if(!t)return Promise.resolve();","const t=CL[k]||k;if(!t)return Promise.resolve();if(AV)AV.show(t);")
@@ -27,7 +41,7 @@ r("const nf=lv===3&&new Set(FR).size>=7?3:2;","const nf=AV?AV.q.friends:lv===3&&
 r("g.gadL=CU?null:P0.g[lv-1];","g.gadL=CU||AV?null:P0.g[lv-1];")
 r(":GN.make({gad:g.gadL[0],",":AV?AV.make(Z,kinds.map(k=>EVK[k]),o.seed):GN.make({gad:g.gadL[0],")
 r("if(!CU){m.port=f.port;m.exit={c:m.goal,d:f.port?0:1}}","if(!CU){m.port=f.port;m.exit={c:m.goal,d:f.port?0:1}}if(AV){fitZ(lv,m);camSet();root.classList.toggle('mzcm',!!Z.cam)}")
-r("const q=g.m.mine?{l:.5,r:.5,t:.95,b:.5}:g.m.port?GN.MG.port:GN.MG.land;stg.style.cssText='';Z.cam=null;if(Z.p>=40)return;","const q=g.m.mine?{l:.5,r:.5,t:.95,b:.5}:g.m.port?GN.MG.port:GN.MG.land;stg.style.cssText='';Z.cam=null;if(AV&&AV.camSet(Z,g.m,q)){Z.hh=clamp(Z.p*1.27,60,150);Z.fh=clamp(Z.p*1.02,48,118);stg.style.width=Z.w+'px';stg.style.height=Z.h+'px';stg.style.right=stg.style.bottom='auto';stg.style.transition='none';camTo(1);return}if(Z.p>=40)return;")
+r("const q=g.m.mine?{l:.5,r:.5,t:.95,b:.5}:g.m.port?GN.MG.port:GN.MG.land;stg.style.cssText='';Z.cam=null;if(Z.p>=40)return;","const q=g.m.mine?{l:.5,r:.5,t:.95,b:.5}:g.m.port?GN.MG.port:GN.MG.land;stg.style.cssText='';Z.cam=null;if(EM)return;if(AV&&AV.camSet(Z,g.m,q)){Z.hh=clamp(Z.p*1.27,60,150);Z.fh=clamp(Z.p*1.02,48,118);stg.style.width=Z.w+'px';stg.style.height=Z.h+'px';stg.style.right=stg.style.bottom='auto';stg.style.transition='none';camTo(1);return}if(Z.p>=40)return;")
 r("function camTo(k){const c=Z.cam,","function camTo(k){if(AV&&AV.camTo(Z,g,k,stg))return;const c=Z.cam,")
 r("const S0=Math.max(Z.w,Z.h)*2.3/256","const S0=(Z.cam?Math.max(Z.cam.vw,Z.cam.vh):Math.max(Z.w,Z.h))*2.3/256")
 r("const up=!g.h?0:Z.port?g.hy>Z.h-98:g.hy>Z.oy+Z.p;","const up=!g.h?0:Z.cam?g.hy-Z.cam.y>Z.cam.vh*.5:Z.port?g.hy>Z.h-98:g.hy>Z.oy+Z.p;")
@@ -64,7 +78,7 @@ r("  // 手指還按著、她已經到了：再看一次手指在哪裡\n","  if
 r("if(!live()){const ck=()=>","if(!live()){if(AV)AV.kill();const ck=()=>")
 # 9. 開場、結尾
 r("else if(CU)tip(CU.line,null,3600);","else if(AV)AV.start();else if(CU)tip(CU.line,null,3600);")
-r("async function party(){g.state='done';","async function party(){if(AV)AV.win();g.state='done';")
+r("async function party(){g.state='done';","async function party(){if(AV)AV.win();if(EM){g.state='done';AV.fin();return}g.state='done';")
 r("if(Z.cam){const c=Z.cam,k=Math.min(c.vw*.92/Z.w,c.vh*.68/Z.h);","if(AV&&Z.cam){AV.flat();$a('.mzoff',stg).forEach(e=>e.classList.remove('mzoff'));if(AV.mini)AV.mini.el.remove()}if(Z.cam){const c=Z.cam,k=Math.min(c.vw*.92/Z.w,c.vh*.68/Z.h);")
 r("tip(CU?CU.done:lv===1?'MZ33_ribbon':'MZ33_home',null,4200)","tip(CU?CU.done:AV?'M36_done':lv===1?'MZ33_ribbon':'MZ33_home',null,4200)")
 r("const d=Math.min(DPR(),1.5);cv.className='mzrb'","const d=Math.min(DPR(),1.5,AV&&Z.cam?Math.sqrt(2.6e6/(Z.w*Z.h)):9);cv.className='mzrb'")
@@ -74,6 +88,7 @@ r("  if(lv===1){snackPick();return}","  if(AV){await Promise.race([sp,sw(1500)])
 r(" level(o.lv||1);if(!CU&&g.lv===1)"," if(AV)AV.bind({g,Z,root,sc,stg,hud,row,tipE,px,py,CX,CY,item,put,arc,spark,tip,tipQ,demoSpring,ask,live,calm});\n level(o.lv||1);if(!CU&&!AV&&g.lv===1)")
 r("setTimeout(()=>{if(live()&&g.lv===1&&g.state==='play'","setTimeout(()=>{if(live()&&(AV?AV.hand:g.lv===1)&&g.state==='play'")
 r("g.api={g,keep,","g.api={AV,g,keep,")
+r("window.__MZ33={menu,API,PL,","window.__MZ33={run:SCREENS.maze33,menu,API,PL,")
 # 10. 選單：多一張「迷宮大冒險」大卡片（圖在 n36d4_map.js）
 r("<div class=\"mzks\">${PK.map(","<div class=\"mzks${window.MZADV36&&MZADV36.map?' a36':''}\">${window.MZADV36&&MZADV36.map?MZADV36.cardHTML():''}${PK.map(")
 r("await(k==='draw'?U.paper(","await(k==='adv36'?MZADV36.card(e,e.clientWidth,e.clientHeight):k==='draw'?U.paper(")
@@ -84,7 +99,8 @@ import sys as _sy
 _f=_p.Path(_sy.argv[0] or '.').resolve().parent/'mods/n34d_maze.js'
 if not _f.exists(): _f=_p.Path(_os.path.abspath('.'))/'mods/n34d_maze.js'
 _t=_f.read_text(encoding='utf-8')
-for a,b,n in R: assert _t.count(a)==n,('patch9zzze_a34：n34d_maze.js 找不到或次數不對',a[:90],_t.count(a),'要',n)
+for a,b,n in R:   # 照順序換，跟執行的時候一樣
+    assert _t.count(a)==n,('patch9zzze_a34：n34d_maze.js 找不到或次數不對',a[:90],_t.count(a),'要',n);_t=_t.replace(a,b)
 _js=_j.dumps([[a,b] for a,b,n in R],ensure_ascii=False).replace('</','<\\/')
 rep("window.__ev=x=>eval(x);","""window.__ev=x=>eval(x);
 (function(){const _e=window.__ev,L="""+_js+""";let done=0;
