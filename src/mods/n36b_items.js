@@ -25,8 +25,22 @@ const HB=()=>window.HERO==='prince';
 const wrapP=fn=>function(L){const k=has(L);if(!k.length||HB()&&!L.__wantPR)return fn.apply(this,arguments);return ins(bare(fn,this,arguments,k),k.map(x=>wear(x,false)).join(''))};
 const wrapB=fn=>function(L){const k=has(L);if(!k.length)return fn.apply(this,arguments);return ins(bare(fn,this,arguments,k),k.map(x=>wear(x,true)).join(''))};
 Object.assign(window.CASTART36=window.CASTART36||{},{NAME,wrapP,wrapB,wear});
+/* 第七季以後的帽子（貝雷帽、消防帽、安全帽、探險帽、耳罩、廚師帽…、星星眼罩、毛線帽）是另外包一層畫的，原本有三個問題，在這裡一起補（不動原本的檔）：
+ *  1. 毛線帽要先拿下來再畫，跳舞用的打扮就記成沒戴，一跳就不見 → 記在 __h36，骨架圖照記的戴回去
+ *  2. 王子版公主那一層和王子那一層各畫一頂 → 只留王子那一層畫的
+ *  3. 王子的骨架圖最後一段是道具，帽子掉在「頭」外面，歪頭、走路不會跟 → 搬進頭那一段；胸前的徽章搬進身體那一段 */
+const HATS=['beret43','firehat46','helmet49','explorerhat9','earmuff9','cap31','mask32','knit33'];
+const hatP=fn=>function(L){const h=L&&L.head;if(!HATS.includes(h)||HB()&&L.__wantPR)return fn.apply(this,arguments);const w=L.__h36;try{L.__h36=h;if(HB())L.head='';return fn.apply(this,arguments)}finally{if(L.head!==h)L.head=h;if(w)L.__h36=w;else delete L.__h36}};
+const hatB=fn=>function(L){if(!L||!L.__h36||L.head)return fn.apply(this,arguments);const b=[...arguments];b[0]=Object.assign({},L,{head:L.__h36});return fn.apply(this,b)};
+const endOf=(s,i)=>{const re=/<g\b[^>]*>|<\/g>/g;re.lastIndex=i;let d=0,m;while((m=re.exec(s))){if(m[0]==='</g>'){if(!--d)return [m.index,m.index+4]}else if(!/\/>$/.test(m[0]))d++}return null};
+const moveHat=fn=>function(){let s=String(fn.apply(this,arguments));try{const h0=s.indexOf('<g data-rs="head">');if(h0<0)return s;const re=/<g class="s\d+hat[" ]/g,B=[];let m;while((m=re.exec(s))){const h=endOf(s,h0),e=endOf(s,m.index);if(!h||!e)break;if(m.index>h0&&m.index<h[0]){re.lastIndex=e[1];continue}B.push(s.slice(m.index,e[1]));s=s.slice(0,m.index)+s.slice(e[1]);re.lastIndex=0}
+  B.forEach(x=>{const c=/<circle cx="([\d.]+)" cy="([\d.]+)"/.exec(x),k=c&&+c[2]>80?s.lastIndexOf('<g data-rs="body">'):s.indexOf('<g data-rs="head">'),e=k<0?null:endOf(s,k);const at=e?e[0]:s.lastIndexOf('</g>');s=s.slice(0,at)+x+s.slice(at)})}catch(e){console.log('n36b3 hat',e)}return s};
 princess=wrapP(princess);boySVG=wrapB(boySVG);
 if(window.RIG&&RIG.girl){RIG.girl=wrapP(RIG.girl);if(RIG.boy)RIG.boy=wrapB(RIG.boy)}
+/* 後面幾季的帽子是載入完才掛上去的（setTimeout 0），所以這一層也等它們掛好，再包在最外面 */
+const own36=f=>{f.__b36=1;return f};
+const top36=()=>{try{if(!princess.__b36)princess=own36(hatP(princess));if(!boySVG.__b36)boySVG=own36(hatB(boySVG));if(window.RIG&&RIG.girl){if(!RIG.girl.__b36)RIG.girl=own36(hatB(RIG.girl));if(RIG.boy&&!RIG.boy.__b36)RIG.boy=own36(hatB(moveHat(RIG.boy)))}}catch(e){console.log('n36b3 top',e)}};
+setTimeout(top36,0);setTimeout(top36,500);
 /* 走路側一點、轉圈的時候：眼鏡跟眼睛一起滑（用臉那一層的動作和圓形裁切），護目鏡的鏡片、髮帶的小結轉到後面就藏起來，背面只看得到帶子 */
 const NS='http://www.w3.org/2000/svg';
 const rigFix=o=>{if(typeof o!=='string'||!o.includes('c36wr'))return o;try{const t=document.createElement('template');t.innerHTML=o;const v=t.content.querySelector('svg');if(!v||v.querySelector('.c36rg'))return o;
