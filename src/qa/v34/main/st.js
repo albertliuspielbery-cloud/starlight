@@ -1,0 +1,11 @@
+const L=require('/home/claude/w/s7/qa/v33/shots33/lib');(async()=>{const b=await L.chromium.launch();const O='/home/claude/w/s7/qa/v34/main/';
+const stub=`window.CAST36=window.CAST36||{stub:1,svg:(id,o)=>String((id==='leo'?prince():princess({dress:'basic',hs:id==='mia'?'short':'long',hair:'black'}))).replace('<svg','<svg data-cast="'+id+'"')};`;
+for(const hero of ['princess','prince']){const p=await L.open(b,{dev:'ipad',hero,owned:['full'],save:L.save55(hero,{look:{dress:hero==='prince'?'b_basic':'basic',pet:'unicorn'},progs:Array(75).fill(10),ch:74,chDone:75}),scale:.6});await L.clean(p);
+ await L.ev(p,stub);await p.waitForTimeout(1500);
+ console.log('==',hero);console.log(await L.ev(p,`(()=>{const o=[];[1,2,3,4,25,26,27,28,35,53,54,55,60,74].forEach(c=>{const P=__st19.capture(c);const PL=__st19.plan(c,P);o.push((c+1)+'：'+PL.segs.map(s=>s.at+'['+s.pages.map(p=>(p.c36?'★':'')+(p.t||'').replace(/\\u2060/g,'').slice(0,11)+(p.scene&&p.scene.querySelector?'':'(沒圖)')).join('／')+']').join(' '))});return o.join('\\n')})()`));
+ for(const [c,k,i,n] of [[1,0,9,'c2a'],[2,2,9,'c3b'],[3,0,9,'c4a']]){await L.ev(p,`(()=>{hush();going=false;S.ch=${c};const P=__st19.capture(${c}),PL=__st19.plan(${c},P);const k=PL.segs.findIndex(s=>s.pages.some(p=>p.c36))+${n==='c3b'?1:0};go('story19',{mode:'seg',c:${c},k:Math.min(k,PL.segs.length-1)})})()`);await p.waitForTimeout(1500);
+  for(let q=0;q<6;q++){const t=await p.evaluate(()=>(document.querySelector('#screen').innerText||'').slice(0,200));if(/露比|米亞|里歐/.test(t))break;await p.evaluate(()=>{const b=[...document.querySelectorAll('#screen button')].find(b=>/下一頁|繼續|翻/.test(b.textContent+b.getAttribute('aria-label')));b&&b.click()});await p.waitForTimeout(1100)}
+  await p.screenshot({path:O+`s_${hero}_${n}.png`})}
+ for(const c of [4,54]){await L.ev(p,`(()=>{hush();going=false;S.ch=${c};go('story19',{mode:'st33end',c:${c},to:'park'})})()`);await p.waitForTimeout(1500);await p.evaluate(()=>{const b=[...document.querySelectorAll('#screen button')].find(b=>/下一頁|繼續|翻/.test(b.textContent+b.getAttribute('aria-label')));b&&b.click()});await p.waitForTimeout(1300);await p.screenshot({path:O+`s_${hero}_end${c+1}.png`})}
+ console.log('錯誤',p.errs.slice(0,4).join('|')||'沒有');await p.close()}
+await b.close()})()

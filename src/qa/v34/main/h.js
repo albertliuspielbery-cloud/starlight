@@ -1,0 +1,3 @@
+const L=require('/home/claude/w/s7/qa/v33/shots33/lib');(async()=>{const b=await L.chromium.launch();const O='/home/claude/w/s7/qa/v34/main/';
+for(const dev of ['ipad','iphone']){const p=await L.open(b,{dev,owned:['full'],save:L.save55('princess',{progs:Array(75).fill(10),ch:74,chDone:75}),scale:.5});await L.clean(p);
+for(const n of ['home29','craft23','living31','eact','maze33']){await L.ev(p,`(()=>{document.querySelectorAll('.overlay').forEach(x=>x.remove());hush();going=false;S.from='park';go('${n}')})()`);await p.waitForTimeout(2300);await L.clean(p);await p.evaluate(()=>document.querySelectorAll('.overlay').forEach(x=>x.remove()));await p.screenshot({path:O+`h_${dev}_${n}.png`})}await p.close()}await b.close()})()

@@ -84,7 +84,7 @@ const CFG={
  chef5:{src:()=>$1('#screen #ch5menu'),bg:'bg_kit',life:false,pal:'bear',scroll:1,rows:{pt:2,ls:2,low:1},cols:{pt:2,ls:3,low:4},go:()=>$1('#screen #ch5go'),
   items:()=>$a('#screen #ch5modes .ch5opt').map((e,i)=>{const c=[0,1,5,2,4,3][i%6];return {el:e,k:e.dataset.v||e.dataset.c31||'m'+i,name:clean($1('b',e).textContent),scn:'k_'+i%6,friend:icoOf(e,'.ch5oi')||icoOf(e,'span'),cls:'dish34',ax:.5,gem:gemH($1('.c31big',e)),c1:C2[c][0],c2:C2[c][1]}}),
   diffs:()=>$a('#screen #ch5diffs .ch5opt').map(e=>({el:e,name:clean($1('b',e).textContent)}))},
- craft23:{src:()=>$1('#screen #cr23menu'),bg:'bg_craft',life:false,pal:'bunny',scroll:1,rows:{pt:2,ls:2,low:1},cols:{pt:2,ls:3,low:4},go:()=>$1('#screen #cr23go'),
+ craft23:{src:()=>$1('#screen #cr23menu'),bg:'bg_craft',life:false,pal:'mia36',scroll:1,rows:{pt:2,ls:2,low:1},cols:{pt:2,ls:3,low:4},go:()=>$1('#screen #cr23go'),
   items:()=>$a('#screen #cr23opts>button').map((e,i)=>{const nw=$1('.cr23new',e),c=[0,1,5,2,4,3][i%6],x=$a(':scope>*',e).filter(y=>!/cr23oi|mk31big|cr23new/.test(y.className)&&y.tagName!=='B').map(y=>y.outerHTML).join('');return {el:e,k:e.dataset.k||'x'+i,name:clean($1('b',e).textContent),scn:'a_'+i%6,friend:icoOf(e,'.cr23oi')||icoOf(e,'span'),cls:'dish34',ax:.5,gem:gemH($1('.mk31big',e)),extra:(nw?`<span class="m34nw${nw.classList.contains('fresh')?' f':''}">${esc(clean(nw.textContent))}</span>`:'')+(x?`<span class="m34xt">${x}</span>`:''),c1:C2[c][0],c2:C2[c][1]}}),
   more:()=>{const b=$1('#screen #cr23gal');if(!b)return [];const t=clean(($1('small',b)||{}).textContent);return [{el:b,html:`<span>我的作品</span>${t?`<small>${esc(t)}</small>`:''}`}]}}
 };

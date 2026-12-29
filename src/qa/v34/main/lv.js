@@ -1,0 +1,5 @@
+const L=require('/home/claude/w/s7/qa/v33/shots33/lib');(async()=>{const b=await L.chromium.launch();const O='/home/claude/w/s7/qa/v34/main/';
+const p=await L.open(b,{dev:'ipad',owned:['full'],save:L.save55('princess',{progs:Array(75).fill(10),ch:74,chDone:75}),scale:.5});await L.clean(p);await p.waitForTimeout(1200);
+console.log('換了幾關',await L.ev(p,`JSON.stringify([window.L36N,!!ST26.__c36,dexMet().size])`));
+for(const [c,l] of [[4,5],[8,8],[17,4],[20,2],[28,4],[35,4],[37,2],[40,2],[65,6],[73,3]]){await L.ev(p,`(()=>{document.querySelectorAll('.overlay').forEach(x=>x.remove());hush();going=false;S.ch=${c-1};LEVELS=CHAPTERS[${c-1}].levels;S.level=${l-1};S.q=0;S.pmode=null;go('stage')})()`);await p.waitForTimeout(2600);await p.screenshot({path:O+`l_${c}_${l}.png`});if([4,20,40].includes(c)){await p.evaluate(()=>{document.querySelectorAll('.overlay').forEach(x=>x.remove())});await p.waitForTimeout(1200);await p.screenshot({path:O+`l_${c}_${l}q.png`})}}
+console.log('錯誤',p.errs.slice(0,4).join('|')||'沒有');await b.close()})()

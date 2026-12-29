@@ -1,0 +1,85 @@
+# 3.4 A34 迷宮大冒險 —— 2026-12-29 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
+#  不改 mods/n34d_maze.js 本身：在 window.__ev 包一層，看到星光迷宮那段程式就照下面的清單換字（{adv:第幾關} 的時候才會用到，原本五個地方照舊）。
+#  建置的時候先拿 mods/n34d_maze.js 核對：每一條都要剛好找到指定的次數，找不到就停，不會悄悄漏掉。
+import json as _j,pathlib as _p,os as _os
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,('patch9zzze_a34 找不到或次數不對',a[:70],s.count(a));s=s.replace(a,b)
+R=[]
+def r(a,b,n=1): R.append([a,b,n])
+# 1. 進入：{adv:n} → 地方、顏色；標題、返回
+r("o=o&&(o.place||o.custom||o.seed)?o:{};if(gate())","o=o&&(o.place||o.custom||o.seed||o.adv)?o:{};if(gate())")
+r(" if(!o.place&&!o.custom){if(o.seed)o.place='forest';else return menu()}"," const AV=o.adv&&window.MZADV36?MZADV36.enter(o):null;\n if(!o.place&&!o.custom){if(o.seed)o.place='forest';else return menu()}")
+r("${CU?'回我畫的':'回選單'}</button><h2 class=\"gtitle\">${CU?","${CU?'回我畫的':AV?'回地圖':'回選單'}</button><h2 class=\"gtitle\">${AV?AV.title:CU?")
+r("aria-label=\"請寵物帶路\"><span>${petSVG(petKind(),'')}</span>","aria-label=\"${AV?'看路':'請寵物帶路'}\"><span>${AV?AV.guide(petSVG(petKind(),'')):petSVG(petKind(),'')}</span>")
+r("CU?CU.back():menu()};$1('#mzback')","CU?CU.back():AV?AV.back():menu()};$1('#mzback')")
+r("const evs=CU?[[],[],[]]:","const evs=AV?AV.evs(nextEv):CU?[[],[],[]]:")
+# 2. 沒錄音的新句子不念
+r("function sayL(list){const q=[];","function sayL(list){if(window.MZADV36)list=MZADV36.rec(list);const q=[];")
+# 3. 大小、鏡頭
+r("const C=m?m.cols:f.cols,W=m?m.rows:f.rows,","const C=m?(m.fl?m.fl[0].w:m.cols):f.cols,W=m?(m.fl?m.fl[0].h:m.rows):f.rows,")
+r("cx=px(m.cols)+p*.14+w/2;","cx=px(m.fl?m.fl[0].w:m.cols)+p*.14+w/2;")
+r("function paint(){const m=g.m,d=DPR();","function paint(){if(AV&&Z.cam)return AV.paint(g,Z,house,sc,DPR,calm);const m=g.m,d=DPR();")
+r("const nf=lv===3&&new Set(FR).size>=7?3:2;","const nf=AV?AV.q.friends:lv===3&&new Set(FR).size>=7?3:2;")
+r("g.gadL=CU?null:P0.g[lv-1];","g.gadL=CU||AV?null:P0.g[lv-1];")
+r(":GN.make({gad:g.gadL[0],",":AV?AV.make(Z,kinds.map(k=>EVK[k]),o.seed):GN.make({gad:g.gadL[0],")
+r("if(!CU){m.port=f.port;m.exit={c:m.goal,d:f.port?0:1}}","if(!CU){m.port=f.port;m.exit={c:m.goal,d:f.port?0:1}}if(AV){fitZ(lv,m);camSet();root.classList.toggle('mzcm',!!Z.cam)}")
+r("const q=g.m.mine?{l:.5,r:.5,t:.95,b:.5}:g.m.port?GN.MG.port:GN.MG.land;stg.style.cssText='';Z.cam=null;if(Z.p>=40)return;","const q=g.m.mine?{l:.5,r:.5,t:.95,b:.5}:g.m.port?GN.MG.port:GN.MG.land;stg.style.cssText='';Z.cam=null;if(AV&&AV.camSet(Z,g.m,q)){Z.hh=clamp(Z.p*1.27,60,150);Z.fh=clamp(Z.p*1.02,48,118);stg.style.width=Z.w+'px';stg.style.height=Z.h+'px';stg.style.right=stg.style.bottom='auto';stg.style.transition='none';camTo(1);return}if(Z.p>=40)return;")
+r("function camTo(k){const c=Z.cam,","function camTo(k){if(AV&&AV.camTo(Z,g,k,stg))return;const c=Z.cam,")
+r("const S0=Math.max(Z.w,Z.h)*2.3/256","const S0=(Z.cam?Math.max(Z.cam.vw,Z.cam.vh):Math.max(Z.w,Z.h))*2.3/256")
+r("const up=!g.h?0:Z.port?g.hy>Z.h-98:g.hy>Z.oy+Z.p;","const up=!g.h?0:Z.cam?g.hy-Z.cam.y>Z.cam.vh*.5:Z.port?g.hy>Z.h-98:g.hy>Z.oy+Z.p;")
+r("draw(0,performance.now())}\n\n /* ================= 11.","draw(0,performance.now());if(AV)AV.relay()}\n\n /* ================= 11.")
+r("hand.style.transform=`translate(${px(CX(c)).toFixed(0)}px,${py(CY(c)+.1).toFixed(0)}px)`","hand.style.transform=`translate(${(px(CX(c))-(Z.cam?Z.cam.x:0)).toFixed(0)}px,${(py(CY(c)+.1)-(Z.cam?Z.cam.y:0)).toFixed(0)}px)`")
+r("e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${Z.p*.2}px;height:${Z.p*.2}px;--h:${Z.h}px;","e.style.cssText=`${Z.cam?`left:${(Z.cam.x+Math.random()*Z.cam.vw).toFixed(0)}px;top:${(Z.cam.y-30).toFixed(0)}px`:`left:${(Math.random()*100).toFixed(1)}%`};width:${Z.p*.2}px;height:${Z.p*.2}px;--h:${Z.cam?Z.cam.vh:Z.h}px;")
+# 4. 樓梯（放在傳送門的前兩組）
+r("g.ptE[c]=put('mzptl',PC('portal',i,false),CX(c),CY(c),CY(c)-.1)","g.ptE[c]=i<(m.stair|0)?put('mzptl mzstr',AV.stairP(c===a),CX(c),CY(c),CY(c)-.1):put('mzptl',PC('portal',i,false),CX(c),CY(c),CY(c)-.1)")
+r("h.v=0;FX.warp();[a,b].forEach(c=>{const e=g.ptE[c];if(e)e.","h.v=0;const sr=AV&&AV.warp(a,b);if(!sr)FX.warp();if(!sr)[a,b].forEach(c=>{const e=g.ptE[c];if(e)e.")
+r("g.y=g.vy=CY(q.b);spark(g.x,g.y-.2,12);","g.y=g.vy=CY(q.b);if(AV)AV.warped(q.a,q.b);spark(g.x,g.y-.2,12);")
+r("setTimeout(()=>[q.a,q.b].forEach(c=>{const e=g.ptE[c];if(e&&e.isConnected)","setTimeout(()=>[q.a,q.b].forEach(c=>{const e=g.ptE[c];if(e&&e.isConnected&&!(AV&&AV.isSt(q.a,q.b)))")
+r("  let o=best(T);const ok=","  if(AV&&tap&&h.path.length<2&&h.t===0&&T===h.path[0]&&g.pt2[T]!=null&&AV.isSt(T,g.pt2[T])){h.path=[T,g.pt2[T]];h.lim=1;return}\n  let o=best(T);const ok=")   # 站在樓梯上點一下樓梯：再走一次
+r("pwT.forEach(e=>e.remove());pwT=[];\n","pwT.forEach(e=>e.remove());pwT=[];if(AV)AV.askGlow(P);\n")
+# 5. 機關的說明：兩種機關各說一次；走到一格、漂過的路記在小地圖
+r("function seenG(c){if(g.sprSeen","function seenG(c){if(AV){AV.gad(c);return}if(g.sprSeen")
+r("function arrive(c){g.moved=1;","function arrive(c){g.moved=1;if(AV)AV.arrive(c);")
+r("q.r.slice(1,-1).forEach(c=>g.walked.push([CX(c),CY(c),0]));","q.r.slice(1,-1).forEach(c=>{g.walked.push([CX(c),CY(c),0]);if(AV)AV.see(c)});")
+r("tipQ('MZ33_'+(g.gadL?g.gadL[1]:'spring'))","tipQ('MZ33_'+(AV?AV.gl('spring'):g.gadL?g.gadL[1]:'spring'))")
+# 6. 朋友：照順序送
+r("im();F.ready.then(im);return A});","im();F.ready.then(im);return A});if(AV)AV.friends();")
+r("g.gm.forEach((x,i)=>x.hud=b.children[i])}","g.gm.forEach((x,i)=>x.hud=b.children[i]);if(AV)AV.hud()}")
+r("function join(f){f.m='join';","function join(f){if(AV&&AV.ord&&f.no!=null&&!AV.turn(f))return;f.m='join';")
+r("sayL([g.train.length===1?OLD.found:pick([OLD.found,OLD.thx])])}}","sayL([AV&&AV.ord?OLD.thx:g.train.length===1?OLD.found:pick([OLD.found,OLD.thx])])}if(AV)AV.joined(f)}")
+r("const L=g.fr.filter(f=>f.m==='wait').map(f=>f.c);if(!g.open)L.push(","const L=g.fr.filter(f=>f.m==='wait'&&(!AV||!AV.ord||f===AV.nextF())).map(f=>f.c);if(!g.open)L.push(")
+r("f.set(calm||t<2.2?'idle':Math.floor(t*4.6)%2?'c1':'c2');f.put(px(f.x),py(f.y+FD),0);","f.set(AV&&AV.no(f,now)||(calm||t<2.2?'idle':Math.floor(t*4.6)%2?'c1':'c2'));f.put(px(f.x+(AV?AV.sx(f,now):0)),py(f.y+FD),0);")
+r("  if(g.flutE){const u=g.flutE,","  if(AV&&AV.bag)AV.bagAt(g.hx,py(g.vy+FD-g.zz),g.hzi||100);\n  if(g.flutE){const u=g.flutE,")
+# 7. 帶路：大迷宮的腳印長一點、繞比較少就帶路
+r("Math.min(P.length-1,g.asks>2?7:5)","Math.min(P.length-1,AV&&AV.big?9:g.asks>2?7:5)")
+r("if(g.loop>=16&&","if(g.loop>=(AV&&AV.big?9:16)&&")
+r("tip('MZ33_pet',null,3400)","tip(AV&&AV.leo?'C36_le5':'MZ33_pet',null,3400)")
+# 8. 手指：鏡頭會動，手指按著不動的時候也要重算在迷宮的哪裡（按著右邊就一直往右走）
+r("d.x=x;d.y=y;g.touch=Date.now();","d.x=x;d.y=y;d.cx=e.clientX;d.cy=e.clientY;g.touch=Date.now();")
+r("  // 手指還按著、她已經到了：再看一次手指在哪裡\n","  if(AV&&Z.cam&&g.down&&!g.down.tap&&g.down.cx!=null){const q=toC({clientX:g.down.cx,clientY:g.down.cy});g.down.x=q[0];g.down.y=q[1]}\n  // 手指還按著、她已經到了：再看一次手指在哪裡\n")
+r("if(!live()){const ck=()=>","if(!live()){if(AV)AV.kill();const ck=()=>")
+# 9. 開場、結尾
+r("else if(CU)tip(CU.line,null,3600);","else if(AV)AV.start();else if(CU)tip(CU.line,null,3600);")
+r("async function party(){g.state='done';","async function party(){if(AV)AV.win();g.state='done';")
+r("if(Z.cam){const c=Z.cam,k=Math.min(c.vw*.92/Z.w,c.vh*.68/Z.h);","if(AV&&Z.cam){AV.flat();$a('.mzoff',stg).forEach(e=>e.classList.remove('mzoff'));if(AV.mini)AV.mini.el.remove()}if(Z.cam){const c=Z.cam,k=Math.min(c.vw*.92/Z.w,c.vh*.68/Z.h);")
+r("tip(CU?CU.done:lv===1?'MZ33_ribbon':'MZ33_home',null,4200)","tip(CU?CU.done:AV?'M36_done':lv===1?'MZ33_ribbon':'MZ33_home',null,4200)")
+r("const d=Math.min(DPR(),1.5);cv.className='mzrb'","const d=Math.min(DPR(),1.5,AV&&Z.cam?Math.sqrt(2.6e6/(Z.w*Z.h)):9);cv.className='mzrb'")
+r("(mi?620:360)","(mi||AV?620:360)")
+r("x.drawImage(g.bg,x0*D,y0*D,w*D,h*D,0,0,c.width,c.height);","AV&&Z.cam?AV.miniBg(x,x0,y0,w,h,c.width,c.height):x.drawImage(g.bg,x0*D,y0*D,w*D,h*D,0,0,c.width,c.height);")
+r("  if(lv===1){snackPick();return}","  if(AV){await Promise.race([sp,sw(1500)]);await sw(calm?400:1300);if(live())AV.end();return}\n  if(lv===1){snackPick();return}")
+r(" level(o.lv||1);if(!CU&&g.lv===1)"," if(AV)AV.bind({g,Z,root,sc,stg,hud,row,tipE,px,py,CX,CY,item,put,arc,spark,tip,tipQ,demoSpring,ask,live,calm});\n level(o.lv||1);if(!CU&&!AV&&g.lv===1)")
+r("setTimeout(()=>{if(live()&&g.lv===1&&g.state==='play'","setTimeout(()=>{if(live()&&(AV?AV.hand:g.lv===1)&&g.state==='play'")
+r("g.api={g,keep,","g.api={AV,g,keep,")
+# 10. 選單：多一張「迷宮大冒險」大卡片（圖在 n36d4_map.js）
+r("<div class=\"mzks\">${PK.map(","<div class=\"mzks${window.MZADV36&&MZADV36.map?' a36':''}\">${window.MZADV36&&MZADV36.map?MZADV36.cardHTML():''}${PK.map(")
+r("await(k==='draw'?U.paper(","await(k==='adv36'?MZADV36.card(e,e.clientWidth,e.clientHeight):k==='draw'?U.paper(")
+r("const k=b.dataset.k;if(u)return;if(k==='draw'){","const k=b.dataset.k;if(u)return;if(k==='adv36'){u=1;snd('pop');b.classList.add('sel');wk++;if(HA)HA.set('hop');setTimeout(()=>{if(live())MZADV36.map()},calm?20:240);return}if(k==='draw'){")
+_f=_p.Path('mods/n34d_maze.js')
+if not _f.exists(): _f=_p.Path(_os.path.abspath('.'))/'mods/n34d_maze.js'
+_t=_f.read_text(encoding='utf-8')
+for a,b,n in R: assert _t.count(a)==n,('patch9zzze_a34：n34d_maze.js 找不到或次數不對',a[:90],_t.count(a),'要',n)
+_js=_j.dumps([[a,b] for a,b,n in R],ensure_ascii=False).replace('</','<\\/')
+rep("window.__ev=x=>eval(x);","""window.__ev=x=>eval(x);
+(function(){const _e=window.__ev,L="""+_js+""";let done=0;
+ window.__ev=function(code){try{if(!done&&typeof code==='string'&&code.indexOf('SCREENS.maze33=function(o){')>=0&&code.indexOf('window.__MZ33={menu,API')>=0){done=1;let c=code,ok=1;for(const [a,b] of L){if(c.indexOf(a)<0){ok=0;console.log('a34 迷宮換字找不到',a.slice(0,60));break}c=c.split(a).join(b)}if(ok)code=c}}catch(e){try{console.log('a34 hook',e)}catch(_){}}return _e(code)}})();""")

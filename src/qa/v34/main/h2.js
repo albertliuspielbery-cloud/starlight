@@ -1,0 +1,6 @@
+const L=require('/home/claude/w/s7/qa/v33/shots33/lib');(async()=>{const b=await L.chromium.launch();const O='/home/claude/w/s7/qa/v34/main/';
+for(const dev of ['ipad','iphone']){const p=await L.open(b,{dev,owned:['full'],save:L.save55('princess',{progs:Array(75).fill(10),ch:74,chDone:75}),scale:.5});await L.clean(p);
+const go=async n=>{await L.ev(p,`(()=>{document.querySelectorAll('.overlay').forEach(x=>x.remove());hush();going=false;S.from='park';go('${n}')})()`);await p.waitForTimeout(1900);await p.evaluate(()=>document.querySelectorAll('.overlay,.coach').forEach(x=>x.remove()))};
+for(const ph of ['dawn','day','night']){await p.evaluate(x=>{window.__TOD36=x},ph);await L.ev(p,`H29.last=null;H29.x=${ph==='night'?1750:1180}`);await go('home29');await p.waitForTimeout(900);await p.screenshot({path:O+`k_${dev}_${ph}.png`});console.log(dev,ph,await p.evaluate(()=>[...document.querySelectorAll('.c36h')].map(e=>{const r=e.getBoundingClientRect();return e.getAttribute('aria-label')+' '+[r.x,r.y,r.width,r.height].map(Math.round)}).join('|')))}
+await p.evaluate(()=>{window.__TOD36='day'});for(const n of ['living31','craft23','eact']){await go(n);await p.waitForTimeout(600);await p.screenshot({path:O+`k_${dev}_${n}.png`})}
+console.log('錯誤',p.errs.slice(0,3).join('|')||'沒有');await p.close()}await b.close()})()
