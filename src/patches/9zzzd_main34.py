@@ -8,3 +8,5 @@ rep("c.levels.forEach(l=>ok.add(l.helper))","c.levels.forEach(l=>ok.add(l.h0||l.
 rep("(c.levels||[]).some(l=>l.helper===k)","(c.levels||[]).some(l=>(l.h0||l.helper)===k)")
 # 遊戲設定：「畫面的白天和晚上」放在「聲音與畫面」
 rep(" [/減少動態/,'av',50,''],"," [/減少動態/,'av',50,''],\n [/白天和晚上/,'av',45,''],")
+# 衣櫃導覽：最後一步的東西不在畫面上時，draw() 會自己走到結束，這裡就不要再唸
+rep("function show(){draw();const st=steps[i];if(st.say!==false)","function show(){draw();const st=steps[i];if(!st)return;if(st.say!==false)",1)
