@@ -1,7 +1,7 @@
 /* ================= 3.4 手作小工坊「五個好朋友紙偶」（n36b_puppet.js，B34）—— 2026-12-29 星光工作室 Starlight Studio（全部原創，著作權與 IP 屬於星光工作室） =================
  * 一座圓拱小舞台（先選色紙、沿著虛線剪、畫圖案、貼貼紙），最後把五個紙偶一個一個黏上去：公主、王子、米亞、里歐、露比。做好可以放進房間（跟其他手作一樣）。
  * 米亞、里歐、露比都認識了，選單裡才會出現（window.MEET36.met）；不用寶石。照 m9zj 的手作格式，window.PUP36={CR,SAMPLE,doll}。
- * 紙偶：白邊剪紙，全身、頭身相連、圓圓的。沒有新增錄音以外的聲音：n_／d_／r_ 三句先用現有句子，正式句子請主對話錄。 */
+ * 紙偶：白邊剪紙，全身、頭身相連、圓圓的。n_／d_／r_ 三句要錄音，還沒錄好只出字幕。 */
 (function(){if(typeof window.__ev!=='function')return;window.__ev('('+(function(){try{
 const n=v=>Math.round(v*100)/100;
 const E=(x,y,a,b,f,e='')=>`<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(a)}" ry="${n(b)}" fill="${f}"${e}/>`,C=(x,y,r,f,e='')=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${f}"${e}/>`,P=(d,f,e='')=>`<path d="${d}" fill="${f}"${e}/>`,R=(x,y,w,h,f,r=0,e='')=>`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${r}" fill="${f}"${e}/>`,L=(d,c,w,e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"${e}/>`;
@@ -32,7 +32,7 @@ const CR={n:'五個好朋友紙\u2060偶',gift:'',piece:PIECE,sheet:[7,11,186,18
  parts:Object.fromEntries(['princess','prince','mia','leo','ruby'].map(k=>[k,part(k)]))};
 const SAMPLE={k:'pal36',c:6,s:[],t:[[0,100,38],[1,72,46],[1,128,46]]};
 window.PUP36={CR,SAMPLE,doll,POS};
-/* 台詞：正式錄音前用現有句子（n_ 名字、d_ 做好時、r_ 房間裡點它） */
+/* 台詞：n_ 名字、d_ 做好時、r_ 房間裡點它。要錄音；還沒錄好的時候只出字幕，不會用裝置語音（m9z_notts） */
 const T={n_pal36:'五個好朋友紙偶！',d_pal36:'五個好朋友，一起站上小舞台！',r_pal36:'這是我做的五個好朋友紙偶！'};window.PUP36.T=T;
 const met=()=>{try{const M=window.MEET36;if(M&&M.met)return ['mia','leo','ruby'].every(k=>M.met(k));return false}catch(e){return false}};
 function install(){try{const H=window.__H23&&__H23.art,O=window.__H23ORD,TT=window.__H23T;if(!H||!H.CR)return false;const k='pal36';if(!H.CR[k])H.CR[k]=CR;if(H.SAMPLE&&!H.SAMPLE[k])H.SAMPLE[k]=SAMPLE;

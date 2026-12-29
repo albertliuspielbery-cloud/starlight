@@ -174,7 +174,7 @@ function homeP(){const w=document.querySelector('#screen .h29w'),ph=phase();if(!
   const sk=top.find(e=>e.tagName==='rect'&&+e.getAttribute('x')===HO);const I=Ink();const sun=bg.querySelector(':scope>g[transform="translate(2700 70)"]');if(sun)sun.remove();
   bg.querySelectorAll('.h29bird').forEach(e=>e.remove());if(night)bg.querySelectorAll('.h29bf').forEach(e=>e.remove());
   if(night)[...bg.querySelectorAll('g[opacity=".55"]')].filter(e=>/A520 520/.test(e.innerHTML)).forEach(e=>e.remove());
-  paintDOM(bg,ph,e=>{const q=T0(e);if(q.tagName==='defs')return 'hall';return !hs.has(q)||isY(q)?'out':'hall'});
+  paintDOM(bg,ph,e=>{const q=T0(e);if(q.tagName==='defs')return 'hall';if(e.classList.contains('h29cl')||/^#7CD66A$/i.test(e.getAttribute('fill')||'')&&/^M-58 -90/.test(e.getAttribute('d')||''))return 'out'; /* 通往後院的玻璃門：外面的草地和雲跟著時段 */return !hs.has(q)||isY(q)?'out':'hall'});
   {const g=bg.querySelector('linearGradient[id$="gr"]');if(g){const c=ph==='night'?['#4E7C78','#33605F']:ph==='dusk'?['#A8B872','#83A05E']:['#A6DE8C','#7CC86C'];[...g.children].forEach((x,i)=>x.setAttribute('stop-color',c[i]))}}
   if(sk){const x=yardX(I,HO,2900,-240,FYH-90,2560,60,2.200);sk.after(gx(x))}
   let L='';if(night||ph==='dusk'){[320,800,1300].forEach(x=>{L+=C(x,86,150,I.W('#FFE6A0',.62*a))+E(x,FYH+10,200,46,I.W('#FFE6A0',.45*a))});L+=E(1690,FYH+20,190,60,I.W('#FFE0A0',.6*a));if(night)L+=flies(I,HO+80,2880,FYH-150,FYH+50,12)}
