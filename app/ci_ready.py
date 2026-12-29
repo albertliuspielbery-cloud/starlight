@@ -142,7 +142,7 @@ if len(sys.argv) > 3 and sys.argv[3] == 'draft':
         rs = call('GET', f'/v1/reviewSubmissions?filter[app]={app}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW&limit=5')['data']
         r = rs[0] if rs else call('POST', '/v1/reviewSubmissions', {'data': {'type': 'reviewSubmissions', 'attributes': {'platform': 'IOS'},
                                   'relationships': {'app': {'data': {'type': 'apps', 'id': app}}}}})['data']
-        for kind, typ, obj in (('App 3.3', 'appStoreVersion', v), ('完整版商品', 'inAppPurchaseVersion', iv)):
+        for kind, typ, obj in (('App 3.4', 'appStoreVersion', v), ('完整版商品', 'inAppPurchaseVersion', iv)):
             if not obj:
                 out.append(f'審查草稿：{kind} 沒有要送的'); continue
             _, e = soft('POST', '/v1/reviewSubmissionItems', {'data': {'type': 'reviewSubmissionItems', 'relationships': {

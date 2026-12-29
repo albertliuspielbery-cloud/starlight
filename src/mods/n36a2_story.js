@@ -38,6 +38,10 @@ const five=()=>{const P=partner();return sp(88,cast('mia','wave'),1)+sp(100,hero
 /* 五個人站滿整排（合照、第 6 章開頭）：寵物和旁邊的小圖先收起來，才放得下大一點的人 */
 const group=(base,photo)=>{const sc=scOf(base,five(),1);if(!sc)return null;sc.classList.add('c36five');if(photo)sc.classList.add('c36photo');sc.querySelectorAll(':scope>.st19comp,:scope>.st27prop,:scope>.st33pt').forEach(x=>x.remove());return sc};
 /* 第 6 章開頭第一句「找到王子以後，大家一起開舞會」：五個人都在 */
+/* 第 75 章最後的合照：大家回到城堡前面拍（背景是新首頁的城堡，跟著現在的時間） */
+const atCastle=sc=>{try{const H=window.HOME36;if(!sc||!H||!H.scene||(H.state&&H.state.off))return sc;const w=innerWidth,h=innerHeight,[W,K,art]=w>h&&h<520?[800,485,[215,16,370,238]]:w<h&&w/h<.52?[720,1000,[50,200,620,470]]:[1000,1000,[150,130,700,520]];
+ const r=H.scene({W,H:K,ph:H.phase(),lite:document.body.classList.contains('lite'),art,pr:[-9999,0,1,1],zones:[[W*.1,K*.8,W*.8,K*.2]]}),d=document.createElement('div');d.innerHTML=r.svg;const g=d.firstElementChild,b=sc.querySelector('svg.bg');if(!g||!b)return sc;
+ g.setAttribute('class','bg');g.removeAttribute('width');g.removeAttribute('height');g.setAttribute('preserveAspectRatio','xMidYMax slice');b.replaceWith(g)}catch(e){console.log('c36 castle',e)}return sc};
 const party=p0=>{let v=null,done=0;const o=Object.assign({},p0);delete o.scene;const old=p0.scene;Object.defineProperty(o,'scene',{configurable:true,enumerable:true,get(){if(!done){done=1;try{v=group(p0,0)||old}catch(e){v=old}}return v},set(x){done=1;v=x}});o.c36=1;return o};
 const has=(L,t)=>L.some(p=>p.t===t);
 function addJoin(c,pages){const J=JOIN[c],N=(window.ST33&&ST33.NEW||{})[c];if(!J||!N)return;J.forEach(([k,tx,id,pose])=>{const t=V(tx);const i=pages.findIndex(p=>p.t===N[k]);if(i<0||has(pages,t))return;const base=pages[i];pages.splice(i+1,0,lazy(t,()=>scOf(base,sp(100,hero())+sp(HH[id],cast(id,pose),1),0),'c36j'))})}
@@ -49,7 +53,7 @@ const _plan=ST26.plan,_list=ST26.list,_av=ST26.avatar;
 ST26.plan=function(r,P0){const q=_plan.apply(this,arguments);try{if(q)(q.segs||[]).forEach(s=>{addJoin(q.c,s.pages);addPrincess(q.c,s.pages);backPrince(q.c,s.pages,P0)});if(q&&q.c===5&&q.hookPage&&!q.hookPage.c36&&cast('mia'))q.hookPage=party(q.hookPage)}catch(e){console.log('c36 plan',e)}return q};
 ST26.list=function(mode,c,K,pl,P0,arg){const o=_list.apply(this,arguments);try{
  if(o&&o.list&&mode==='full'){addJoin(c,o.list);addPrincess(c,o.list);backPrince(c,o.list,P0);if(c===5&&o.list[0]&&!o.list[0].c36&&cast('mia'))o.list[0]=party(o.list[0])}
- if(o&&o.list&&/^st\d+end$/.test(mode)){const base=o.list[o.list.length-1];if(base&&base.scene){if(c===4&&!has(o.list,GATE))o.list.push(lazy(GATE,()=>scOf(base,sp(88,cast('mia','wave'),1)+sp(100,hero())+sp(85,cast('leo','wave'))+sp(92,cast('ruby','wave')),1),'c36g'));else if(ENDS.includes(c)&&!has(o.list,PHOTO))o.list.push(lazy(PHOTO,()=>group(c===54&&window.ST33&&ST33.scene&&{scene:ST33.scene(54,0,P0)}||base,1),'c36f'))}}
+ if(o&&o.list&&/^st\d+end$/.test(mode)){const base=o.list[o.list.length-1];if(base&&base.scene){if(c===4&&!has(o.list,GATE))o.list.push(lazy(GATE,()=>scOf(base,sp(88,cast('mia','wave'),1)+sp(100,hero())+sp(85,cast('leo','wave'))+sp(92,cast('ruby','wave')),1),'c36g'));else if(ENDS.includes(c)&&!has(o.list,PHOTO))o.list.push(lazy(PHOTO,()=>{const g=group(c===54&&window.ST33&&ST33.scene&&{scene:ST33.scene(54,0,P0)}||base,1);return c===74?atCastle(g):g},'c36f'))}}
  }catch(e){console.log('c36 list',e)}return o};
 /* 說話的人的頭像 */
 const WHO=[[/露比/,'ruby','露比'],[/米亞/,'mia','米亞'],[/里歐/,'leo','里歐']];

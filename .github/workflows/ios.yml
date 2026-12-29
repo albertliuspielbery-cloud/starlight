@@ -2,12 +2,22 @@
 # - 平常（app 資料夾有改動時）：只做模擬器版本，確認程式能編譯
 # - 手動執行並勾選「上傳」：簽名、打包、上傳到 App Store Connect（TestFlight）
 #   需要先在 GitHub → Settings → Secrets 放：ASC_KEY_ID、ASC_ISSUER_ID、ASC_KEY_P8、APPLE_TEAM_ID
+# - 手動執行並勾選「只測試簽章」：照上傳的做法打包、簽名，檢查 App 裡有 iCloud 自動備份的權限，然後停下來，不上傳
+# - 上傳以前一定會先匯出到磁碟檢查一次；沒有 iCloud 權限就停下來，不會上傳
 name: iOS App
 on:
   workflow_dispatch:
     inputs:
       upload:
         description: '簽名並上傳到 App Store Connect（TestFlight）'
+        type: boolean
+        default: false
+      sign_test:
+        description: '只測試簽章，不上傳（兩個都勾，也不會上傳）'
+        type: boolean
+        default: false
+      icloud_enable:
+        description: '打開 App ID 的 iCloud（家長同意後才勾，只要勾一次）'
         type: boolean
         default: false
   push:
@@ -46,32 +56,56 @@ jobs:
         working-directory: app
         run: npx cap sync ios
       - name: 模擬器版本（不簽名）
-        if: ${{ !inputs.upload }}
+        if: ${{ !inputs.upload && !inputs.sign_test }}
         working-directory: app/ios/App
         run: |
           set -o pipefail
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -80
       - name: 簽名、打包、上傳
-        if: ${{ inputs.upload }}
+        if: ${{ inputs.upload || inputs.sign_test }}
         working-directory: app/ios/App
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          SIGN_TEST: ${{ inputs.sign_test && '1' || '' }}
+          ICLOUD_ENABLE: ${{ inputs.icloud_enable && '1' || '' }}
         run: |
           set -eo pipefail
           KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
           printf '%s\n' "$ASC_KEY_P8" > "$KEY"
           SIGN="$RUNNER_TEMP/sign"; KC="$RUNNER_TEMP/ci.keychain-db"
-          cleanup(){ rm -rf "$KEY" "$SIGN"; security delete-keychain "$KC" 2>/dev/null || true; }
+          cleanup(){ rm -rf "$KEY" "$SIGN" "$RUNNER_TEMP/adhoc.plist" "$RUNNER_TEMP/signed.plist"; security delete-keychain "$KC" 2>/dev/null || true; }
           trap cleanup EXIT
           # 出錯時把錯誤訊息列成註記（在 Actions 頁面上就看得到，不用下載紀錄）
           note(){ grep -E "error:|Error Domain|No profiles|No Account|requires a provisioning|Signing for" "$1" | grep -v "^note:" | sort -u | head -9 | while IFS= read -r l; do echo "::error::$2: ${l:0:900}"; done; }
+          # 匯出的共同步驟（兩條路都一樣）：先匯出到磁碟 → 檢查簽好的 App 裡有 iCloud 自動備份的權限 → 過了才用同一份再匯出一次並上傳
+          # $@＝匯出時要加的參數；設定檔是 $RUNNER_TEMP/export.plist（destination 是 upload）
+          ship(){
+            sed 's#<string>upload</string>#<string>export</string>#' "$RUNNER_TEMP/export.plist" > "$RUNNER_TEMP/export_disk.plist"
+            xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export_disk.plist" \
+              -exportPath "$RUNNER_TEMP/disk" "$@" > "$RUNNER_TEMP/disk.log" 2>&1 || { tail -80 "$RUNNER_TEMP/disk.log"; note "$RUNNER_TEMP/disk.log" export; exit 65; }
+            tail -10 "$RUNNER_TEMP/disk.log"
+            local ipa app
+            ipa=$(ls "$RUNNER_TEMP"/disk/*.ipa 2>/dev/null | head -1 || true)
+            [ -n "$ipa" ] || { echo "::error::匯出以後找不到 App，先停下來，沒有上傳"; exit 1; }
+            rm -rf "$RUNNER_TEMP/look"; mkdir -p "$RUNNER_TEMP/look"; unzip -q "$ipa" -d "$RUNNER_TEMP/look"
+            app=$(ls -d "$RUNNER_TEMP"/look/Payload/*.app | head -1)
+            codesign -d --entitlements - --xml "$app" > "$RUNNER_TEMP/signed.plist" 2>/dev/null || true
+            [ -s "$RUNNER_TEMP/signed.plist" ] || codesign -d --entitlements :- "$app" > "$RUNNER_TEMP/signed.plist" 2>/dev/null || true
+            python3 ../../ci_ent.py check "$RUNNER_TEMP/signed.plist"
+            if [ "$SIGN_TEST" = 1 ]; then echo "::notice::只測試簽章：沒問題，沒有上傳"; return 0; fi
+            xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+              -exportPath "$RUNNER_TEMP/export" "$@" > "$RUNNER_TEMP/export.log" 2>&1 || { tail -80 "$RUNNER_TEMP/export.log"; note "$RUNNER_TEMP/export.log" upload; exit 65; }
+            tail -30 "$RUNNER_TEMP/export.log"
+          }
           # 1. 用 API 金鑰準備上架用的憑證和描述檔（不需要登記 iPhone）
           python3 -m pip install -q --break-system-packages pyjwt cryptography 2>/dev/null || python3 -m pip install -q pyjwt cryptography
           python3 ../../ci_sign.py "$SIGN"
+          # App ID 還沒有 iCloud：停在打包之前（往下走，雲端簽名可能會自己打開它，或是做出一個沒有備份功能的版本）
+          if [ -f "$SIGN/noicloud" ]; then echo "::error::App ID 還沒有打開 iCloud，沒有打包、沒有上傳"; exit 1; fi
           BUILD=$(date -u +%Y%m%d%H%M)
           if [ -f "$SIGN/cloud" ]; then
             # 憑證已滿：先打包不簽名，匯出時用 Apple 雲端簽名（自動簽名＋API 金鑰），不建立也不刪除任何上架憑證（帳號沒登記裝置，所以打包時不能用自動簽名）
@@ -80,6 +114,13 @@ jobs:
               -archivePath "$RUNNER_TEMP/App.xcarchive" archive \
               CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="$BUILD" > "$RUNNER_TEMP/archive.log" 2>&1 || { tail -80 "$RUNNER_TEMP/archive.log"; note "$RUNNER_TEMP/archive.log" archive; exit 65; }
             tail -20 "$RUNNER_TEMP/archive.log"
+            # 沒有簽名的 App 裡沒有權限，直接匯出會掉。先用臨時簽名（不用憑證）把權限放進去，匯出時 Xcode 照著它換成正式簽名
+            python3 ../../ci_ent.py make App/App.entitlements "$RUNNER_TEMP/adhoc.plist"
+            APP=$(ls -d "$RUNNER_TEMP"/App.xcarchive/Products/Applications/*.app | head -1)
+            for f in "$APP"/Frameworks/*.framework "$APP"/Frameworks/*.dylib; do
+              if [ -e "$f" ]; then codesign --force --sign - "$f"; fi
+            done
+            codesign --force --sign - --entitlements "$RUNNER_TEMP/adhoc.plist" "$APP"
             cat > "$RUNNER_TEMP/export.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -90,9 +131,7 @@ jobs:
             <key>signingStyle</key><string>automatic</string>
           </dict></plist>
           EOF
-            xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
-              -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}" > "$RUNNER_TEMP/export.log" 2>&1 || { tail -80 "$RUNNER_TEMP/export.log"; note "$RUNNER_TEMP/export.log" upload; exit 65; }
-            tail -30 "$RUNNER_TEMP/export.log"
+            ship "${AUTH[@]}"
             exit 0
           fi
           PW=$(cat "$SIGN/p12pass")
@@ -121,7 +160,4 @@ jobs:
             <key>provisioningProfiles</key><dict><key>tw.starlight.adventure</key><string>Starlight AppStore CI</string></dict>
           </dict></plist>
           EOF
-          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
-            -exportPath "$RUNNER_TEMP/export" -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            > "$RUNNER_TEMP/export.log" 2>&1 || { tail -80 "$RUNNER_TEMP/export.log"; note "$RUNNER_TEMP/export.log" upload; exit 65; }
-          tail -30 "$RUNNER_TEMP/export.log"
+          ship -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"

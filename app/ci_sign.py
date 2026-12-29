@@ -1,6 +1,9 @@
 # 雲端打包用：用 App Store Connect API 金鑰，自動準備「上架用」的簽名憑證和描述檔（不需要登記 iPhone 裝置）
 # 用法：python3 ci_sign.py <輸出資料夾>
 # 需要環境變數：ASC_KEY_ID、ASC_ISSUER_ID、ASC_KEY_P8
+# 可以加的環境變數：
+#   ICLOUD_ENABLE=1  App ID 還沒有 iCloud 時，幫忙打開（家長同意後才設；沒有設就只提醒，不會自己打開）
+#   SIGN_TEST=1      只測試簽章：不建立、不刪除任何憑證和描述檔，直接走 Apple 雲端簽名那條
 import os, sys, json, time, base64, secrets, urllib.request, urllib.error
 import jwt
 from cryptography import x509
@@ -43,52 +46,18 @@ def call(method, path, body=None, soft=False):
         raise SystemExit(1)
 
 
-def _created_days_ago(c):
-    # API 沒有建立日期；上架憑證有效期 1 年，用到期日反推
-    import datetime as dt
-    exp = c['attributes'].get('expirationDate') or ''
-    try:
-        e = dt.datetime.fromisoformat(exp.replace('Z', '+00:00'))
-    except ValueError:
-        try:
-            e = dt.datetime.strptime(exp, '%Y-%m-%dT%H:%M:%S.%f%z')
-        except ValueError:
-            return 0
-    return 365 - (e - dt.datetime.now(dt.timezone.utc)).days
-
-
 def create_dist_cert(body):
-    """建立上架憑證。不主動刪舊憑證：同一個 Apple 帳號的其他 App（日本自駕道場、星光小冒險、冰箱美術館…）
+    """建立上架憑證。任何時候都不刪舊憑證：同一個 Apple 帳號的其他 App（日本自駕道場、冰箱美術館…）
     可能有 build 還在審查或 TestFlight，刪掉簽它的憑證會讓那個 build 變成「無效簽章」（ITMS-90035，2026-10-22 發生過）。
-    只有 Apple 回報憑證數已滿（409）時，才刪「最舊、而且至少 CERT_MIN_AGE_DAYS（預設 14）天前建立」的一張再重試。"""
-    min_age = int(os.environ.get('CERT_MIN_AGE_DAYS', '14'))
+    Apple 回報憑證數已滿（409）時，一律改用 Apple 雲端簽名（cloud-managed certificate，不佔憑證數量）；
+    ios.yml 看到 cloud 檔就走那條。"""
     try:
         return call('POST', '/certificates', body, soft=True)['data']
     except ApiError as e:
         if e.code != 409 or not any(w in e.msg.lower() for w in ('current distribution certificate', 'pending certificate request', 'maximum', 'limit')):
             print(f'::error::App Store Connect API POST /certificates {e.code}: {e.msg[:700]}')
             raise SystemExit(1)
-        certs = call('GET', '/certificates?filter[certificateType]=DISTRIBUTION,IOS_DISTRIBUTION&limit=200')['data']
-        certs.sort(key=lambda c: c['attributes'].get('expirationDate') or '')
-        old = [c for c in certs if _created_days_ago(c) >= min_age]
-        if not old:
-            # 不刪任何憑證，改用 Apple 的雲端簽名（cloud-managed certificate，不佔憑證數量）；ios.yml 看到 cloud 檔就改走自動簽名
-            print('::warning::上架憑證數量已達 Apple 上限，而且每一張都是 ' + str(min_age) + ' 天內建立的；不刪憑證，改用 Apple 雲端簽名。')
-            open(f'{OUT}/cloud', 'w').write('1')
-            raise SystemExit(0)
-        print('憑證已滿，刪除最舊的一張（約 ' + str(_created_days_ago(old[0])) + ' 天前建立）：' + old[0]['id'])
-        call('DELETE', '/certificates/' + old[0]['id'])
-        # 刪完 Apple 有時要一下子才算數；等一下再試，還是不行就改用雲端簽名，不再刪第二張
-        for wait in (10, 30, 60):
-            time.sleep(wait)
-            try:
-                return call('POST', '/certificates', body, soft=True)['data']
-            except ApiError as e2:
-                if e2.code != 409:
-                    print(f'::error::App Store Connect API POST /certificates {e2.code}: {e2.msg[:700]}')
-                    raise SystemExit(1)
-                print(f'刪除後 Apple 還沒放行（409），{wait} 秒後再試')
-        print('::warning::刪除舊憑證後 Apple 仍不讓建立新的；改用 Apple 雲端簽名。')
+        print('::warning::上架憑證數量已達 Apple 上限；不刪任何憑證，改用 Apple 雲端簽名。')
         open(f'{OUT}/cloud', 'w').write('1')
         raise SystemExit(0)
 
@@ -101,12 +70,37 @@ if not b:
     raise SystemExit(1)
 bid = b[0]['id']
 
+# 1.5 這一版有「iCloud 自動備份」（App.entitlements）：App ID 要先打開 iCloud。
+#     沒有打開就停在這裡（ios.yml 看到 noicloud 就不打包）：描述檔會少這個權限；而且走雲端簽名時，Xcode 可能會自己去打開
+import ci_ent
+if ci_ent.need('App/App.entitlements'):
+    caps = call('GET', f'/bundleIds/{bid}/bundleIdCapabilities')['data']
+    if any(c['attributes'].get('capabilityType') == 'ICLOUD' for c in caps):
+        print('App ID 已經有 iCloud')
+    elif os.environ.get('ICLOUD_ENABLE') == '1':
+        call('POST', '/bundleIdCapabilities', {'data': {
+            'type': 'bundleIdCapabilities',
+            'attributes': {'capabilityType': 'ICLOUD',
+                           'settings': [{'key': 'ICLOUD_VERSION', 'options': [{'key': 'XCODE_6', 'enabled': True}]}]},
+            'relationships': {'bundleId': {'data': {'type': 'bundleIds', 'id': bid}}}}})
+        print('App ID 的 iCloud 打開了')
+    else:
+        print('::warning::App ID 還沒有打開 iCloud（要家長同意）。同意後，手動執行時勾「打開 App ID 的 iCloud」')
+        open(f'{OUT}/noicloud', 'w').write('1')
+        raise SystemExit(0)
+
+# 1.6 只測試簽章：不動憑證和描述檔
+if os.environ.get('SIGN_TEST') == '1':
+    print('只測試簽章：不建立、不刪除憑證和描述檔，用 Apple 雲端簽名')
+    open(f'{OUT}/cloud', 'w').write('1')
+    raise SystemExit(0)
+
 # 2. 清掉以前雲端建立的描述檔
 for p in call('GET', '/profiles?limit=200')['data']:
     if p['attributes']['name'] == PROFILE_NAME:
         call('DELETE', '/profiles/' + p['id'])
 
-# 3. 上架用憑證：每次新做一張（私鑰只在這台雲端電腦）；不主動刪舊憑證，見 create_dist_cert()
+# 3. 上架用憑證：每次新做一張（私鑰只在這台雲端電腦）；不刪任何舊憑證，滿了就改走雲端簽名，見 create_dist_cert()
 key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 csr = x509.CertificateSigningRequestBuilder().subject_name(x509.Name([
     x509.NameAttribute(NameOID.COMMON_NAME, 'Starlight CI'), x509.NameAttribute(NameOID.COUNTRY_NAME, 'TW')])).sign(key, hashes.SHA256())
