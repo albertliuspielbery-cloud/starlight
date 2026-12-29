@@ -21,4 +21,5 @@ ALSO NEW
 • Six colouring pages and a paper puppet craft with all five friends
 • Goggles, round glasses, and a headband to wear
 • When kids play as the prince, the princess now joins the story too
+• A fix for the prince's outfits and hats changing back when the app reopens
 • Fixes for story captions and for characters cut off on phones held sideways

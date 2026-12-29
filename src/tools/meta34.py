@@ -30,6 +30,7 @@ W('zh-Hant/release_notes.txt','''這次有三位新朋友加入，迷宮也變�
 ・新的塗色頁六張，手作小工坊多了「五個好朋友紙偶」
 ・三樣新配件：護目鏡、圓眼鏡、髮帶
 ・選王子當主角，公主也會一起出現在故事裡
+・修正王子換好的衣服、帽子，重新打開遊戲後會變回去的問題
 ・修正故事字幕把詞拆開、手機橫放時人物被切到等問題
 ''')
 W('zh-Hant/promotional_text.txt','3.4 更新：孩子好好吃飯、自己收玩具，就送他一顆願望星，掛在房間裡。米亞、里歐、露比三位新朋友一起闖關，「迷宮大冒險」有 30 關，每次的路都不一樣。沒有廣告、可以離線玩，每天玩多久由爸媽決定。\n')
@@ -70,6 +71,7 @@ ALSO NEW
 • Six coloring pages and a paper puppet craft with all five friends
 • Goggles, round glasses, and a headband to wear
 • When kids play as the prince, the princess now joins the story too
+• A fix for the prince's outfits and hats changing back when the app reopens
 • Fixes for story captions and for characters cut off on phones held sideways
 ''')
 W('en-US/promotional_text.txt','New in 3.4: send a wish star when your child eats well or tidies up. Three new friends join in, and Maze Adventure has 30 levels. All Zhuyin, spoken in Taiwan Mandarin.\n')
