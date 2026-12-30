@@ -794,21 +794,21 @@ function sdDefs(g){return `<defs>${rg(g+'h',[[0,'#FFFFFF'],[.62,SD.w],[1,SD.wD]]
 // 頭（絕對座標，頭中心約 60,46；脖子 60,68）
 function sdHead(g,e='normal'){let s='';
  // 大垂耳
- s+=`<path d="M34 30 Q20 30 18 50 Q17 62 26 64 Q34 64 36 50Z" fill="url(#${g}e)"/><path d="M86 30 Q100 30 102 50 Q103 62 94 64 Q86 64 84 50Z" fill="url(#${g}e)"/>`;
+ const P9N=window.P9&&P9.ON();if(P9N)s+=`<g class="sdeL">${P9.sdEar()}</g><g class="sdeR"><g transform="translate(120 0) scale(-1 1)">${P9.sdEar()}</g></g>`;else s+=`<path d="M34 30 Q20 30 18 50 Q17 62 26 64 Q34 64 36 50Z" fill="url(#${g}e)"/><path d="M86 30 Q100 30 102 50 Q103 62 94 64 Q86 64 84 50Z" fill="url(#${g}e)"/>`;
  s+=`<path d="M30 52 Q30 26 60 24 Q90 26 90 52 Q90 72 60 73 Q30 72 30 52Z" fill="url(#${g}h)"/>`;
- s+=`<ellipse cx="47" cy="44" rx="9" ry="8.4" fill="${SD.sp}" opacity=".85"/><circle cx="75" cy="33" r="3.6" fill="${SD.sp}" opacity=".8"/><circle cx="81" cy="40" r="2.4" fill="${SD.sp}" opacity=".8"/><path d="M48 28 Q56 25 64 26" stroke="#FFFFFF" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/>`;
+ if(P9N)s+=P9.sdHead();else s+=`<ellipse cx="47" cy="44" rx="9" ry="8.4" fill="${SD.sp}" opacity=".85"/><circle cx="75" cy="33" r="3.6" fill="${SD.sp}" opacity=".8"/><circle cx="81" cy="40" r="2.4" fill="${SD.sp}" opacity=".8"/><path d="M48 28 Q56 25 64 26" stroke="#FFFFFF" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/>`;
  s+=`<ellipse cx="60" cy="60" rx="13" ry="9.6" fill="#FFF8F2"/>`;
  // 眼睛
  if(e==='happy'||e==='eat')s+=`<path d="M42.6 48 Q47 42.6 51.4 48 M68.6 48 Q73 42.6 77.4 48" stroke="#2A1A1A" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
  else if(e==='sleep')s+=`<path d="M42.6 47 Q47 51 51.4 47 M68.6 47 Q73 51 77.4 47" stroke="#2A1A1A" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
- else s+=eyes2(47,73,47.6,e==='wow'?5.2:4.6,e==='wow'?6:5.4,'#2A1612');
+ else s+=P9N?P9.eyes([[47,47.8,e==='wow'?5.8:5.3,e==='wow'?6.9:6.3],[73,47.8,e==='wow'?5.8:5.3,e==='wow'?6.9:6.3]],null,60,47.8):eyes2(47,73,47.6,e==='wow'?5.2:4.6,e==='wow'?6:5.4,'#2A1612');
  // 鼻子、嘴巴、腮紅
  s+=`<path d="M54.6 54 Q60 51 65.4 54 Q64 58.6 60 59.4 Q56 58.6 54.6 54Z" fill="${SD.nose}"/><ellipse cx="58.4" cy="53.6" rx="1.8" ry="1" fill="#FFFFFF" opacity=".55"/>`;
  if(e==='happy'||e==='play'||e==='talk')s+=`<path d="M53.6 61.4 Q60 ${e==='talk'?72:70} 66.4 61.4Z" fill="#6A2A3A"/><path d="M56.6 65 Q60 ${e==='talk'?69.6:68} 63.4 65" stroke="#FF8FA0" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
  else if(e==='wow')s+=`<ellipse cx="60" cy="64" rx="2.6" ry="3" fill="#6A2A3A"/>`;
  else if(e==='eat')s+=`<path d="M55 62 Q57.4 64.6 60 62 Q62.6 64.6 65 62" stroke="#3A2420" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
  else s+=`<path d="M60 59.4 V61.4 M55 61.4 Q57.6 64.4 60 61.4 Q62.4 64.4 65 61.4" stroke="#3A2420" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
- s+=cheek(38,58,4,'#FF9FB8',.55)+cheek(82,58,4,'#FF9FB8',.55);
+ s+=P9N?P9.bl(37.6,59,5.8,3.7)+P9.bl(82.4,59,5.8,3.7):cheek(38,58,4,'#FF9FB8',.55)+cheek(82,58,4,'#FF9FB8',.55);
  if(e==='sleep')s+=`<g class="rd4tw" style="animation-duration:2.4s"><path d="M88 26 h6 l-6 6 h6 M96 16 h4 l-4 4 h4" stroke="#9A8AE0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
  return s}
 // 坐著的小斑點狗（st 階段、e 表情、o.arms＝rest／hold／wave、o.extra 疊在最上面、o.marks 畫成長記號）
@@ -820,12 +820,12 @@ function sdSit(st=2,e='normal',o={}){const g=uid('sd');const hk=HK46[st]||1;cons
  s+=`<ellipse cx="42" cy="104" rx="11" ry="6.6" fill="${SD.wD}"/><ellipse cx="78" cy="104" rx="11" ry="6.6" fill="${SD.wD}"/>${[[38,105],[45,105.6],[75,105.6],[82,105]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.4" fill="#C8BED6"/>`).join('')}`;
  // 身體＋斑點
  s+=`<path d="M36 104 Q28 86 38 72 Q48 63 60 63 Q72 63 82 72 Q92 86 84 104Z" fill="url(#${g}b)"/>`;
- s+=`<ellipse cx="76" cy="88" rx="7" ry="6" fill="${SD.sp}" opacity=".85"/><circle cx="42" cy="90" r="4" fill="${SD.sp}" opacity=".8"/><circle cx="70" cy="76" r="2.6" fill="${SD.sp}" opacity=".7"/>`;
+ const P9N=window.P9&&P9.ON();if(P9N)s+=P9.sdBody();else s+=`<ellipse cx="76" cy="88" rx="7" ry="6" fill="${SD.sp}" opacity=".85"/><circle cx="42" cy="90" r="4" fill="${SD.sp}" opacity=".8"/><circle cx="70" cy="76" r="2.6" fill="${SD.sp}" opacity=".7"/>`;
  // 紅色小領巾＋金色小牌子
- if(!o.noscarf)s+=`<path d="M44 68 Q60 76 76 68 L74 73 Q60 84 46 73Z" fill="${SD.sc}"/><path d="M54 74 L60 86 L66 74Z" fill="${mixc(SD.sc,'#000000',.1)}"/><circle cx="60" cy="80" r="3" fill="${C8.gold}"/><path d="${star5(60,80,1.8)}" fill="#FFF2B0"/>`;
+ if(!o.noscarf)s+=P9N?`<g class="sdsc">${P9.sdScarf()}</g>`:`<path d="M44 68 Q60 76 76 68 L74 73 Q60 84 46 73Z" fill="${SD.sc}"/><path d="M54 74 L60 86 L66 74Z" fill="${mixc(SD.sc,'#000000',.1)}"/><circle cx="60" cy="80" r="3" fill="${C8.gold}"/><path d="${star5(60,80,1.8)}" fill="#FFF2B0"/>`;
  // 前腳
  const arms=o.arms||'rest';
- if(arms==='rest')s+=`<path d="M48 82 Q47 92 50 101 M72 82 Q73 92 70 101" stroke="${SD.wD}" stroke-width="10.4" stroke-linecap="round" fill="none"/><path d="M48 82 Q47 92 50 101 M72 82 Q73 92 70 101" stroke="${SD.w}" stroke-width="8.6" stroke-linecap="round" fill="none"/><ellipse cx="50.4" cy="103" rx="6" ry="3.8" fill="${SD.w}"/><ellipse cx="69.6" cy="103" rx="6" ry="3.8" fill="${SD.w}"/>`;
+ if(arms==='rest')s+=`<path d="M48 82 Q47 92 50 101 M72 82 Q73 92 70 101" stroke="${SD.wD}" stroke-width="10.4" stroke-linecap="round" fill="none"/><path d="M48 82 Q47 92 50 101 M72 82 Q73 92 70 101" stroke="${SD.w}" stroke-width="8.6" stroke-linecap="round" fill="none"/><ellipse cx="50.4" cy="103" rx="6" ry="3.8" fill="${SD.w}"/><ellipse cx="69.6" cy="103" rx="6" ry="3.8" fill="${SD.w}"/>`+(P9N?P9.sdPaws():'');
  if(arms==='hold')s+=`<path d="M46 80 Q44 90 54 88 M74 80 Q76 90 66 88" stroke="${SD.wD}" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M46 80 Q44 90 54 88 M74 80 Q76 90 66 88" stroke="${SD.w}" stroke-width="8.4" stroke-linecap="round" fill="none"/>`;
  if(arms==='wave')s+=`<path d="M48 82 Q47 92 50 101" stroke="${SD.w}" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="50.4" cy="103" rx="6" ry="3.8" fill="${SD.w}"/><g class="rd4sw" style="animation-duration:1.6s;transform-origin:74px 78px"><path d="M74 80 Q86 76 90 64" stroke="${SD.wD}" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M74 80 Q86 76 90 64" stroke="${SD.w}" stroke-width="8.4" stroke-linecap="round" fill="none"/><ellipse cx="90.6" cy="62" rx="5" ry="4.6" fill="${SD.w}"/><circle cx="90" cy="62" r="1.6" fill="#FFB8C8"/></g>`;
  if(o.marks&&st===0)s+=atNeck(0,P19M.bib);

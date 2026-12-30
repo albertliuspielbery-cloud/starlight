@@ -86,9 +86,9 @@ P.def('stardrake',{view:'front',gait:'fly',cx:60,ground:110,look:4,wrap:[
 
 // ---- E. 小松鼠（側面朝右）：一跳一跳 ----
 P.def('squirrel31',{view:'side',face:'R',gait:'hop',cx:66,ground:104,wrap:[
- ['legA','<ellipse cx="76" cy="100"',74,95],['legB','<ellipse cx="54" cy="99"',58,93],
+ ['legA','.sqfA',74,95],['legB','.sqfB',58,93],
  ['tail','.tail'],['head','.nod'],
- ['earL','<path d="M74 34 Q68 16',3,78,32],['earR','<path d="M94 30 Q96 14',3,98,30]]});
+ ['earL','.sqeL',78,32],['earR','.sqeR',98,30]]});
 
 // ---- F. 小樹懶（正面）：走路時換成側面慢慢爬的站姿（長手長腳、爪子） ----
 const slothWalk=u=>`<defs><linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8B49A"/><stop offset="1" stop-color="#A8927A"/></linearGradient></defs>`+SH(60,110,32)
@@ -97,7 +97,7 @@ const slothWalk=u=>`<defs><linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"
 P.def('sloth36',{view:'front',gait:'step',cx:60,ground:110,look:4,walk:slothWalk,lift:5,
  pre:s=>split(sitG(s,[['<ellipse cx="60" cy="110"','<g class="g7hd"']]),'M36 98 Q30 104 38 108 M84 98 Q90 104 82 108',['M36 98 Q30 104 38 108','M84 98 Q90 104 82 108']),wrap:[
  ['legA','<path d="M36 98 Q30 104 38 108"',36,100],['legB','<path d="M84 98 Q90 104 82 108"',84,100],
- ['sit','.q8s1'],['head','.g7hd'],['face','<path d="M38 44 Q46 36',6,60,50]]});
+ ['sit','.q8s1'],['head','.g7hd'],['face','.slfc',60,50]]});
 
 // ---- G. 小貓熊、小斑點狗（正面坐姿；走路時換成側面站姿四腳走） ----
 P.def('redpanda44',{view:'front',gait:'step',cx:60,ground:108,look:5,lift:5,
@@ -116,9 +116,9 @@ P.def('spotdog46',{view:'front',gait:'step',cx:60,ground:108,look:5,lift:5,
   fur:`url(#${u}f)`,bst:' stroke="#D8D0E4" stroke-width="1.6"',far:'#E2DAEC',pawF:'#D8D0E4',near:'#FFFFFF',paw:'#FFFFFF',st:SDST,stF:SDST,
   extra:'<ellipse cx="42" cy="82" rx="8" ry="6" fill="#B07A50" opacity=".85"/><circle cx="64" cy="93" r="3.6" fill="#B07A50" opacity=".8"/><circle cx="52" cy="78" r="2.4" fill="#B07A50" opacity=".7"/>',
   tail:['<path d="M29 84 Q16 82 14 68 Q14 62 18 60" stroke="#D8D0E4" stroke-width="7.4" fill="none" stroke-linecap="round"/><path d="M29 84 Q16 82 14 68 Q14 62 18 60" stroke="#FFFFFF" stroke-width="5.6" fill="none" stroke-linecap="round"/><circle cx="17" cy="61" r="2.6" fill="#B07A50"/>',29,84]}),
- pre:s=>sitG(s,[['<ellipse cx="60.0" cy="110.0"','<path d="M44 68 Q60 76'],['<path d="M48 82 Q47','<g class="g7hd"']]),
+ pre:s=>sitG(s,[['<ellipse cx="60.0" cy="110.0"','<g class="sdsc"'],['<path d="M48 82 Q47','<g class="g7hd"']]),
  wrap:[['sit','.q8s1'],['sit','.q8s2'],['tail','.rd4sw'],['head','.g7hd'],
- ['earL','<path d="M34 30 Q20 30',32,32],['earR','<path d="M86 30 Q100 30',88,32],
+ ['earL','.sdeL',32,32],['earR','.sdeR',88,32],
  ['face','<ellipse cx="60" cy="60" rx="13"',7,60,56]]});
 
 // ---- H. 小駱駝（趴著；走路時站起來，四條長腿）。頭在右邊脖子上，所以整隻用側面鏡像，不用正面看向 ----
@@ -129,10 +129,10 @@ P.def('camel9',{view:'side',face:'R',gait:'step',cx:56,ground:112,lift:5,walkHx:
   body:`<path d="M14 82 Q10 66 26 60 Q28 46 38 46 Q46 46 48 58 Q52 60 56 58 Q58 46 66 46 Q76 46 78 60 Q92 64 94 80 Q95 92 76 92 H30 Q14 92 14 82Z" fill="url(#${u}f)"/><path d="M32 50 Q36 46 42 48 M60 50 Q64 46 70 48" stroke="#FFFFFF" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round"/><path d="M22 86 Q50 91 82 86" stroke="#D2A068" stroke-width="1.6" fill="none" opacity=".45"/>`}),
  pre:s=>sitG(s,[['<ellipse cx="58.0" cy="110.0"','<path d="M70 92 Q72 76']]),
  wrap:[['sit','.q8s1'],['tail','.rd4sw'],['head','.g7hd',80,62],
- ['earL','<ellipse cx="63" cy="26" rx="6"',2,66,30],['earR','<ellipse cx="97" cy="26" rx="6"',2,94,30]]});
+ ['earL','.cmeL',66,30],['earR','.cmeR',94,30]]});
 
 // ---- 側面寵物轉身中間那一格：正面全身（新畫，原圖座標，漸層 id 用 u 前綴） ----
-const E=(cx,cy,c)=>`<ellipse cx="${cx}" cy="${cy}" rx="3.2" ry="4" fill="${c||'#3A2A5C'}"/><circle cx="${cx+1.2}" cy="${cy-1.5}" r="1.3" fill="#fff"/>`;
+const E=(cx,cy,c)=>window.P9&&P9.ON()?P9.eyeF(cx,cy):`<ellipse cx="${cx}" cy="${cy}" rx="3.2" ry="4" fill="${c||'#3A2A5C'}"/><circle cx="${cx+1.2}" cy="${cy-1.5}" r="1.3" fill="#fff"/>`;
 const BL=(x1,x2,y,c)=>`<ellipse cx="${x1}" cy="${y}" rx="4" ry="2.6" fill="${c||'#FF8FAB'}" opacity=".6"/><ellipse cx="${x2}" cy="${y}" rx="4" ry="2.6" fill="${c||'#FF8FAB'}" opacity=".6"/>`;
 const FRONT={
  dino:u=>`<defs><radialGradient id="${u}b" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#8FE0A4"/><stop offset="1" stop-color="#5CBF7A"/></radialGradient></defs>
@@ -195,5 +195,9 @@ ${BL(52,80,52)}`,
 <ellipse cx="48.6" cy="36.6" rx="4.1" ry="4.9" fill="#2A1612"/><ellipse cx="49.8" cy="34.7" rx="1.7" ry="1.8" fill="#fff"/><ellipse cx="63.4" cy="36.6" rx="4.1" ry="4.9" fill="#2A1612"/><ellipse cx="64.6" cy="34.7" rx="1.7" ry="1.8" fill="#fff"/>
 <ellipse cx="52" cy="50" rx="1.6" ry="1" fill="#A87048"/><ellipse cx="60" cy="50" rx="1.6" ry="1" fill="#A87048"/><path d="M56 53 V55.4 M51.6 55.4 Q53.8 58 56 55.4 Q58.2 58 60.4 55.4" stroke="#5A3420" stroke-width="1.5" fill="none" stroke-linecap="round"/>
 <ellipse cx="42.4" cy="47" rx="3.6" ry="2.4" fill="#FF9FB8" opacity=".55"/><ellipse cx="69.6" cy="47" rx="3.6" ry="2.4" fill="#FF9FB8" opacity=".55"/>`};
+// 7.4.6：轉身中間那一格的臉也換成新的眼睛、耳朵、頭毛（hero/pets9.js）
+if(window.P9&&P9.ON()){const Q=(k,L)=>{const f=FRONT[k];FRONT[k]=u=>{let s=f(u);L.forEach(([x,y,g])=>{const i=s.indexOf(x),j=i<0?-1:s.indexOf(y,i);if(j>=0)s=s.slice(0,i)+g()+s.slice(j+y.length)});return s}},T=s=>`<g transform="translate(-24 0)">${s}</g>`,M=s=>`<g transform="translate(160 0) scale(-1 1)">${s}</g>`;
+ Q('squirrel31',[['<ellipse cx="57.5" cy="43"','<circle cx="76.2" cy="40.6" r="2" fill="#fff"/>',()=>`<ellipse cx="57.4" cy="43.4" rx="7.4" ry="8.8" fill="#FFF8EC" opacity=".6"/><ellipse cx="74.6" cy="43.4" rx="7.4" ry="8.8" fill="#FFF8EC" opacity=".6"/>`+P9.eyes([[57.5,43,5.3,6.6],[74.5,43,5.3,6.6]],null,66,43)+`<path d="M50.6 38C52.8 32.4 57 29.2 62 28.2" stroke="#fff" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/>`]]);
+ Q('camel9',[['<path d="M47 66 Q56 72','fill="#E0A030"/>',()=>T(P9.cmScarf())],['<ellipse cx="39" cy="26"','transform="rotate(30 72.6 26)"/>',()=>T(P9.cmEar()+M(P9.cmEar()))],['<ellipse cx="56" cy="53"','fill="#FFF4E2"/>',()=>T(P9.cmHead())],['<path d="M48 20 Q46 12','fill="#C08048"/>',()=>T(P9.cmHair())],['<ellipse cx="48.6" cy="36.6"','<ellipse cx="64.6" cy="34.7" rx="1.7" ry="1.8" fill="#fff"/>',()=>P9.eyes([[48.4,36.8,4.7,5.7],[63.6,36.8,4.7,5.7]],null,56,36.8)+T(P9.cmLash())],['<ellipse cx="42.4" cy="47"','fill="#FF9FB8" opacity=".55"/>',()=>P9.bl(42.6,47.6,5,3.3)],['<ellipse cx="69.6" cy="47"','fill="#FF9FB8" opacity=".55"/>',()=>P9.bl(69.4,47.6,5,3.3)]])}
 for(const k in FRONT){const D=P.DEF[k];if(D)D.front=FRONT[k]}
 }catch(e){console.log('n28c_pets17',e)}}).toString()+')()')})();

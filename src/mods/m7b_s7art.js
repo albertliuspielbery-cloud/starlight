@@ -1088,7 +1088,7 @@ G.CH41=CH41;
 const RP_=0;const RP={fur:'#D9662E',furL:'#F59A5C',furD:'#A8461E',dark:'#4E2A22',darkL:'#7A4434',white:'#FFF8EE',cream:'#F6D2A6',ring:'#F2C08C',inner:'#5A2E24'};
 const HK41=[1.24,1.1,1],FS41=[.68,.84,1],PIV41=[60,68];
 // 大尾巴：沿著曲線一顆一顆毛球疊起來，紅褐和奶油色交替成一圈一圈
-function rpTail(g,len=1,x0=78,y0=100){const P=[[x0,y0],[x0+34*len,y0+4],[x0+38*len,y0-40*len],[x0+18*len,y0-52*len]];
+function rpTail(g,len=1,x0=78,y0=100){if(window.P9&&P9.ON())return P9.rpTail(len,x0,y0);const P=[[x0,y0],[x0+34*len,y0+4],[x0+38*len,y0-40*len],[x0+18*len,y0-52*len]];
  const at=t=>{const u=1-t;return [0,1].map(i=>u*u*u*P[0][i]+3*u*u*t*P[1][i]+3*u*t*t*P[2][i]+t*t*t*P[3][i])};
  let d='';const N=16;for(let k=0;k<=N;k++){const t=k/N,[x,y]=at(t),[x2,y2]=at(Math.min(1,t+.02));const a=Math.atan2(y2-y,x2-x)*180/Math.PI;
   const r=(10.5-2*t)*(k===N?.8:1)*Math.min(1,len*1.05);const ring=Math.floor(k*7/N)%2;const c=k>=N-1?RP.furD:ring?RP.ring:RP.fur;
@@ -1096,9 +1096,10 @@ function rpTail(g,len=1,x0=78,y0=100){const P=[[x0,y0],[x0+34*len,y0+4],[x0+38*l
   if(k%2===0&&k<N-1)d+=`<ellipse cx="${n(x-r*.25)}" cy="${n(y-r*.35)}" rx="${n(r*.45)}" ry="${n(r*.25)}" fill="#FFFFFF" opacity=".16" transform="rotate(${n(a)} ${n(x)} ${n(y)})"/>`}
  return d}
 // 頭（絕對座標，頭中心約 60,46；脖子 60,68）
-function rpHead(g,e='normal'){const ear=(sx)=>`<g transform="translate(60 0) scale(${sx} 1) translate(-60 0)"><path d="M29 38 Q22 14 39 10 Q52 10 50 30Z" fill="${RP.white}"/><path d="M32 35 Q27 17 39.6 14.4 Q48 15 46.6 29Z" fill="${RP.fur}"/><path d="M34.6 32 Q31.6 20 39.8 18.4 Q45 19.6 44 28Z" fill="${RP.inner}"/></g>`;
+function rpHead(g,e='normal'){const ear=(sx)=>`<g transform="translate(60 0) scale(${sx} 1) translate(-60 0)"><path d="M29 38 Q22 14 39 10 Q52 10 50 30Z" fill="${RP.white}"/><path d="M32 35 Q27 17 39.6 14.4 Q48 15 46.6 29Z" fill="${RP.fur}"/><path d="M34.6 32 Q31.6 20 39.8 18.4 Q45 19.6 44 28Z" fill="${RP.inner}"/>${window.P9&&P9.ON()?P9.rpEar():''}</g>`;
  let s=ear(1)+ear(-1);
  s+=`<path d="M28 52 Q24 28 60 24 Q96 28 92 52 Q92 62 86 66 L90 70 L82 69 Q72 74 60 74 Q48 74 38 69 L30 70 L34 66 Q28 62 28 52Z" fill="url(#${g}h)"/>`;
+ if(window.P9&&P9.ON())s+=P9.rpHead();
  s+=`<path d="M44 28 Q52 25 60 25" stroke="#FFFFFF" stroke-width="2.4" fill="none" opacity=".35" stroke-linecap="round"/><path d="M55 25.4 Q57 20.6 60 23 Q63 20.6 65 25.4Z" fill="${RP.fur}"/>`;
  // 白眉毛、白臉頰、白嘴巴（中間留一條紅褐色的「淚痕」）
  s+=`<ellipse cx="45.6" cy="36.4" rx="4.6" ry="2.8" fill="${RP.white}" transform="rotate(-12 45.6 36.4)"/><ellipse cx="74.4" cy="36.4" rx="4.6" ry="2.8" fill="${RP.white}" transform="rotate(12 74.4 36.4)"/>`;
@@ -1109,7 +1110,7 @@ function rpHead(g,e='normal'){const ear=(sx)=>`<g transform="translate(60 0) sca
  else if(e==='sleep')s+=`<path d="M42.6 48 Q47 52 51.4 48 M68.6 48 Q73 52 77.4 48" stroke="#2A1A1A" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
  else if(e==='cough')s+=`<path d="M43 45 L50 48.6 L43 52 M77 45 L70 48.6 L77 52" stroke="#2A1A1A" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
  else if(e==='shy')s+=`<g class="blink" style="transform-origin:60px 49px"><ellipse cx="49" cy="49.6" rx="4.4" ry="5.2" fill="#2A1612"/><ellipse cx="75" cy="49.6" rx="4.4" ry="5.2" fill="#2A1612"/><circle cx="50.6" cy="47.6" r="1.8" fill="#FFFFFF"/><circle cx="76.6" cy="47.6" r="1.8" fill="#FFFFFF"/></g><path d="M42 41 Q46 39 50 41 M70 41 Q74 39 78 41" stroke="#7A3A1E" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
- else s+=eyes2(47,73,48.6,e==='wow'?5.2:4.8,e==='wow'?6:5.6,'#2A1612');
+ else s+=window.P9&&P9.ON()?P9.eyes([[47,48.8,e==='wow'?5.8:5.4,e==='wow'?7:6.4],[73,48.8,e==='wow'?5.8:5.4,e==='wow'?7:6.4]],null,60,48.8):eyes2(47,73,48.6,e==='wow'?5.2:4.8,e==='wow'?6:5.6,'#2A1612');
  // 鼻子、嘴巴、腮紅
  s+=`<path d="M55.6 55.4 Q60 52.6 64.4 55.4 Q63 59.4 60 60 Q57 59.4 55.6 55.4Z" fill="#3A2420"/><ellipse cx="58.6" cy="55" rx="1.6" ry=".9" fill="#FFFFFF" opacity=".55"/>`;
  if(e==='happy'||e==='play')s+=`<path d="M54.4 62 Q60 70 65.6 62Z" fill="#6A2A2A"/><path d="M56.6 65 Q60 67.4 63.4 65" stroke="#FF8FA0" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
@@ -1117,7 +1118,7 @@ function rpHead(g,e='normal'){const ear=(sx)=>`<g transform="translate(60 0) sca
  else if(e==='eat')s+=`<path d="M55 63 Q57.4 65.6 60 63 Q62.6 65.6 65 63" stroke="#3A2420" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="63" rx="2.6" ry="2" fill="${RP.white}"/>`;
  else if(e==='shy')s+=`<path d="M57.6 62.6 Q60 64.4 62.4 62.6" stroke="#3A2420" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
  else if(e!=='cough')s+=`<path d="M60 60 V62 M55 62 Q57.6 65 60 62 Q62.4 65 65 62" stroke="#3A2420" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
- s+=cheek(38,59,4,'#FF8FA0',e==='shy'?.85:.55)+cheek(82,59,4,'#FF8FA0',e==='shy'?.85:.55);
+ s+=window.P9&&P9.ON()?P9.bl(37.6,59.6,5.6,3.6)+P9.bl(82.4,59.6,5.6,3.6):cheek(38,59,4,'#FF8FA0',e==='shy'?.85:.55)+cheek(82,59,4,'#FF8FA0',e==='shy'?.85:.55);
  if(e==='sleep')s+=`<g class="rd4tw" style="animation-duration:2.4s"><path d="M88 30 h6 l-6 6 h6 M96 20 h4 l-4 4 h4" stroke="#9A8AE0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
  return s}
 // 成長的小記號（跟 pet19 的假配件同一個樣子；u＝獨角獸座標轉到這裡）
@@ -1140,10 +1141,10 @@ function rpSit(st=2,e='normal',o={}){const g=uid('rp');const hk=HK41[st]||1;cons
  // 身體
  s+=`<path d="M36 104 Q28 86 38 72 Q48 63 60 63 Q72 63 82 72 Q92 86 84 104Z" fill="url(#${g}b)"/>`;
  s+=`<path d="M50 74 Q60 70 70 74 Q72 90 68 104 H52 Q48 90 50 74Z" fill="#8A3E22" opacity=".35"/><ellipse cx="52" cy="80" rx="6" ry="4" fill="#FFFFFF" opacity=".12"/>`;
- s+=`<path d="M38 80 Q36 90 40 98 M82 80 Q84 90 80 98" stroke="${RP.furD}" stroke-width="1.4" fill="none" opacity=".5"/>`;
+ s+=`<path d="M38 80 Q36 90 40 98 M82 80 Q84 90 80 98" stroke="${RP.furD}" stroke-width="1.4" fill="none" opacity=".5"/>`;if(window.P9&&P9.ON())s+=P9.rpBody();
  // 前腳
  const arms=o.arms||'rest';
- if(arms==='rest')s+=`<path d="M47 80 Q46 92 50 101 M73 80 Q74 92 70 101" stroke="url(#${g}d)" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="50.4" cy="103" rx="6.4" ry="4.2" fill="${RP.dark}"/><ellipse cx="69.6" cy="103" rx="6.4" ry="4.2" fill="${RP.dark}"/><path d="M47 79 Q46.4 88 48 94" stroke="#9A5A44" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>`;
+ if(arms==='rest')s+=`<path d="M47 80 Q46 92 50 101 M73 80 Q74 92 70 101" stroke="url(#${g}d)" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="50.4" cy="103" rx="6.4" ry="4.2" fill="${RP.dark}"/><ellipse cx="69.6" cy="103" rx="6.4" ry="4.2" fill="${RP.dark}"/><path d="M47 79 Q46.4 88 48 94" stroke="#9A5A44" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>`+(window.P9&&P9.ON()?P9.rpPaws():'');
  if(arms==='hold')s+=`<path d="M46 78 Q44 88 54 86 M74 78 Q76 88 66 86" stroke="url(#${g}d)" stroke-width="10" stroke-linecap="round" fill="none"/>`;
  if(arms==='wave')s+=`<path d="M47 78 Q46 92 50 102" stroke="url(#${g}d)" stroke-width="10" stroke-linecap="round" fill="none"/><ellipse cx="50.4" cy="103" rx="6.4" ry="4.2" fill="${RP.dark}"/><g class="rd4sw" style="animation-duration:1.6s;transform-origin:74px 76px"><path d="M74 78 Q86 74 90 62" stroke="url(#${g}d)" stroke-width="10" stroke-linecap="round" fill="none"/><ellipse cx="90.6" cy="60" rx="5.4" ry="5" fill="${RP.dark}"/></g>`;
  if(arms==='cover')s+=`<path d="M47 78 Q46 92 50 102" stroke="url(#${g}d)" stroke-width="10" stroke-linecap="round" fill="none"/><ellipse cx="50.4" cy="103" rx="6.4" ry="4.2" fill="${RP.dark}"/>`;

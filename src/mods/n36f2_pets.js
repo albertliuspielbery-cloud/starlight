@@ -4,6 +4,9 @@
 (function(){if(typeof window.__ev!=='function')return;window.__ev('('+(function(){try{
 const P=window.PET28,Z=window.PET5;if(!P||!Z)return;
 const boy=window.HERO==='prince';
+const OLDD=Object.assign({},P.DEF);
 for(const k in Z.DEFS)if(k!=='spark'&&!(k==='dragon'&&boy))P.def(k,Z.DEFS[k]);
 if(boy)P.def('dragon',Z.DEFS.spark);
+// 塗色本的寵物線稿：圖用原本的，部位設定也要用原本的（存檔用編號記住每一塊的顏色，編號一定要跟以前一樣）
+if(typeof petLineArt==='function'){const _pl=petLineArt;petLineArt=function(k){const n=P.DEF[k],o=OLDD[k];if(!n||n===o)return _pl.apply(this,arguments);if(o)P.DEF[k]=o;else delete P.DEF[k];try{return _pl.apply(this,arguments)}finally{P.DEF[k]=n}}}
 }catch(e){console.log('n36f2',e)}}).toString()+')()')})();

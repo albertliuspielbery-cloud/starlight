@@ -102,7 +102,9 @@ if(SCREENS.piggy5){const _pg=SCREENS.piggy5;SCREENS.piggy5=function(){const from
 {const _sf=sfx;sfx=function(k){if(k==='ding22'){try{if(!S.sound)return;tone(1318.5,0,.34,'sine',.13);tone(2637,0,.16,'triangle',.025);tone(1046.5,.16,.6,'sine',.13);tone(2093,.16,.22,'triangle',.025)}catch(e){}return}return _sf.apply(this,arguments)}}
 function glow22(el){try{if(!el||el===document.body||!el.isConnected)return;if(el.matches&&el.matches('.stage,.play,.talk,#screen'))return;
  const r=el.getBoundingClientRect();if(!r.width||r.width*r.height>innerWidth*innerHeight*.45)return;
- el.classList.add(el instanceof SVGElement?'ok22s':'ok22')}catch(e){}}
+ /* 7.4.6：氣球、蝴蝶、餅乾、硬幣這些沒有外框的，綠光沿著形狀，不要變成方框 */
+ let sh=el instanceof SVGElement;if(!sh){const s=getComputedStyle(el);sh=parseFloat(s.borderRadius)<6&&/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor)&&s.backgroundImage==='none'&&!(parseFloat(s.borderTopWidth)>0&&s.borderTopStyle!=='none');if(sh&&r.width>r.height*2.2){sh=false;el.style.borderRadius='12px'}}
+ el.classList.add(sh?'ok22s':'ok22')}catch(e){}}
 {const _cel=celebrate;celebrate=async function(el){try{if(S.screen==='stage'){sfx('ding22');glow22(el)}}catch(e){}await wait(reduced?60:240);return _cel.apply(this,arguments)}}
 /* ---------- 5. 「再聽一次」喇叭：同一款（金色 64，手機看得到 52 可點 60）、放在字幕框右邊 ---------- */
 // 記下每個畫面最近念的句子（補上的喇叭按了，重念字幕框那一句；找不到就念最後一句）
@@ -232,6 +234,7 @@ body.ub22on #sky>svg circle[cx="9%"][cy="12%"]{opacity:0}
 /* 4. 答對綠光（不放大縮小） */
 .ok22{box-shadow:0 0 0 4px #6FE3A8,0 0 24px 8px rgba(111,227,168,.75)!important;transition:box-shadow .18s ease}
 .ok22s{filter:drop-shadow(0 0 5px #6FE3A8) drop-shadow(0 0 10px rgba(111,227,168,.8))}
+:is(button,div,span).ok22s{filter:drop-shadow(0 0 1.5px #6FE3A8) drop-shadow(0 0 3px #6FE3A8) drop-shadow(0 0 12px rgba(111,227,168,.95))}
 /* 5. 再聽一次：同一款金色喇叭 */
 :is(#app,#rv181) :is(.spk22,#ch5ag,#f26ag,#r26ag,.rvspk,#ph8rep,.c90speak,.dspeak,.fspeak,.fmspeak,#pg5say){width:64px!important;height:64px!important;min-width:64px;min-height:64px;flex:0 0 64px!important;padding:0!important;border-radius:50%!important;border:0!important;background:linear-gradient(180deg,#FFF0B8,#FFC24D)!important;box-shadow:0 0 16px rgba(255,200,80,.5),0 3px 0 rgba(185,122,26,.55)!important;display:grid!important;place-items:center;cursor:pointer;position:relative;color:#2A2266}
 :is(#app,#rv181) :is(.spk22,#ch5ag,#f26ag,#r26ag,.rvspk,#ph8rep,.c90speak,.dspeak,.fspeak,.fmspeak,#pg5say) svg{width:30px!important;height:30px!important}

@@ -801,18 +801,18 @@ const KO={c:'#B0ABC2',c1:'#D8D3E6',c2:'#8E88A6',ear:'#F7F5FC',belly:'#F2EEF8',no
 const koDefs=g=>`<defs>${rg(g+'b',[[0,KO.c1],[.6,KO.c],[1,KO.c2]],.4,.3,.85)}${rg(g+'h',[[0,'#E4E0EE'],[.62,KO.c],[1,KO.c2]],.38,.3,.8)}${rg(g+'n',[[0,'#7A7294'],[1,KO.nose]],.35,.3,.8)}</defs>`;
 // 毛茸茸的大耳朵（外圈一圈小圓、裡面白色絨毛）
 const koEar=(x,y,side,tw,cls)=>{const r=11.6;let e=C(x,y,r,KO.c);for(let i=0;i<10;i++){const a=(side<0?150+i*24:30-i*24)*D2R;e+=C(x+Math.cos(a)*r*.94,y+Math.sin(a)*r*.94,3.3,i%2?KO.c:lt(KO.c,.08))}
- e+=C(x+side*.6,y+.8,7.6,KO.ear)+[0,1,2,3,4].map(i=>{const a=(200+i*30)*D2R;return C(x+side*.6+Math.cos(a)*6.2*side,y+.8+Math.sin(a)*6.2,2.2,KO.ear)}).join('')+E(x+side*1.6,y+2.4,3.6,3,'#E8E4F2',' opacity=".8"')+hi(x-side*4,y-5,2.6,1.4,.45);
+ e+=C(x+side*.6,y+.8,7.6,KO.ear)+[0,1,2,3,4].map(i=>{const a=(200+i*30)*D2R;return C(x+side*.6+Math.cos(a)*6.2*side,y+.8+Math.sin(a)*6.2,2.2,KO.ear)}).join('')+E(x+side*1.6,y+2.4,3.6,3,'#E8E4F2',' opacity=".8"')+(window.P9&&P9.ON()?P9.koEar(x,side):hi(x-side*4,y-5,2.6,1.4,.45));
  const org=`${n(x+side*7)}px ${n(y+9)}px`;
  return `<g class="k32ea${cls?' '+cls:''}" style="transform-box:view-box;transform-origin:${org}"${tw?` transform="rotate(${-side*20} ${n(x+side*7)} ${n(y+9)})"`:''}>${e}</g>`};
 // 尤加利小樹枝（圓圓的藍綠色葉子）
 const koBranch=(o={})=>{let d=SL('M36 93 Q50 80 61 70 Q71 61 80 50',KO.st,2.6)+SL('M70 62 Q78 64 84 62',KO.st,1.5)+SL('M76 55 Q74 48 76 42',KO.st,1.4);
- const lf=(x,y,r,c,sw)=>`<g class="k32lf${o.still?'':' a32xlf'}" style="animation-delay:-${(x%3).toFixed(1)}s">${E(x,y,4.4,2.8,c,` transform="rotate(${r} ${x} ${y})"`)+SL(`M${n(x-3*Math.cos(r*D2R))} ${n(y-3*Math.sin(r*D2R))} L${n(x+3*Math.cos(r*D2R))} ${n(y+3*Math.sin(r*D2R))}`,'#FFFFFF',.6,' opacity=".5"')}</g>`;
+ if(window.P9&&P9.ON())d+=P9.koTwig();const lf=(x,y,r,c,sw)=>window.P9&&P9.ON()?`<g class="k32lf${o.still?'':' a32xlf'}" style="animation-delay:-${(x%3).toFixed(1)}s">${P9.koLeaf(x,y,r,c)}</g>`:`<g class="k32lf${o.still?'':' a32xlf'}" style="animation-delay:-${(x%3).toFixed(1)}s">${E(x,y,4.4,2.8,c,` transform="rotate(${r} ${x} ${y})"`)+SL(`M${n(x-3*Math.cos(r*D2R))} ${n(y-3*Math.sin(r*D2R))} L${n(x+3*Math.cos(r*D2R))} ${n(y+3*Math.sin(r*D2R))}`,'#FFFFFF',.6,' opacity=".5"')}</g>`;
  d+=lf(82,47,-50,KO.lf)+lf(76,40,-100,KO.lf2)+lf(86,55,0,KO.lf2)+lf(87,62,20,KO.lf)+lf(80,66,60,KO.lf2)+lf(73,46,-140,KO.lf)+lf(83,40,-60,KO.lf);return d};
 function koalaSit(o={}){const g=uid('ko');const st=o.st||{};const slp=!!(o.sleep||st.sleep);const br=st.br?1:0;let s=koDefs(g)+shd(50,96,26,3.4,.15);
  // 身體（坐著；腳掌有淡粉肉墊）＋肚子
  let bd=E(38.6,92.2,7.4,3.8,KO.c2)+E(61.4,92.2,7.4,3.8,KO.c2)+E(38.6,91.4,3.6,1.8,'#C8B8D0',' opacity=".8"')+E(61.4,91.4,3.6,1.8,'#C8B8D0',' opacity=".8"');
- bd+=E(50,73,25,21,`url(#${g}b)`)+hi(34,64,6,3,.3,-30)+E(26,79,3,4,KO.c2,' opacity=".4"')+E(74,79,3,4,KO.c2,' opacity=".4"');
- const belly=E(50,77.6+(br?-.8:0),15.4+(br?.6:0),(br?15.2:13.8),KO.belly)+E(50,72,9,3,'#FFFFFF',' opacity=".35"');
+ const P9N=window.P9&&P9.ON();bd+=E(50,73,25,21,`url(#${g}b)`)+(P9N?P9.koBody()+hi(34,64,6,3,.36,-30):hi(34,64,6,3,.3,-30)+E(26,79,3,4,KO.c2,' opacity=".4"')+E(74,79,3,4,KO.c2,' opacity=".4"'));
+ const belly=E(50,77.6+(br?-.8:0),15.4+(br?.6:0),(br?15.2:13.8),KO.belly)+E(50,72,9,3,'#FFFFFF',' opacity=".35"')+(P9N?P9.koBelly():'');
  bd+=st.sleep?belly:`<g class="${slp?'a32xbre':''}">${belly}</g>`;
  s+=`<g class="pbbody">${bd}</g>`;
  // 小樹枝和兩隻手（手握住樹枝）
@@ -822,17 +822,17 @@ function koalaSit(o={}){const g=uid('ko');const st=o.st||{};const slp=!!(o.sleep
  else s+=`<g class="pbbody">${SL('M31 64 Q33 74 40 80',KO.c,7.6)+SL('M69 64 Q67 74 60 80',KO.c,7.6)+C(40.6,80.4,4.4,KO.c)+C(59.4,80.4,4.4,KO.c)}</g>`;
  // 頭（大大的圓頭、毛茸茸的大耳朵、大鼻子）
  let h=koEar(27,28,-1,!!st.ear,o.still||slp?'':'a32xear')+koEar(73,28,1,false,o.still||slp?'':'a32xear a32xear2');
- h+=E(50,42,23.4,20.6,`url(#${g}h)`)+hi(40,28,7,2.6,.45,-18)+E(50,54.4,9.6,5.4,'#E4E0EE',' opacity=".7"');
- h+=cheek(33.4,49,3.6,.55)+cheek(66.6,49,3.6,.55);
+ h+=E(50,42,23.4,20.6,`url(#${g}h)`)+(P9N?P9.koHead():hi(40,28,7,2.6,.45,-18))+E(50,54.4,9.6,5.4,'#E4E0EE',' opacity=".7"');
+ h+=P9N?P9.bl(33.2,50.4,5.2,3.4)+P9.bl(66.8,50.4,5.2,3.4):cheek(33.4,49,3.6,.55)+cheek(66.6,49,3.6,.55);
  const closed=SL('M36.4 41.4 q3.4 2.8 6.8 0 M56.8 41.4 q3.4 2.8 6.8 0','#3A2E46',1.6);
  const yawnEyes=SL('M36 40 q3.6 -2.2 7.2 .6 M56.8 40.6 q3.6 -2.8 7.2 -.6','#3A2E46',1.6);
- const openEyes=`<g class="blink" style="transform-box:fill-box;transform-origin:50% 50%">${eye(40,41,3,3.6)}${eye(60,41,3,3.6)}</g>`;
+ const openEyes=P9N?P9.eyes([[38.8,41.6,4.3,5.2],[61.2,41.6,4.3,5.2]]):`<g class="blink" style="transform-box:fill-box;transform-origin:50% 50%">${eye(40,41,3,3.6)}${eye(60,41,3,3.6)}</g>`;
  if(slp)h+=closed;
  else if(st.yawn)h+=yawnEyes;
  else if(st.eyes==='closed')h+=closed;
  else if(o.happy)h+=happyEyes(40,60,41,2.8);
  else h+=o.still?openEyes:`<g class="a32xyo">${openEyes}</g><g class="a32xyc" opacity="0">${yawnEyes}</g>`;
- h+=E(50,47.6,6.6,8.2,`url(#${g}n)`)+hi(47.8,44,1.9,2.8,.5,-10)+C(52.6,51.6,.9,'#FFFFFF',' opacity=".35"');
+ h+=E(50,47.6,6.6,8.2,`url(#${g}n)`)+hi(47.8,44,1.9,2.8,.5,-10)+C(52.6,51.6,.9,'#FFFFFF',' opacity=".35"')+(P9N?P9.koNose():'');
  const sm=SL('M46.6 57.6 Q50 60.4 53.4 57.6','#5A3A4A',1.3),ym=E(50,61.4,3.8,4.6,'#7A3A52')+E(50,63.8,2.4,1.6,'#FF8FA8')+hi(48.8,59.2,1,.6,.5);
  if(slp)h+=SL('M47.4 58 Q50 59.4 52.6 58','#5A3A4A',1.1);
  else if(st.yawn)h+=ym;

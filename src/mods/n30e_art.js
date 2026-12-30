@@ -825,20 +825,20 @@ const S56X={};
 /* 1. 寵物 PET56.kiwi30（120×120，viewBox 0 -6 120 120；坐著、頭在 .pbhead；部位 class 給 2.8 走路系統用） */
 const KW={c:'#A8805A',c2:'#7E5A3A',bk:'#F2C890',ft:'#F2B066'};
 const fluff=(cx,cy,rx,ry,c,k=22,a0=200,a1=520)=>{let d='';for(let i=0;i<=k;i++){const a=(a0+(a1-a0)*i/k)*D2R;d+=C(cx+rx*Math.cos(a),cy+ry*Math.sin(a),(i%2?3:3.8),c)}return d};
-const kwHead=(g,mood)=>{let h=`<g class="pbhead k30hd" style="transform-box:fill-box;transform-origin:30% 80%">`+fluff(86,44,15,15,KW.c,16,150,390)+C(86,44,16,`url(#${g}h)`)+hi(80,36,5,2.6,.45,-20)+SL('M78 30 l-2 -4 M84 28 l0 -4 M90 29 l2 -4','#8E6A46',1.2,' opacity=".7"');
+const kwHead=(g,mood)=>{let h=`<g class="pbhead k30hd" style="transform-box:fill-box;transform-origin:30% 80%">`+fluff(86,44,15,15,KW.c,16,150,390)+C(86,44,16,`url(#${g}h)`)+hi(80,36,5,2.6,.45,-20)+(window.P9&&P9.ON()?P9.kwHeadIn():SL('M78 30 l-2 -4 M84 28 l0 -4 M90 29 l2 -4','#8E6A46',1.2,' opacity=".7"'));
  if(mood==='sleep')h+=SL('M79 45 q3.4 2.6 6.8 0 M90 44 q3.4 2.6 6.8 0','#3A2A2A',1.6);
  else if(mood==='happy')h+=happyEyes(82,93,44,2.8,'#2A1E36');
- else h+=`<g class="blink" style="transform-box:fill-box;transform-origin:50% 50%">${eye(81.6,44,3,3.4)}${eye(92.6,43.6,2.8,3.2)}</g>`;
- h+=cheek(77,51,3.2,.7)+cheek(97.6,50,2.8,.7)+P('M95 48 Q99 46 101.4 49 L114.6 64.6 Q115.4 66.6 113.6 66.4 L111.6 65.8 L98 52Z',KW.bk)+C(114,66,2.6,KW.bk)+C(113.4,65.2,.9,'#FFFFFF',' opacity=".6"')+SL('M97.6 50.4 L112 64.4','#E8B070',.9);
+ else h+=window.P9&&P9.ON()?P9.eyes([[81.8,44.2,4,4.7],[93,43.6,3.6,4.4]]):`<g class="blink" style="transform-box:fill-box;transform-origin:50% 50%">${eye(81.6,44,3,3.4)}${eye(92.6,43.6,2.8,3.2)}</g>`;
+ if(window.P9&&P9.ON())h+=P9.bl(76.8,51.6,4.4,2.9)+P9.bl(98,50.8,3.6,2.5)+P9.kwBeak();else h+=cheek(77,51,3.2,.7)+cheek(97.6,50,2.8,.7)+P('M95 48 Q99 46 101.4 49 L114.6 64.6 Q115.4 66.6 113.6 66.4 L111.6 65.8 L98 52Z',KW.bk)+C(114,66,2.6,KW.bk)+C(113.4,65.2,.9,'#FFFFFF',' opacity=".6"')+SL('M97.6 50.4 L112 64.4','#E8B070',.9);
  return h+'</g>'};
 const kwDefs=g=>`<defs>${rg(g+'b',[[0,lt(KW.c,.3)],[.6,KW.c],[1,KW.c2]],.38,.3,.8)}${rg(g+'h',[[0,lt(KW.c,.35)],[.6,KW.c],[1,KW.c2]],.38,.3,.8)}</defs>`;
-const kwFoot=(x,dir)=>SL(`M${x} 88 L${x+dir} 104 M${x+dir} 104 l-6 2.4 M${x+dir} 104 l5.6 2 M${x+dir} 104 l0 4`,'#F2B066',3.4);
+const kwFoot=(x,dir)=>window.P9&&P9.ON()?P9.kwFoot(x,dir):SL(`M${x} 88 L${x+dir} 104 M${x+dir} 104 l-6 2.4 M${x+dir} 104 l5.6 2 M${x+dir} 104 l0 4`,'#F2B066',3.4);
 function kwSit(mood,o={}){const g=uid('kw');let s=kwDefs(g)+shd(58,110,38,4.6,.16);
  s+=`<g class="k30legA" style="transform-box:fill-box;transform-origin:50% 0%">${kwFoot(46,-2)}</g><g class="k30legB" style="transform-box:fill-box;transform-origin:50% 0%">${kwFoot(66,2)}</g>`;
- s+=`<g class="pbbody">`+fluff(56,70,34,25,'#93704E',30,0,360)+E(56,70,34,25,`url(#${g}b)`);for(let i=0;i<12;i++)s+=SL(`M${28+(i%4)*14} ${56+Math.floor(i/4)*11} l2.6 4 M${31+(i%4)*14} ${56+Math.floor(i/4)*11} l2.4 4.6`,dk(KW.c,.14),1.1,' opacity=".55"');
+ s+=`<g class="pbbody">`+fluff(56,70,34,25,'#93704E',30,0,360)+E(56,70,34,25,`url(#${g}b)`)+(window.P9&&P9.ON()?P9.kwFeather():'');if(!(window.P9&&P9.ON()))for(let i=0;i<12;i++)s+=SL(`M${28+(i%4)*14} ${56+Math.floor(i/4)*11} l2.6 4 M${31+(i%4)*14} ${56+Math.floor(i/4)*11} l2.4 4.6`,dk(KW.c,.14),1.1,' opacity=".55"');
  s+=E(58,80,18,9,lt(KW.c,.28),' opacity=".6"')+`<g class="k30wg" style="transform-box:fill-box;transform-origin:20% 20%">${E(70,66,6,10,KW.c2,' transform="rotate(-25 70 66)"')}</g>`+hi(40,54,8,3,.3,-20)+'</g>';
  s+=kwHead(g,mood);if(o.extra)s+=o.extra;return s}
-function kwCurl(){const g=uid('kwc');return kwDefs(g)+shd(60,110,40,4.6,.16)+fluff(56,90,38,20,'#93704E',30,180,360)+E(56,90,38,20,`url(#${g}b)`)+`<g transform="translate(-10 42)">${kwHead(g,'sleep')}</g>`+`<g class="rd4tw">${P(star5(92,58,4),'#FFF2A8')}</g>`}
+function kwCurl(){const g=uid('kwc');return kwDefs(g)+shd(60,110,40,4.6,.16)+fluff(56,90,38,20,'#93704E',30,180,360)+E(56,90,38,20,`url(#${g}b)`)+(window.P9&&P9.ON()?P9.kwNap():'')+`<g transform="translate(-10 42)">${kwHead(g,'sleep')}</g>`+`<g class="rd4tw">${P(star5(92,58,4),'#FFF2A8')}</g>`}
 const PSVG56=(c,a='',vb='0 -6 120 120')=>`<svg viewBox="${vb}" ${a||''} aria-hidden="true" data-pk="kiwi30">${c}</svg>`;
 const SPK=(x,y,r)=>P(star5(x,y,r),'#FFF2A8');
 function kwPose(act,a=''){

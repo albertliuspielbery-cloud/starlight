@@ -1,0 +1,2 @@
+// 塗色本每一頁的線稿（所有頁面，不只寵物）存成檔案，再互相比
+const R=require('/home/claude/w/s7/qa/v34/fin/r2.js');const fs=require('fs');const [,,tag,hero]=process.argv;(async()=>{const b=await R.launch();const p=await R.open(b,'c',{hero,tod:'night'});await R.w(p,800);const r=await p.evaluate(()=>__ev(`(()=>{const o={};PICS.forEach((P,i)=>{let r=null;try{r=P.r}catch(e){r='ERR '+e}o[i+' '+(P.petKind||P.n||'')]=JSON.stringify(r)});return o})()`));fs.writeFileSync(`/tmp/ck4_${tag}_${hero}.json`,JSON.stringify(r));console.log(tag,hero,Object.keys(r).length,'頁');await b.close()})()

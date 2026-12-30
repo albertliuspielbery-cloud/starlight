@@ -817,24 +817,24 @@ function cmDefs(g){return `<defs>${rg(g+'h',[[0,'#FFF4DC'],[.6,CM9.l],[1,CM9.c]]
 // 頭（絕對座標，頭中心約 80,40；脖子 80,64）
 function cmHead(g,e='normal'){let s='';
  // 耳朵
- s+=`<ellipse cx="63" cy="26" rx="6" ry="4" fill="${CM9.c2}" transform="rotate(-30 63 26)"/><ellipse cx="63.4" cy="26" rx="3.4" ry="2" fill="#F6B8A8" transform="rotate(-30 63.4 26)"/>`;
- s+=`<ellipse cx="97" cy="26" rx="6" ry="4" fill="${CM9.c2}" transform="rotate(30 97 26)"/><ellipse cx="96.6" cy="26" rx="3.4" ry="2" fill="#F6B8A8" transform="rotate(30 96.6 26)"/>`;
+ const P9N=window.P9&&P9.ON();if(P9N)s+=`<g class="cmeL">${P9.cmEar()}</g><g class="cmeR"><g transform="translate(160 0) scale(-1 1)">${P9.cmEar()}</g></g>`;else s+=`<ellipse cx="63" cy="26" rx="6" ry="4" fill="${CM9.c2}" transform="rotate(-30 63 26)"/><ellipse cx="63.4" cy="26" rx="3.4" ry="2" fill="#F6B8A8" transform="rotate(-30 63.4 26)"/>`;
+ if(!P9N)s+=`<ellipse cx="97" cy="26" rx="6" ry="4" fill="${CM9.c2}" transform="rotate(30 97 26)"/><ellipse cx="96.6" cy="26" rx="3.4" ry="2" fill="#F6B8A8" transform="rotate(30 96.6 26)"/>`;
  // 臉
  s+=`<path d="M64 36 Q63 18 80 17 Q97 18 96 36 Q98 48 94 56 Q88 64 80 64 Q72 64 66 56 Q62 48 64 36Z" fill="url(#${g}h)"/>`;
- s+=`<ellipse cx="80" cy="53" rx="12.4" ry="9.6" fill="${CM9.belly}"/><path d="M70 20 Q76 17 84 18" stroke="#FFFFFF" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/>`;
+ if(P9N)s+=P9.cmHead();else s+=`<ellipse cx="80" cy="53" rx="12.4" ry="9.6" fill="${CM9.belly}"/><path d="M70 20 Q76 17 84 18" stroke="#FFFFFF" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/>`;
  // 頭頂一撮捲毛
- s+=`<path d="M72 20 Q70 12 76 11 Q78 6 83 8 Q89 6 89 12 Q93 14 90 19 Q80 15 72 20Z" fill="${CM9.hair}"/><path d="M77 13 Q80 10 84 12" stroke="#E0A870" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+ if(P9N)s+=P9.cmHair();else s+=`<path d="M72 20 Q70 12 76 11 Q78 6 83 8 Q89 6 89 12 Q93 14 90 19 Q80 15 72 20Z" fill="${CM9.hair}"/><path d="M77 13 Q80 10 84 12" stroke="#E0A870" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
  // 眼睛（長睫毛）
  if(e==='happy'||e==='eat')s+=`<path d="M68.6 37 Q72.6 32.4 76.6 37 M83.4 37 Q87.4 32.4 91.4 37" stroke="#2A1A1A" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
  else if(e==='sleep')s+=`<path d="M68.6 36 Q72.6 40 76.6 36 M83.4 36 Q87.4 40 91.4 36" stroke="#2A1A1A" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
- else s+=eyes2(72.6,87.4,36.6,e==='wow'?4.6:4.1,e==='wow'?5.4:4.9,'#2A1612')+`<path d="M67.6 33 L66 31 M68.6 31.6 L67.6 29.4 M92.4 33 L94 31 M91.4 31.6 L92.4 29.4" stroke="#2A1612" stroke-width="1.2" stroke-linecap="round"/>`;
+ else s+=P9N?P9.eyes([[72.4,36.8,e==='wow'?5.1:4.7,e==='wow'?6.1:5.7],[87.6,36.8,e==='wow'?5.1:4.7,e==='wow'?6.1:5.7]],null,80,36.8)+P9.cmLash():eyes2(72.6,87.4,36.6,e==='wow'?4.6:4.1,e==='wow'?5.4:4.9,'#2A1612')+`<path d="M67.6 33 L66 31 M68.6 31.6 L67.6 29.4 M92.4 33 L94 31 M91.4 31.6 L92.4 29.4" stroke="#2A1612" stroke-width="1.2" stroke-linecap="round"/>`;
  // 鼻孔、嘴巴、腮紅
  s+=`<ellipse cx="76" cy="50" rx="1.6" ry="1" fill="#A87048"/><ellipse cx="84" cy="50" rx="1.6" ry="1" fill="#A87048"/>`;
  if(e==='happy'||e==='play'||e==='talk')s+=`<path d="M74.4 55 Q80 ${e==='talk'?64:62} 85.6 55Z" fill="#6A2A3A"/><path d="M77 58.4 Q80 ${e==='talk'?62:60.6} 83 58.4" stroke="#FF8FA0" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
  else if(e==='wow')s+=`<ellipse cx="80" cy="57" rx="2.4" ry="2.8" fill="#6A2A3A"/>`;
  else if(e==='eat')s+=`<path d="M75 56 Q77.4 58.6 80 56 Q82.6 58.6 85 56" stroke="#5A3420" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
  else s+=`<path d="M80 53 V55.4 M75.6 55.4 Q77.8 58 80 55.4 Q82.2 58 84.4 55.4" stroke="#5A3420" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
- s+=cheek(66.4,47,3.6,'#FF9FB8',.55)+cheek(93.6,47,3.6,'#FF9FB8',.55);
+ s+=P9N?P9.bl(66.6,47.6,5,3.3)+P9.bl(93.4,47.6,5,3.3):cheek(66.4,47,3.6,'#FF9FB8',.55)+cheek(93.6,47,3.6,'#FF9FB8',.55);
  if(e==='sleep')s+=`<g class="rd4tw" style="animation-duration:2.4s"><path d="M100 14 h6 l-6 6 h6 M108 4 h4 l-4 4 h4" stroke="#9A8AE0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
  return s}
 // 跪坐的小駱駝（st 階段、e 表情、o.extra 疊在最上面、o.marks 畫成長記號、o.noscarf 不戴領巾）
@@ -844,14 +844,15 @@ function cmSit(st=2,e='normal',o={}){const g=uid('cm9');const hk=HK51[st]||1;con
  s+=`<g class="rd4sw" style="animation-duration:2s;transform-origin:18px 84px"><path d="M18 84 Q8 86 8 96" stroke="${CM9.c2}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M5.6 94 Q8 102 10.6 95Z" fill="${CM9.hair}"/></g>`;
  // 身體＋兩個小駝峰
  s+=`<path d="M14 98 Q10 80 26 74 Q28 58 38 58 Q46 58 48 70 Q52 72 56 70 Q58 58 66 58 Q76 58 78 72 Q92 76 94 92 Q96 108 74 108 H30 Q14 108 14 98Z" fill="url(#${g}b)"/>`;
- s+=`<path d="M32 62 Q36 58 42 60 M60 62 Q64 58 70 60" stroke="#FFFFFF" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round"/>`;
+ const P9N=window.P9&&P9.ON();if(P9N)s+=P9.cmBody();else s+=`<path d="M32 62 Q36 58 42 60 M60 62 Q64 58 70 60" stroke="#FFFFFF" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round"/>`;
  // 摺起來的腳（前面看得到兩隻膝蓋和小蹄）
  s+=`<ellipse cx="34" cy="106" rx="12" ry="5.6" fill="${CM9.c}"/><ellipse cx="60" cy="107" rx="12" ry="5.4" fill="${CM9.c}"/>${[[26,108],[52,109]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.2" ry="2.6" fill="${CM9.cD}"/>`).join('')}<ellipse cx="32" cy="103.4" rx="4" ry="1.6" fill="#FFFFFF" opacity=".35"/>`;
- s+=`<path d="M22 96 Q50 102 82 96" stroke="${CM9.c2}" stroke-width="1.6" fill="none" opacity=".45"/>`;
+ s+=`<path d="M22 96 Q50 102 82 96" stroke="${CM9.c2}" stroke-width="1.6" fill="none" opacity=".45"/>`+(P9N?P9.cmLegs():'');
  // 脖子
  s+=`<path d="M70 92 Q72 76 72 60 L88 60 Q90 78 88 96Z" fill="url(#${g}b)"/><path d="M75 64 Q74 78 73 88" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".4" stroke-linecap="round"/>`;
  // 領巾＋駝鈴
- if(!o.noscarf)s+=`<path d="M70 66 Q80 72 90 66 L90 71 Q80 78 70 71Z" fill="${CM9.sc}"/><path d="M71 68.6 Q80 74 89 68.6" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="2 2" fill="none" opacity=".8"/><path d="M77 74 Q77 70 80 70 Q83 70 83 74 L84 78 H76Z" fill="${C9.gold}"/><circle cx="80" cy="79" r="1.4" fill="${C9.goldD}"/><path d="M78 72 Q79 71 80 71.4" stroke="#FFFFFF" stroke-width="1" fill="none" opacity=".7"/>`;
+ if(P9N)s+=P9.cmNeck();
+ if(!o.noscarf)s+=P9N?`<g class="cmsc">${P9.cmScarf()}</g>`:`<path d="M70 66 Q80 72 90 66 L90 71 Q80 78 70 71Z" fill="${CM9.sc}"/><path d="M71 68.6 Q80 74 89 68.6" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="2 2" fill="none" opacity=".8"/><path d="M77 74 Q77 70 80 70 Q83 70 83 74 L84 78 H76Z" fill="${C9.gold}"/><circle cx="80" cy="79" r="1.4" fill="${C9.goldD}"/><path d="M78 72 Q79 71 80 71.4" stroke="#FFFFFF" stroke-width="1" fill="none" opacity=".7"/>`;
  if(o.marks&&st===0)s+=atNeck(0,P19M.bib);
  if(o.marks&&st===2)s+=atNeck(2,P19M.medal);
  s+=`<g class="pbhead cm9head" transform="translate(${px} ${py}) scale(${hk}) translate(${-px} ${-py})">${cmHead(g,e)}</g>`;

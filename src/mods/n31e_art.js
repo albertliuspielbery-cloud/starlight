@@ -475,7 +475,7 @@ G.B31MK={mom:momSVG31,momHead:momHead31,kfix:kfix31,hat:KHAT31,
  * 倉鼠：.pbbody 坐著的身體（走路時藏起來，換 PET28.quad 站起來的身體）　.h31hd 頭　.h31wh 鬍鬚　.h31ns 鼻子　.h31nib 捧種子的小手　.blink 眼睛 */
 const BEE={y:'#FFD54A',y1:'#FFE88A',y2:'#F2A42A',st:'#6A4A3A',wg:'#EAF7FF'};
 const beeDefs=g=>`<defs>${rg(g+'b',[[0,BEE.y1],[.55,BEE.y],[1,BEE.y2]],.4,.3,.75)}${rg(g+'h',[[0,'#FFF0A8'],[.6,'#FFDA5A'],[1,'#F2B03A']],.38,.3,.8)}${lg(g+'w',[[0,'#FFFFFF',.95],[1,'#BFE6FF',.55]],1,1)}<clipPath id="${g}c"><ellipse cx="52" cy="66" rx="31" ry="26"/></clipPath></defs>`;
-const beeWing=(g,x,y,rx,ry,rot,op=1)=>E(x,y,rx,ry,`url(#${g}w)`,` transform="rotate(${rot} ${x} ${y})" opacity="${op}"`)+SL(`M${n(x-rx*.6)} ${n(y+ry*.2)} Q${n(x)} ${n(y-ry*.3)} ${n(x+rx*.6)} ${n(y-ry*.1)}`,'#FFFFFF',1.1,` transform="rotate(${rot} ${x} ${y})" opacity=".8"`)+E(x-rx*.25,y-ry*.35,rx*.35,ry*.18,'#FFFFFF',` transform="rotate(${rot} ${x} ${y})" opacity=".7"`);
+const beeWing=(g,x,y,rx,ry,rot,op=1)=>E(x,y,rx,ry,`url(#${g}w)`,` transform="rotate(${rot} ${x} ${y})" opacity="${op}"`)+SL(`M${n(x-rx*.6)} ${n(y+ry*.2)} Q${n(x)} ${n(y-ry*.3)} ${n(x+rx*.6)} ${n(y-ry*.1)}`,'#FFFFFF',1.1,` transform="rotate(${rot} ${x} ${y})" opacity=".8"`)+E(x-rx*.25,y-ry*.35,rx*.35,ry*.18,'#FFFFFF',` transform="rotate(${rot} ${x} ${y})" opacity=".7"`)+(window.P9&&P9.ON()?P9.beeVein(x,y,rx,ry,rot):'');
 function beeBody(g,mood,o={}){let s='';
  // 遠側翅膀（身體後面）
  s+=`<g class="b31wgL" style="transform-box:view-box;transform-origin:58px 46px">${beeWing(g,44,30,17,10,-30,.75)+beeWing(g,36,42,10,6,-12,.6)}</g>`;
@@ -484,17 +484,17 @@ function beeBody(g,mood,o={}){let s='';
  // 身體：圓滾滾、黃色＋深咖啡條紋（柔和），尾巴圓圓的（不畫刺）
  s+=E(52,66,31,26,`url(#${g}b)`);
  s+=`<g clip-path="url(#${g}c)">${P('M30 40 Q22 66 30 92 L40 92 Q32 66 40 40Z',BEE.st,' opacity=".88"')+P('M50 38 Q42 66 50 94 L60 94 Q52 66 60 38Z',BEE.st,' opacity=".88"')+E(26,66,6,20,BEE.st,' opacity=".5"')}</g>`;
- s+=E(52,80,20,7,'#FFFFFF',' opacity=".14"')+hi(44,50,10,4,.5,-18)+hi(58,47,3,1.6,.6);
+ const P9N=window.P9&&P9.ON();s+=(P9N?P9.beeBody():E(52,80,20,7,'#FFFFFF',' opacity=".14"'))+hi(44,50,10,4,.5,-18)+hi(58,47,3,1.6,.6);
  // 脖子毛毛
- s+=[[70,50],[72,58],[71,66],[69,73]].map(([x,y])=>C(x,y,4.6,'#FFF0B8')).join('');
+ s+=P9N?P9.beeCollar():[[70,50],[72,58],[71,66],[69,73]].map(([x,y])=>C(x,y,4.6,'#FFF0B8')).join('');
  // 頭
  let h=`<g class="b31an" style="transform-box:view-box;transform-origin:84px 34px">${SL('M80 34 Q74 22 70 16','#6A4A3A',2.6)+C(70,15,4,'#6A4A3A')+C(68.8,13.8,1.4,'#FFFFFF',' opacity=".6"')}</g>`;
  h+=`<g class="b31an b31an2" style="transform-box:view-box;transform-origin:90px 34px">${SL('M89 33 Q92 20 98 14','#6A4A3A',2.6)+C(98.6,13.4,4,'#6A4A3A')+C(97.4,12.2,1.4,'#FFFFFF',' opacity=".6"')}</g>`;
- h+=C(86,52,21,`url(#${g}h)`)+hi(78,40,6,3,.55,-25);
+ h+=C(86,52,21,`url(#${g}h)`)+(P9N?P9.beeHead():hi(78,40,6,3,.55,-25));
  if(mood==='sleep')h+=SL('M78 52 q3.4 2.6 6.8 0 M90 51 q3 2.4 6 0','#3A2A2A',1.8);
  else if(mood==='happy')h+=happyEyes(81.6,93.4,51,3,'#2A1E36');
- else h+=`<g class="blink" style="transform-box:fill-box;transform-origin:50% 50%">${eye(81.2,50.4,4.4,5.4)}${eye(94.4,49.8,3.8,4.8)}</g>`;
- h+=cheek(75,60,3.6,.7)+cheek(100,58.6,3,.7);
+ else h+=P9N?P9.eyes([[80.8,50.4,5.5,6.7],[95,49.8,4.8,6.1]]):`<g class="blink" style="transform-box:fill-box;transform-origin:50% 50%">${eye(81.2,50.4,4.4,5.4)}${eye(94.4,49.8,3.8,4.8)}</g>`;
+ h+=P9N?P9.bl(74.4,60.8,5.2,3.5)+P9.bl(101,59.4,4.2,3):cheek(75,60,3.6,.7)+cheek(100,58.6,3,.7);
  h+=mood==='sleep'?SL('M86 62 q2.4 1.4 4.6 0','#7A3A3A',1.4):mood==='happy'?openM(88,61.4,3,2.6):smile(88,61.6,3,2.4,'#7A3A3A',1.6);
  s+=`<g class="b31hd" style="transform-box:view-box;transform-origin:76px 64px">${h}</g>`;
  if(o.pot)s+=o.pot;
@@ -516,14 +516,14 @@ function beeLand(a=''){const g=uid('bl');let s=beeDefs(g)+E(60,146,46,4,'#3A2A5A
 const HM={c:'#F2B872',c1:'#FFD9A8',c2:'#D8965A',bl:'#FFF4E2',pk:'#FFB0C0'};
 function hamSit(mood='normal',o={}){const g=uid('hm');let s=`<defs>${rg(g+'b',[[0,HM.c1],[.6,HM.c],[1,HM.c2]],.4,.3,.8)}${rg(g+'h',[[0,'#FFE4BC'],[.6,HM.c],[1,HM.c2]],.38,.3,.8)}</defs>`+shd(50,96,26,3.4,.15);
  s+=`<g class="pbbody">`+E(40,92.6,6,3.2,HM.pk)+E(60,92.6,6,3.2,HM.pk)+SL('M37.6 93.6 v-1.6 M40 94 v-1.6 M42.4 93.6 v-1.6 M57.6 93.6 v-1.6 M60 94 v-1.6 M62.4 93.6 v-1.6','#E88AA0',.8)+
-  E(50,72,28,22,`url(#${g}b)`)+E(50,77,18,15,HM.bl)+hi(36,62,6,3,.35,-30)+E(26,78,3,4,HM.c2,' opacity=".5"')+'</g>';
+  E(50,72,28,22,`url(#${g}b)`)+(window.P9&&P9.ON()?P9.hmBody():E(50,77,18,15,HM.bl)+hi(36,62,6,3,.35,-30)+E(26,78,3,4,HM.c2,' opacity=".5"'))+'</g>';
  // 頭（頰囊鼓鼓、小粉紅耳朵）
- let h=C(31,27,7.4,HM.c2)+C(31,27,4.6,HM.pk)+C(69,27,7.4,HM.c2)+C(69,27,4.6,HM.pk)+C(29.6,25.6,1.6,'#FFFFFF',' opacity=".5"');
- h+=E(50,44,23,19.6,`url(#${g}h)`)+E(30.6,52,9.4,8.6,HM.c1)+E(69.4,52,9.4,8.6,HM.c1)+E(50,53,14,9,HM.bl)+E(50,30,4,7,HM.c2,' opacity=".45"')+hi(40,32,6,2.6,.5,-20);
- h+=cheek(30,53,4.4,.55)+cheek(70,53,4.4,.55);
+ const P9N=window.P9&&P9.ON();let h=P9N?P9.hmEar(31)+P9.hmEar(69):C(31,27,7.4,HM.c2)+C(31,27,4.6,HM.pk)+C(69,27,7.4,HM.c2)+C(69,27,4.6,HM.pk)+C(29.6,25.6,1.6,'#FFFFFF',' opacity=".5"');
+ h+=P9N?E(50,44,23,19.6,`url(#${g}h)`)+P9.hmHead():E(50,44,23,19.6,`url(#${g}h)`)+E(30.6,52,9.4,8.6,HM.c1)+E(69.4,52,9.4,8.6,HM.c1)+E(50,53,14,9,HM.bl)+E(50,30,4,7,HM.c2,' opacity=".45"')+hi(40,32,6,2.6,.5,-20);
+ h+=P9N?P9.bl(29.4,54,5.6,3.7)+P9.bl(70.6,54,5.6,3.7):cheek(30,53,4.4,.55)+cheek(70,53,4.4,.55);
  if(mood==='sleep')h+=SL('M38 44 q3.4 2.6 6.8 0 M55.2 44 q3.4 2.6 6.8 0','#3A2A2A',1.6);
  else if(mood==='happy')h+=happyEyes(41.4,58.6,43,2.8);
- else h+=`<g class="blink" style="transform-box:fill-box;transform-origin:50% 50%">${eye(41.4,43,3.4,4)}${eye(58.6,43,3.4,4)}</g>`;
+ else h+=P9N?P9.eyes([[40.8,43,4.7,5.6],[59.2,43,4.7,5.6]]):`<g class="blink" style="transform-box:fill-box;transform-origin:50% 50%">${eye(41.4,43,3.4,4)}${eye(58.6,43,3.4,4)}</g>`;
  h+=`<g class="h31ns" style="transform-box:fill-box;transform-origin:50% 50%">${P('M47.6 48.4 Q50 47 52.4 48.4 Q51.6 51 50 51.4 Q48.4 51 47.6 48.4Z','#FF8FA8')+hi(49.4,48.6,.9,.5,.7)}</g>`;
  h+=SL('M50 51.4 V53 M47.4 54 Q48.8 55.6 50 53.6 Q51.2 55.6 52.6 54','#8A4A3A',1)+R(48.7,54,1.3,2,'#FFFFFF',.4)+R(50.1,54,1.3,2,'#FFFFFF',.4);
  h+=`<g class="h31wh" style="transform-box:fill-box;transform-origin:100% 50%">${SL('M40 50 L27 47 M40 52.4 L26.6 53 M40.4 54.4 L28.6 58','#C89070',.8,' opacity=".85"')}</g>`;
@@ -533,7 +533,7 @@ function hamSit(mood='normal',o={}){const g=uid('hm');let s=`<defs>${rg(g+'b',[[
  if(mood!=='sleep'&&!o.noSeed)s+=`<g class="pbbody h31nibw"><g class="h31nib" style="transform-box:view-box;transform-origin:50px 64px">${P('M50 54.6 Q53.6 58 52.6 64 Q50 66.6 47.4 64 Q46.4 58 50 54.6Z','#5A5060')+SL('M50 56.4 V64','#F4F0E8',1.2)+SL('M48.4 59 V63.4 M51.6 59 V63.4','#F4F0E8',.7,' opacity=".7"')+
   E(44.6,62.6,4,3.4,HM.c1)+E(55.4,62.6,4,3.4,HM.c1)+SL('M42.6 61.4 l1.2 1 M44.4 60.6 l.8 1.2 M57.4 61.4 l-1.2 1 M55.6 60.6 l-.8 1.2',HM.c2,.7)}</g></g>`;
  if(o.extra)s+=o.extra;return s}
-function hamCurl(){const g=uid('hc');return `<defs>${rg(g,[[0,HM.c1],[.6,HM.c],[1,HM.c2]],.4,.3,.8)}</defs>`+shd(50,96,30,3.4,.15)+E(50,80,30,17,`url(#${g})`)+C(70,70,6,HM.c2)+C(70,70,3.6,HM.pk)+E(60,82,12,9,HM.c1)+SL('M56 80 q3 2.4 6 0','#3A2A2A',1.4)+cheek(64,85,3,.5)+E(52,82,2,1.4,'#FF8FA8')+hi(38,70,8,3,.35,-15)+`<g class="rd4tw">${P(star5(84,56,4),'#FFF2A8')}</g>`+``+SL('M80 38 h6 l-6 7 h6','#8A7AD8',1.8)+``}
+function hamCurl(){const g=uid('hc');return `<defs>${rg(g,[[0,HM.c1],[.6,HM.c],[1,HM.c2]],.4,.3,.8)}</defs>`+shd(50,96,30,3.4,.15)+E(50,80,30,17,`url(#${g})`)+(window.P9&&P9.ON()?P9.hmNap()+`<g transform="translate(39 43)">${P9.hmEar(31)}</g>`:C(70,70,6,HM.c2)+C(70,70,3.6,HM.pk))+E(60,82,12,9,HM.c1)+SL('M56 80 q3 2.4 6 0','#3A2A2A',1.4)+cheek(64,85,3,.5)+E(52,82,2,1.4,'#FF8FA8')+hi(38,70,8,3,.35,-15)+`<g class="rd4tw">${P(star5(84,56,4),'#FFF2A8')}</g>`+``+SL('M80 38 h6 l-6 7 h6','#8A7AD8',1.8)+``}
 // 姿勢（寵物小屋：睡覺、吃、玩、洗澡、刷牙）
 const SPK61=(x,y,r)=>P(star5(x,y,r),'#FFF2A8');
 const bubbles=pts=>pts.map(([x,y,r],k)=>`<g class="rd4bob" style="animation-delay:${k*.3}s">${C(x,y,r,'#E8F8FF',' opacity=".85" stroke="#9AD8F2" stroke-width="1"')}${C(x-r*.35,y-r*.35,r*.3,'#FFFFFF')}</g>`).join('');
