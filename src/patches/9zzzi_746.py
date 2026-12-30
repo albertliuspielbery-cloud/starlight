@@ -20,7 +20,7 @@ function explodeArm(el,E){if(el.tagName.toLowerCase()==='path'&&!strokeOnly(el)&
 rep("   if(seg==='u')return ['tor','ua'+S];if(seg==='f')return ['tor','ua'+S,'fa'+S];\n   const t=el.tagName.toLowerCase();","   if(seg==='u')return ['tor','ua'+S];if(seg==='f')return ['tor','ua'+S,'fa'+S];\n   const t=el.tagName.toLowerCase();{const q=t==='path'?bb9(el.getAttribute('d')):null;if(q&&q[0]<57&&q[2]>63&&q[2]-q[0]>16)return ['tor'];if(t==='path'?((q?q[0]:xy[0])>=46&&(q?q[2]:xy[0])<=74):(t==='ellipse'||t==='circle')&&Math.abs(xy[0]-60)<14)return ['tor']}")
 rep("case 'skirt':return ['skirt'];case 'body':return ['tor'];","case 'skirt':return ['skirt'];case 'body':return K===RIG.SK.b&&el.tagName.toLowerCase()==='path'&&Math.abs(xy[0]-85)<1.5&&Math.abs(xy[1]-118.5)<2?['tor','uaR','faR']:['tor'];")
 # 主角新模型放在第一次畫首頁之前，打開就是新的，不會先閃一下舊的（程式在 hero/h5.js）
-rep("\nshow('title');\n","\n"+open('/home/claude/w/s7/hero/h5.js',encoding='utf-8').read()+"\n"+open('/home/claude/w/s7/hero/pets5.js',encoding='utf-8').read()+"\nshow('title');\n")
+rep("\nshow('title');\n","\n"+open('/home/claude/w/s7/hero/h5.js',encoding='utf-8').read()+"\n"+open('/home/claude/w/s7/hero/pets5.js',encoding='utf-8').read()+"\n"+open('/home/claude/w/s7/hero/npc5.js',encoding='utf-8').read()+"\nshow('title');\n")
 # 寵物新模型（hero/pets5.js）：側面、配件直接畫在頭上的那幾隻從這裡換
 rep("const NEWP={fox:fox2,moonrabbit:rabbit2,swan:swan2};","const NEWP=window.__NEWP={fox:fox2,moonrabbit:rabbit2,swan:swan2};")
 rep("const f=NEWP[kind];if(f)return f(a,acc||'');return _petSVG62b.apply(this,arguments)","const f=NEWP[kind];if(f){const r=f(a,acc||'');if(r)return r}return _petSVG62b.apply(this,arguments)")
@@ -29,3 +29,5 @@ rep("   const t=el.tagName.toLowerCase();{const q=t==='path'?bb9(el.getAttribute
 rep("if(kind==='dragon'&&window.HERO==='prince')return fit(dragonA(a));","if(kind==='dragon'&&window.HERO==='prince')return fit(dragonA(a,acc||''));")
 rep("window.__p19={stopPals:","window.__p19k=K;window.__p19={stopPals:")
 rep("k==='p26muff'&&['cloudy','stardrake'].includes(S26._pk)","k==='p26muff'&&(['cloudy','stardrake'].includes(S26._pk)||S26._pk==='dragon'&&window.HERO==='prince')")
+# 配角王子也走 boySVG：畫的時候不要套到公主自己選的眼睛、化妝
+rep("princess=wrapCur(princess);\n","princess=wrapCur(princess);\nif(typeof boySVG==='function')boySVG=wrapCur(boySVG);\n")
