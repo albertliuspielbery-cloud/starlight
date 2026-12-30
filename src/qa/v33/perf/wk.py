@@ -24,7 +24,7 @@ class WK:
     def c(s,m,p,b=None):
         r=urllib.request.Request(f'http://127.0.0.1:{s.port}{p}',method=m,data=json.dumps(b if b is not None else {}).encode() if m=='POST' else None,headers={'Content-Type':'application/json'})
         op=urllib.request.build_opener(urllib.request.ProxyHandler({}))
-        try:return json.loads(op.open(r,timeout=180).read())['value']
+        try:return json.loads(op.open(r,timeout=25).read())['value']
         except urllib.error.HTTPError as e:raise RuntimeError(e.read().decode()[:600])
     def fit(s):
         w,h=s.size;s.c('POST',f'/session/{s.sid}/window/rect',{'x':0,'y':0,'width':w,'height':h});time.sleep(.4);a=s.js('return [innerWidth,innerHeight]')
@@ -45,5 +45,5 @@ class WK:
         try:s.c('DELETE',f'/session/{s.sid}')
         except Exception:pass
         for p in s.P[::-1]:p.terminate()
-        s.srv.shutdown()
+        s.srv.shutdown();s.srv.server_close()
 def SAVE(n=75,**k):return dict({'look':{'dress':'basic','pet':'unicorn'},'owned':[],'wallet':86,'progs':[10]*n,'ch':n-1,'chDone':n,'diff':'mid','sound':False,'music':False,'voice':False,'name':'','vo':False,'rest':0},**k)

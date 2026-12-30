@@ -1,0 +1,3 @@
+const R=require('../fin/r2.js');(async()=>{const b=await R.launch();for(const m of (process.argv[2]||'0,a,b,ab').split(',')){const p=await R.open(b,'c',{tod:'day',scale:2});await p.evaluate(m=>{window.__cd36=m},m);
+ for(const z of (process.argv[3]||'home,games').split(',')){await R.ev(p,`(()=>{document.querySelectorAll('.overlay').forEach(x=>x.remove());S.from='title';show('park')})()`);await R.w(p,500);await p.evaluate(z=>{const t=document.querySelector('.gzt[data-z="'+z+'"]');t&&t.click()},z);await R.w(p,5200);await R.clr(p);await p.screenshot({path:`/tmp/cz/wk/cd_${m}_${z}.png`})}
+ await p.context().close()}await b.close()})();

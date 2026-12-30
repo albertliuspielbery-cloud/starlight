@@ -1,0 +1,4 @@
+// 全部卡片排成一張圖看
+const R=require('../fin/r2.js');(async()=>{const b=await R.launch();const p=await R.open(b,'c',{tod:'day',scale:1});await R.w(p,1500);
+ const h=await p.evaluate(async(pre)=>{const M=MENU34,K=M.K,out=[];const PK=PARKSC34;const Z=Object.keys(PK).map(k=>[k,PK[k].scn]).concat(['q_zy','q_en','q_ma','q_li','q_na','q_rv'].map(q=>[q,CARD36.prac(q)]));for(const [k,nm] of Z){const s=M.svg(nm,300,200);let f='';out.push(`<div><div class=c>${s}</div><b>${k} ${nm}</b></div>`)}return out.join('')},'');
+ const q=await p.context().newPage();await q.setViewportSize({width:1880,height:1000});await q.setContent('<style>body{margin:8px;display:grid;grid-template-columns:repeat(6,300px);gap:10px;font:14px sans-serif;background:#eee}.c{width:300px;height:200px;overflow:hidden;border-radius:18px}</style>'+h);await q.screenshot({path:'/tmp/cz/wk/_all.png',fullPage:true});await b.close()})();

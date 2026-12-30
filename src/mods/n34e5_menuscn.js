@@ -3,7 +3,10 @@
  * 大背景收 o.fy（地板從哪裡開始，0～1），主角站在地板上。用的人：n34e4_skin.js。不開瀏覽器看：node qa/v33/e33/rs.js 名字 寬x高 */
 (function(){if(typeof window.__ev!=='function')return;window.__ev('('+(function(){const MAIN=TRY=>{try{
 if(!window.MENU34){if(TRY<40)setTimeout(()=>MAIN(TRY+1),TRY<3?0:100);else console.log('n34e5: 少了 MENU34');return}
-const M=window.MENU34,K=M.K,SCN=M.SCN;const {n,E,C,R,P,L,T,F,G,GX,GR,GW,OP,SH,rng,lt,dk,sky,sun,cloud,hill,peak,flw,flower,tree,pine,palm,rope,flagT,house,mesa,wave,bush,gnd,specks,tufts,flws,star}=K;
+const M=window.MENU34,K=M.K,SCN=M.SCN;const {n,E,C,T,F,G,GX,GR,GW,OP,SH,rng,lt,dk,peak,flw,flower,pine,palm,rope,flagT,house,wave,specks,star}=K;
+/* 單色底的卡片（n36e2_cards.js）：window.__fl36＝畫面寬的時候，天空、草地、整片的牆和地板都不畫，只留主要的東西 */
+const fw=()=>+window.__fl36||0,fo=f=>(...a)=>fw()?'':f(...a),sky=fo(K.sky),hill=fo(K.hill),tree=fo(K.tree),bush=fo(K.bush),gnd=fo(K.gnd),tufts=fo(K.tufts),flws=fo(K.flws),mesa=fo(K.mesa),sun=(x,y,r)=>fw()&&r>6?'':K.sun(x,y,r),cloud=(x,y,k,...r)=>fw()&&k>.4?'':K.cloud(x,y,k,...r);
+const R=(x,y,w,h,f,...r)=>{const W=fw();return W&&(w>=W*.98||y===0&&h>W*.25&&f==='#FFFFFF')?'':K.R(x,y,w,h,f,...r)},P=(d,...r)=>fw()&&/^M-10[ .]/.test(d)&&(d.match(/[\d.]+/g)||[]).some(v=>+v>=fw()*.95)?'':K.P(d,...r),L=(d,c,...r)=>fw()&&c==='#D2B698'?'':K.L(d,c,...r);
 const cu=(W,H)=>{const w=W/H>1.15;return {w,u:w?H/100:W/100}};
 const pg=(W,H,o,a,b)=>{const p=H>W;return {p,u:p?W/390:Math.min(W/1000,H/600),f:H*(o&&o.fy||(p?a:b))}};
 const face=(x,y,k,c='#5A3A4A')=>T(x,y,k,C(-4,0,1.5,c)+C(4,0,1.5,c)+C(-3.5,-.5,.5,'#FFFFFF')+C(4.5,-.5,.5,'#FFFFFF')+L('M-2 3Q0 5 2 3',c,1)+E(-6.6,2.4,1.8,1.1,'#FF7FA0',OP(.5))+E(6.6,2.4,1.8,1.1,'#FF7FA0',OP(.5)));

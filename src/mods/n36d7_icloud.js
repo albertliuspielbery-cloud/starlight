@@ -146,23 +146,24 @@ const CLOUD='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 50 Q5 50 5
 const DEV={iPad:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="3" width="28" height="34" rx="4" fill="#5A4FB8"/><rect x="9" y="6" width="22" height="28" rx="2" fill="#BFE4FF"/></svg>',iPhone:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="3" width="18" height="34" rx="5" fill="#5A4FB8"/><rect x="13.500" y="7" width="13" height="26" rx="2" fill="#BFE4FF"/></svg>'};
 const HN=h=>h==='prince'?'小王子':'小公\u2060主';
 const kidLine=k=>`<li><b>${esc(k.n||'還沒取名字')}</b><span>${HN(k.h)}・第 ${k.c|0} 章第 ${k.l|0} 關・寶石 ${k.w|0} 顆</span></li>`;
+const lnH=()=>{const v=esc(lineOf());return window.SEG36L?SEG36L(v):v};
 const lineOf=()=>{if(H&&H.sync===false)return TX.bad;if(isOut())return TX.out;if(st.on)return st.last?'上次備份：'+when(st.last):TX.none;return LIST.some(b=>!b.mine)?TX.has:TX.sub};
 
 /* ---------- 家長專區：小卡、一列、資料頁 ---------- */
 const close=ov=>{try{hush()}catch(e){}ov.remove()};
 try{const _h=homeHub;homeHub=function(){const r=_h.apply(this,arguments);try{const ov=$a('.overlay').pop(),card=ov&&$1('.card.hub',ov);if(card&&!$1('.hrow[data-k="ic36"]',card)){
-  const b=document.createElement('button');b.className='hrow';b.dataset.k='ic36';b.innerHTML=`<span class="hic">${CLOUD}</span><span class="htx"><b>${TX.t}</b><small class="ic36ln">${esc(lineOf())}</small></span><i>›</i>`;b.onclick=()=>{pop();close(ov);page()};const x=$1('#hubx',card);x?x.before(b):card.appendChild(b);
+  const b=document.createElement('button');b.className='hrow';b.dataset.k='ic36';b.innerHTML=`<span class="hic">${CLOUD}</span><span class="htx"><b>${TX.t}</b><small class="ic36ln">${lnH()}</small></span><i>›</i>`;b.onclick=()=>{pop();close(ov);page()};const x=$1('#hubx',card);x?x.before(b):card.appendChild(b);
   const set=()=>{const s=$1('.hrow[data-k="set"]',card);if(s&&s.nextElementSibling!==b)s.after(b)};set();setTimeout(set,0);setTimeout(set,60);
   if(!st.on&&!st.ask&&!(H&&H.sync===false)){st.ask=1;put();const d=document.createElement('section');d.className='ic36ask';d.innerHTML=`<span class="ic36i">${CLOUD}</span><b>${TX.ask}</b><div class="row"><button class="btn small" type="button" data-a="1">${TX.see}</button><button class="btn2 small" type="button" data-a="0">${TX.later}</button></div>`;
    const h=$1('h2',card);let at=h;while(at&&at.nextElementSibling&&at.nextElementSibling.matches('p'))at=at.nextElementSibling;at?at.after(d):card.prepend(d);$a('[data-a]',d).forEach(q=>q.onclick=()=>{pop();if(q.dataset.a==='1'){close(ov);page()}else d.remove()})}
   list().then(paint,()=>{})}}catch(e){console.log('ic36 hub',e)}return r};window.__homeHub=homeHub}catch(e){}
 try{const _p=parentPanel;parentPanel=function(){const r=_p.apply(this,arguments);setTimeout(()=>{try{const c=$a('.overlay .s8card').pop();if(!c||$1('#ic36row',c))return;const d=document.createElement('div');d.id='ic36row';d.className='s8blk s8links';d.dataset.s8own='1';d.dataset.s8='data';d.style.order=5;
-  d.innerHTML=`<button class="s8link z7nb" type="button"><span><b>${TX.t}</b><small class="ic36ln">${esc(lineOf())}</small></span><i>›</i></button>`;$1('button',d).onclick=()=>{pop();const o=c.closest('.overlay');if(o)o.remove();page()};c.appendChild(d)}catch(e){console.log('ic36 data',e)}},0);return r}}catch(e){}
+  d.innerHTML=`<button class="s8link z7nb" type="button"><span><b>${TX.t}</b><small class="ic36ln">${lnH()}</small></span><i>›</i></button>`;$1('button',d).onclick=()=>{pop();const o=c.closest('.overlay');if(o)o.remove();page()};c.appendChild(d)}catch(e){console.log('ic36 data',e)}},0);return r}}catch(e){}
 
 /* ---------- 備份頁 ---------- */
 let PG=null;
 function note(){const a=[];if(H&&H.sync===false)return a;if(isOut())a.push(TX.outH);else{if(st.on&&st.err)a.push(/big|quota/.test(st.err)?TX.big:TX.err);if(st.on&&navigator.onLine===false)a.push(TX.net);if(!st.on&&LIST.some(b=>b.mine))a.push(TX.keep);if(H&&!H.signed)a.push(TX.may)}return a}
-function paint(){try{$a('.ic36ln').forEach(e=>{e.textContent=lineOf()});if(!PG||!PG.isConnected)return;const s=$1('.ic36st',PG),n=$1('.ic36no',PG),b=$1('.ic36b',PG);s.textContent=st.on||isOut()||H&&H.sync===false?lineOf():'';n.innerHTML=note().map(x=>`<p>${esc(x)}</p>`).join('');
+function paint(){try{$a('.ic36ln').forEach(e=>{e.innerHTML=lnH()});if(!PG||!PG.isConnected)return;const s=$1('.ic36st',PG),n=$1('.ic36no',PG),b=$1('.ic36b',PG);s.textContent=st.on||isOut()||H&&H.sync===false?lineOf():'';n.innerHTML=note().map(x=>`<p>${esc(x)}</p>`).join('');
  const k=st.on?'on':'off';if(b.dataset.k!==k){b.dataset.k=k;b.innerHTML=st.on?`<button class="btn" type="button" data-b="now">${TX.now}</button><button class="btn2" type="button" data-b="take">${TX.take}</button><button class="btn2" type="button" data-b="off">${TX.off}</button>`:`<button class="btn" type="button" data-b="on">${TX.on}</button><button class="btn2" type="button" data-b="take">${TX.take}</button>`;
   $a('[data-b]',b).forEach(q=>q.onclick=()=>act(q))}}catch(e){console.log('ic36 paint',e)}}
 async function act(q){pop();const k=q.dataset.b;if(k==='take'){close(PG);pick(false);return}
