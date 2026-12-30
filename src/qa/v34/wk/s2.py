@@ -18,6 +18,7 @@ try:
         time.sleep(.1)
         if w.js("return document.querySelectorAll('.h29pl .h29dr.open').length"):break
     time.sleep(.35);w.shot(O+t+'open.png');time.sleep(2)
+    w.ev("(()=>{S.from='title';show('park')})()");time.sleep(6);aud(w,t+'gate');go(w,'maze33',4);aud(w,t+'maze')
     for z in ('games','home','story'):
         w.ev("(()=>{document.querySelectorAll('.overlay').forEach(x=>x.remove());S.from='title';show('park')})()");time.sleep(.9);w.js("const t=document.querySelector('.gzt[data-z='+arguments[0]+']');t&&t.click()",z);time.sleep(3.5);w.js("document.querySelectorAll('.overlay,.coach,#toast').forEach(x=>x.remove())");aud(w,t+'z_'+z)
     go(w,'practice',2.6);aud(w,t+'prac')
