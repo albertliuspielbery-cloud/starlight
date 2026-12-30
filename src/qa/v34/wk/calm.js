@@ -1,0 +1,4 @@
+// 樣張：全部卡片的淡色版。node calm.js a
+const R=require('../fin/r2.js');(async()=>{const b=await R.launch();const p=await R.open(b,'c',{tod:'day',scale:1});await R.w(p,1500);await p.evaluate(x=>{window.__calm36=x},process.argv[2]||'a');
+ const h=await p.evaluate(()=>{const M=MENU34;return CALM36.list().map(k=>k).concat(Object.keys(CALM36.IQ)).map(k=>`<div><div class=c>${M.svg('y_'+k,300,200)}</div><b>${k}</b></div>`).join('')});
+ const q=await p.context().newPage();await q.setViewportSize({width:1880,height:1000});await q.setContent('<style>body{margin:8px;display:grid;grid-template-columns:repeat(6,300px);gap:10px;font:14px sans-serif;background:#eee}.c{width:300px;height:200px;overflow:hidden;border-radius:18px}</style>'+h);await q.screenshot({path:'/tmp/cz/wk/_calm.png',fullPage:true});console.log(p.errs);await b.close()})();
