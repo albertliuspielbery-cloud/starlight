@@ -36,7 +36,7 @@ SPEC={
  10:('single','map',1,'75 章故事\n{一步一步慢慢走}','身體、動物、交通、世界、交朋友，每章一個主題','75 chapters,\n{one step at a time}','Animals, the body, the world, friendship and more'),
 }
 WISHC={'iphone':((18,108,422,700),(20,60,420,700)),'ipad':((14,560,1018,1180),(200,200,832,1100))}   # 拍好以後照實際畫面調
-HOMEC={'iphone':(18,108,422,938),'ipad':(18,124,1014,1358)}
+HOMEC={'iphone':(18,108,422,938),'ipad':(18,131,1014,1358)}
 BAD=re.compile('免費|NT\\$|\\$|價格|星光少女|星光樂團|星光樂園|free|price',re.I)
 BG_TOP=(255,246,232);BG_BOT=(236,228,255)
 INK=(52,36,130);ACC=(222,72,140);SUBC=(105,88,170);FOOT=(130,120,170)
@@ -139,7 +139,7 @@ def compose(dev,lang,n):
         framed(im,inset.resize((iw,ih),Image.LANCZOS),ix,iy,int(iw*0.06),max(8,W//130),rot=-3)
         pill(im,ix+iw*0.5,iy-int(fs*0.42),(lz,le)[li],int(fs*0.46),'c')
     elif kind=='wish':  # 3.4 第 4 張：晚上的房間掛著願望星（iPad 畫面整間）＋爸媽送星星的卡片（iPhone 畫面）
-        mk,ik,_,lz,le=what;b=max(8,W//130);a=crop3(mk,(17,142,1015,1312),'ipad');q=crop3(ik,(32,103,408,632));bottom=H-int(H*0.03)
+        mk,ik,_,lz,le=what;b=max(8,W//130);a=crop3(mk,(17,142,1015,1312),'ipad');q=crop3(ik,(34,135,406,662));bottom=H-int(H*0.03)
         if dev=='iphone':
             avail=bottom-y0;h2=int(avail*0.47);w2=int(q.width*h2/q.height);h1=int(avail*0.62);w1=int(a.width*h1/a.height)
             if w1>W*0.92:w1=int(W*0.92);h1=int(a.height*w1/a.width)
@@ -154,9 +154,11 @@ def compose(dev,lang,n):
         pill(im,x2+w2/2,y2-int(fs*0.42),(lz,le)[li],int(fs*0.46),'c')
     elif kind=='duo2':  # 3.4 第 9 張：白天的家、晚上的後院
         b=max(8,W//130);bottom=H-int(H*0.03);A=[crop3(k,HOMEC[dev],dev) for k in what]
-        if dev=='iphone':w1=int(W*0.6);h1=int(A[0].height*w1/A[0].width);P=[(W-int(W*0.05)-w1,y0,1.5),(int(W*0.05),bottom-h1,-1.5)]
-        else:w1=int(W*0.56);h1=int(A[0].height*w1/A[0].width);P=[(W-int(W*0.04)-w1,y0,1.5),(int(W*0.04),bottom-h1,-1.5)]
-        for (x,y,r_),s_ in zip(P,A):framed(im,s_.resize((w1,h1),Image.LANCZOS),x,y,int(w1*0.05),b,rot=r_)
+        # 7.4.1（12/30）：家裡重新畫過，白天的家放前面看完整；晚上的後院在左上，主角和里歐都看得到
+        r1,r2=(0.6,0.72) if dev=='iphone' else (0.62,0.57);nt=crop3(what[1],HOMEC['ipad'],'ipad');w1=int(W*r1);h1=int(A[0].height*w1/A[0].width);w2=int(W*r2);h2=int(nt.height*w2/nt.width)
+        ny=y0+int(H*0.012) if dev=='iphone' else max(y0,bottom-h1-int(h2*0.345))   # iPad：右邊「寵物遊戲室」的名牌剛好在房子後面，不露一半；手機：整塊名牌都露出來
+        framed(im,nt.resize((w2,h2),Image.LANCZOS),int(W*0.045),ny,int(w2*0.05),b,rot=1.5)
+        framed(im,A[0].resize((w1,h1),Image.LANCZOS),W-int(W*0.045)-w1,bottom-h1,int(w1*0.05),b,rot=-1.2)
     elif kind=='heart':  # 第 4 張：故事圖＋題目卡
         mk,ik,ibox,lz,le=what;b=max(8,W//130);q=crop3(ik,ibox);bottom=H-int(H*0.03)
         a=crop3(mk,(24,196,416,632)) if dev=='iphone' else crop3(mk,(22,500,1010,1096),'ipad');r2=.94 if dev=='iphone' else .62
