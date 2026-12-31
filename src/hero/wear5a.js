@@ -136,14 +136,16 @@ V.lacegl=I=>{const F=I.L([[0,'#FFFFFF'],[1,'#EBE2FA']]),K='#C9B8E6',hold=!!((win
  return `<g transform="translate(37 113)">${op1}</g>`+cuff(37)+`<g transform="translate(84 113)">${hold?fi:`<g transform="scale(-1 1)">${op1}</g>`}</g>`+cuff(84)};
 /* ---------- 公主的鞋子 ---------- */
 const X=AC.shoe,shoe=W5.kit.shoe;
-X.glass=I=>shoe(I,'#BFEAFA',{sole:'#8FD0F0',in:I=>S('M-3.6 -2Q-1 -4.4 3 -3.4','#FFFFFF',1.4,.95)+at(5.4,-3.6,P(spk(2.2),'#FFFFFF'))+gem(I,.6,-2.4,1.7,'#FFFFFF')});
+// 有跟的鞋：玻璃鞋、金色舞鞋
+const pump=(I,c,o={})=>[0,1].map(i=>{const x=66.9,q=P(`M${x-6.4} 157.4C${x-5.6} 156.2 ${x-4.2} 156.6 ${x-3.4} 158.2C${x-2} 161.2 ${x+.2} 162.8 ${x+3} 163.2C${x+6.6} 163.6 ${x+10} 165 ${x+11.2} 167.2C${x+11.8} 168.8 ${x+10.8} 169.8 ${x+9.2} 169.8H${x+3.8}C${x+.4} 169.8 ${x-1.6} 167.6 ${x-2.9} 165.2L${x-3.5} 170.6H${x-6.1}L${x-5.7} 163.6Z`,I.L([[0,lt(c,.7)],[.5,c],[1,dk(c,.55)]],0,0,.6,1),` stroke="${dk(c,.9)}" stroke-width=".5" stroke-linejoin="round"${o.a?` fill-opacity="${o.a}"`:''}`)+P(`M${x-2.6} 165.8C${x-1.2} 168 ${x+.8} 169.4 ${x+3.8} 169.8H${x+9.2}C${x+10.2} 169.8 ${x+11} 169.4 ${x+11.3} 168.6C${x+8} 168.8 ${x+2.4} 168.8 ${x-2.6} 165.8Z`,dk(c,.7),op(.4))+S(`M${x-5.2} 159.4C${x-5} 161.4 ${x-4.6} 162.8 ${x-4} 164`,'#fff',1.1,.85)+S(`M${x+2} 164.6C${x+5} 164.8 ${x+7.4} 165.6 ${x+9} 166.8`,'#fff',1.4,.9)+(o.in?at(x+1.2,163,o.in(I)):'')+at(x+8.4,162.6,P(spk(2.5),'#FFFFFF'));return `<g><path d="M${i?67:53} 165h0"/>${i?q:M(q)}</g>`}).join('');
+X.glass=I=>pump(I,'#C2ECFB',{a:.8,in:I=>gem(I,0,0,2.1,'#6FD8F4')});
 X.balletshoe=I=>shoe(I,'#FFB3D9',{sole:'#D9709E'})+[53.4,66.6].map(x=>S(`M${x-3.8} 161.4L${x+3.8} 152.4M${x+3.8} 161.4L${x-3.8} 152.4M${x-3.8} 151.6Q${x} 153.2 ${x+3.8} 151.6`,'#FF8FC4',1.4)+bowT(I,x,151,.32,'#FF6FAE')).join('');
 X.starboot=I=>shoe(I,'#8A6CE0',{h:17,top:'#FFFFFF',sole:'#4A2E9A',in:I=>star(I,-.6,8.4,3)+S('M-4.4 13.4Q0 14.6 4.6 13.4','#C9B8FF',1)});
 X.rainboot=I=>shoe(I,'#FFD03A',{h:17,top:'#FFF0A8',sole:'#C98A1E',in:I=>at(-.6,8.4,P('M0 -3.4C2 -.6 2.6 .8 2.6 2C2.6 3.6 1.4 4.6 0 4.6C-1.4 4.6 -2.6 3.6 -2.6 2C-2.6 .8 -2 -.6 0 -3.4Z','#8FD8FF')+C(-.8,1.8,.7,'#fff'))});
 X.heartsandal=I=>shoe(I,'#FFB6C4',{sole:'#D9607E',strap:'#FF6F92',in:I=>heart(I,1.6,-3.4,2.5,'#FF4F7F')});
 X.sneaker=I=>shoe(I,'#FFFFFF',{sock:'#FFFFFF',sy:152,lace:'#6FB4F6',sole:'#4FA0E8',in:I=>star(I,5.4,-1.8,1.7,'#4FA0E8')});
 X.strawflat=I=>shoe(I,'#FF5A74',{sole:'#A8283E',in:I=>[[-2,-1.6],[1,-3],[4,-1.4],[1.4,.2],[6.4,.4]].map(q=>E(q[0],q[1],.5,.75,'#FFF0B0')).join('')+leaf(I,-2.6,-4.4,1.7,-40)+leaf(I,.6,-5,1.7,20)});
-X.goldshoe=I=>shoe(I,'#FFCB45',{sole:'#C97F1E',in:I=>at(4.6,-3.2,P(spk(2.6),'#FFFFFF'))+S('M-3.4 -1.4Q0 -3.6 4 -2','#FFF6CC',1.2,.9)+C(-.4,-2.8,1.1,'#FF6F9E')});
+X.goldshoe=I=>pump(I,'#FFC93F',{in:I=>at(0,0,bowT(I,0,0,.26,'#FF6F9E'))});
 X.rainbowshoe=I=>shoe(I,'#FFFFFF',{sole:'#B79CF6',in:I=>['#FF7A8A','#FFB04A','#FFE05A','#7FDFA0','#6FB8F6'].map((c,i)=>S(`M${n(-3.8+i*2.1)} ${n(1-i*.1)}Q${n(-3+i*2.1)} ${n(-4+i*.4)} ${n(-1.4+i*2)} ${n(-4.2+i*.5)}`,c,1.9)).join('')});
 X.flowerboot=I=>shoe(I,'#6FCB94',{h:16,top:'#FFFFFF',sole:'#2F8456',in:I=>daisy(I,-.8,6.4,2.7)+sakura(I,2.4,10.4,2.1,'#FF9FC2')+daisy(I,4.8,13.6,1.8,'#FFE79A')});
 /* ---------- 王子的鞋子（照王子腳的形狀，左腳畫好再翻過去） ---------- */

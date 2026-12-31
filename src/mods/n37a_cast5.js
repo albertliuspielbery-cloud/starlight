@@ -2,6 +2,8 @@
  * 只換圖，不改玩法、台詞、存檔。window.C5off=1（載入前）看改之前的樣子。 */
 (function(){if(typeof window.__ev!=='function')return;window.__ev('('+(function(){
 try{(()=>{const K=window.CAST5;if(!K||!K.headIn||window.C5off)return;const G=window;
+ // 塗色本的企鵝、鴿子頁照舊圖的線稿（編號不變，已經塗好的顏色才不會跑掉）：換圖之前先記下來
+ try{window.__p5old={penguin:ICONART['🐧'],pigeon:animal('pigeon','')}}catch(e){console.log('p5old',e)}
 const {A,Z,star,heart,g2,g3,g5,FIT,HAT,scarf,bow,CF,SP,ink,paw,band,cloth,btns,face}=K,{P,S,E,C,op,n,mx,tone,cl}=A,XS=Z.XS;
 const svg=(k,s,cls='',ex='')=>`<svg viewBox="0 0 100 100" aria-hidden="true" class="g25body g25${k} a5 c5${cls?' '+cls:''}"${ex}>${s}</svg>`;
 const one=f=>{const I=Z.mk(),s=f(I);return I.def()+s};

@@ -329,7 +329,7 @@ const svg=(k,a,acc)=>{const I=mk();let o=null,d='';if(acc){const u=nid();let x='
  const r=ART[k](I,o||{});return `<svg viewBox="${r.vb}"${a?' '+a:''} aria-hidden="true">${d}${I.def()}${r.main}</svg>`};
 return {ART,DEFS,HD,XS,openMo,mk,svg,get off(){return OFF},set off(v){OFF=v},on:k=>!OFF&&!!ART[k],h:{P,S,E,C,G,op,mir,eye,eyes,blush,cl,SHA}}})();
 /* ---- 接到遊戲 ---- */
-const P5OLD={penguin:()=>ICONART['🐧'],pigeon:()=>animal('pigeon','')},P5NOD=['unicorn','fox','moonrabbit','swan','dino','dragon'];
+const P5OLD={penguin:()=>window.__p5old&&__p5old.penguin||ICONART['🐧'],pigeon:()=>window.__p5old&&__p5old.pigeon||animal('pigeon','')},P5NOD=['unicorn','fox','moonrabbit','swan','dino','dragon'];
 // 1) 配件另外疊上去的寵物（含小鴿子、企鵝、海豚、青鳥）：圖庫換成「每次現畫」，外面的配件、成長、動作照舊
 ['kitty','puppy','owlet','piggy','fawn','teddy','frogprince','pupshiba','leopardcat','penguin','dolphin','bluebird','pigeon'].forEach(k=>{try{const key='pet:'+k,had=ICONPET[k],old=had?ICONART[had]:null;
  Object.defineProperty(ICONART,key,{configurable:true,enumerable:true,get(){return PET5.on(k)?PET5.svg(k,''):(old||P5OLD[k]())}});
