@@ -1,0 +1,4 @@
+const R=require('/home/claude/w/s7/qa/v34/fin/r2.js'),fs=require('fs');(async()=>{const b=await R.launch();const p=await R.open(b,'c',{hero:'princess',tod:'day'});await R.w(p,900);
+const K=await R.ev(p,`Object.keys(ICONART)`);const S=await R.ev(p,`Object.keys(ICONART).map(k=>{let s='';try{s=String(art(k)||'')}catch(e){}return s})`);const seen={},U=[];S.forEach((s,i)=>{const h=s.replace(/\bid="[^"]+"|url\([^)]*\)|href="[^"]*"/g,'');if(!s||seen[h]){if(seen[h])seen[h].push(K[i]);return}seen[h]=[K[i]];U.push([seen[h],s])});
+const st=U.map(([k,s])=>({k,len:s.length,grad:(s.match(/<(linear|radial)Gradient/g)||[]).length,url:(s.match(/url\(/g)||[]).length,shapes:(s.match(/<(path|circle|ellipse|rect|polygon|line)/g)||[]).length}));
+fs.writeFileSync('/tmp/cz/aud/rv/icst.json',JSON.stringify(st));console.log('鍵',K.length,'不重複',U.length);const f=st.filter(x=>!x.grad&&!x.url);console.log('完全平塗',f.length,'少於8個形狀',st.filter(x=>x.shapes<8).length);await b.close()})()
