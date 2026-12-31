@@ -126,10 +126,10 @@ const HEART=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34 C8 26 4
 const mixH=(a,b,t)=>{const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const P=p(a),Q=p(b);return '#'+P.map((v,i)=>Math.round(v+(Q[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const SEA2={shark:{c:'#A9BED2',c2:'#7891AC',face:'#FFFFFF'},orca:{c:'#56627E',c2:'#343E58',face:'#FFFFFF'}};
 const dolC=['#9CC8F0','#6EA2DC'];
-function sea2(id,st){const A=SEA2[id];if(!A)return '';let v=call0('dental','dolphin',st);if(!v)return '';
+function sea2(id,st){const A=SEA2[id];if(!A)return '';const n5=window.D5&&!window.C5off;let v='';if(n5)D5.as=id;try{v=call0('dental','dolphin',st)}finally{if(n5)D5.as=null}if(!v)return '';
  const map={[dolC[0].toLowerCase()]:A.c,[dolC[1].toLowerCase()]:A.c2,'#e8f4ff':A.face};[.2,.25,.3,.35,.4].forEach(t=>{map[mixH(dolC[0],'#FFFFFF',t)]=mixH(A.c,'#FFFFFF',id==='orca'?t*.6:t)});
  if(id==='orca')map[mixH(dolC[0],'#FFFFFF',.2)]='#F4F7FB';
- v=v.replace(/#[0-9A-Fa-f]{6}/g,m=>map[m.toLowerCase()]||m).replace(/a32xdent-dolphin/g,'a32xdent-'+id);
+ v=v.replace(/#[0-9A-Fa-f]{6}/g,m=>map[m.toLowerCase()]||m).replace(/a32xdent-dolphin/g,'a32xdent-'+id);if(n5)return v;
  const h=/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="url\(#[^)]*\)"[^>]*\/>/.exec(v);if(!h)return v;const x=+h[1],y=+h[2],r=+h[3],f=z=>z.toFixed(1);
  const fin=`<path d="M${f(x-r*.3)} ${f(y-r*.84)} Q${f(x-r*.02)} ${f(y-r*1.42)} ${f(x+r*.34)} ${f(y-r*(id==='orca'?1.56:1.4))} Q${f(x+r*.14)} ${f(y-r*1.16)} ${f(x+r*.34)} ${f(y-r*.84)}Z" fill="${A.c2}"/>`;
  const side=[-1,1].map(q=>id==='orca'?`<ellipse cx="${f(x+q*r*.42)}" cy="${f(y-r*.24)}" rx="${f(r*.25)}" ry="${f(r*.31)}" fill="#FFFFFF" transform="rotate(${q*18} ${f(x+q*r*.42)} ${f(y-r*.24)})"/>`
@@ -335,7 +335,7 @@ SCREENS.dent32=function(){const g0=gate();if(g0==='ch'||g0==='app'){setTimeout((
  function end(P){if(!live())return;let n=0;try{n=gems()}catch(e){}
   const left=STL.map((b,i)=>i).filter(i=>!kHas(STL[i][0]));const gi=left.length?pk(left):-1;
   if(gi>=0){try{if(window.KEEP29&&KEEP29.add)KEEP29.add('dent32',STL[gi][0],{name:STL[gi][1],svg:stSVG(gi)})}catch(e){console.log('dt32 keep',e)}}
-  stage.innerHTML=`<div class="dt32end">${venue()==='sea'?seaBG():roomBG()}${P?`<span class="dt32ep">${call('dental',P[0],'smile')||body(P,'smile')}</span>`:''}<div class="dt32ec"><h3>${esc(T('DT32_done'))}</h3>${gi>=0?`<div class="dt32nb1">${stSVG(gi)}<small>${esc(STL[gi][1])}</small></div><p>${esc(T('DT32_newst'))}</p>`:`<p>${esc(T('DT32_allst'))}</p>`}
+  stage.innerHTML=`<div class="dt32end">${venue()==='sea'?seaBG():roomBG()}${P?`<span class="dt32ep">${window.D5&&!window.C5off&&D5.full&&D5.full(P[0])||call('dental',P[0],'smile')||body(P,'smile')}</span>`:''}<div class="dt32ec"><h3>${esc(T('DT32_done'))}</h3>${gi>=0?`<div class="dt32nb1">${stSVG(gi)}<small>${esc(STL[gi][1])}</small></div><p>${esc(T('DT32_newst'))}</p>`:`<p>${esc(T('DT32_allst'))}</p>`}
    <p class="dt32gem">${typeof gem==='function'?gem('#7FD8FF'):''}<span>＋${n}</span></p><div class="dt32eb"><button class="btn dt32again">再玩一次</button><button class="btn2 dt32home">回遊樂園</button></div></div></div>`;
   try{if(!calm)confetti()}catch(e){}sayA([T('DT32_done'),{pause:250},gi>=0?T('DT32_newst'):T('DT32_allst'),{pause:250},T('DT32_tip')]);
   $('.dt32again',stage).onclick=()=>{SX('pop');hush();menu()};$('.dt32home',stage).onclick=()=>{tok++;hush();go('park')}}

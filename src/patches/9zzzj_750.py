@@ -22,3 +22,6 @@ rep("${RD40.sleeveDefs(g,D)}${IDOL.jacketDefs(g,D)}</defs>${BACK[look.back]||''}
 rep(" ${skirt}</g>${({ball:"," ${skirt}${window.W5?W5.jobS(look.dress):''}</g>${({ball:")
 rep(" ${RD40.pArms(g,sk)}\n ${RD40.pSleeves(g,D)}"," ${window.W5?W5.jobG(look.dress,g,D):''}${RD40.pArms(g,sk)}\n ${RD40.pSleeves(g,D)}")
 rep("${collar}${RD40.bNeck(g,sk)}${hood||H.back}","${collar}${RD40.bNeck(g,sk)}${F.s51&&F.s51.t==='coat'&&window.W5&&W5.on()?W5.collarB():''}${hood||H.back}")
+# 主角的關節（跳舞、跟著做動作）是照公主、王子的畫法原文切開的：上面改了畫法，切開的位置也要跟著改，不然整組動作會關掉
+rep("""["${BACK[look.back]||''}${BF42.shoeShadow(g)}<g class=\\"breathe\\">\\n ${HB[hs]||HB.long}", W('back',"${BACK[look.back]||''}")""","""["${look.back&&window.W5&&W5.backG(look.back)||BACK[look.back]||''}${BF42.shoeShadow(g)}<g class=\\"breathe\\">\\n ${HB[hs]||HB.long}", W('back',"${look.back&&window.W5&&W5.backG(look.back)||BACK[look.back]||''}")""")
+rep("""['${collar}${RD40.bNeck(g,sk)}',W('body','${collar}${RD40.bNeck(g,sk)}')]""","""["${collar}${RD40.bNeck(g,sk)}${F.s51&&F.s51.t==='coat'&&window.W5&&W5.on()?W5.collarB():''}",W('body',"${collar}${RD40.bNeck(g,sk)}${F.s51&&F.s51.t==='coat'&&window.W5&&W5.on()?W5.collarB():''}")]""")

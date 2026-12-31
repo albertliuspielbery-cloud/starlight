@@ -47,6 +47,8 @@ function extra(I,q,o){let f=null;
  else if(q.vest)f=FIT.vest(I,q.vest);else if(q.apron)f=FIT.apron(I,q.apron);return f}
 // 平常的樣子：不穿工作服、不戴帽子（px＝身上、背上的東西也是衣服；kf＝front 是身體的一部分）
 const PLAIN=o=>Object.assign({},o,{fit:o.p31?I=>FIT.overall(I,o.p31):null,hat:null,nk:null,hx:o.khx?o.hx:null,front:o.kf?o.front:null},o.px?{on:null,back:null}:{});
+// 海豚、鯊魚、虎鯨：鰭當手、尾鰭當腳
+const flip=(I,x0,y0,x1,y1,T)=>{const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,px=-uy,py=ux,w=5.2,mx0=(x0+x1)/2,my0=(y0+y1)/2,ex=x1+ux*3.4,ey=y1+uy*3.4;return P(`M${n(x0+px*w)} ${n(y0+py*w)}Q${n(mx0+px*w*1.5)} ${n(my0+py*w*1.5)} ${n(ex)} ${n(ey)}Q${n(mx0-px*w*1.5)} ${n(my0-py*w*1.5)} ${n(x0-px*w)} ${n(y0-py*w)}Q${n(x0-ux*4)} ${n(y0-uy*4)} ${n(x0+px*w)} ${n(y0+py*w)}Z`,g2(I,T.b,T.d))+S(`M${n(x0+px*w*.4)} ${n(y0+py*w*.4)}Q${n(mx0+px*w*.7)} ${n(my0+py*w*.7)} ${n(x1-ux*3)} ${n(y1-uy*3)}`,'#fff',1.3,.4)};
 function body(k,pose,q={}){const o=q.plain?PLAIN(CF[k]):CF[k],I=Z.mk();pose=HP[pose]?pose:'stand';const sit=pose==='sit',H=q.hands||HP[pose],T=tone(o.c,o.c2),wave=pose==='wave';
  const F=extra(I,q,o)||(q.fitF?q.fitF(I,T,pose):o.fit?o.fit(I,T,pose):{}),AT=F.sl?tone(F.sl,mx(F.sl,ink,.16)):o.armC?tone(o.armC,mx(o.armC,o.c2,.4)):T,pc=o.paw||o.belly||o.c,PT=tone(pc),PC=g2(I,PT.l,PT.b),fc=F.sh||o.foot||o.c2,FT=tone(fc),FF=g2(I,mx(fc,'#FFFFFF',.18),FT.d),LT=F.pt?tone(F.pt):tone(o.leg||o.c2);
  let d=J('sh',E(50,95.4,sit?26:22,3.1,SHA,op(.17)));if(sit)d+='<g transform="translate(0 5)">';
@@ -54,8 +56,8 @@ function body(k,pose,q={}){const o=q.plain?PLAIN(CF[k]):CF[k],I=Z.mk();pose=HP[p
  if(o.back)d+=o.back(I,T,pose);
  const tl=o.tail?(typeof o.tail==='string'?TL[o.tail](I,T):o.tail(I,T)):TAIL[o.h]?TAIL[o.h](I,T):'';if(tl)d+=`<g class="g25tl z5j z5j-tl">${tl}</g>`;
  const leg=x=>P(`M${x-5} 80C${x-5.6} 86 ${x-5} 90 ${x-4.6} 92H${x+4.6}C${x+5} 90 ${x+5.6} 86 ${x+5} 80Z`,I.V([[0,LT.d],[.5,LT.b],[1,LT.b]],78,93));
- if(!sit)d+=J('lL',leg(41)+foot(I,40,91.2,FF,FT.ln,!!F.sh))+J('lR',leg(59)+foot(I,60,91.2,FF,FT.ln,!!F.sh));
- const lo=i=>limb(I,i?65:35,60,H[i][0],H[i][1],AT,PC,PT.ln,{hip:pose==='hip',cuff:F.cuff,edge:F.edge}),aL=J('aL',lo(0)),aR=J('aR',lo(1)),back2=(pose==='stand'||pose==='down')&&!q.hands||(pose==='sit'&&!q.hands&&0),back1=back2||['wave','point','mic','side','stop'].includes(pose)||(pose==='stand'&&!!q.hands&&H[0][0]<33);
+ if(o.fluke)d+=J('lL',o.fluke(I,T));else if(!sit)d+=J('lL',leg(41)+foot(I,40,91.2,FF,FT.ln,!!F.sh))+J('lR',leg(59)+foot(I,60,91.2,FF,FT.ln,!!F.sh));
+ const lo=i=>o.fluke?flip(I,i?65:35,60,H[i][0],H[i][1],T):limb(I,i?65:35,60,H[i][0],H[i][1],AT,PC,PT.ln,{hip:pose==='hip',cuff:F.cuff,edge:F.edge}),aL=J('aL',lo(0)),aR=J('aR',lo(1)),back2=(pose==='stand'||pose==='down')&&!q.hands||(pose==='sit'&&!q.hands&&0),back1=back2||['wave','point','mic','side','stop'].includes(pose)||(pose==='stand'&&!!q.hands&&H[0][0]<33);
  if(back1)d+=aL;if(back2)d+=aR;
  // 身體
  let b=P(o.TB||TB,g5(I,T,.38,.2,.9));const tb=o.TB||TB,covered=!!F.bd,fur1=!F.bd&&F.over;
@@ -67,7 +69,7 @@ function body(k,pose,q={}){const o=q.plain?PLAIN(CF[k]):CF[k],I=Z.mk();pose=HP[p
  if(q.bag)b+=S('M38.6 52.6C36.6 60 36.6 70 37.6 78M61.4 52.6C63.4 60 63.4 70 62.4 78',mx(q.bag,ink,.12),3.4)+S('M38 54C36.6 61 36.4 68 37 74','#fff',.9,.4);
  d+=J('bd',b);
  // 坐著：兩隻腳往前伸，看得到腳底
- if(sit)d+=[-1,1].map(s=>{const X=v=>n(50+s*v),sole=F.sh?mx(fc,'#FFFFFF',.2):mx(pc,'#FF9FB4',.34);return P(`M${X(6)} 88.4C${X(6.6)} 82.6 ${X(12)} 79.4 ${X(17)} 80.6C${X(22)} 82 ${X(24)} 86 ${X(23)} 90C${X(18)} 91.4 ${X(10)} 91 ${X(6)} 88.4Z`,I.V([[0,LT.b],[1,LT.d]],80,92))+`<g transform="rotate(${s*-12} ${X(18.4)} 85)">`+E(+X(18.4),85,7.4,7.8,FF)+E(+X(18.4),86.8,3.8,3.5,sole,op(.8))+(F.sh?'':[-4.1,0,4.1].map((a,i)=>E(+X(18.4)+a,i===1?80.4:81.6,1.5,1.8,sole,op(.8))).join(''))+E(+X(18.4)-3.4,80.4,2,1,'#fff',op(.45))+'</g>'}).join('');
+ if(sit&&!o.fluke)d+=[-1,1].map(s=>{const X=v=>n(50+s*v),sole=F.sh?mx(fc,'#FFFFFF',.2):mx(pc,'#FF9FB4',.34);return P(`M${X(6)} 88.4C${X(6.6)} 82.6 ${X(12)} 79.4 ${X(17)} 80.6C${X(22)} 82 ${X(24)} 86 ${X(23)} 90C${X(18)} 91.4 ${X(10)} 91 ${X(6)} 88.4Z`,I.V([[0,LT.b],[1,LT.d]],80,92))+`<g transform="rotate(${s*-12} ${X(18.4)} 85)">`+E(+X(18.4),85,7.4,7.8,FF)+E(+X(18.4),86.8,3.8,3.5,sole,op(.8))+(F.sh?'':[-4.1,0,4.1].map((a,i)=>E(+X(18.4)+a,i===1?80.4:81.6,1.5,1.8,sole,op(.8))).join(''))+E(+X(18.4)-3.4,80.4,2,1,'#fff',op(.45))+'</g>'}).join('');
  if(q.outfit)d+=q.outfit;
  if(!back1)d+=aL;if(!back2)d+=aR+(wave&&!q.nomo?waveM(79,41):'');
  if(q.item)d+=`<g transform="translate(50 70)">${q.item}</g>`+(pose==='hold'?H.map(([x,y])=>C(x,y,4,PC)+E(x-1.2,y-1.4,1.3,.9,'#fff',op(.55))).join(''):'');
