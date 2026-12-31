@@ -48,12 +48,17 @@ def pages(path):
     return out
 
 
-def shots(sid):
-    """這一組截圖，照商店上的順序：[(id, 檔案指紋, 狀態)]"""
+mine = {}   # 這次自己傳上去的：id → 檔案指紋（Apple 的清單要過一會才看得到指紋，2026-12-31 因此重傳了三次）
+
+
+def shots(sid, want):
+    """這一組截圖，照商店上的順序：[(id, 檔案指紋, 狀態)]。Apple 還沒給指紋時，用檔名和大小認。"""
+    size = {(os.path.basename(f), os.path.getsize(f)): m for f, m in want}
+    mark = lambda i, a: mine.get(i) or a.get('sourceFileChecksum') or size.get((a.get('fileName'), a.get('fileSize')))
     d = {x['id']: x['attributes'] for x in pages(f'/v1/appScreenshotSets/{sid}/appScreenshots?limit=50')}
     ids = [x['id'] for x in pages(f'/v1/appScreenshotSets/{sid}/relationships/appScreenshots?limit=50')]
     ids = [i for i in ids if i in d] + [i for i in d if i not in ids]
-    return [(i, d[i].get('sourceFileChecksum'), (d[i].get('assetDeliveryState') or {}).get('state')) for i in ids]
+    return [(i, mark(i, d[i]), (d[i].get('assetDeliveryState') or {}).get('state')) for i in ids]
 
 
 def put(op, b):
@@ -76,6 +81,7 @@ def upload(sid, f):
         put(op, b)
     call('PATCH', f'/v1/appScreenshots/{r["id"]}', {'data': {'type': 'appScreenshots', 'id': r['id'],
          'attributes': {'uploaded': True, 'sourceFileChecksum': hashlib.md5(b).hexdigest()}}})
+    mine[r['id']] = hashlib.md5(b).hexdigest()
     return r['id']
 
 
@@ -107,7 +113,7 @@ def fix(sid, cur, want):
         if m not in keep:
             print('   補傳', f); keep[m] = upload(sid, f)
     ids = [keep[m] for m in names]
-    if [i for i, _, _ in shots(sid)] != ids:
+    if [i for i, _, _ in shots(sid, want)] != ids:
         call('PATCH', f'/v1/appScreenshotSets/{sid}/relationships/appScreenshots', {'data': [{'type': 'appScreenshots', 'id': i} for i in ids]})
         print('   順序排好')
 
@@ -132,14 +138,14 @@ def main(ver, mode):
             if not sid and mode == 'fix':
                 sid = call('POST', '/v1/appScreenshotSets', {'data': {'type': 'appScreenshotSets', 'attributes': {'screenshotDisplayType': typ},
                            'relationships': {'appStoreVersionLocalization': {'data': {'type': 'appStoreVersionLocalizations', 'id': l['id']}}}}})['data']['id']
-            cur = shots(sid) if sid else []; d = diff(cur, want); did = ''
+            cur = shots(sid, want) if sid else []; d = diff(cur, want); did = ''
             if d and mode == 'fix':
                 did = d
                 for k in range(3):
                     if '還在處理' not in d:
                         print(f'{L} {kind}：{d}，補好'); fix(sid, cur, want)
                     for _ in range(40):   # 等 Apple 處理完，最多 10 分鐘
-                        cur = shots(sid); d = diff(cur, want)
+                        cur = shots(sid, want); d = diff(cur, want)
                         if '還在處理' not in d:
                             break
                         time.sleep(15)
@@ -163,6 +169,9 @@ def main(ver, mode):
         bad += not ok
         tc = at.get('previewFrameTimeCode')
         out.append(f'{"" if ok else "⚠ "}{L} 影片：{len(mv)} 支，' + ('跟 repo 一樣' if ok else '跟 repo 不一樣或還在處理') + f'，封面 {tc}' + ('' if tc == COVER else f'（想要的是 {COVER}）'))
+    for i, m in mine.items():
+        a = call('GET', f'/v1/appScreenshots/{i}')['data']['attributes']
+        print('  自己傳的', a.get('fileName'), a.get('fileSize'), (a.get('assetDeliveryState') or {}).get('state'), '指紋', '對' if a.get('sourceFileChecksum') == m else a.get('sourceFileChecksum'))
     print('\n'.join(out)); print('::notice title=截圖和影片核對::' + '%0A'.join(out))
     return 1 if bad and mode == 'fix' else 0
 

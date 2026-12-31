@@ -115,8 +115,10 @@ for l in call('GET', f'/v1/appStoreVersions/{v["id"]}/appStoreVersionLocalizatio
     for st in sets.get('data', []):
         ids = [x['id'] for x in (st['relationships']['appScreenshots'].get('data') or [])]
         kind = 'ipad' if 'IPAD' in st['attributes']['screenshotDisplayType'] else 'iphone'
-        loc = [hashlib.md5(open(f, 'rb').read()).hexdigest() for f in sorted(glob.glob(f'appstore/screenshots/{a["locale"]}/{kind}-*.png'))]
-        got = [byid[i]['attributes'].get('sourceFileChecksum') if i in byid else None for i in ids]
+        fs = sorted(glob.glob(f'appstore/screenshots/{a["locale"]}/{kind}-*.png'))
+        loc = [hashlib.md5(open(f, 'rb').read()).hexdigest() for f in fs]
+        size = {(os.path.basename(f), os.path.getsize(f)): m for f, m in zip(fs, loc)}   # 剛傳上去的，Apple 可能還沒給指紋，用檔名和大小認
+        got = [(lambda z: z.get('sourceFileChecksum') or size.get((z.get('fileName'), z.get('fileSize'))))(byid[i]['attributes']) if i in byid else None for i in ids]
         if got != loc:
             out.append(f'⚠ {a["locale"]} {kind} 截圖跟 repo 不一樣：' + ' '.join('對' if i < len(loc) and g == loc[i] else (f'應在第 {loc.index(g) + 1}' if g in loc else '舊的') for i, g in enumerate(got)))
     done = lambda L: sum(((x['attributes'].get('assetDeliveryState') or {}).get('state')) == 'COMPLETE' for x in L)
