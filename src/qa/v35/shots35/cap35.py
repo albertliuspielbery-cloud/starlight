@@ -32,7 +32,7 @@ SPEC={
  5:('duo',('mzbig','mzmap',{'iphone':(8,98,434,946),'ipad':(6,110,1028,1372)},'30 關大冒險','30 levels'),1,'迷宮大冒險\n{越走越大，越走越好玩}','每次的路都不一樣，迷路了寵物會帶路','Maze Adventure\n{gets bigger as you go}','A new path every time, and your pet can show the way'),
  6:('grid',GAMES,1,'闖關之外\n{還有好多小遊戲}','塗顏色、蓋高高、做餅乾、當小牙醫','{So many mini-games}\nto play','Color, build, bake and be a little dentist'),
  7:('single','help',0,'每一題都{念給孩子聽}\n答錯再試就好','不識字也能自己玩・沒有輸、不扣分','Every question\n{is read aloud}','Even pre-readers can play alone · No losing'),
- 8:('single','play33',0,'寵物陪孩子\n{一起慢慢長大}','新的寵物遊戲室：溜滑梯、彈跳床、大球池','A pet that\n{grows up with them}','Slides, a trampoline and a ball pit to share'),
+ 8:('single','play33',0,'寵物陪孩子\n{一起慢慢長大}','寵物有自己的遊戲室：溜滑梯、彈跳床、大球池','A pet that\n{grows up with them}','Slides, a trampoline and a ball pit to share'),
  9:('dress',('ward','ward-b','homed'),1,'衣服自己搭\n{房間自己佈置}','公主 84 套、王子 72 套衣服，還有自己的家和後院','Dress up\n{and decorate your home}','84 princess outfits, 72 prince outfits and a house to fill'),
  10:('single','map',1,'75 章故事\n{一步一步慢慢走}','身體、動物、交通、世界、交朋友，每章一個主題','75 chapters,\n{one step at a time}','Animals, the body, the world, friendship and more'),
 }
