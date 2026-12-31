@@ -171,6 +171,9 @@ for code, ref, name, desc, price in ITEMS:
     a = iap['attributes']
     # 已經送審／審查中／上架的商品：價格、地區、截圖、其他設定都不動（重跑不會失敗）
     st0 = a.get('state')
+    # 2026-12-31：停售的商品一律不碰。12/26 送 3.3 時少了這一段，9 個 12/03 停售的舊商品被重新設了販售地區，又變成可以買。
+    if st0 in ('DEVELOPER_REMOVED_FROM_SALE', 'REMOVED_FROM_SALE'):
+        report.append(f'{name}：已停售，不動'); print(pid, 'skip', st0); continue
     if st0 in ('WAITING_FOR_REVIEW', 'IN_REVIEW', 'APPROVED', 'PENDING_BINARY_APPROVAL', 'READY_FOR_SALE'):
         if code in UPDATE_LOC:
             report.append(f'{name}：狀態 {st0}，' + update_loc(iid, name, desc))

@@ -41,6 +41,15 @@ except Exception as e:
     out.append('查不到商店上的版本 ' + type(e).__name__)
 app = [a for a in call('GET', f'/v1/apps?filter[bundleId]={BUNDLE}')['data'] if a['attributes']['bundleId'] == BUNDLE][0]['id']
 vs = call('GET', f'/v1/apps/{app}/appStoreVersions?filter[platform]=IOS&limit=10')['data']
+# 商品現況：每個商品的狀態、幾個地區買得到（只讀，不改）。只有 full 應該買得到，舊的 9 個 2026-12-03 已停售。
+for x in (call('GET', f'/v1/apps/{app}/inAppPurchasesV2?limit=200', soft=True) or {'data': []})['data']:
+    av = call('GET', f'/v2/inAppPurchases/{x["id"]}/inAppPurchaseAvailability', soft=True)
+    n = '?'
+    if av and av.get('data'):
+        t = call('GET', f'/v1/inAppPurchaseAvailabilities/{av["data"]["id"]}/availableTerritories?limit=200', soft=True)
+        n = (t.get('meta', {}).get('paging', {}).get('total') or len(t['data'])) if t else '?'
+    c = x['attributes']['productId'].split('.')[-1]
+    out.append(f'商品 {c}「{x["attributes"]["name"]}」：{x["attributes"].get("state")}，買得到的地區 {n} 個' + ('　※舊商品，應該停售' if c != 'full' and n not in (0, '?') else ''))
 out += ['版本：' + '、'.join(f'{v["attributes"]["versionString"]}（{v["attributes"].get("appStoreState")}）' for v in vs[:4])]
 if len(sys.argv) > 3 and sys.argv[3] == 'check':   # 只看狀態，什麼都不改
     for x in vs[:3]:
@@ -155,7 +164,7 @@ if len(sys.argv) > 3 and sys.argv[3] == 'draft':
         rs = call('GET', f'/v1/reviewSubmissions?filter[app]={app}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW&limit=5')['data']
         r = rs[0] if rs else call('POST', '/v1/reviewSubmissions', {'data': {'type': 'reviewSubmissions', 'attributes': {'platform': 'IOS'},
                                   'relationships': {'app': {'data': {'type': 'apps', 'id': app}}}}})['data']
-        for kind, typ, obj in (('App 3.4', 'appStoreVersion', v), ('完整版商品', 'inAppPurchaseVersion', iv)):
+        for kind, typ, obj in ((f'App {VER}', 'appStoreVersion', v), ('完整版商品', 'inAppPurchaseVersion', iv)):
             if not obj:
                 out.append(f'審查草稿：{kind} 沒有要送的'); continue
             _, e = soft('POST', '/v1/reviewSubmissionItems', {'data': {'type': 'reviewSubmissionItems', 'relationships': {
