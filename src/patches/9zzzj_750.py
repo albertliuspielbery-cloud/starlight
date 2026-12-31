@@ -3,7 +3,7 @@
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
-rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5e','wear5z','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5','toy5','ppl5','obj5'])+"\nshow('title');\n")
+rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5e','wear5z','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5','toy5','ppl5','obj5','room5','liv5','fest5'])+"\nshow('title');\n")
 # 圖鑑：先不畫（mods/n33b1_body.js 的 dexFix 看得到才畫）
 rep('<span class="dpic">${animal(k)}</span><b>${ok?zh:','<span class="dpic">${window.SEA33?"":animal(k)}</span><b>${ok?zh:')
 # 第 12～21 章的故事角色（biped、standing）
@@ -88,3 +88,10 @@ s=s[:_i]+'${window.ICON5&&!window.C5off?`<svg x="46" y="-31.6" width="33" height
 
 # 房間地上那顆星星球
 rep("""ball.setAttribute('aria-label','球');ball.innerHTML='<svg viewBox="0 0 40 40">""","""ball.setAttribute('aria-label','球');ball.innerHTML=window.TOY5&&TOY5.on()?TOY5.rb():'<svg viewBox="0 0 40 40">""")
+
+# 房間的衣櫃、書桌補厚度和光影（hero/liv5.js）
+rep("svg.innerHTML=furniSVG();","svg.innerHTML=(()=>{const d=furniSVG();try{return window.LIV5&&LIV5.on()?LIV5.r19(d):d}catch(e){console.log('r19 5',e);return d}})();")
+
+# 六個節日的房間佈置（hero/fest5.js）
+rep("function decoSVG(k){const g='fs9'+(++U)+'_';const a=ART[k](g);","function decoSVG(k){const g='fs9'+(++U)+'_';const a=ART5(k,g);")
+rep("function thumbSVG(k,vb='0 0 200 125'){const g='fs9t'+(++U)+'_';const a=ART[k](g);","function ART5(k,g){try{if(window.FEST5&&FEST5.on()&&FEST5.ART[k])return FEST5.ART[k]()}catch(e){console.log('fest5',k,e)}return ART[k](g)}\nfunction thumbSVG(k,vb='0 0 200 125'){const g='fs9t'+(++U)+'_';const a=ART5(k,g);")

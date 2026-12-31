@@ -158,7 +158,7 @@ function nest(svg,x,y,w,h,par){const m=svg.match(/^\s*<svg\b([^>]*)>/i);if(!m)re
 const CAB={x:186,y:312,w:124};
 const SLOTS=[{x:208,b:315,w:38,h:56},{x:248,b:315,w:38,h:56},{x:288,b:315,w:38,h:56},{x:221,b:386,w:44,h:52},{x:275,b:386,w:44,h:52}];
 const ZONE={x:CAB.x,y:SLOTS[0].b-SLOTS[0].h,w:CAB.w,h:398-(SLOTS[0].b-SLOTS[0].h)};
-function cabSVG(u){const x=CAB.x,y=CAB.y,w=CAB.w;
+function cabSVG(u){const x=CAB.x,y=CAB.y,w=CAB.w;if(window.LIV5&&LIV5.on())try{return LIV5.cab(x,y,w)}catch(e){console.log('cab5',e)}
  return `<defs>${lg(u+'w',[[0,'#F2CFA0'],[1,'#D9A468']])}${lg(u+'t',[[0,'#FFE7C4'],[1,'#E8BC84']])}${lg(u+'h',[[0,'#B57E4C'],[1,'#9A653A']])}</defs>
  <ellipse cx="${x+w/2}" cy="396" rx="${w*.56}" ry="4" fill="#5A3A2A" opacity=".18"/>
  <rect x="${x+8}" y="388" width="10" height="8" rx="2" fill="#B07A44"/><rect x="${x+w-18}" y="388" width="10" height="8" rx="2" fill="#B07A44"/>
