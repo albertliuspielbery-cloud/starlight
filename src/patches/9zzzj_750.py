@@ -3,7 +3,7 @@
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
-rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5e','wear5z','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5','toy5','ppl5','obj5','room5','liv5','fest5','board5','mini5','color5'])+"\nshow('title');\n")
+rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5e','wear5z','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5','toy5','ppl5','obj5','room5','liv5','fest5','board5','mini5','color5','cert5','pen5'])+"\nshow('title');\n")
 # 圖鑑：先不畫（mods/n33b1_body.js 的 dexFix 看得到才畫）
 rep('<span class="dpic">${animal(k)}</span><b>${ok?zh:','<span class="dpic">${window.SEA33?"":animal(k)}</span><b>${ok?zh:')
 # 第 12～21 章的故事角色（biped、standing）
@@ -116,3 +116,11 @@ rep("cx.fillStyle='#6FA8E8';cx.fillRect(-20,22,40,6);","cx.fillStyle='#6FA8E8';c
 
 # 塗色本：重畫的新頁排在原來那一張的位置（hero/color5.js）
 rep("sort((x,y)=>(+x.dataset.i)-(+y.dataset.i))","sort((x,y)=>{const o=b=>{const p=PICS[+b.dataset.i];return p&&p.o5!=null?p.o5:+b.dataset.i};return o(x)-o(y)})")
+
+# 載入畫面：跟 App 開啟畫面同一張圖（hero/boot.svg，由 src/tools/splash.js 產生），接起來不會閃
+rep('<div style="font-size:44px">✨</div><div id="bootmsg">星光公主載入中…</div></div>',open('/home/claude/w/s7/hero/boot.svg',encoding='utf-8').read()+'<div id="bootmsg" style="position:relative;margin-top:min(58vh,560px);text-shadow:0 2px 6px rgba(10,6,40,.6)">星光小冒險載入中…</div></div>',1)
+
+# 南極底圖的企鵝、小海豹：換成跟角色同一個畫法（hero/pen5.js）；一群的用 <use> 重複，畫面不會變重
+rep("const p=chick?'c':(pal||'a'),z=chick?.68:1.05;\n return T(","const p=chick?'c':(pal||'a'),z=chick?.68:1.05;\n if(window.PEN5&&!window.P5Goff)return T(x,y,k,`<use href=\"#${PG5}${chick?'c':'a'}\" transform=\"scale(${(flip?-1:1)*(chick?.52:.76)} ${chick?.52:.76}) translate(-50 -91)\"/>`);\n return T(",1)
+rep("function polarSouth(W,H){const {P,s}=sc(W,H);const GY=H*(P?.76:.72),SY=GY-H*(P?.14:.17);let d=`<defs>","let PG5='p5g';\nfunction polarSouth(W,H){const {P,s}=sc(W,H);const GY=H*(P?.76:.72),SY=GY-H*(P?.14:.17);const N5=window.PEN5&&!window.P5Goff?window.PEN5:null;if(N5)PG5=N5.uid();let d=(N5?`<defs><g id=\"${PG5}a\">${N5.peng()}</g><g id=\"${PG5}c\">${N5.peng({c:'c'})}</g></defs>`:'')+`<defs>",1)
+rep("d+=T(lx,ly,s*(P?.7:.8),`<ellipse cx=\"0\" cy=\"2\" rx=\"34\" ry=\"5\" fill=\"url(#p0sh)\"/>","d+=N5?T(lx,ly,s*(P?.7:.8),`<g transform=\"scale(.86) translate(-50 -91)\">${N5.seal()}</g>`):T(lx,ly,s*(P?.7:.8),`<ellipse cx=\"0\" cy=\"2\" rx=\"34\" ry=\"5\" fill=\"url(#p0sh)\"/>",1)
