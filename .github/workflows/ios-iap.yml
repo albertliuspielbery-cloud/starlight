@@ -8,6 +8,10 @@ on:
         description: 只查狀態，什麼都不改（要更新商品、放進審查草稿時才取消勾選）
         type: boolean
         default: true
+      stop_old:
+        description: 把 9 個舊商品停售（第 6～40 章的分段和合購；完整版不動）
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -25,6 +29,13 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           python3 app/ci_iap.py app/iap_review.png
+      - name: 舊商品停售
+        if: ${{ inputs.stop_old }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 app/ci_oldiap.py stop
       # 截圖、影片跟 repo 一樣嗎；取消勾選時，缺的會補傳、排好順序，補不好就停在這裡
       - name: 核對截圖和影片
         env:
