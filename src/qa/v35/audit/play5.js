@@ -1,0 +1,14 @@
+const R=require('/home/claude/w/s7/qa/v34/fin/r2.js');(async()=>{const b=await R.launch();const [k,hero,out]=process.argv.slice(2);const p=await R.open(b,k,{hero,tod:'day',v2:{festAutoOff:true}});await R.w(p,600);const fs=require('fs');const files=[];
+const open=async(c,l,q)=>{await R.ev(p,`(()=>{document.querySelectorAll('.overlay').forEach(x=>x.remove());hush();going=false;setCh(${c});S.prog=${l};S.level=${l};S.q=0;S.qs=['${q}','${q}'];go('stage')})()`);await R.w(p,600);await R.ev(p,`renderQ()`);await R.w(p,900);await R.clr(p)};
+const shot=async n=>{const f=`/tmp/cz/aud/t/${out}_${files.length}.png`;await p.screenshot({path:f});files.push([n,f])};
+await open(1,8,'traffic');for(let i=0;i<60;i++){if(await R.ev(p,`!!document.querySelector('.tlight.green')`))break;await R.w(p,250);if(i==4)await shot('車子開過去')}await shot('綠燈');await R.ev(p,`document.querySelector('#cross').click()`);await R.w(p,1300);await shot('走過去');
+await open(0,1,'catch:h22:u012');await R.w(p,6500);await shot('接蝴蝶');await open(3,3,'catch:letter');await R.w(p,6500);await shot('接星星');
+await open(2,2,'table');for(let i=0;i<3;i++){const v=await R.ev(p,`(()=>{const a=String(S.ans||'').split('|')[${i}];const e=a&&document.querySelector('.tslot[data-v="'+a+'"]');if(e)e.click();return a||''})()`);await R.w(p,900)}await shot('擺餐具');
+for(const a of ['knee','belly','neck','order']){await open(47,3,'deep8:'+a);if(a!=='order'){await R.ev(p,`(()=>{const z=document.querySelector('.s8zone[data-z="${a}"]');z&&z.click()})()`);await R.w(p,900)}await shot('深淺 '+a)}
+await R.ev(p,`S.diff='hard'`);await open(47,3,'deep8:belly');await shot('深淺 困難');
+await open(45,2,'route8:r3');await R.w(p,300);await shot('路線 困難');await R.ev(p,`S.__auto&&S.__auto()`);await R.w(p,4500);await shot('路線 走到出口');
+await R.ev(p,`S.diff='mid'`);await open(48,1,'wheel8:3');await R.ev(p,`S.__auto&&S.__auto()`);await R.w(p,2600);await shot('數輪子');
+await open(53,0,'home9:a');await R.ev(p,`S.__auto&&S.__auto()`);await R.w(p,2500);await shot('四種家 放好');await open(52,0,'tall9:mtn');await R.ev(p,`S.__auto&&S.__auto()`);await R.w(p,2500);await shot('比高矮 放好');
+await open(60,3,'seat31:2-3');await R.ev(p,`(()=>{const e=document.querySelector('.s11dk[data-r="2"][data-c="3"]');e&&e.click()})()`);await R.w(p,900);await shot('找座位 坐好');await open(61,0,'tally31:beat');await R.ev(p,`document.querySelectorAll('.s11ti').forEach((b,i)=>i<8&&b.click())`);await R.w(p,700);await shot('畫記');
+for(const q of ['floor8:up','floor8:go','floor8:lift','land9:mix','temp9:onsen','temp9:ord','tall9:riv','tall9:day'])try{await open(52,2,q);await shot(q)}catch(e){}
+console.log('錯誤',p.errs.length,p.errs.slice(0,5));await b.close();fs.writeFileSync('/tmp/cz/aud/t/'+out+'.json',JSON.stringify(files));require('child_process').execFileSync('python3',['/tmp/cz/aud/tsheet.py','/tmp/cz/aud/t/'+out+'.json','/tmp/cz/aud/'+out,k==='c'?'7':'4',k==='c'?'360':'640'],{stdio:'inherit'})})()

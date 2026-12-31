@@ -3,7 +3,7 @@
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
-rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5e','wear5z','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5','toy5','ppl5','obj5','room5','liv5','fest5'])+"\nshow('title');\n")
+rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5e','wear5z','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5','toy5','ppl5','obj5','room5','liv5','fest5','board5'])+"\nshow('title');\n")
 # 圖鑑：先不畫（mods/n33b1_body.js 的 dexFix 看得到才畫）
 rep('<span class="dpic">${animal(k)}</span><b>${ok?zh:','<span class="dpic">${window.SEA33?"":animal(k)}</span><b>${ok?zh:')
 # 第 12～21 章的故事角色（biped、standing）
@@ -95,3 +95,15 @@ rep("svg.innerHTML=furniSVG();","svg.innerHTML=(()=>{const d=furniSVG();try{retu
 # 六個節日的房間佈置（hero/fest5.js）
 rep("function decoSVG(k){const g='fs9'+(++U)+'_';const a=ART[k](g);","function decoSVG(k){const g='fs9'+(++U)+'_';const a=ART5(k,g);")
 rep("function thumbSVG(k,vb='0 0 200 125'){const g='fs9t'+(++U)+'_';const a=ART[k](g);","function ART5(k,g){try{if(window.FEST5&&FEST5.on()&&FEST5.ART[k])return FEST5.ART[k]()}catch(e){console.log('fest5',k,e)}return ART[k](g)}\nfunction thumbSVG(k,vb='0 0 200 125'){const g='fs9t'+(++U)+'_';const a=ART5(k,g);")
+
+# 舊題目互動板換新畫法（BOARD5）：過馬路、擺餐具、跳舞、接星星
+rep('play.innerHTML=`<div class="road"><div class="tlight"','const _b5=window.BOARD5&&BOARD5.on();play.innerHTML=`<div class="road">${_b5?BOARD5.road():\'\'}<div class="tlight"',1)
+rep('<div class="car" id="car">${art(\'🚗\')}</div>','<div class="car" id="car">${_b5&&BOARD5.car()||art(\'🚗\')}</div>',1)
+rep("table(play,sp){const T=[['🍴','叉子','left','左邊'],['🥄',","table(play,sp){const _b5=window.BOARD5&&BOARD5.on();const T=[[_b5?'i:b5fork':'🍴','叉子','left','左邊'],[_b5?'i:b5spoon':'🥄',",1)
+rep('<div class="tableset"><div class="mat">','<div class="tableset"><div class="mat${_b5?\' b5m\':\'\'}">',1)
+rep("<div class=\"plate\">${art('🍽️')}</div><button class=\"tslot\" data-v=\"right\"","<div class=\"plate\">${art(_b5?'i:b5plate':'🍽️')}</div><button class=\"tslot\" data-v=\"right\"",1)
+rep('<div class="dfloor"><div class="dancer" id="dancer">','<div class="dfloor${window.BOARD5&&BOARD5.on()?\' b5d\':\'\'}">${window.BOARD5&&BOARD5.on()?BOARD5.stage():\'\'}<div class="dancer" id="dancer">',1)
+rep('<path d="${starD(32,35,30)}" fill="var(--c)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span>${v}</span>','<path d="${starD(32,35,30)}" fill="var(--c)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="${starD(32,35,23)}" fill="#fff" opacity=".26"/><path d="M32 6L38 26L60 28L50 36Q44 24 32 24Q22 24 16 34L4 28L26 26Z" fill="#fff" opacity=".28"/><ellipse cx="25" cy="24" rx="4.6" ry="2.2" fill="#fff" opacity=".85" transform="rotate(-38 25 24)"/></svg><span>${v}</span>',1)
+# 元宵節：房間跟其他節日一樣亮（Albert 12/31 說暗暗的），只有窗外是晚上，燈籠旁邊加暖光
+rep('lantern:g=>`<rect x="-400" y="0" width="1600" height="400" fill="#1C1E5E" opacity=".2"/>${glow(g,245,70,110,\'lg\',.7)}${glow(g,40,82,70,\'lg\',.6)}${glow(g,780,82,60,\'lg\',.6)}${glow(g,74,356,80,\'lg\',.6)}${topLow.map(([x])=>glow(g,x,30,26,\'lg\',.6)).join(\'\')}','lantern:g=>`<rect x="-400" y="0" width="1600" height="400" fill="#FFB648" opacity=".07"/>${glow(g,245,70,130,\'lg\',.8)}${glow(g,40,82,84,\'lg\',.7)}${glow(g,780,82,76,\'lg\',.7)}${glow(g,74,356,100,\'lg\',.75)}${topLow.map(([x])=>glow(g,x,30,32,\'lg\',.75)).join(\'\')}',1)
+rep('<rect x="-400" y="0" width="1600" height="400" fill="#2FC0B0" opacity=".07"/>','<rect x="-400" y="0" width="1600" height="400" fill="#2FC0B0" opacity=".035"/>',1)
