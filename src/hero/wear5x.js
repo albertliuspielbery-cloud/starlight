@@ -1,0 +1,24 @@
+/* ================= 飾品的小圖（hero/wear5x.js）：換裝間、收集冊、選禮物的格子只畫那一件，不再留著半隻手 —— 2026-12-31 星光工作室 Starlight Studio（全部原創，著作權與 IP 屬於星光工作室） ================= */
+try{(()=>{
+const W5=window.W5;if(!W5||!W5.AC)return;const AC=W5.AC,{P,S,E,C,op,cl,dk,lt,n,star,heart,leaf,at,GD}=W5.kit,{pearl,sakura}=W5._k,Z=window.PET5;
+// 手環：一整圈（後半圈在後面、前半圈在前面）
+const EP=(a)=>[n(50+34*Math.cos(a)),n(47+21*Math.sin(a))],half=(f)=>f?'M16 47A34 21 0 0 0 84 47':'M16 47A34 21 0 0 1 84 47';
+const beads=(I,cs,r)=>{const N=18,L=[...Array(N)].map((_,i)=>{const a=i/N*Math.PI*2-Math.PI/2,[x,y]=EP(a);return [x,y,r*(.82+.18*(Math.sin(a)+1)/2),cs?cs[i%cs.length]:0]}).sort((p,q)=>p[1]-q[1]);return L.map(([x,y,k,c])=>c?C(x,y,n(k),I.R([[0,lt(c,.7)],[.55,c],[1,dk(c,.5)]],.36,.3,.82))+E(n(x-k*.35),n(y-k*.4),n(k*.28),n(k*.18),'#fff',op(.8)):pearl(I,x,y,n(k))).join('')};
+const chn=(c1,c2,w)=>S(half(0),dk(c1,.4),w)+S(half(0),c1,w*.5)+S(half(1),dk(c1,.2),w*1.15)+S(half(1),c2,w*.55);
+const RI={pearlbr:I=>beads(I,0,5.6),rainbowbr:I=>beads(I,['#FF6F8F','#FFA64A','#FFD95A','#6FD39A','#6FB8F6','#B79CF6'],5.8),
+ starbr:I=>chn('#E8A232','#FFE79A',4.4)+star(I,50,68,15),heartbr:I=>chn('#E8A232','#FFE79A',4.4)+heart(I,50,68,13,'#FF4F8F'),
+ flowerbr:I=>chn('#5FB46E','#A6E0A0',4.6)+[[24,59,-64],[76,59,64],[33,65,-40],[67,65,40]].map(q=>leaf(I,q[0],q[1],7,q[2],'#7FCB84')).join('')+sakura(I,50,68,15,'#FF8FB8'),
+ wrist33:I=>S(half(0),'#6A4AC0',9)+S(half(0),'#C99AE0',3.6,.8,' stroke-dasharray="5 4"')+S(half(1),'#5E3FB0',11.4)+S(half(1),'#8E6CE0',9.6)+S(half(1),'#FFB8D8',4,1,' stroke-dasharray="6 4.6"')+heart(I,50,69,11,'#FF5F92')};
+// 小導遊背包：正面，口袋裡插一張地圖
+RI.bag41=I=>S('M41 22Q50 8 59 22','#2E8E7E',5)+P('M58 18L80 12L86 34L64 40Z',I.L([[0,'#FFFFFF'],[1,'#DDEFFA']]),' stroke="#8FB8D8" stroke-width="1" stroke-linejoin="round"')+S('M63 30Q69 20 74 26T81 20','#FF8A80',2,1,' stroke-dasharray="3 2.4"')+C(79,19,2.2,'#FFCB4D')+P('M22 48C22 30 32 20 50 20C68 20 78 30 78 48V74C78 82 73 86 66 86H34C27 86 22 82 22 74Z',I.L([[0,'#9FE6D6'],[.45,'#4FC4AE'],[1,'#2A8878']]),' stroke="#22756A" stroke-width="1.4"')+P('M14 54H26V80H20Q14 80 14 74ZM86 54H74V80H80Q86 80 86 74Z',I.L([[0,'#FFE08A'],[1,'#E8A032']]),' stroke="#B8781E" stroke-width="1.1"')+P('M25 44C27 30 36 23.6 50 23.6C64 23.6 73 30 75 44C64 52 36 52 25 44Z',I.L([[0,'#7FDCC8'],[1,'#3AA892']]),' stroke="#22756A" stroke-width="1.1"')+P('M30 58H70V74Q70 80 64 80H36Q30 80 30 74Z',I.L([[0,'#FFE08A'],[.5,'#FFC94D'],[1,'#E8972A']]),' stroke="#B8781E" stroke-width="1.2"')+S('M33.6 62.4H66.4','#FFF6D0',1.5,.95,' stroke-dasharray="3.4 2.6"')+star(I,50,71,6.4)+P('M46 44H54V54H46Z',I.L([[0,'#FFF3B8'],[1,'#E8972A']]),' stroke="#B8701A" stroke-width=".9"')+S('M29 40C31.6 32 37 28.4 44 27.4','#fff',3,.6);
+// 蕾絲手套：一雙
+RI.lacegl=I=>{const g=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">`+P('M-12 14V-6C-14 -9 -20 -12 -21.6 -18.6C-22 -23 -17.4 -24.4 -14.6 -21L-10.6 -15.4L-10.4 -34C-10.4 -39 -3.6 -39 -3.4 -34L-2.6 -20L-1 -37.4C-.4 -42 6 -41.4 5.8 -36.6L5 -19.6L9.6 -33C11.2 -37.4 17 -35.4 16 -30.6L12 -13C14.6 -6 14.4 4 12 14Z',I.L([[0,'#FFFFFF'],[.6,'#FBF8FF'],[1,'#DCCFF2']]),' stroke="#C3AEE6" stroke-width="1.3" stroke-linejoin="round"')+S('M-7.4 -30V-20M2.2 -33L1.2 -20M12.4 -29L9 -16','#E6DBF7',1.5)+P('M-13 9H13V16H-13Z',I.L([[0,'#FFC6DC'],[1,'#FF93BC']]))+[-12,-6,0,6,12].map(x=>C(x,18,4.8,I.R([[0,'#FFFFFF'],[1,'#E6DAF6']],.4,.3,.8),' stroke="#C3AEE6" stroke-width=".9"')).join('')+at(0,12.6,W5.kit.bowT(I,0,0,.62,'#FF6FA8'))+heart(I,0,-2.4,5,'#FF9AC0')+'</g>';return g(34,54,-9)+g(66,58,11)};
+const MEM={},BC={clip32:'b_badge32',bow33:'b_heart33',b_badge32:'b_badge32',b_heart33:'b_heart33'};
+// 每一件的範圍（W5.IB）用 qa/v35/ibox.js 量好寫在 hero/wear5y.js：不用在玩的時候量
+W5.icon=(slot,id,boy)=>{const k=(boy?'b:':'g:')+slot+':'+id;if(k in MEM)return MEM[k];let s='';const I=Z.mk();
+ if(RI[id]){const q=RI[id](I);s=`<svg viewBox="6 8 88 88" aria-hidden="true"><defs></defs>${I.def()}${q}</svg>`}
+ else{const f=slot==='prop'?boy&&AC.propB[id]||AC.prop[id]:slot==='neck'?boy?AC.badge[id]:AC.neck[id]:slot==='shoe'?boy?AC.shoeB[id]:AC.shoe[id]:slot==='back'?boy?AC.backB[id]:AC.back[id]:slot==='clip'&&boy&&BC[id]?AC.badge[BC[id]]:null,b=(W5.IB||{})[slot==='clip'?'b:neck:'+BC[id]:k]||(W5.IB||{})['g:'+slot+':'+id];
+  if(f&&b){const [x0,y0,w0,h0]=b,pr=slot==='shoe',x=x0-(pr?6.4:0),y=y0-(pr?6:0),w=w0+(pr?6.4:0),h=h0+(pr?6:0),z=Math.max(w,h,12)*1.14,q0=f(I),q=pr?(k=>`<g transform="translate(-6.4 -6)">${k}</g>${k}`)(cl(I,'M60.4 120H110V180H60.4Z',q0)):q0;s=`<svg viewBox="${n(x-(z-w)/2)} ${n(y-(z-h)/2)} ${n(z)} ${n(z)}" aria-hidden="true">${I.def()}${q}</svg>`}}
+ return MEM[k]=s};
+W5.iconList=()=>[['prop',AC.prop,'g'],['prop',AC.propB,'b'],['neck',AC.neck,'g'],['neck',AC.badge,'b'],['shoe',AC.shoe,'g'],['shoe',AC.shoeB,'b'],['back',AC.back,'g'],['back',AC.backB,'b']].flatMap(([s,o,h])=>Object.keys(o).filter(k=>!RI[k]).map(k=>[h+':'+s+':'+k,o[k]]));
+})()}catch(e){console.log('wear5x',e)}

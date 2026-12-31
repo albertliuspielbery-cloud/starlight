@@ -102,4 +102,6 @@ if(PR&&CH){const at=(x,y,k,s)=>`<g transform="translate(${x} ${y}) scale(${k}) t
  G.__ICON5map=Object.keys(M)}}
 K.wired=1;
 })()}catch(e){console.log('cast5w',e)}
+// 衣服、飾品的新畫風（hero/wear5b～wear5w）：這時候各季的衣服都裝好了，最後才接
+try{if(window.W5&&W5.wire)W5.wire()}catch(e){console.log('w5 wire',e)}
 }).toString()+')()')})();
