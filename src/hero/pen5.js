@@ -41,11 +41,23 @@ if(O){const T=O.T,W='#FFFFFF';
  JG.flower=()=>{let h='';try{h=art('🌺').replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'')}catch(e){}if(!h)return '';const I=O.kit();const s=T.S('M50 52C49 70 49 84 51 97','#4FA04E',4.6)+T.FB(I,'M50 86C40 72 26 70 18 76C24 90 40 94 50 90Z','#6CC466')+T.FB(I,'M50 80C58 68 72 66 80 71C75 84 61 88 51 85Z','#5AB85A');return I.def()+s+`<g transform="translate(5 -9) scale(1.4)">${h.replace(/<ellipse[^>]*rx="1[0-9.]+"[^>]*opacity="\.1[0-9]*"[^>]*>/,'')}</g>`};
 }
 const seal=()=>K.inner('sealLie','stand',Q);
+// 盪藤蔓的小猴子：一隻手抓著藤蔓（握的地方 42,9；112×136），尾巴、腳、另一隻手分開，遊戲裡會跟著甩
+const swing=()=>{const I=A.Z.mk(),c='#B07C50',d='#6C4324',l=mx(c,'#FFFFFF',.32),FUR=I.L([[0,l],[.45,c],[1,mx(c,d,.7)]],0,0,.5,1),BEL=g2(I,'#FFEBD2','#F1C599'),HAND=I.R([[0,'#FFE9D0'],[.7,'#F3CDA4'],[1,'#D9A070']]),FT=I.V([[0,'#A06C44'],[1,'#6A4022']],118,130);
+ const tube=(p,w)=>S(p,mx(d,c,.25),w+1.6)+S(p,c,w)+`<g transform="translate(-1.3 -.6)">`+S(p,l,w*.3,.6)+'</g>';
+ const ft=(x,y,r)=>`<g transform="rotate(${r} ${x} ${y})">`+E(x,y,8.4,5.2,FT)+E(x-2.6,y-2,3,1.2,'#fff',op(.45))+S(`M${x-2.4} ${n(y+1.4)}v2.6M${x+1.4} ${n(y+1.6)}v2.5`,'#4A2A14',.9,.5)+'</g>';
+ const BD='M50 70C38 70 31 79 31 91C31 103 39 109.6 50 109.6C61 109.6 69 103 69 91C69 79 62 70 50 70Z';
+ const s=`<g class="cvtl">${tube('M37 101Q15 112 8 98Q4 86 13 84.5Q20 86 16.5 93',5.4)}</g><g class="cvlg">${tube('M42 103Q36 112 39 120',8)+ft(37,124,14)+tube('M59 103Q67 110 64 118',8)+ft(66.5,122,-10)}</g>`
+ +P(BD,FUR)+S('M34.6 88C35.4 81 39 76 43.6 74','#fff',2,.4)+E(50.6,93.4,12,13,BEL)+S('M47 88v4M51 87.4v4.6M55 88v4','#C99466',1,.45)
+ +`<g class="cvfa">${tube('M64 82Q75 89.6 74 100.6',7.4)+C(74,104,5.6,HAND)+S('M72.6 105.6v2.6M75.6 105.8v2.4','#B07A50',.9,.6)}</g>`
+ +`<g transform="translate(50.5 54) scale(.74) translate(-50 -41.6)">${A.HEAD.monkey(I)}</g>`
+ +tube('M35.6 82Q14 74 15 50Q17 26 39 12',7.4)+C(GX5,9,6.8,HAND)+S('M37 5.6Q42 3.8 47 5.6M36.4 9Q42 7.4 47.8 9M37 12.4Q42 11 47.2 12.2','#C98E66',1.3,.8);
+ return `<svg viewBox="0 0 112 136" aria-hidden="true">${I.def()}${s}</svg>`};
+const GX5=42;
 const snowman=()=>`<g transform="scale(.5) translate(-50 -95)">${K.inner('snowman','stand',Q)}</g>`;
 let q=0;const uid=()=>'pn5'+(q++).toString(36);
 // 大藍蝶：新畫風的蝴蝶換成藍色翅膀
 JG.butterfly=()=>{let s='';try{s=String(window.SEA33.draw('butterfly')).replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'')}catch(e){}
  return s.replace(/#[0-9A-Fa-f]{6}/g,h=>{let r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5),16)/255;const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2;if(d<.09)return h;let H=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;H*=60;const sa=d/(1-Math.abs(2*l-1));if(H<230||l<.34)return h;const k=H>300||H<20?200:216,q=(1-Math.abs(2*l-1))*Math.min(1,sa*1.02),x=q*(1-Math.abs((k/60)%2-1)),z=l-q/2,v=k<240?[0,x,q]:[x,0,q];return '#'+v.map(a=>Math.round((a+z)*255).toString(16).padStart(2,'0')).join('')})};
 const wire=()=>{const G=window.GA29ART;if(!G||!G.FR)return;Object.keys(JG).forEach(k=>{const o=G.FR[k];G.FR[k]=()=>{if(!window.P5Goff)try{const s=JG[k]();if(s)return s}catch(e){console.log('pen5',k,e)}return o?o():''}})};
-return {peng,parrot,toucan,perch,seal,snowman,uid,wire,JG,on:()=>!window.P5Goff};
+return {peng,parrot,toucan,perch,seal,snowman,swing,uid,wire,JG,on:()=>!window.P5Goff};
 })();

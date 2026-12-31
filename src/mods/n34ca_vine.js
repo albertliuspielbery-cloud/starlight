@@ -9,7 +9,7 @@ if(typeof SCREENS==='undefined')return;
 const $1=(s,r)=>(r||document).querySelector(s);let UN=0;
 /* ---------- 吊著的猴子（握住的地方在 42,9） ---------- */
 const GX=42,GY=9,VW=112,VH=136;
-const MK=()=>{const u='cav'+(++UN);return `<svg viewBox="0 0 ${VW} ${VH}" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BC8A5E"/><stop offset="1" stop-color="#8A5A36"/></linearGradient></defs>
+const MK=()=>{if(window.PEN5&&!window.P5Goff)try{return PEN5.swing()}catch(e){console.log('swing',e)}const u='cav'+(++UN);return `<svg viewBox="0 0 ${VW} ${VH}" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BC8A5E"/><stop offset="1" stop-color="#8A5A36"/></linearGradient></defs>
  <g class="cvtl"><path d="M36 101Q15 112 8 98Q4 86 13 84.500Q20 86 16.500 93" stroke="#8A5A36" stroke-width="5.4" fill="none" stroke-linecap="round"/></g>
  <g class="cvlg"><path d="M42 104Q36 112 39 121" stroke="#8A5A36" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="37" cy="124" rx="7.400" ry="4.600" fill="#7A4E2E" transform="rotate(14 37 124)"/><path d="M59 104Q67 110 64 119" stroke="#8A5A36" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="66.500" cy="122" rx="7.400" ry="4.600" fill="#7A4E2E" transform="rotate(-10 66 122)"/></g>
  <ellipse cx="50" cy="90" rx="18.500" ry="19" fill="url(#${u})"/><ellipse cx="51" cy="94" rx="11.400" ry="11.600" fill="#F6D2B0"/>

@@ -377,6 +377,7 @@ L('GB29_fs_l_intro','東西沉下去了，我們來想辦法，讓它浮起來�
 L('GB29_fs_l_ask','用什麼可以讓它浮起來？');
 L('GB29_fs_l_yay','浮起來了！');
 L('GB29_fs_l_end','你想到好多辦法！');
+Object.keys(HELP).forEach(k=>{const a0=HELP[k].a;HELP[k].a=u=>{const s=window.PROP5&&PROP5.on()?PROP5.inner('h_'+k):'';return s||a0(u)}});
 let lfTok=0;
 function fsLift(){const tok=++lfTok;const live=()=>tok===lfTok&&S.screen==='floatsink';const N=4;
  const bgk=CHBG.lab?'lab':'market';let bgs='';try{window.__mkPlain=1;window.__mkVeil=1;bgs=sbg(bgk)}catch(e){}finally{window.__mkPlain=0;window.__mkVeil=0}

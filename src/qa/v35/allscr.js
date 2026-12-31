@@ -1,0 +1,7 @@
+// 全部畫面各拍一張：node allscr.js <out> <dev> <hero> <tod> cols w
+const R=require('/home/claude/w/s7/qa/v34/fin/r2.js'),fs=require('fs');(async()=>{const [out,dev,hero,tod='day',cols='8',w='240',only='']=process.argv.slice(2);const b=await R.launch();const p=await R.open(b,dev,{hero,tod,scale:1,v2:{festAutoOff:true}});await R.w(p,900);const F=[],T0=Date.now();
+const LG=[];p.on('console',m=>{const t=m.text();if(m.type()==='error'||/錯|error|fail/i.test(t))LG.push(t.slice(0,160))});
+await R.ev(p,`(()=>{S.wallet=9999;S.tutWard=1;S.newPrize=null})()`);const ks=only?only.split(','):await R.ev(p,`Object.keys(SCREENS).filter(k=>!/^(rest|limit|eact|finale|chend|postgame|r99stage)$/.test(k))`);
+for(const k of ks){try{await p.evaluate(()=>document.querySelectorAll('.overlay').forEach(x=>x.remove()));await R.ev(p,`(()=>{hush();going=false;S.from='park';try{go('${k}')}catch(e){console.log('x',e)}})()`);await R.w(p,1500);await R.clr(p);const f=`/tmp/cz/aud/t/${out}_${F.length}.png`;await p.screenshot({path:f});F.push([k,f])}catch(e){console.log('跑不到',k,String(e).slice(0,120))}}
+console.log(F.length,(Date.now()-T0)/1000|0,'秒',JSON.stringify((p.errs||[]).slice(0,5)),JSON.stringify([...new Set(LG)].slice(0,6)));await b.close();
+for(let i=0;i<F.length;i+=+cols*4){const n=i/(+cols*4)|0;fs.writeFileSync(`/tmp/cz/aud/t/${out}_s${n}.json`,JSON.stringify(F.slice(i,i+ +cols*4)));require('child_process').execFileSync('python3',['/tmp/cz/aud/tsheet.py',`/tmp/cz/aud/t/${out}_s${n}.json`,`/tmp/cz/aud/rv/${out}_${n}`,cols,w],{stdio:'inherit'})}})()

@@ -99,12 +99,15 @@ if(PR&&CH){const at=(x,y,k,s)=>`<g transform="translate(${x} ${y}) scale(${k}) t
  // 人物（職業、家人、小朋友、動作）：hero/ppl5.js
  const P5=G.PPL5;if(P5){const V='\uFE0F',ad=(k,t)=>{[k,k+V,k.replace(/\uFE0F$/,'')].forEach(q=>{if(q===k||q in X)M[q]=()=>[P5.inner(t||k),'0 0 100 100']})};P5.keys.forEach(k=>ad(k));Object.keys(P5.AL).forEach(k=>ad(k,P5.AL[k]))}
  // 物品（食物、衣服、車子、家具、天氣…）：hero/obj5.js
+ const P6=G.PROP5;if(P6&&!G.O6off)Object.keys(P6.G).forEach(k=>{if(k.indexOf('i:')===0&&k in X)M[k]=()=>[P6.inner(k),'0 0 64 64']});
  const O5=G.OBJ5;if(O5&&!G.O5off){const V='\uFE0F';Object.keys(O5.G).forEach(k=>[k,k+V,k.replace(/\uFE0F$/,'')].forEach(q=>{if(q===k||q in X)M[q]=()=>[O5.inner(k),'0 0 64 64']}))}
  let UI=0;const CC={},GEN={};Object.keys(M).forEach(k=>{if(!(k in X))return;const d=Object.getOwnPropertyDescriptor(X,k);if(d&&d.configurable===false)return;const old=d&&d.get?d.get.call(X):X[k];
   const make=()=>{let r=null;try{r=M[k]()}catch(e){console.log('icon5',k,e)}if(!r||!r[0]||r[0].length<60)return old;let h=r[0].replace(/\sdata-an="[^"]*"/g,'');const ids=[...new Set([...h.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]))];ids.forEach((id,i)=>{h=h.split(` id="${id}"`).join(` id="§${i}"`).split(`url(#${id})`).join(`url(#§${i})`)});const v=r[1].split(' ').map(Number),q=64/Math.max(v[2],v[3]);if(r[1]!=='0 0 64 64')h=`<g transform="translate(${((64-v[2]*q)/2).toFixed(2)} ${((64-v[3]*q)/2).toFixed(2)}) scale(${q.toFixed(4)}) translate(${-v[0]} ${-v[1]})">${h}</g>`;return `<svg viewBox="0 0 64 64" aria-hidden="true">${h}</svg>`};   // 一律 64×64：有些地方會把小圖拆開放進 64×64 的框
   GEN[k]=()=>{const s=CC[k]||(CC[k]=make());return s===old?old:s.replace(/§/g,'i5'+(++UI).toString(36)+'_')};Object.defineProperty(X,k,{configurable:true,enumerable:true,get:GEN[k],set(){}})});   // 後面才裝的舊圖示不會蓋掉新的
  // 第九季題目的小物件（64×64）：動物也換
  const O51=G.OBJ51;if(O51)Object.keys(M).filter(k=>/^i:s51/.test(k)).forEach(k=>{const n=k.slice(5);const d=Object.getOwnPropertyDescriptor(O51,n);if(!d||d.configurable===false)return;Object.defineProperty(O51,n,{enumerable:true,configurable:true,get(){const m=/^<svg viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>$/.exec(String(GEN[k]?GEN[k]():''));if(!m)return d.get?d.get.call(O51):d.value;const v=m[1].split(' ').map(Number),q=64/Math.max(v[2],v[3]);return `<g transform="translate(${((64-v[2]*q)/2).toFixed(2)} ${((64-v[3]*q)/2).toFixed(2)}) scale(${q.toFixed(4)}) translate(${-v[0]} ${-v[1]})">${m[2]}</g>`}})});
+ // 第 26～50 章題目的小圖也有直接拿「內容」去畫的（小小廚師的食材、場景裡的滅火器、泳圈…）：一起換
+ [['s31','OBJ31'],['s36','OBJ36'],['s41','OBJ41'],['s46','OBJ46']].forEach(([p,nm])=>{const T=G[nm];if(!T||!P6||G.O6off)return;Object.keys(M).filter(k=>k.indexOf('i:'+p)===0&&P6.G[k]).forEach(k=>{const n=k.slice(2+p.length),d=Object.getOwnPropertyDescriptor(T,n);if(!d||d.configurable===false||typeof (d.get?d.get.call(T):d.value)!=='string')return;Object.defineProperty(T,n,{configurable:true,enumerable:true,get:()=>P6.inner(k)})})});
  G.__ICON5map=Object.keys(M)}}
 K.wired=1;
 })()}catch(e){console.log('cast5w',e)}
@@ -114,6 +117,7 @@ try{if(window.TOY5)TOY5.wire()}catch(e){console.log('toy5 wire',e)}
 try{if(window.LIV5)LIV5.wire()}catch(e){console.log('liv5 wire',e)}
 try{if(window.BOARD5)BOARD5.wire()}catch(e){console.log('board5 wire',e)}
 try{if(window.MINI5)MINI5.wire()}catch(e){console.log('mini5 wire',e)}
+try{if(window.PROP5)PROP5.wire()}catch(e){console.log('prop5 wire',e)}
 try{if(window.PEN5)PEN5.wire()}catch(e){console.log('pen5 wire',e)}
 try{if(window.COLOR5)COLOR5.wire()}catch(e){console.log('color5 wire',e)}
 try{if(window.CERT5)CERT5.wire()}catch(e){console.log('cert5 wire',e)}
