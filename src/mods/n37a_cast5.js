@@ -114,5 +114,6 @@ try{if(window.TOY5)TOY5.wire()}catch(e){console.log('toy5 wire',e)}
 try{if(window.LIV5)LIV5.wire()}catch(e){console.log('liv5 wire',e)}
 try{if(window.BOARD5)BOARD5.wire()}catch(e){console.log('board5 wire',e)}
 try{if(window.MINI5)MINI5.wire()}catch(e){console.log('mini5 wire',e)}
+try{if(window.COLOR5)COLOR5.wire()}catch(e){console.log('color5 wire',e)}
 try{if(window.ROOM5)ROOM5.wire()}catch(e){console.log('room5 wire',e)}
 }).toString()+')()')})();

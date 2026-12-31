@@ -3,7 +3,7 @@
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
-rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5e','wear5z','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5','toy5','ppl5','obj5','room5','liv5','fest5','board5','mini5'])+"\nshow('title');\n")
+rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5e','wear5z','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5','toy5','ppl5','obj5','room5','liv5','fest5','board5','mini5','color5'])+"\nshow('title');\n")
 # 圖鑑：先不畫（mods/n33b1_body.js 的 dexFix 看得到才畫）
 rep('<span class="dpic">${animal(k)}</span><b>${ok?zh:','<span class="dpic">${window.SEA33?"":animal(k)}</span><b>${ok?zh:')
 # 第 12～21 章的故事角色（biped、standing）
@@ -113,3 +113,6 @@ rep("if(window.__RK24&&__RK24.dest(cx,mx,mr,t,calm)){}else{","const _m5=window.M
 rep("for(const o of G.objs){if(o.k==='S'){star(","for(const o of G.objs){if(_m5&&(o.k==='S'?_m5.star(cx,o.x,o.y,o.r,calm?0:t):o.k==='M'&&_m5.rock(cx,o,calm)))continue;if(o.k==='S'){star(",1)
 rep("fk=calm?1:(.85+Math.random()*.3);cx.fillStyle='#FFB04A';","fk=calm?1:(.85+Math.random()*.3);if(!(_m5&&_m5.ship(cx,fl*fk))){cx.fillStyle='#FFB04A';",1)
 rep("cx.fillStyle='#6FA8E8';cx.fillRect(-20,22,40,6);","cx.fillStyle='#6FA8E8';cx.fillRect(-20,22,40,6)}",1)
+
+# 塗色本：重畫的新頁排在原來那一張的位置（hero/color5.js）
+rep("sort((x,y)=>(+x.dataset.i)-(+y.dataset.i))","sort((x,y)=>{const o=b=>{const p=PICS[+b.dataset.i];return p&&p.o5!=null?p.o5:+b.dataset.i};return o(x)-o(y)})")

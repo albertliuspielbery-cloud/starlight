@@ -1,0 +1,4 @@
+# bash view.sh <輸出名> <正規式> [欄] [格寬]
+cat /tmp/cz/col/0*.js /tmp/cz/col/98wire.js /tmp/cz/col/99tail.js > /tmp/cz/col/all.js; node --check /tmp/cz/col/all.js || exit 1
+node /tmp/cz/col/chk.js; cd /tmp/cz/aud; export NODE_PATH=$(npm root -g) APPURL=http://127.0.0.1:8982/index.html
+node svgs.js "$1" "COLOR5.PG.filter(q=>new RegExp('$2').test(q.id)).map(q=>{try{COLOR5.make(q);let s='';const D=q.cut.slice();q.r.forEach(([t,a],k)=>{while(D.length&&D[0][0]<=k)s+=D.shift()[1];s+='<'+t+' '+a+' fill=\"#fff\" stroke=\"#3A2E5C\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>'});D.forEach(z=>s+=z[1]);return [q.id+' '+q.r.length,'<svg viewBox=\"0 0 200 200\">'+s+'</svg>']}catch(e){return [q.id+' 錯 '+e.message,'<svg viewBox=\"0 0 200 200\"></svg>']}})" ${3:-6} ${4:-300} $((${4:-300}+14)) /tmp/cz/col/all.js
