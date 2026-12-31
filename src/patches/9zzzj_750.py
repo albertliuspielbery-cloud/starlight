@@ -85,3 +85,6 @@ rep("""if(st!=='star')s+=`<text x="50" y="27" font-size="9" text-anchor="middle"
 _a='<g transform="translate(64 0)"><path d="M-10 0V-8Q-10 -16 -2 -16H4L6 -22Q12 -24 12 -18L10 -12Q10 0 6 0Z" fill="#6CC48A"/>'
 assert s.count(_a)==1;_i=s.index(_a);_j=s.index('</g>',_i)+4;_o=s[_i:_j]
 s=s[:_i]+'${window.ICON5&&!window.C5off?`<svg x="46" y="-31.6" width="33" height="33" viewBox="0 0 100 100">${ICON5.inner(\'trex\')}</svg>`:`'+_o+'`}'+s[_j:]
+
+# 房間地上那顆星星球
+rep("""ball.setAttribute('aria-label','球');ball.innerHTML='<svg viewBox="0 0 40 40">""","""ball.setAttribute('aria-label','球');ball.innerHTML=window.TOY5&&TOY5.on()?TOY5.rb():'<svg viewBox="0 0 40 40">""")

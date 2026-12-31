@@ -116,6 +116,8 @@ const TOYP=[()=>shd(50,90,28,4)+C(30,30,11,'#C98A5A')+C(70,30,11,'#C98A5A')+E(50
  ()=>shd(50,90,34,4)+R(16,56,32,32,'#7EC6F0',5)+R(52,56,32,32,'#FF9AB8',5)+R(34,22,32,32,'#FFD45E',5)+P(star5(32,72,9),'#FFFFFF')+P(heart(68,72,8),'#FFFFFF')+C(50,38,8,'#FFFFFF')];
 const CRP=[()=>P('M10 54 L90 18 L58 84 L46 60Z','#7EC6F0')+P('M90 18 L46 60 L48 78Z','#A8DCF8'),()=>P('M12 56 H88 L74 80 H26Z','#FF9AB8')+P('M50 12 V52 H22Z','#FFD45E')+P('M54 22 V52 H78Z','#FFE9A8'),()=>SL('M50 52 V92','#6FB85E',5)+[0,72,144,216,288].map(a=>C(50+17*Math.cos(a*D2R),38+17*Math.sin(a*D2R),12,'#FF9AB8')).join('')+C(50,38,10,'#FFE27A'),
  ()=>R(36,12,28,8,'#C98A5A',3)+E(50,50,30,32,'#FF8A7A')+SL('M34 26 Q24 50 34 76 M50 20 V80 M66 26 Q76 50 66 76','#FFC3A8',3)+R(38,80,24,7,'#C98A5A',3),()=>P('M50 10 L82 82 H18Z','#C6ADF8')+C(50,12,8,'#FFE27A')+P(star5(48,54,10),'#FFFFFF')+E(50,83,34,6,'#A88BE8'),()=>P(heart(50,50,30),'#FF7F9E')+hi(36,38,7,5,.6,-30)];
+{const t5=(A,K)=>K.forEach((k,i)=>{const f=A[i];A[i]=()=>window.TOY5&&TOY5.on()?TOY5.s(k):f()});t5(TOYP,['bear','ball','blocks']);t5(CRP,['plane','boat','flower','lantern','hat','heart'])}   // 7.5.0：小玩具換成新畫風（hero/toy5.js）
+const LF5=k=>window.TOY5&&TOY5.on()?TOY5.s(k):LF(k);
 function livSkin(){const root=document.querySelector('#screen .liv31:not(.stu31)');if(!root)return;root.classList.add('b33l');
  // 還沒換到的：淡淡的實物
  root.querySelectorAll('.l31fu:not(.on),.l31fr:not(.on),.l31door:not(.on)').forEach(b=>{const a=b.dataset.a,sv=b.querySelector(':scope>svg');if(!sv)return;const door=a==='study';sv.outerHTML=bx(pale(LF(a==='frame'?'frame':door?'studyDoor':a,+b.dataset.i||0),door?.5:.56),a==='frame'?'0 0 100 80':door?'0 0 100 200':'');b.classList.add('b33no')});
@@ -303,7 +305,7 @@ function stuLay(root){const wr=root.querySelector('.l31wrap'),st=root.querySelec
  const Z={books:2,board:2,globe:4,desk:3};st.querySelectorAll(':scope>.l31it').forEach(el=>{const k=el.dataset.a,b=G.box[k];if(!b)return;const p=(v,t)=>(v/t*100).toFixed(3)+'%';Object.assign(el.style,{left:p(b[0],G.W),top:p(b[1],G.H),width:p(b[2],G.W),height:p(b[3],G.H),zIndex:String(Z[k]||2)})})}
 /* 客廳、書房：後面的牆蓋滿整個畫面（奶油色），標題是木牌 */
 // 矮櫃：一格一格放玩具和手作（房間在平板橫放時，下面空的地方用它填滿）
-const lowShelf=(x,y,w,h)=>{const k=Math.max(3,Math.round(w/(h*1.35))),A=[TOYP[0],CRP[3],TOYP[1],CRP[2],TOYP[2],CRP[1],()=>LF('fruit'),CRP[4],()=>LF('vase'),CRP[0]],cw=(w-10)/k,s=(h-30)/100;let d=E(x+w/2,y+h+2,w*.5,7,'#6A3A1A',' opacity=".2"')+R(x,y+4,w,h-4,'#B87A44',12)+R(x+5,y+14,w-10,h-24,'#F7E0B8',6)+R(x+5,y+14,w-10,9,'#8E5A30',2,' opacity=".2"');
+const lowShelf=(x,y,w,h)=>{const k=Math.max(3,Math.round(w/(h*1.35))),A=[TOYP[0],CRP[3],TOYP[1],CRP[2],TOYP[2],CRP[1],()=>LF5('fruit'),CRP[4],()=>LF5('vase'),CRP[0]],cw=(w-10)/k,s=(h-30)/100;let d=E(x+w/2,y+h+2,w*.5,7,'#6A3A1A',' opacity=".2"')+R(x,y+4,w,h-4,'#B87A44',12)+R(x+5,y+14,w-10,h-24,'#F7E0B8',6)+R(x+5,y+14,w-10,9,'#8E5A30',2,' opacity=".2"');
  for(let i=0;i<k;i++){d+=T(x+5+cw*(i+.5)-50*s,y+h-12-96*s,s,A[i%A.length]());if(i)d+=R(x+5+cw*i-3.5,y+12,7,h-20,'#D89A5C')}return d+R(x,y+h-14,w,12,'#C8843F',5)+R(x-6,y,w+12,14,'#E8B47C',7)+R(x-2,y+1.5,w+4,4,'#F8DCB0',2)};
 // 房間左右空的地方（手機橫放）：左邊盆栽、右邊立燈和書
 const sideDeco=(gl,gr,W,H)=>{let d='';const y=H-9;if(gl>62){const s=Math.min(gl/88,1.4);d+=T(gl/2,y,s,shd(0,2,24,4,.16)+P('M-17 0 L-21 -30 H21 L17 0Z','#8FCBF4')+R(-24,-36,48,9,'#6DB8E4',4)+[[-22,-70,-34],[21,-78,30],[-5,-96,-6],[24,-50,54],[-27,-46,-56]].map(([a,b,k])=>SL(`M${a*.2} -34 Q${a*.4} -50 ${a} ${b}`,'#5DAA5A',2.6)+E(a,b,9,20,'#7CCB6A',` transform="rotate(${k} ${a} ${b})"`)).join(''))}
