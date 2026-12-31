@@ -10,6 +10,8 @@ try{if(window.W5){let tn=0;W5.turn=(svg,mk,bb,boy)=>{const X0=boy?40.4:43.6,X1=1
  if(used){const c=document.createElementNS(NS,'clipPath');c.setAttribute('id',id);c.innerHTML=`<path d="M${X0} 60H${X1}V${Y1}H${X0}Z"/>`;j.insertBefore(c,j.firstChild)}})}}}catch(e){console.log('w5 turn',e)}
 try{if(window.W5&&W5.G)W5.wire=()=>{if(W5.wired)return;W5.wired=1;if(W5.petWire)W5.petWire();const Z=window.PET5,on=()=>W5.on(),run=(f,...a)=>{const I=Z.mk(),s=f(I,...a);return I.def()+s};
  const AC=W5.AC,G=W5.G,B=W5.B,gid=()=>{const k=(window.__h5l||{}).dress;return DRESS[k]?k:'star'},bid=()=>{const k=(window.__h6l||{}).dress;return BFIT[k]?k:'b_royal'},GO=D=>{const id=gid(),d=G[id];return d&&on()&&DRESS[id]===D?d:null},BO=F=>{const id=bid(),d=B[id];return d&&on()&&BFIT[id]===F?d:null};
+ Object.keys(BFIT).forEach(k=>{if(!B[k]&&B['b_'+k])B[k]=B['b_'+k]});   // 沒有 b_ 的同一套（故事、小遊戲用）
+ if(W5.examBadge&&typeof examBadgeSVG==='function'){const eb=examBadgeSVG;examBadgeSVG=function(){return on()?W5.examBadge():eb.apply(this,arguments)}}
  // 王子蓋在脖子前面的領子（毛領、雨衣領）
  W5.neckB=F=>{if(!on())return '';if(F.s51&&F.s51.t==='coat')return W5.collarB();const d=BO(F);return d&&d.nk?run(d.nk):''};
  Object.keys(G).forEach(k=>{if(DRESS[k]&&!DRESS[k].idol)DRESS[k].idol={w5:1}});

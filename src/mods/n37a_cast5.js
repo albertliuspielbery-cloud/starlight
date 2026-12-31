@@ -106,4 +106,5 @@ K.wired=1;
 })()}catch(e){console.log('cast5w',e)}
 // 衣服、飾品的新畫風（hero/wear5b～wear5w）：這時候各季的衣服都裝好了，最後才接
 try{if(window.W5&&W5.wire)W5.wire()}catch(e){console.log('w5 wire',e)}
+try{if(window.TOY5)TOY5.wire()}catch(e){console.log('toy5 wire',e)}
 }).toString()+')()')})();

@@ -18,7 +18,7 @@ function momSVG(pose){const u=uid('m');const wave=pose==='wave';const SK='#FFE4D
  // 低馬尾（頭後面，垂到右肩後）
  d+=`<path d="M58 20 Q66 24 66 33 Q66 41 61 44 Q63 36 59 30Z" fill="url(#${u}h)"/>`;
  // 腿、鞋
- d+=`<path d="M45.4 78 V90.4" stroke="url(#${u}l)" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 78 V90.4" stroke="url(#${u}l)" stroke-width="4.6" stroke-linecap="round"/>
+ d+=`<path d="M45.4 78L45.46 90.4" stroke="url(#${u}l)" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 78L54.54 90.4" stroke="url(#${u}l)" stroke-width="4.6" stroke-linecap="round"/>
  <ellipse cx="44.4" cy="92.2" rx="4.8" ry="2.8" fill="#C95C86"/><ellipse cx="55.6" cy="92.2" rx="4.8" ry="2.8" fill="#C95C86"/><ellipse cx="43" cy="91.2" rx="1.6" ry=".8" fill="#fff" opacity=".55"/><ellipse cx="54.2" cy="91.2" rx="1.6" ry=".8" fill="#fff" opacity=".55"/>`;
  // 後面的手
  d+=arm(39,36,34,58);if(!wave)d+=arm(61,36,66,58);

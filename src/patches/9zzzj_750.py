@@ -3,7 +3,7 @@
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
-rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5'])+"\nshow('title');\n")
+rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5e','wear5z','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5','toy5'])+"\nshow('title');\n")
 # 圖鑑：先不畫（mods/n33b1_body.js 的 dexFix 看得到才畫）
 rep('<span class="dpic">${animal(k)}</span><b>${ok?zh:','<span class="dpic">${window.SEA33?"":animal(k)}</span><b>${ok?zh:')
 # 第 12～21 章的故事角色（biped、standing）
@@ -54,3 +54,34 @@ rep("return MUFF_DRG();","return window.W5&&W5.petMuffD&&W5.on()?W5.petMuffD():M
 # 寵物配件的小圖：只畫那一件（換裝間、收集冊；點開大圖還是戴在寵物身上）
 rep("const thumb0=it=>still(","const thumb0=it=>it.slot==='petacc'&&window.W5&&W5.icon&&W5.on()&&W5.icon('petacc',it.id)||still(")
 rep("if(it.slot==='petacc')return still(petSVG(base(),it.id));","if(it.slot==='petacc'){const w5=!big&&window.W5&&W5.icon&&W5.on()&&W5.icon('petacc',it.id);return w5||still(petSVG(base(),it.id))}")
+
+# 房間的衣櫃：裡面掛的衣服、包包、皇冠、鞋子也換成新的（W5.clo，hero/wear5v.js）
+W5C="window.W5&&W5.clo&&W5.on()"
+rep("${P.clothes.map((c,i)=>dress(460+i*18,c,i)).join('')}","${"+W5C+"?W5.clo(boy(),0):P.clothes.map((c,i)=>dress(460+i*18,c,i)).join('')}")
+rep("""${boy()?`<path d="M455 236V228Q455 224""","""${"""+W5C+"""?W5.clo(boy(),1):boy()?`<path d="M455 236V228Q455 224""")
+rep("""<path d="M452 270Q462 262 472 270H452ZM484 270Q494 262 504 270H484Z" fill="${P.clothes[0][0]}" stroke="${P.clothes[0][1]}" stroke-width="1"/>""","""${"""+W5C+"""?W5.clo(boy(),2):`<path d="M452 270Q462 262 472 270H452ZM484 270Q494 262 504 270H484Z" fill="${P.clothes[0][0]}" stroke="${P.clothes[0][1]}" stroke-width="1"/>`}""")
+
+# 衣櫃的金色衣桿：完全水平的線畫不出漸層顏色（一直看不到），斜一點點就有了
+rep('<path d="M449 151H507" stroke="url(#r19gd)"','<path d="M449 151L507 151.05" stroke="url(#r19gd)"')
+
+# 換裝間的頭飾小圖：高的、寬的帽子不要切掉（W5.hvb，大小在 hero/wear5z.js）
+rep("const vb90=sl=>(CROP90[","const vb90=(sl,it)=>sl==='head'&&it&&window.W5&&W5.hvb&&W5.on()&&W5.hvb(it.id,boy())||(CROP90[")
+rep("still(princess(look90(it),'',vb90(it.slot))),it)}finally","still(princess(look90(it),'',vb90(it.slot,it))),it)}finally")
+# 我的家聖誕佈置：角落的小雪人換成跟故事裡一樣的雪人
+rep("fl2:T(776,396,.95,snowman)","fl2:window.CAST5&&CAST5.wired?T(776,396,1,'<ellipse cx=\"0\" cy=\"-1\" rx=\"19\" ry=\"3.4\" fill=\"#4A3A6A\" opacity=\".2\"/>'+animal('snowman').replace('<svg ','<svg x=\"-33\" y=\"-64\" width=\"66\" height=\"66\" ')):T(776,396,.95,snowman)")
+
+# 貓咪時鐘：耳朵有裡外、花紋，臉上有鼻子和鬍鬚（數字、指針不動）
+rep("""if(st==='cat')s+=`<path d="M22 30 L26 6 L44 22Z" fill="${face[1]}"/><path d="M78 30 L74 6 L56 22Z" fill="${face[1]}"/><path d="M27 24 L29 12 L38 21Z" fill="#FFC9D9"/><path d="M73 24 L71 12 L62 21Z" fill="#FFC9D9"/>`;""",
+"""if(st==='cat'&&!window.C5off)s+=['','translate(100 0) scale(-1 1)'].map(t=>`<g transform="${t}"><path d="M16 36C14.4 24 17.4 10 22.6 3.4C24 1.8 26 1.8 27.4 3C35 9 42 16 45.6 23Z" fill="#E8973A"/><path d="M17.6 33C16.6 23 19 11.6 23.4 5.6C24.4 4.4 25.8 4.4 26.8 5.2C33 10.4 38.6 16 42 21.6Z" fill="#FFBE66"/><path d="M22.6 26C22.2 19.6 23.4 13.6 25.2 10C29.4 13.4 33 17 35.6 21Z" fill="#FFB9CC"/><path d="M20.4 20C20.8 15 22.2 10.6 24 8" stroke="#FFF0D0" stroke-width="1.7" stroke-linecap="round" fill="none"/></g>`).join('');
+ else if(st==='cat')s+=`<path d="M22 30 L26 6 L44 22Z" fill="${face[1]}"/><path d="M78 30 L74 6 L56 22Z" fill="${face[1]}"/><path d="M27 24 L29 12 L38 21Z" fill="#FFC9D9"/><path d="M73 24 L71 12 L62 21Z" fill="#FFC9D9"/>`;""")
+rep("""if(st==='cat')s+=`<circle cx="38" cy="62" r="3" fill="#FFB3C8" opacity=".7"/><circle cx="62" cy="62" r="3" fill="#FFB3C8" opacity=".7"/>`;""",
+"""if(st==='cat')s+=window.C5off?`<circle cx="38" cy="62" r="3" fill="#FFB3C8" opacity=".7"/><circle cx="62" cy="62" r="3" fill="#FFB3C8" opacity=".7"/>`:`<path d="M12 45A38 38 0 0 1 30 20" stroke="#FFE3AC" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M85.6 66A38 38 0 0 1 68 85.4" stroke="#C4761E" stroke-width="2" stroke-linecap="round" fill="none" opacity=".45"/><ellipse cx="34" cy="65.4" rx="5" ry="3.2" fill="#FF9DB4" opacity=".6"/><ellipse cx="66" cy="65.4" rx="5" ry="3.2" fill="#FF9DB4" opacity=".6"/><path d="M46.6 62.4C46.6 60.6 53.4 60.6 53.4 62.4C53.4 64.2 51.2 66 50 66C48.8 66 46.6 64.2 46.6 62.4Z" fill="#F2708C"/><path d="M50 66V68M50 68Q46.6 71.6 43.4 68.8M50 68Q53.4 71.6 56.6 68.8" stroke="#8A5A3A" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M32 70.4L20.6 72.6M33 74L23.4 78.4M68 70.4L79.4 72.6M67 74L76.6 78.4" stroke="#B98A5A" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>`;""")
+# 時鐘：12、3、6、9 不再被粗刻度壓住（看不清楚），數字放大；圓時鐘、星星時鐘的邊框加亮面
+rep("""for(let i=0;i<12;i++){const a=i*30*Math.PI/180,r1=R0-4,r2=i%3?R0-8:R0-11;s+=`<line""","""const n5=!window.C5off;if(n5&&st==='star')s=[0,1,2,3,4].map(i=>{const a=(i*72-90)*Math.PI/180,b=a-Math.PI/5,q=(r,t)=>(50+r*Math.cos(t)).toFixed(1)+' '+(52+r*Math.sin(t)).toFixed(1);return `<path d="M50 52L${q(49,a)}L${q(22,b)}Z" fill="#B9A2F6"/><circle cx="${(50+46*Math.cos(a)).toFixed(1)}" cy="${(52+46*Math.sin(a)).toFixed(1)}" r="4.2" fill="#FFD45E" stroke="#C98A1E" stroke-width=".8"/>`}).reduce((x,y)=>x+y,s.split('<circle')[0])+'<circle'+s.split('<circle').slice(1).join('<circle');
+ if(n5&&st==='round')s+='<path d="M12 45A38 38 0 0 1 30 20" stroke="#FFDDEE" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M85.6 66A38 38 0 0 1 68 85.4" stroke="#D2508E" stroke-width="2" stroke-linecap="round" fill="none" opacity=".45"/>';
+ for(let i=0;i<12;i++){if(n5&&st!=='star'&&i%3===0)continue;const a=i*30*Math.PI/180,r1=R0-4,r2=i%3?R0-8:R0-11;s+=`<line""")
+rep("""if(st!=='star')s+=`<text x="50" y="27" font-size="9" text-anchor="middle" fill="#4A3A7A" font-family="var(--latin),sans-serif" font-weight="800">12</text>""","""if(st!=='star'&&n5)s+=[[50,29.4,12],[77,56.6,3],[50,83.4,6],[23,56.6,9]].map(q=>`<text x="${q[0]}" y="${q[1]}" font-size="13" text-anchor="middle" fill="#4A3A7A" font-family="var(--latin),sans-serif" font-weight="800">${q[2]}</text>`).join('');else if(st!=='star')s+=`<text x="50" y="27" font-size="9" text-anchor="middle" fill="#4A3A7A" font-family="var(--latin),sans-serif" font-weight="800">12</text>""")
+# 王子房間架子上的小恐龍
+_a='<g transform="translate(64 0)"><path d="M-10 0V-8Q-10 -16 -2 -16H4L6 -22Q12 -24 12 -18L10 -12Q10 0 6 0Z" fill="#6CC48A"/>'
+assert s.count(_a)==1;_i=s.index(_a);_j=s.index('</g>',_i)+4;_o=s[_i:_j]
+s=s[:_i]+'${window.ICON5&&!window.C5off?`<svg x="46" y="-31.6" width="33" height="33" viewBox="0 0 100 100">${ICON5.inner(\'trex\')}</svg>`:`'+_o+'`}'+s[_j:]
