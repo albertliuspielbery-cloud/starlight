@@ -73,7 +73,7 @@ function DP(k,o={}){const D=o.D||DPC[k]||DPC.dog,dog=k!=='pig',u=uid('dp'),pose=
  const W=7,arm1=(i,h)=>{const x0=i?65:35,[x,y]=h;return `<path d="M${x0} 60 L${n(x)} ${n(y)}" stroke="${sl}" stroke-width="${W}" stroke-linecap="round"/><circle cx="${n(x)}" cy="${n(y)}" r="4.1" fill="${c}"/><circle cx="${n(x-1.2)}" cy="${n(y-1.3)}" r="1.1" fill="#fff" opacity=".6"/>`};
  const arm2=(i,h)=>{const x0=i?65:35,[x,y]=h,mx=(x0+x)/2+(i?2.4:-2.4),my=(60+y)/2+1.4;return `<path d="M${x0} 60 Q${n(mx)} ${n(my)} ${n(x)} ${n(y)}" stroke="${sl===c?`url(#${u}g)`:sl}" stroke-width="${W}" stroke-linecap="round" fill="none"/><circle cx="${n(x)}" cy="${n(y)}" r="4.1" fill="${c}"/><circle cx="${n(x-1.2)}" cy="${n(y-1.3)}" r="1.1" fill="#fff" opacity=".6"/>`};
  if(o.rig)s+=arm1(0,[28.4,75.6])+arm1(1,[71.6,75.6]);
- s+=P(BDP,`url(#${u}g)`)+(D.sp?D.sp(1):'')+`<g clip-path="url(#${u}b)">${F.bd}${o.coat?P('M22 40 H78 V96 H22Z',o.coat)+SL('M50 54 V88',o.trim||'#9FC8F0',1.4)+(/FFD24D/i.test(o.trim||'')?SL('M28 72 H72 M29 80 H71',o.trim,3):'')+SL('M41 53 L50 62 L59 53',o.trim||'#9FC8F0',1.6):''}${o.vest?P('M22 40 H40 L42 60 V96 H22Z M78 40 H60 L58 60 V96 H78Z M40 74 H60 V96 H40Z',o.vest)+SL('M28 72 H72 M29 80 H71','#F4F8FF',2.6,' opacity=".95"'):''}${o.apron?P('M40 58 H60 L63 90 H37Z',o.apron)+SL('M40 58 Q50 54 60 58','#fff',1.4)+SL('M44 69 H56','#fff',1.2,' opacity=".7"'):''}</g>`;
+ s+=P(BDP,`url(#${u}g)`)+(window.A5&&A5.on()&&!RIG?`<path d="M61 52C68 58 71 68 69 80L62 90H78V50Z" clip-path="url(#${u}b)" fill="${dk(c2,.3)}" opacity=".16"/>`:'')+(D.sp?D.sp(1):'')+`<g clip-path="url(#${u}b)">${F.bd}${o.coat?P('M22 40 H78 V96 H22Z',o.coat)+SL('M50 54 V88',o.trim||'#9FC8F0',1.4)+(/FFD24D/i.test(o.trim||'')?SL('M28 72 H72 M29 80 H71',o.trim,3):'')+SL('M41 53 L50 62 L59 53',o.trim||'#9FC8F0',1.6):''}${o.vest?P('M22 40 H40 L42 60 V96 H22Z M78 40 H60 L58 60 V96 H78Z M40 74 H60 V96 H40Z',o.vest)+SL('M28 72 H72 M29 80 H71','#F4F8FF',2.6,' opacity=".95"'):''}${o.apron?P('M40 58 H60 L63 90 H37Z',o.apron)+SL('M40 58 Q50 54 60 58','#fff',1.4)+SL('M44 69 H56','#fff',1.2,' opacity=".7"'):''}</g>`;
  if(o.shawl)s+=P('M34 54 Q50 72 66 54 Q64 64 50 69 Q36 64 34 54Z',o.shawl)+C(50,66,2,'#FFE27A');
  if(o.bag)s+=SL('M38 54 Q36 66 37 76 M62 54 Q64 66 63 76',o.bag,3);
  if(o.outfit)s+=o.outfit;
@@ -82,7 +82,15 @@ function DP(k,o={}){const D=o.D||DPC[k]||DPC.dog,dog=k!=='pig',u=uid('dp'),pose=
  if(o.item)s+=o.item;if(o.prop){s+=o.prop;if(pose!=='wave')s+=H.map(([x,y])=>C(x,y,3.7,c)+hi(x-1.1,y-1.2,1,.8,.6)).join('')}if(o.front)s+=o.front;
  if(o.cane)s+=SL(`M${H[1][0]} ${H[1][1]} V93 M${H[1][0]} ${H[1][1]} q0 -5 -4.5 -5`,'#8A5A3A',2.4);
  // 頭（跟圖鑑一樣：半徑 16，中心 50,36）
- const y=36;let h='';
+ const y=36;let h='';const A9=window.A5&&A5.on()&&!RIG&&!o.old?A5:null;
+ // 新畫風的頭（跟寵物小狗、小豬同一張臉）：帽子、圍巾、眼鏡照舊的位置放大一點點
+ if(A9){const I=A9.Z.mk(),q=.64,hd=A9.HEAD[dog?'dog':'pig'](I,o.closed?'closed':o.happy?'happy':(pose==='wave'||pose==='up'||pose==='clap')&&!o.calm?'open':'');
+  h=`<g transform="translate(${n(50-50*q)} ${n(34.4-40*q)}) scale(${q})">${hd}</g>`+(F.ht?`<g transform="translate(50 ${dog?30.2:31.4}) scale(1.12) translate(-50 -33.6)">${F.ht}</g>`:'');
+  const hx=(o.glasses?`<g fill="none" stroke="#5A4A7A" stroke-width="2.6"><circle cx="38.8" cy="56" r="8.4"/><circle cx="61.2" cy="56" r="8.4"/><path d="M47.2 56 H52.8"/></g>`:'')+(o.cheek?E(71,67,11,9,'#FF8FA3',' opacity=".75"'):'')+(o.band?SL('M20 58 Q50 88 80 58','#FFFFFF',7,' opacity=".95"'):'');
+  if(hx)h+=`<g transform="translate(20.2 3.4) scale(.596)">${hx}</g>`;
+  if(o.scarf)h+=P('M37.6 50.4 Q50 57.6 62.4 50.4 L62.4 54.8 Q50 62 37.6 54.8Z',o.scarf)+P('M56 55.4 l3.4 11 l-5.4 1Z',o.scarf);
+  if(o.cap||o.hat)h+=`<g transform="translate(50 20) scale(.94) translate(-50 -19)">${o.cap||''}${o.hat||''}</g>`;
+  return s+`<g class="g25head nk33" style="transform-box:view-box;transform-origin:50px 52px">${I.def()}${h}</g>`}
  if(!dog)h+=P(`M36 ${y-9} L37 ${y-19} L45 ${y-13}Z M64 ${y-9} L63 ${y-19} L55 ${y-13}Z`,c2,` stroke="${c2}" stroke-width=".7" stroke-linejoin="round"`);
  h+=C(50,y,16,`url(#${u}g)`)+(D.sp?D.sp(0):'')+hi(44,y-9,4.4,2,.45,-20);
  if(F.ht&&dog)h+=F.ht;

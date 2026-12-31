@@ -893,7 +893,7 @@ S46.JK={
   o+=`<path d="M60 79 V104" stroke="#C8432F" stroke-width="1.4"/>`+reflect(92,46,74,3.4)+reflect(99,46,74,2.4);
   o+=`<path d="M50 78 Q60 82 70 78 L69 75 Q60 79 51 75Z" fill="#C8432F"/><path d="${star5(53.4,86,2.6)}" fill="${C8.gold}"/>`;
   return o},
- vest:(g,D,J)=>{let o=shortSleeve8(J.sl,J.se);
+ vest:(g,D,J)=>{let o=shortSleeve8(J.sl,J.se);if(window.W5&&W5.on())return o+W5.vestG(g,D,J);
   o+=`<path d="M46.4 78 L53.6 76.6 Q60 86 66.4 76.6 L73.6 78 Q77 90 75.6 104 H44.4 Q43 90 46.4 78Z" fill="#D8F04A"/><path d="M53.6 76.6 Q60 86 66.4 76.6" stroke="#B8D02A" stroke-width="1.2" fill="none"/>`+reflect(93,44.6,75.4,3.2)+reflect(100,44.4,75.6,2.6)+`<path d="M60 86 V104" stroke="#B8D02A" stroke-width=".8"/>`;
   return o}};
 S46.BOOT={
@@ -905,7 +905,7 @@ S46.BOY={
 S46.BOY.fireman46=Object.assign({},S46.BOY.b_fireman46);S46.BOY.vest49=Object.assign({},S46.BOY.b_vest49);
 S46.BJ={
  fire:(g,F,J)=>`<path d="M60 78 V118" stroke="#C8432F" stroke-width="1.4"/>`+reflect(98,40.6,79.4,3.6)+reflect(106,40.4,79.6,2.6)+`<path d="M49 77 Q60 82 71 77 L70 74 Q60 78.6 50 74Z" fill="#C8432F"/><path d="${star5(51,88,2.8)}" fill="${C8.gold}"/>`+reflect(116,40.6,79.4,2.4),
- vest:(g,F,J)=>`<path d="M42.6 77 L52 75.6 Q60 86 68 75.6 L77.4 77 Q81 96 79.6 118 H40.4 Q39 96 42.6 77Z" fill="#D8F04A"/><path d="M52 75.6 Q60 86 68 75.6" stroke="#B8D02A" stroke-width="1.2" fill="none"/>`+reflect(98,40.4,79.6,3.4)+reflect(108,40.2,79.8,2.8)+`<path d="M60 86 V118" stroke="#B8D02A" stroke-width=".8"/>`};
+ vest:(g,F,J)=>window.W5&&W5.on()?W5.vestB(g,F):`<path d="M42.6 77 L52 75.6 Q60 86 68 75.6 L77.4 77 Q81 96 79.6 118 H40.4 Q39 96 42.6 77Z" fill="#D8F04A"/><path d="M52 75.6 Q60 86 68 75.6" stroke="#B8D02A" stroke-width="1.2" fill="none"/>`+reflect(98,40.4,79.6,3.4)+reflect(108,40.2,79.8,2.8)+`<path d="M60 86 V118" stroke="#B8D02A" stroke-width=".8"/>`};
 S46.BS={
  fire:J=>`<path d="M30.4 110.6 Q35 108.6 39.6 110.6 L39.2 115.4 Q35 113.6 30.8 115.4Z M80.4 110.6 Q85 108.6 89.6 110.6 L89.2 115.4 Q85 113.6 80.8 115.4Z" fill="#FFE04A"/><path d="M30.8 113 Q35 111.4 39.4 113 M80.8 113 Q85 111.4 89.4 113" stroke="#E8ECF2" stroke-width="1" fill="none"/>`,
  vest:J=>''};

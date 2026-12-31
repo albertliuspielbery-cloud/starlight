@@ -26,7 +26,7 @@ const svg=(inner,cls='')=>`<svg viewBox="0 0 100 100" aria-hidden="true" class="
 
 /* ---------- 共用：圓潤身體（有頭的動物） ----------
  o: c 毛色、c2 深一點、belly 肚子、paw 手腳掌、foot 腳、tail(u) 尾巴（畫在身體後面）、outfit(u,pose) 衣服（身體上面）、hat(u) 帽子（頭上面）、hc 頭中心、hs 頭大小 */
-function mammal(k,o,pose){const u=uid(k.slice(0,3));const c=o.c,c2=o.c2,paw=o.paw||o.belly,foot=o.foot||c2;const wave=pose==='wave';
+function mammal(k,o,pose){if(window.A5&&A5.on()&&A5.HEAD[o.h5||k]&&!o.old)return svg(A5.stand(o.h5||k,o,pose,uid(k.slice(0,3))),'g25'+k+' a5');const u=uid(k.slice(0,3));const c=o.c,c2=o.c2,paw=o.paw||o.belly,foot=o.foot||c2;const wave=pose==='wave';
  const arm=(x0,y0,x1,y1,col,pc)=>`<path d="M${x0} ${y0} L${x1} ${y1}" stroke="${col}" stroke-width="8.4" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="4.6" fill="${pc}"/><circle cx="${N(x1-1.4)}" cy="${N(y1-1.4)}" r="1.3" fill="#fff" opacity=".55"/>`;
  const armC=o.armC||c,pawC=o.pawC||paw;
  let d=`<defs>${lg(u+'b',c,c2,.3,1,0,0)}${rg(u+'h','#FFFFFF','#FFFFFF',.5,.5,.5)}</defs>${shadowG(21)}`;

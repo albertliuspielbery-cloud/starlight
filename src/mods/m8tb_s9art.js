@@ -918,7 +918,7 @@ S51.HEAD={explorerhat9:{c:'#D8B878',name:'探險家帽子'},earmuff9:{c:'#FF9AC8
 S51.PAT={
  s51exp:(x,y,c,i)=>{if(i!==0)return '';let o='';[[38,116],[56,126],[76,114],[46,130],[68,132],[84,126]].forEach(([xx,yy],k)=>{o+=k%2?`<path d="${leafP(xx,yy,2.6,30+k*40)}" fill="#7A9A5A" opacity=".8"/>`:`<path d="${star5(xx,yy,2)}" fill="#FFFFFF" opacity=".8"/>`});
   return o+`<path d="M30 134 Q60 143 90 134" stroke="#7A9A5A" stroke-width="2.4" fill="none"/>`},
- s51coat:(x,y,c,i)=>{if(i!==0)return '';return `<path d="M33 114 Q60 121 87 114 M31 124 Q60 132 89 124" stroke="#D27EA8" stroke-width="1.4" fill="none"/>`+fluffLine(30,134,90,134,14,3,4)}};
+ s51coat:(x,y,c,i)=>{if(i!==0)return '';if(window.W5&&W5.on())return W5.coatSk('#F2A8CC');return `<path d="M33 114 Q60 121 87 114 M31 124 Q60 132 89 124" stroke="#D27EA8" stroke-width="1.4" fill="none"/>`+fluffLine(30,134,90,134,14,3,4)}};
 S51.JK={
  exp:(g,D,J)=>{let o=shortSleeve9(J.sl,J.se);
   // 橄欖綠背心（開襟）、兩個口袋
@@ -927,7 +927,7 @@ S51.JK={
   // 斜背帶＋望遠鏡
   o+=`<path d="M51 77 L69 99" stroke="#9A6A42" stroke-width="2.2" stroke-linecap="round"/>`+scope9(66,100,-20,.9);
   return o},
- coat:(g,D,J)=>{let o=longSleeve9(J.sl,J.se,'#FFFFFF','#FFFFFF',true);
+ coat:(g,D,J)=>{if(window.W5&&W5.on())return W5.coatG(g,D,J);let o=longSleeve9(J.sl,J.se,'#FFFFFF','#FFFFFF',true);
   o+=`<path d="M45 78 Q60 82 75 78 Q78 90 76 104 H44 Q42 90 45 78Z" fill="${J.sl}"/><path d="M44.6 86 Q60 89 75.4 86 M44.2 95 Q60 98 75.8 95" stroke="${J.se}" stroke-width="1.2" fill="none"/>`;
   o+=`<path d="M60 80 V104" stroke="${J.se}" stroke-width="1.2"/>`+[86,93,100].map(y=>`<circle cx="62.6" cy="${y}" r="1.5" fill="#FFFFFF"/>`).join('');
   o+=`<path d="M48 80 Q50 84 47 87" stroke="#FFFFFF" stroke-width="1.6" fill="none" opacity=".7" stroke-linecap="round"/>`;
@@ -935,7 +935,7 @@ S51.JK={
   return o}};
 S51.BOOT={
  exp:J=>{const fy=166;return [52,66].map(x=>`<path d="M${x-4.6} ${fy-12} H${x+4.6} V${fy-3} H${x+7} Q${x+9.6} ${fy-3} ${x+9.6} ${fy+.6} Q${x+9.6} ${fy+3.2} ${x+7} ${fy+3.2} H${x-4.6} Q${x-5.6} ${fy+3.2} ${x-5.4} ${fy}Z" fill="${J.sh}"/><path d="M${x-5.4} ${fy+1.6} H${x+9.6}" stroke="#6A4A2A" stroke-width="1.6"/><path d="M${x-2} ${fy-10} l4 2 M${x-2} ${fy-6.6} l4 2 M${x+2} ${fy-10} l-4 2 M${x+2} ${fy-6.6} l-4 2" stroke="#F2D8A8" stroke-width=".9"/>`).join('')},
- coat:J=>{const fy=166;return [52,66].map(x=>`<path d="M${x-5} ${fy-14} H${x+5} V${fy-3} H${x+7} Q${x+9.8} ${fy-3} ${x+9.8} ${fy+.6} Q${x+9.8} ${fy+3.2} ${x+7} ${fy+3.2} H${x-5} Q${x-6} ${fy+3.2} ${x-5.8} ${fy}Z" fill="#B8A4F4"/><path d="M${x-5.8} ${fy+1.6} H${x+9.8}" stroke="#9480DC" stroke-width="1.6"/>`+fluffLine(x-5,fy-14,x+5,fy-14,4,2.4)).join('')}};
+ coat:J=>{if(window.W5&&W5.on())return W5.bootG();const fy=166;return [52,66].map(x=>`<path d="M${x-5} ${fy-14} H${x+5} V${fy-3} H${x+7} Q${x+9.8} ${fy-3} ${x+9.8} ${fy+.6} Q${x+9.8} ${fy+3.2} ${x+7} ${fy+3.2} H${x-5} Q${x-6} ${fy+3.2} ${x-5.8} ${fy}Z" fill="#B8A4F4"/><path d="M${x-5.8} ${fy+1.6} H${x+9.8}" stroke="#9480DC" stroke-width="1.6"/>`+fluffLine(x-5,fy-14,x+5,fy-14,4,2.4)).join('')}};
 S51.BOY={
  b_explorer9:{n:'探險家衣服',k:'jacket',c:'#E8CC90',l:'#F6E2B8',p:'#B89458',s:'#9A6A42',s51:{t:'exp'},chapter:52},
  b_coat9:{n:'防寒大外套',k:'jacket',c:'#7EBCEE',l:'#C8E4FA',p:'#5A6A9A',s:'#FFFFFF',s51:{t:'coat'},chapter:54}};
@@ -944,11 +944,11 @@ S51.BJ={
  exp:(g,F,J)=>`<path d="M42.6 77 L52 75.6 Q53.6 96 52.6 118 H40.4 Q39 96 42.6 77Z M77.4 77 L68 75.6 Q66.4 96 67.4 118 H79.6 Q81 96 77.4 77Z" fill="#7A9A5A"/>`
   +`<rect x="42.4" y="96" width="8" height="7" rx="1.4" fill="#6A8A4A"/><rect x="69.6" y="96" width="8" height="7" rx="1.4" fill="#6A8A4A"/><path d="M42.4 97.8 H50.4 M69.6 97.8 H77.6" stroke="#8AAA6A" stroke-width="1"/><circle cx="46.4" cy="98.4" r="1" fill="#E0A030"/><circle cx="73.6" cy="98.4" r="1" fill="#E0A030"/>`
   +`<path d="M49 76 L72 110" stroke="#9A6A42" stroke-width="2.6" stroke-linecap="round"/>`+scope9(70,111,-24,1.05),
- coat:(g,F,J)=>`<path d="M41 77 Q60 82 79 77 Q83 96 81 118 H39 Q37 96 41 77Z" fill="#7EBCEE"/><path d="M40.4 88 Q60 92 79.6 88 M40 99 Q60 103 80 99 M40 110 Q60 114 80 110" stroke="#5A9ADC" stroke-width="1.3" fill="none"/>`
+ coat:(g,F,J)=>window.W5&&W5.on()?W5.coatB(g,F):`<path d="M41 77 Q60 82 79 77 Q83 96 81 118 H39 Q37 96 41 77Z" fill="#7EBCEE"/><path d="M40.4 88 Q60 92 79.6 88 M40 99 Q60 103 80 99 M40 110 Q60 114 80 110" stroke="#5A9ADC" stroke-width="1.3" fill="none"/>`
   +`<path d="M60 80 V118" stroke="#5A9ADC" stroke-width="1.3"/>`+[88,98,108].map(y=>`<circle cx="63" cy="${y}" r="1.8" fill="#FFFFFF"/>`).join('')+fluffLine(43,76.4,77,76.4,9,3.2,3.4)+`<path d="M45 82 Q47 88 44 92" stroke="#FFFFFF" stroke-width="1.8" fill="none" opacity=".6" stroke-linecap="round"/>`};
 S51.BS={
  exp:J=>'',
- coat:J=>`<path d="M30.4 110.6 Q35 108.6 39.6 110.6 L39.2 115.4 Q35 113.6 30.8 115.4Z M80.4 110.6 Q85 108.6 89.6 110.6 L89.2 115.4 Q85 113.6 80.8 115.4Z" fill="#FFFFFF"/>`+fluffLine(30.6,111,39.4,111,3,1.8)+fluffLine(80.6,111,89.4,111,3,1.8)};
+ coat:J=>window.W5&&W5.on()?W5.slB('',{c:'#7EBCEE'})+W5.cuffB():`<path d="M30.4 110.6 Q35 108.6 39.6 110.6 L39.2 115.4 Q35 113.6 30.8 115.4Z M80.4 110.6 Q85 108.6 89.6 110.6 L89.2 115.4 Q85 113.6 80.8 115.4Z" fill="#FFFFFF"/>`+fluffLine(30.6,111,39.4,111,3,1.8)+fluffLine(80.6,111,89.4,111,3,1.8)};
 // 頭飾（公主 120×172 座標；王子往下 3）
 S51.HAT={
  explorer:(c='#D8B878',dy=0)=>{const g=uid('eh');const dk=mixc(c,'#000000',.2);return `<g class="s51hat" transform="translate(0 ${dy})"><defs>${rg(g,[[0,mixc(c,'#FFFFFF',.4)],[.6,c],[1,dk]],.35,.25,.9)}</defs>

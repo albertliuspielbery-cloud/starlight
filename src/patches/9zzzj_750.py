@@ -1,0 +1,19 @@
+# 2026-12-31 星光工作室 Starlight Studio，著作權與 IP 屬於星光工作室
+# 7.5.0：衣服和飾品換成新畫風（hero/wear5.js）；window.W5off=1 看改之前
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
+rep("\nshow('title');\n","\n"+open('/home/claude/w/s7/hero/wear5.js',encoding='utf-8').read()+"\nshow('title');\n")
+# 王子：動物裝（帽子、身體、尾巴連在一起）、披風、牛仔帽
+rep("const hood=F.hood?{dino:","const hood=F.hood?window.W5&&W5.on()?W5.hood(g,F):{dino:")
+rep("const hoodTop=F.hood==='dino'?","const hoodTop=F.hood&&window.W5&&W5.on()?W5.hoodTop(g,F,hair):F.hood==='dino'?")
+rep("if(F.k==='onesie')body=`","if(F.k==='onesie')body=window.W5&&W5.on()?W5.onesie(g,F):`")
+rep("if(F.tail==='dino')tail=`","if(F.tail==='dino')tail=window.W5&&W5.on()?W5.tail(g,F):`")
+rep("if(F.tail==='shark')tail=`","if(F.tail==='shark')tail=window.W5&&W5.on()?W5.tail(g,F):`")
+rep(" if(BK[look.back])back=BK[look.back];else if("," const bk5=look.back&&window.W5?W5.backB(look.back):'';if(bk5)back=bk5;else if(BK[look.back])back=BK[look.back];else if(")
+rep("let hat=HD[look.head]||'';if(F.hood&&","let hat=(window.W5&&W5.on()&&W5.hat[look.head]?W5.hat[look.head]():HD[look.head])||'';if(F.hood&&")
+# 公主：翅膀、披風、職業服
+rep("${RD40.sleeveDefs(g,D)}${IDOL.jacketDefs(g,D)}</defs>${BACK[look.back]||''}","${RD40.sleeveDefs(g,D)}${IDOL.jacketDefs(g,D)}</defs>${look.back&&window.W5&&W5.backG(look.back)||BACK[look.back]||''}")
+rep(" ${skirt}</g>${({ball:"," ${skirt}${window.W5?W5.jobS(look.dress):''}</g>${({ball:")
+rep(" ${RD40.pArms(g,sk)}\n ${RD40.pSleeves(g,D)}"," ${window.W5?W5.jobG(look.dress,g,D):''}${RD40.pArms(g,sk)}\n ${RD40.pSleeves(g,D)}")
+rep("${collar}${RD40.bNeck(g,sk)}${hood||H.back}","${collar}${RD40.bNeck(g,sk)}${F.s51&&F.s51.t==='coat'&&window.W5&&W5.on()?W5.collarB():''}${hood||H.back}")

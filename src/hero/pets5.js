@@ -36,7 +36,7 @@ const head=s=>`<g class="pbhead">${s}</g>`,ears=(s,x=36,y=26)=>G('z5eL',x,y,s)+G
 const smile=(c,y=53.6,w=1.35)=>S(`M50 ${n(y-1.6)}V${y}M50 ${y}C49.2 ${n(y+3)} 45.3 ${n(y+3.4)} 44 ${n(y+.7)}M50 ${y}C50.8 ${n(y+3)} 54.7 ${n(y+3.4)} 56 ${n(y+.7)}`,c,w);
 const gl=S('M30.5 27.5C33.5 22.8 38 20.3 42.5 19.8','#fff',2.6,.55);
 const ART={},DEFS={};
-const fam=(k,o)=>{const T=o.tail;ART[k]=I=>({vb:'0 0 100 100',back:'',main:sit(I,o,T(I),o.to)+head(o.head(I)),type:'sit'});DEFS[k]={view:'front',gait:'step',cx:50,ground:97,look:6,walk:walk(o,flip(T,o.wdx||96,o.wdy||-20)),wrap:[['legA','.z5pl',42,95],['legB','.z5pr',58,95],['sit','.pbbody'],['tail','.'+o.to[2].split(' ')[0]],['head','.g7hd'],['earL','.z5eL'],['earR','.z5eR'],['face','.blink'],['face','.z5f1',50,64],['face','.z5f2',50,60]]}};
+const HD={};const fam=(k,o)=>{HD[k]=o.head;const T=o.tail;ART[k]=I=>({vb:'0 0 100 100',back:'',main:sit(I,o,T(I),o.to)+head(o.head(I)),type:'sit'});DEFS[k]={view:'front',gait:'step',cx:50,ground:97,look:6,walk:walk(o,flip(T,o.wdx||96,o.wdy||-20)),wrap:[['legA','.z5pl',42,95],['legB','.z5pr',58,95],['sit','.pbbody'],['tail','.'+o.to[2].split(' ')[0]],['head','.g7hd'],['earL','.z5eL'],['earR','.z5eR'],['face','.blink'],['face','.z5f1',50,64],['face','.z5f2',50,60]]}};
 /* ===== 小貓咪 ===== */
 const cat=(I,h,e)=>P(CH,h);
 fam('kitty',{l:'#FFE2B8',b:'#FFC886',d:'#E89A50',dd:'#D08844',w1:'#FFFBF2',w2:'#F9DFBE',ln:'#A85E28',to:[68,90,'g7tl',1],
@@ -323,7 +323,7 @@ const GOLD=u=>`<defs><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><sto
 /* svg(kind,a,acc)：acc 只有側面、配件直接畫在頭上的那幾隻才用（獨角獸、狐狸、月兔、天鵝、恐龍、飛龍） */
 const svg=(k,a,acc)=>{const I=mk();let o=null,d='';if(acc){const u=nid();let x='';try{x=petAcc(acc,u)||''}catch(e){}d=GOLD(u);o=acc==='pcape'?{cape:x}:{hat:x,top:ACCHEAD.includes(acc)?1:0,hd:/^(p19|pacc26|pbow)/.test(acc)?0:ACCHEAD.includes(acc)}}
  const r=ART[k](I,o||{});return `<svg viewBox="${r.vb}"${a?' '+a:''} aria-hidden="true">${d}${I.def()}${r.main}</svg>`};
-return {ART,DEFS,mk,svg,get off(){return OFF},set off(v){OFF=v},on:k=>!OFF&&!!ART[k],h:{P,S,E,C,G,op,mir,eye,eyes,blush,cl,SHA}}})();
+return {ART,DEFS,HD,mk,svg,get off(){return OFF},set off(v){OFF=v},on:k=>!OFF&&!!ART[k],h:{P,S,E,C,G,op,mir,eye,eyes,blush,cl,SHA}}})();
 /* ---- 接到遊戲 ---- */
 const P5OLD={penguin:()=>ICONART['🐧'],pigeon:()=>animal('pigeon','')},P5NOD=['unicorn','fox','moonrabbit','swan','dino','dragon'];
 // 1) 配件另外疊上去的寵物（含小鴿子、企鵝、海豚、青鳥）：圖庫換成「每次現畫」，外面的配件、成長、動作照舊
