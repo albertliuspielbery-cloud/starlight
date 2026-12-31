@@ -27,7 +27,7 @@ function doDig(root){root.__e5=1;const bd=$1('#f26board',root),sy=$1('.f26say',r
   return {n:'dig',o:{k:site(),v:ok?1:0,g:gap>40?r4(q.b-m.top+gap*.66):Math.round(q.b-m.top-8),b:[b.x-4,b.y-m.top,b.w,b.h].map(Math.round)}}},[bd,sy,sd]);root.insertBefore(hr,fr.nextSibling);
  new MutationObserver(()=>fr.isConnected&&fr.__run()).observe(root,{attributes:true,attributeFilter:['class']})}
 /* ---------- 5. 手作工作室 ---------- */
-D.make=(W,H,o)=>{const p=W<600,u=p?W/390:Math.max(.62,Math.min(W/900,H/640)),t=o.t;let s=R(0,0,W,t+4,G('#EEF7FF','#D8EAFB'));const r=rng(8);for(let i=0;i<Math.round(W*t/5200/u/u);i++)s+=P(star(r()*W,r()*t,(3+r()*3)*u),'#FFFFFF',OP(.8));
+D.make=(W,H,o)=>{const p=W<600,u=p?W/390:Math.max(.62,Math.min(W/900,H/640)),t=o.t;if(window.MINI5&&MINI5.on()){try{return MINI5.make(W,H,o,u,p)}catch(e){console.log('make5',e)}}let s=R(0,0,W,t+4,G('#EEF7FF','#D8EAFB'));const r=rng(8);for(let i=0;i<Math.round(W*t/5200/u/u);i++)s+=P(star(r()*W,r()*t,(3+r()*3)*u),'#FFFFFF',OP(.8));
  s+=rope(-10,W+10,4*u,(p?10:13)*u,p?8:15,(x,y,i)=>T(x,y,1.35*u,i%3===0?P('M-9 0H9L0 15Z','#FF9A7A'):i%3===1?R(-8,0,16,14,'#FFFFFF',1.4)+P(star(0,7,5),'#FFD24D'):C(0,7,7.4,'#8ED27A')+C(0,7,3.6,'#FFFFFF')));
  const [x,y,w]=o.cv;
  s+=desk(W,H,t,o.e,u,{a:'#FBE3BE',b:'#EFC48C',l:'#D29C5E',c:'#F0A0B4'});

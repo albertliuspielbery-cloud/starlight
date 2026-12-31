@@ -345,7 +345,7 @@ function ppWeather(scr){const sc=scr.querySelector('.ppscene');if(!sc||sc.queryS
 let RKS=null;
 const P2D={};const p2d=d=>{try{return P2D[d]||(P2D[d]=new Path2D(d))}catch(e){return null}};
 // 用 A24.FLY 的形狀畫在畫布上（s＝大小，0～64 的格子放大）
-function flyDraw(cx,k,x,y,s,rot){const L=A24.FLY[k];if(!L)return;cx.save();cx.translate(x,y);if(rot)cx.rotate(rot);cx.scale(s/64,s/64);cx.translate(-32,-32);
+function flyDraw(cx,k,x,y,s,rot){try{if(window.MINI5&&MINI5.on()&&MINI5.RK.fly(cx,k,x,y,s*(k==='bonus'?.8:1.15),rot))return}catch(e){}const L=A24.FLY[k];if(!L)return;cx.save();cx.translate(x,y);if(rot)cx.rotate(rot);cx.scale(s/64,s/64);cx.translate(-32,-32);
  for(const [d,c,o,st] of L){const p=p2d(d);if(!p)continue;cx.globalAlpha=o;if(st){cx.strokeStyle=c;cx.lineWidth=st==='s'?1.6:(+st.slice(1)||2.4);cx.lineCap='round';cx.stroke(p)}else{cx.fillStyle=c;cx.fill(p)}}
  cx.restore();cx.globalAlpha=1}
 function rkPick(G){const st=ST24('rk');const gift=gHas('rk_planet'),fresh=gift&&gFresh('rk_planet');let pool=RK24.order.slice();if(gift)pool.push('neptune');
@@ -363,7 +363,7 @@ function rkGround(){try{const f=document.getElementById('r26f');if(!f||!RKS)retu
  f.style.removeProperty('background-image');f.dataset.v22bg='p24';window.__v22r26a=1}catch(e){}}
 {let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{try{if(S.screen==='rocket26'&&RKS&&RKS.k!=='moon')rkGround()}catch(e){}},450)})}
 // 星球畫在畫布右邊（原本畫月亮的位置）
-function rkPlanet(cx,k,x,y,r,calm){const P={mars:['#FFB894','#D2553A'],jupiter:['#FBE6C4','#D69A66'],saturn:['#FFEFC8','#E6AE62'],neptune:['#A8DEFF','#2C5AD0']}[k];if(!P)return false;
+function rkPlanet(cx,k,x,y,r,calm){const P={mars:['#FFB894','#D2553A'],jupiter:['#FBE6C4','#D69A66'],saturn:['#FFEFC8','#E6AE62'],neptune:['#A8DEFF','#2C5AD0']}[k];if(!P)return false;try{if(window.MINI5&&MINI5.on()&&MINI5.RK.dest(cx,k,x,y,r))return true}catch(e){}
  cx.save();const glow=cx.createRadialGradient(x,y,r*.6,x,y,r*2.1);glow.addColorStop(0,k==='neptune'?'rgba(120,180,255,.28)':k==='mars'?'rgba(255,140,110,.22)':'rgba(255,220,160,.2)');glow.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=glow;cx.beginPath();cx.arc(x,y,r*2.1,0,7);cx.fill();
  const ring=(front)=>{cx.save();cx.translate(x,y);cx.rotate(-.18);cx.scale(1,.28);cx.lineWidth=r*.34;cx.strokeStyle=front?'rgba(240,214,164,.95)':'rgba(214,174,114,.85)';cx.beginPath();cx.arc(0,0,r*1.75,front?0:Math.PI,front?Math.PI:Math.PI*2);cx.stroke();cx.restore()};
  if(k==='saturn')ring(false);

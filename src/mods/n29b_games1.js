@@ -512,8 +512,8 @@ const R29=window.R29={T:TR,
  step(G,dt,ctx){if(!G.r29)return false;if(G.fix){G.fix.t+=dt;if(G.fix.done)G.fix.dt+=dt;G.y+=(300-G.y)*Math.min(1,dt*2.5);G.vy=0;G.ty=null;return true}
   if(G.r29.at.length&&G.t>=G.r29.at[0]&&G.t<G.T-6){G.r29.at.shift();const k=G.r29.ks.shift();if(k){trouble(G,k,ctx);return true}}return false},
  // 背景亮一點：彩色星雲、遠方小星球、偶爾劃過的流星（畫在星星、目的地星球後面）
- neb(cx,G,WW,t,calm){if(!G.r29)return;
-  for(const n of G.r29.nb){let x=((n.x-(calm?0:t*60*n.z))%(WW+300)+WW+300)%(WW+300)-150;const rg2=cx.createRadialGradient(x,n.y,2,x,n.y,n.r*5);rg2.addColorStop(0,n.c+'44');rg2.addColorStop(1,n.c+'00');cx.fillStyle=rg2;cx.beginPath();cx.arc(x,n.y,n.r*5,0,7);cx.fill();
+ neb(cx,G,WW,t,calm){if(!G.r29)return;const M5=window.MINI5&&MINI5.on()&&MINI5.RK;if(M5)M5.sky(cx,WW,t,calm);
+  for(const n of G.r29.nb){let x=((n.x-(calm?0:t*60*n.z))%(WW+300)+WW+300)%(WW+300)-150;const rg2=cx.createRadialGradient(x,n.y,2,x,n.y,n.r*5);rg2.addColorStop(0,n.c+'44');rg2.addColorStop(1,n.c+'00');cx.fillStyle=rg2;cx.beginPath();cx.arc(x,n.y,n.r*5,0,7);cx.fill();if(M5&&M5.neb(cx,n.c,x,n.y,n.r))continue;
    cx.fillStyle=n.c;cx.globalAlpha=.75;cx.beginPath();cx.arc(x,n.y,n.r*.55,0,7);cx.fill();cx.globalAlpha=.35;cx.fillStyle='#fff';cx.beginPath();cx.arc(x-n.r*.2,n.y-n.r*.2,n.r*.18,0,7);cx.fill();cx.globalAlpha=1}
   if(!calm){const ph=(t%11)/11;if(ph<.2){const p=ph/.2,x=WW*(1.1-p*1.3),y=50+p*110;const tg=cx.createLinearGradient(x,y,x+120,y-40);tg.addColorStop(0,'rgba(255,255,255,.9)');tg.addColorStop(1,'rgba(255,255,255,0)');cx.strokeStyle=tg;cx.lineWidth=4;cx.lineCap='round';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+120,y-40);cx.stroke();cx.fillStyle='#FFFBE0';cx.beginPath();cx.arc(x,y,5,0,7);cx.fill()}}},
  fx(cx,G,rx,ry,t,calm){if(!G.r29)return;const F=G.fix,R=G.r29;const bad=F&&!F.done;const fade=F&&F.done?Math.max(0,1-F.dt/1.1):1;
@@ -523,8 +523,8 @@ const R29=window.R29={T:TR,
   if(bad){const by=ry-82+(calm?0:Math.sin(t*5)*4);cx.fillStyle='#FFFFFF';cx.beginPath();cx.arc(rx+14,by,17,0,7);cx.fill();cx.beginPath();cx.moveTo(rx+6,by+12);cx.lineTo(rx+14,by+26);cx.lineTo(rx+20,by+12);cx.fill();cx.fillStyle='#FF4A4A';cx.fillRect(rx+11.5,by-10,5,13);cx.beginPath();cx.arc(rx+14,by+8,3,0,7);cx.fill()}
   // 太陽能板（平常是直的；出狀況時歪一大邊、晃來晃去，修好後慢慢轉回來）
   let tilt=0;if(F&&F.k==='panel'){const a=-1.05+(calm?0:Math.sin(t*7)*.12);tilt=bad?a:a*Math.max(0,1-F.dt/.6)}
-  cx.save();cx.translate(rx-4,ry-24);cx.rotate(tilt);cx.fillStyle='#C8D0E4';cx.fillRect(-2,-16,4,16);
-  cx.fillStyle='#4A7AE8';cx.fillRect(-24,-30,48,15);cx.fillStyle='#7AB0FF';for(let i=0;i<4;i++)cx.fillRect(-22+i*11.5,-28,10,11);cx.fillStyle='rgba(255,255,255,.5)';cx.fillRect(-22,-28,10,3);
+  cx.save();cx.translate(rx-4,ry-24);cx.rotate(tilt);if(!(window.MINI5&&MINI5.on()&&MINI5.RK.panel(cx))){cx.fillStyle='#C8D0E4';cx.fillRect(-2,-16,4,16);
+  cx.fillStyle='#4A7AE8';cx.fillRect(-24,-30,48,15);cx.fillStyle='#7AB0FF';for(let i=0;i<4;i++)cx.fillRect(-22+i*11.5,-28,10,11);cx.fillStyle='rgba(255,255,255,.5)';cx.fillRect(-22,-28,10,3)}
   if(F&&F.k==='panel'&&bad&&!calm&&Math.floor(t*5)%2){cx.fillStyle='#FFE27A';cx.beginPath();cx.arc(0,-2,3,0,7);cx.fill()}cx.restore();
   // 引擎冒煙：一團一團灰煙往後飄（修好後散掉）
   if(F&&F.k==='smoke'&&fade>0){for(let i=0;i<12;i++){const p=((calm?0:t*.8)+i/12)%1;const x=rx-48-p*130,y=ry-2-p*70+Math.sin(p*8+i)*8,r=10+p*26;cx.globalAlpha=.7*(1-p)*fade;cx.fillStyle=i%3?'#C8C4D8':'#9A96B0';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}cx.globalAlpha=1}

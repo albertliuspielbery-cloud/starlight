@@ -135,5 +135,5 @@ G['🤳']=I=>rot(8,54,50,R(30,8,42,74,I.L([[0,'#7E8CC4'],[1,'#4A5690']],0,0,0,1)
 const inner=k=>{const f=G[k];if(!f)return '';const I=Z.mk(),s=f(I);return I.def()+s},svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${inner(k)}</svg>`;
 // 別名：同一個人的其他寫法
 const AL={'👪':'👨‍👩‍👧'};
-return {G,inner,svg,man,HAIR,HT,keys:Object.keys(G),AL}})();
+return {G,inner,svg,man,parts:{legs,bare,skirt,torso},HAIR,HT,keys:Object.keys(G),AL}})();
 }catch(e){console.log('ppl5',e)}

@@ -3,7 +3,7 @@
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
-rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5e','wear5z','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5','toy5','ppl5','obj5','room5','liv5','fest5','board5'])+"\nshow('title');\n")
+rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','wear5b','wear5g','wear5h','wear5i','wear5j','wear5k','wear5a','wear5x','wear5y','wear5p','wear5e','wear5z','wear5v','wear5w','cast5','cast5b','cast5c','cast5d','zoo5','icon5','mk5','dent5','toy5','ppl5','obj5','room5','liv5','fest5','board5','mini5'])+"\nshow('title');\n")
 # 圖鑑：先不畫（mods/n33b1_body.js 的 dexFix 看得到才畫）
 rep('<span class="dpic">${animal(k)}</span><b>${ok?zh:','<span class="dpic">${window.SEA33?"":animal(k)}</span><b>${ok?zh:')
 # 第 12～21 章的故事角色（biped、standing）
@@ -107,3 +107,9 @@ rep('<path d="${starD(32,35,30)}" fill="var(--c)" stroke="#fff" stroke-width="2"
 # 元宵節：房間跟其他節日一樣亮（Albert 12/31 說暗暗的），只有窗外是晚上，燈籠旁邊加暖光
 rep('lantern:g=>`<rect x="-400" y="0" width="1600" height="400" fill="#1C1E5E" opacity=".2"/>${glow(g,245,70,110,\'lg\',.7)}${glow(g,40,82,70,\'lg\',.6)}${glow(g,780,82,60,\'lg\',.6)}${glow(g,74,356,80,\'lg\',.6)}${topLow.map(([x])=>glow(g,x,30,26,\'lg\',.6)).join(\'\')}','lantern:g=>`<rect x="-400" y="0" width="1600" height="400" fill="#FFB648" opacity=".07"/>${glow(g,245,70,130,\'lg\',.8)}${glow(g,40,82,84,\'lg\',.7)}${glow(g,780,82,76,\'lg\',.7)}${glow(g,74,356,100,\'lg\',.75)}${topLow.map(([x])=>glow(g,x,30,32,\'lg\',.75)).join(\'\')}',1)
 rep('<rect x="-400" y="0" width="1600" height="400" fill="#2FC0B0" opacity=".07"/>','<rect x="-400" y="0" width="1600" height="400" fill="#2FC0B0" opacity=".035"/>',1)
+
+# 火箭飛行：火箭、星星、隕石、月亮換成新畫的圖（MINI5.RK，圖還沒載好時先畫原本的）
+rep("if(window.__RK24&&__RK24.dest(cx,mx,mr,t,calm)){}else{","const _m5=window.MINI5&&MINI5.on()&&MINI5.RK;if(window.__RK24&&__RK24.dest(cx,mx,mr,t,calm)||_m5&&_m5.dest(cx,'moon',mx,300,mr)){}else{",1)
+rep("for(const o of G.objs){if(o.k==='S'){star(","for(const o of G.objs){if(_m5&&(o.k==='S'?_m5.star(cx,o.x,o.y,o.r,calm?0:t):o.k==='M'&&_m5.rock(cx,o,calm)))continue;if(o.k==='S'){star(",1)
+rep("fk=calm?1:(.85+Math.random()*.3);cx.fillStyle='#FFB04A';","fk=calm?1:(.85+Math.random()*.3);if(!(_m5&&_m5.ship(cx,fl*fk))){cx.fillStyle='#FFB04A';",1)
+rep("cx.fillStyle='#6FA8E8';cx.fillRect(-20,22,40,6);","cx.fillStyle='#6FA8E8';cx.fillRect(-20,22,40,6)}",1)

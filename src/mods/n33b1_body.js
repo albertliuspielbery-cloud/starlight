@@ -388,12 +388,12 @@ body[data-scr="dex"] .dtabs .tab[aria-pressed="true"]{background:linear-gradient
 @media (orientation:portrait) and (max-width:520px){.dt32cu .dt32ps{flex-wrap:nowrap;gap:8px}.dt32cu .dt32pz{min-width:0;flex:1 1 0;padding:6px 4px}.dt32cu .dt32pz svg{width:100%}}
 @media (orientation:portrait) and (max-height:720px){.dt32cu{justify-content:flex-end}.dt32play:has(.dt32cu) .dt32bench{visibility:hidden}.dt32play>.dt32spk{width:48px;height:48px;top:2%}}
 /* 今天的小客人（小手機橫放）：明信片左邊是圖、圖下面放按鈕，右邊整塊寫字，整段看得完 */
-@media (max-height:500px) and (min-aspect-ratio:1/1) and (max-width:780px){
- .v25s .v25pnl:has(>.v25pc.front){display:block;width:calc(100% - 16px);top:6px}
- .v25s .v25pnl>.v25pc.front{width:100%;max-width:100%;height:min(64vh,240px);grid-template-columns:52% 48%;box-sizing:border-box}
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+ .v25s .v25pnl:has(>.v25pc.front){--v25a:min(52%,calc(2*(min(59vh,240px) - 62px)));display:block;width:calc(100% - 16px);top:6px}
+ .v25s .v25pnl>.v25pc.front{width:100%;max-width:100%;height:min(59vh,240px);grid-template-columns:var(--v25a) minmax(0,1fr);box-sizing:border-box}
  .v25s .v25pnl>.v25pc.front .v25pci{height:0;padding-bottom:50%;align-self:start;border-right:0;border-radius:0 0 12px 0}
  .v25s .v25pnl>.v25pc.front .v25pct{padding:8px 14px;gap:6px;min-width:0;border-left:2px dashed #F0D6A8}.v25s .v25pnl>.v25pc.front .v25pct p{font-size:17px;line-height:1.4}
- .v25s .v25pnl:has(>.v25pc.front)>.v25btns{position:absolute;left:8px;bottom:12px;width:calc(52% - 18px);flex-direction:row;flex-wrap:nowrap;gap:8px;z-index:3}
+ .v25s .v25pnl:has(>.v25pc.front)>.v25btns{position:absolute;left:8px;bottom:12px;width:calc(var(--v25a) - 18px);flex-direction:row;flex-wrap:nowrap;gap:8px;z-index:3}
  .v25s .v25pnl:has(>.v25pc.front)>.v25btns :is(.btn,.btn2){flex:1 1 0;min-width:0;padding-inline:4px;font-size:18px;white-space:nowrap;min-height:48px}}
 @media (max-height:500px) and (min-aspect-ratio:1/1) and (min-width:781px){.v25s .v25pnl:has(>.v25pc.front)>.v25btns :is(.btn,.btn2){white-space:nowrap;font-size:18px;padding-inline:6px}}
 @media (max-aspect-ratio:1/1){.v25s .v25pc.front .v25pct p.l1{min-height:calc(clamp(40px,7vmin,58px) + 2px)}}   /* 第一句很短的時候，第二句不要跑到郵票下面 */

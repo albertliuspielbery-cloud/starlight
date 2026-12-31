@@ -122,6 +122,9 @@ const stkSVG=k=>`<svg viewBox="0 0 40 40" aria-hidden="true">${STK[k](20,21,15)}
 /* ---------- 場景（800×400，靠下對齊，不裁切） ---------- */
 function sceneSVG(gd){const u=uid('s');const who=gd.who;const hero=(()=>{try{return princess(S.look)}catch(e){return ''}})();
  const gu=bodySVG(who,'wave');
+ if(window.MINI5&&MINI5.on()){try{return `<svg class="v25bg m5" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${MINI5.visit(u)}
+ <g class="v25gw"><g class="v25gb">${nest(gu,531,198,150,150,'v25gs')}</g></g>
+ <g class="v25hero">${nest(hero,70,150,140,200,'v25hs')}</g></svg>`}catch(e){console.log('visit5',e)}}
  return `<svg class="v25bg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>
  <linearGradient id="${u}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4E4"/><stop offset="1" stop-color="#FFE2C8"/></linearGradient>
  <linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1C596"/><stop offset="1" stop-color="#DDA06C"/></linearGradient>
