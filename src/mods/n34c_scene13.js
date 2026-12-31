@@ -750,6 +750,8 @@ const kitchenG=o=>{o=o||{};const p=A.P,T0=(o.ty||(p?.27:.52))*400,wall=o.part!==
   if(!p)s+=kbowl(74,T0+(400-T0)*.42,1.02)+kpin(118,T0+(400-T0)*.8,.95,-14)+at(52,T0+(400-T0)*.72,1,`<path d="${heartD(0,0,13)}" fill="none" stroke="#7E94B8" stroke-width="4"/><path d="${heartD(0,-1,13)}" fill="none" stroke="#C8D6EC" stroke-width="2.4"/>`)}
  return s};
 D.kitchen34=()=>kitchenG({});
+/* ---------- 第 51～60 章重畫（App 3.5）：scene5/*.js 由 build.py 放進這裡，跟上面共用同一套畫圖工具 ---------- */
+/*SC5*/
 /* ---------- 接上遊戲 ---------- */
 let RUN=0;const run=(w,h,o,fn)=>{const k0=[W,H,U,DZ,LT,A,CUR];W=w;H=h;U=o.px?1:(h>w?Math.min(w/330,h/640):Math.min(w/800,h/450)/(8/9));DZ=o.px?{s:1,x:0,y:0}:null;LT=!!o.lite;CUR=o.k||'';const defs=[],u='k34'+(++RUN).toString(36)+'_',seen={};const id=q=>seen[q]||(seen[q]=u+q);A={id,defs:x=>defs.push(x),has:{},X:{id,addDefs:x=>defs.push(x)},P:h>w,stage:!!o.stage};
  try{const s=fn();return `<defs>${defs.join('')}</defs>`+s}finally{[W,H,U,DZ,LT,A,CUR]=k0}};
@@ -762,5 +764,8 @@ const draw=(k,w,h)=>{const st=stageOn(w,h),lt=LITE(),key=[k,Math.round(w),Math.r
  try{const C3=window.C33SCN;if(C3&&C3.cutS&&C3.ctx)s=C3.cutS(s,C3.ctx(),k)}catch(e){}return s};
 const B=window.BG71=window.BG71||{};Object.keys(D).forEach(k=>{B[k]=(w,h)=>{try{return draw(k,w||800,h||400)}catch(e){console.log('bg71',k,e);return ''}}});
 const reg=()=>{try{Object.keys(D).forEach(k=>{if(typeof CHBG!=='undefined')CHBG[k]=B[k];if(window.RD40BG)RD40BG[k]=(w,h)=>CHBG[k](w,h)})}catch(e){console.log('n34c reg',e)}};reg();
-window.C34SCN={D,draw,reg,names:Object.keys(D)};
+window.C34SCN={D,draw,reg,names:Object.keys(D),B,ev:c=>eval(c)};
+// 第九、十季的故事頁、題目直接拿 BG51／BG56
+if(!window.SC5off&&window.SCN31&&SCN31.CFG)Object.keys(D).forEach(k=>{if(/(5[1-9]|60)/.test(k))delete SCN31.CFG[k]});   // 重畫的這些不用再疊 3.1 的加強層
+[window.BG51,window.BG56].forEach(G5=>{if(G5)Object.keys(G5).forEach(k=>{if(D[k]&&!window.SC5off)G5[k]=B[k]})});
 }catch(e){console.log('n34c',e);window.__c34err=String(e&&e.stack||e)}}).toString()+')()')})();

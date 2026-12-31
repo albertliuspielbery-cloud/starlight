@@ -14,6 +14,7 @@ for p in sorted(glob.glob(str(H/'patches/*.py'))):
 # 2. mods：接在主程式 <script> 的結尾
 mods=sorted(glob.glob(str(H/'mods/*.js')))
 body=''.join(f"\n/* ---- {os.path.basename(m)} ---- */\n"+open(m,encoding='utf-8').read()+'\n' for m in mods)
+sc5=''.join(open(x,encoding='utf-8').read()+'\n' for x in sorted(glob.glob(str(H/'scene5/*.js'))));assert body.count('/*SC5*/')==1;body=body.replace('/*SC5*/',sc5)
 k=s.index("<script>if('serviceWorker' in navigator)")
 j=s.rindex('</script>',0,k)
 s=s[:j]+body+s[j:]

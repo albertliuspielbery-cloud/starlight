@@ -1,0 +1,6 @@
+// 每章闖關畫面：node stg.js <輸出> <章,章…> <關,關…> [裝置] [寬]
+const R=require('/home/claude/w/s7/qa/v34/fin/r2.js');const fs=require('fs');const {execFileSync}=require('child_process');
+(async()=>{const [out,chs,lvs='1',dev='a',cw='390',cols='5']=process.argv.slice(2);const b=await R.launch();const p=await R.open(b,dev,{hero:'princess',tod:'day',scale:1,v2:{festAutoOff:true}});await R.w(p,700);const files=[];
+const C=chs.includes('-')?Array.from({length:+chs.split('-')[1]-+chs.split('-')[0]+1},(_,i)=>+chs.split('-')[0]+i):chs.split(',').map(Number);
+for(const c of C)for(const l of lvs.split(',').map(Number)){try{await R.ev(p,`(()=>{document.querySelectorAll('.overlay').forEach(x=>x.remove());hush();going=false;setCh(${c-1});S.level=${l-1};S.q=0;S.lvMiss=0;go('stage')})()`);await R.w(p,1900);await R.clr(p);await R.w(p,120);const f=`/tmp/cz/aud/t/${out}_${c}_${l}.png`;await p.screenshot({path:f});files.push([c+'-'+l,f]);if(p.errs.length){console.log(c,l,p.errs[0].slice(0,120));p.errs.length=0}}catch(e){console.log('拍不到',c,l,String(e).slice(0,100))}}
+await b.close();fs.writeFileSync(`/tmp/cz/aud/t/${out}.json`,JSON.stringify(files));execFileSync('python3',['/tmp/cz/aud/tsheet.py',`/tmp/cz/aud/t/${out}.json`,`/tmp/cz/aud/rv/${out}`,cols,cw],{stdio:'inherit'})})()
