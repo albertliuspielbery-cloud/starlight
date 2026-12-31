@@ -16,7 +16,9 @@ RI.lacegl=I=>{const g=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"
 const MEM={},BC={clip32:'b_badge32',bow33:'b_heart33',b_badge32:'b_badge32',b_heart33:'b_heart33'};
 // 每一件的範圍（W5.IB）用 qa/v35/ibox.js 量好寫在 hero/wear5y.js：不用在玩的時候量
 W5.icon=(slot,id,boy)=>{const k=(boy?'b:':'g:')+slot+':'+id;if(k in MEM)return MEM[k];let s='';const I=Z.mk();
- if(RI[id]){const q=RI[id](I);s=`<svg viewBox="6 8 88 88" aria-hidden="true"><defs></defs>${I.def()}${q}</svg>`}
+ if(slot==='petacc'){const PM={pacc26:'p26helm',pacc27:'p26tank',pacc28:'p26dipper',pacc29:'p26lamp',pacc30:'p26muff'},f=AC.pet&&AC.pet[id]||PM[id]&&AC.petS26&&AC.petS26[PM[id]],b=window.FX8&&FX8.PA&&FX8.PA[id];   // 寵物配件：只畫那一件（以前畫在寵物身上，小到看不清楚）
+  if(f&&b){const [x,y,w,h]=b,z=Math.max(w,h)*1.3,q=f(I,'');s=`<svg viewBox="${n(x-(z-w)/2)} ${n(y-(z-h)/2)} ${n(z)} ${n(z)}" aria-hidden="true">${I.def()}${q}</svg>`}}
+ else if(RI[id]){const q=RI[id](I);s=`<svg viewBox="6 8 88 88" aria-hidden="true"><defs></defs>${I.def()}${q}</svg>`}
  else{const f=slot==='prop'?boy&&AC.propB[id]||AC.prop[id]:slot==='neck'?boy?AC.badge[id]:AC.neck[id]:slot==='shoe'?boy?AC.shoeB[id]:AC.shoe[id]:slot==='back'?boy?AC.backB[id]:AC.back[id]:slot==='clip'&&boy&&BC[id]?AC.badge[BC[id]]:null,b=(W5.IB||{})[slot==='clip'?'b:neck:'+BC[id]:k]||(W5.IB||{})['g:'+slot+':'+id];
   if(f&&b){const [x0,y0,w0,h0]=b,pr=slot==='shoe',x=x0-(pr?6.4:0),y=y0-(pr?6:0),w=w0+(pr?6.4:0),h=h0+(pr?6:0),z=Math.max(w,h,12)*1.14,q0=f(I),q=pr?(k=>`<g transform="translate(-6.4 -6)">${k}</g>${k}`)(cl(I,'M60.4 120H110V180H60.4Z',q0)):q0;s=`<svg viewBox="${n(x-(z-w)/2)} ${n(y-(z-h)/2)} ${n(z)} ${n(z)}" aria-hidden="true">${I.def()}${q}</svg>`}}
  return MEM[k]=s};
