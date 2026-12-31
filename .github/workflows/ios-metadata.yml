@@ -49,7 +49,7 @@ jobs:
         run: |
           python3 -m pip install -q pyjwt cryptography
           # 3.4 重錄的宣傳影片（全部是 App 實際畫面錄影），中文頁和英文頁各一支
-          python3 app/ci_appreview.py 3.4 appstore/preview/preview_zh.mp4 00:00:02:05 zh-Hant
+          python3 app/ci_appreview.py 3.4 appstore/preview/preview_zh.mp4 00:00:02:05 zh-Hant   # 封面要等處理完再設，由 ios-iap.yml 的 ci_shots.py 做
           for L in en-US en-GB en-AU en-CA; do python3 app/ci_appreview.py 3.4 appstore/preview/preview_en.mp4 00:00:02:05 $L; done
       - name: 檢查 App Store Connect 上的截圖
         if: always()

@@ -9,6 +9,7 @@ import os, sys, json, time, glob, hashlib, urllib.request, urllib.error
 BUNDLE = 'tw.starlight.adventure'
 API = 'https://api.appstoreconnect.apple.com'
 KIND = {'APP_IPHONE_67': 'iphone', 'APP_IPAD_PRO_3GEN_129': 'ipad'}
+COVER = '00:00:02:05'   # 影片封面用哪一格（時:分:秒:格）。上傳時就指定沒有用，Apple 處理完會改回第 5 秒，要處理完再設一次
 EDIT = ('PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED', 'INVALID_BINARY')
 md5 = lambda f: hashlib.md5(open(f, 'rb').read()).hexdigest()
 
@@ -148,9 +149,20 @@ def main(ver, mode):
             out.append(f'{"⚠ " if d else ""}{L} {kind}：{len(cur)}/{len(want)} 張' + (f'，{d}' if d else '，跟 repo 一樣') + (f'（原本{did}，已補好）' if did and not d else ''))
         f = 'appstore/preview/preview_' + ('zh' if L.startswith('zh') else 'en') + '.mp4'
         mv = [p for s in pages(f'/v1/appStoreVersionLocalizations/{l["id"]}/appPreviewSets?limit=50') for p in pages(f'/v1/appPreviewSets/{s["id"]}/appPreviews?limit=10')]
-        ok = len(mv) == 1 and mv[0]['attributes'].get('sourceFileChecksum') == md5(f) and (mv[0]['attributes'].get('assetDeliveryState') or {}).get('state') == 'COMPLETE'
+        good = lambda p: p.get('sourceFileChecksum') == md5(f) and (p.get('assetDeliveryState') or {}).get('state') == 'COMPLETE'
+        at = mv[0]['attributes'] if mv else {}
+        ok = len(mv) == 1 and good(at)
+        if ok and at.get('previewFrameTimeCode') != COVER and mode == 'fix':
+            call('PATCH', f'/v1/appPreviews/{mv[0]["id"]}', {'data': {'type': 'appPreviews', 'id': mv[0]['id'], 'attributes': {'previewFrameTimeCode': COVER}}})
+            for _ in range(40):
+                at = call('GET', f'/v1/appPreviews/{mv[0]["id"]}')['data']['attributes']
+                if good(at) and at.get('previewFrameTimeCode') == COVER:
+                    break
+                time.sleep(15)
+            ok = good(at)
         bad += not ok
-        out.append(f'{"" if ok else "⚠ "}{L} 影片：{len(mv)} 支，' + ('跟 repo 一樣，封面 ' + str(mv[0]['attributes'].get('previewFrameTimeCode')) if ok else '跟 repo 不一樣或還在處理'))
+        tc = at.get('previewFrameTimeCode')
+        out.append(f'{"" if ok else "⚠ "}{L} 影片：{len(mv)} 支，' + ('跟 repo 一樣' if ok else '跟 repo 不一樣或還在處理') + f'，封面 {tc}' + ('' if tc == COVER else f'（想要的是 {COVER}）'))
     print('\n'.join(out)); print('::notice title=截圖和影片核對::' + '%0A'.join(out))
     return 1 if bad and mode == 'fix' else 0
 
