@@ -88,7 +88,7 @@ const ROUND27=G.ROUND27=function(k,pose){const m=MINE[k];if(!m)return '';pose=po
  try{return G.ROUND27.mine(k,pose)}catch(e){console.log('ROUND27',k,e);return ''}};
 // @E(x1,x2,y)：跟遊戲 animal() 一樣換成會眨眼的眼睛（自己換掉，不靠 animal()）
 const EYES=s=>String(s).replace(/@E\((\d+),(\d+),(\d+)\)/g,(_,x1,x2,y)=>{x1=+x1;x2=+x2;y=+y;return `<g class="blink" style="transform-origin:${(x1+x2)/2}px ${y}px">${[x1,x2].map(x=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="5" fill="#3A2A5C"/><circle cx="${x+1.4}" cy="${y-1.8}" r="1.6" fill="#fff"/>`).join('')}</g>`});
-G.ROUND27.mine=(k,pose)=>{const m=MINE[k];return m?`<svg viewBox="0 0 100 100" aria-hidden="true" overflow="visible" class="r27 r27${k}">${EYES(m[0](pose||m[1]))}</svg>`:''};
+G.ROUND27.mine=(k,pose)=>{const m=MINE[k];if(m&&window.CAST5&&CAST5.wired&&CAST5.has(k))return `<svg viewBox="0 0 100 100" aria-hidden="true" overflow="visible" class="r27 r27${k} c5">${CAST5.inner(k,pose||m[1])}</svg>`;return m?`<svg viewBox="0 0 100 100" aria-hidden="true" overflow="visible" class="r27 r27${k}">${EYES(m[0](pose||m[1]))}</svg>`:''};
 // 黑熊警察的頭：遊戲原本的 blackbear 頭（拿掉肩膀和胸口 V 字）
 try{const bb=String(AN.blackbear||'').replace(/<path d="M12 100[^>]*>/,'').replace(/<path d="M28 82 L50 97[^>]*>/,'');Object.defineProperty(AN,'__s27bb',{value:bb,enumerable:false,configurable:true})}catch(e){}
 // 換 AN（animal() 用的圖）；在 m7c／m8sc 放好 getter 之後才換，舊的留著（__st27off 或出錯時用）

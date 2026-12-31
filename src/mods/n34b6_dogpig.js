@@ -62,7 +62,7 @@ const FIT={
  shop:(D,u)=>({sl:'#FFFFFF',sh:'#8A5A3A',bd:P('M22 40 H78 V96 H22Z','#FFF8EC')+SL('M41.4 50 L42.6 62 M58.6 50 L57.4 62','#3FA56C',3.4)+P('M39 60.6 H61 L63 66.6 Q68 67.4 72 70 V96 H28 V70 Q32 67.4 37 66.6Z','#4DBB7C')+SL('M39.4 61.6 H60.6','#A8E6C0',1.6)+P('M42.6 73 h14.8 v6 q0 4.4 -7.4 4.4 q-7.4 0 -7.4 -4.4Z','#7FD6A2')+starB(50,77.4,2.8)}),
 };
 const FCAT={fire:'dog',police:'dog',bus:'pig',baker:'pig',shop:'pig'};
-function DP(k,o={}){const D=o.D||DPC[k]||DPC.dog,dog=k!=='pig',u=uid('dp'),pose=HP[o.pose]?o.pose:'stand',{c,c2}=D;const F=(FIT[o.fit]||FIT.plain)(D,u);
+function DP(k,o={}){if(window.CAST5&&CAST5.wired&&!o.old)try{const q=Object.assign({},o,{fit:o.fit||(o.D?'fire46':'plain')});if(o.outfit||o.sleeve)q.outfit='';if(!CAST5.HP[q.pose])q.pose='stand';if(['mic','side','stop','point'].includes(q.pose)&&!q.hands)q.hands=HP[q.pose].map((h,i)=>i?h:[28.4,75.6]);if(o.prop)q.grip={hold:3,side:2,wave:2,push:3}[q.pose]||0;return CAST5.bodyFit(o.D?'firedog46':k,q.pose,q)}catch(e){console.log('dp c5',k,e)}const D=o.D||DPC[k]||DPC.dog,dog=k!=='pig',u=uid('dp'),pose=HP[o.pose]?o.pose:'stand',{c,c2}=D;const F=(FIT[o.fit]||FIT.plain)(D,u);
  const sl=o.coat||o.sleeve||F.sl||c,pt=F.pt||c2,sh=F.sh||dk(c2,.12);
  let s=`<defs><radialGradient id="${u}g" gradientUnits="userSpaceOnUse" cx="44" cy="26" r="64">${stops([[0,lt(c,.34)],[.34,c],[1,c2]])}</radialGradient>${lg(u+'c',[[0,lt(D.cl,.12)],[1,dk(D.cl,.16)]])}<clipPath id="${u}b"><path d="${BDP}"/></clipPath></defs><ellipse cx="50" cy="95.4" rx="21" ry="3" fill="#3A2A5A" opacity=".16"/>`;
  if(o.bag)s+=R(26,52,48,32,o.bag,9)+R(28,54,10,20,'#fff',4,' opacity=".25"');

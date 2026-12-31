@@ -13,7 +13,7 @@ function k33(fn,vb,attr){let D='';
  const rg=(a,b,c,cx=.38,cy=.28,r=.8)=>{const g=uid();D+=`<radialGradient id="${g}" cx="${cx}" cy="${cy}" r="${r}"><stop offset="0" stop-color="${a}"/>${c?`<stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/>`:`<stop offset="1" stop-color="${b}"/>`}</radialGradient>`;return `url(#${g})`};
  const body=fn({lg,rg});return `<svg viewBox="${vb||'0 0 100 100'}" aria-hidden="true"${attr||''}><defs>${D}</defs>${body}</svg>`}
 const p=(d,f,x='')=>`<path d="${d}" fill="${f}"${x}/>`,c=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${o}/>`,e=(x,y,a,b,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"${o}/>`,l=(d,s,w,o='')=>`<path d="${d}" stroke="${s}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"${o}/>`;
-const eye=(x,y,r=3.4)=>e(x,y,r*.88,r*1.08,'#3A2A5C')+c(x+r*.32,y-r*.42,r*.4,'#fff')+c(x-r*.3,y+r*.42,r*.2,'#fff',' opacity=".8"');
+const eye=(x,y,r=3.4)=>window.A5&&A5.on()?A5.k.eye(x,y,r*.8,r*.96):e(x,y,r*.88,r*1.08,'#3A2A5C')+c(x+r*.32,y-r*.42,r*.4,'#fff')+c(x-r*.3,y+r*.42,r*.2,'#fff',' opacity=".8"');
 const blush=(x,y,a=3.4)=>e(x,y,a,a*.62,'#FF9DB8',' opacity=".62"');
 const bub=L=>L.map(([x,y,r])=>c(x,y,r,'#EAF8FF',' opacity=".55"')+`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#FFFFFF" stroke-width="${f1(r*.28)}" opacity=".9"/>`+c(x-r*.34,y-r*.36,r*.26,'#fff')).join('');
 const SEA={
@@ -138,7 +138,8 @@ const DOGC={dog:['puppy',{cl:'#7EC6F0',pose:'wave'}],pig:['piglet',{cl:'#FF9AB8'
 const FACE33={owl42:1,chameleon45:1,croc43:1,hippo43:1,bookworm42:1,didi51:1,hamster31:1,koala32:1,cat49bike:1};
 function body33(k,pose){try{
  if(SEA[k])return sea33(k);
- if(k==='owl'&&pose!=='doc')return OWL33();
+ if(k==='owl'&&pose!=='doc')return OWL33();if(k==='elephant'&&window.CAST5&&CAST5.wired)return CAST5.draw('elephantP',pose==='wave'?'wave':'stand');
+ if(DOGC[k]&&window.CAST5&&CAST5.wired)return CAST5.draw(k,'wave',{fit:'plain',nomo:1});
  if(DOGC[k]&&window.ART33&&ART33.kid){const s=ART33.kid(...DOGC[k]);if(s&&s.length>200)return s}
  if(FACE33[k])return String(__ev('animal('+JSON.stringify(k)+')'));
  const r=RB0&&RB0(k,pose||'wave');if(r)return r;
@@ -244,7 +245,7 @@ function houseFix(){try{const L=[...document.querySelectorAll('#screen .sgrid:no
 {const _h=SCREENS.storyhouse;SCREENS.storyhouse=function(){const r=_h.apply(this,arguments);houseFix();return r}}
 /* ---------- 3b. 全遊戲：還是「一顆頭」的動物換成全身 ---------- */
 // 貓頭鷹（沒穿醫生袍的）：圖鑑、題目選項用
-const OWL33=tea=>k33(({lg,rg})=>{const b=rg('#C9B4F6','#9D82E0','#7458BC'),w=lg('#8A6CD4','#6448AC'),t=rg('#FFFFFF','#F2EAFF','#D8C8F6');
+const OWL33=tea=>window.CAST5&&CAST5.wired?CAST5.draw('owl','stand',{plain:1,glasses:tea?1:0,hatF:tea?CAST5.HAT.grad:null,nkF:tea?I=>CAST5.bow(I,'#FF7FA8',50,57.6,.9):null}):k33(({lg,rg})=>{const b=rg('#C9B4F6','#9D82E0','#7458BC'),w=lg('#8A6CD4','#6448AC'),t=rg('#FFFFFF','#F2EAFF','#D8C8F6');
  return e(50,95,24,3.4,'#2A1E50',' opacity=".17"')+l('M41 86L37 94M41 86V95M41 86L45 94M59 86L55 94M59 86V95M59 86L63 94','#F5A93A',3)
   +p('M24 48Q10 62 19 84Q30 80 33 66ZM76 48Q90 62 81 84Q70 80 67 66Z',w)+p('M27 20Q28 6 24 3Q38 5 44 14H56Q62 5 76 3Q72 6 73 20Q82 34 79 60Q76 90 50 90Q24 90 21 60Q18 34 27 20Z',b)
   +e(50,70,19,18,t)+l('M40 64q3 4 6 0M50 64q3 4 6 0M45 71q3 4 6 0M55 71q3 4 5 0M41 78q3 4 6 0M51 78q3 4 6 0','#B49CE8',1.7,' opacity=".85"')

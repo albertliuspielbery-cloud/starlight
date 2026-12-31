@@ -3,7 +3,10 @@
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
-rep("\nshow('title');\n","\n"+open('/home/claude/w/s7/hero/wear5.js',encoding='utf-8').read()+"\nshow('title');\n")
+rep("\nshow('title');\n","\n"+"\n".join(open('/home/claude/w/s7/hero/%s.js'%f,encoding='utf-8').read() for f in ['wear5','cast5','cast5b','cast5c','cast5d'])+"\nshow('title');\n")
+# 第 12～21 章的故事角色（biped、standing）
+rep("function biped(k,o={}){const P=SP[k];","function biped(k,o={}){if(window.CAST5&&CAST5.wired&&k!=='dog'&&k!=='pig'&&CAST5.has(k))try{return wrap(CAST5.biped(k,o))}catch(e){console.log('biped c5',k,e)}const P=SP[k];")
+rep("function standing(k,o={}){let s=","function standing(k,o={}){if(window.CAST5&&CAST5.wired&&CAST5.has(k))try{return wrap(CAST5.standing(k,o))}catch(e){console.log('standing c5',k,e)}let s=")
 # 王子：動物裝（帽子、身體、尾巴連在一起）、披風、牛仔帽
 rep("const hood=F.hood?{dino:","const hood=F.hood?window.W5&&W5.on()?W5.hood(g,F):{dino:")
 rep("const hoodTop=F.hood==='dino'?","const hoodTop=F.hood&&window.W5&&W5.on()?W5.hoodTop(g,F,hair):F.hood==='dino'?")

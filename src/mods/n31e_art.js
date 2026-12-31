@@ -1037,6 +1037,7 @@ const ROUND31={
  body:(k,pose,o={})=>{pose=pose||'stand';
   if(['kiwi30','gull30','bunny30','granny30'].includes(k)){try{return G.ART30?G.ART30.friend(k,pose==='wave'?'wave':'stand'):''}catch(e){return ''}}
   if(['owl_teacher','alpaca61','raccoon62','zebra63','fox64'].includes(k))return ART31.friend(k,pose==='wave'?'wave':'stand');
+  if(window.CAST5&&CAST5.wired){const ck={croc43:'crocA',pupshiba:'dogshiba',pupcorgi:'dogcorgi',puppoodle:'dogpoodle',pupdach:'dogdach',puphusky:'doghusky',pupfu:'dogfu'}[k]||k;if(CAST5.has(ck)&&pose!=='sit')try{const q=Object.assign({},o,ck==='owl42'||ck==='chameleon45'?{}:{plain:['dogshiba','dogcorgi'].includes(ck)?1:0}),s=CAST5.inner(ck,pose,q);if(s)return svgW('0 0 100 100',/^pup/.test(k)?T(50*(1-.82),96*(1-.82),.82,s):s,'a31xfr g31round c5')}catch(e){console.log('r31 c5',k,e)}}
   const m=RMAP[k];if(!m)return '';const [kk,sz]=Array.isArray(m)?m:[m,1];const pz=['push','hold','wave','clap','sit','stand'].includes(pose)?pose:'stand';
   let inner=RK[kk](Object.assign({pose:pz},o));if(sz!==1)inner=T(50*(1-sz),96*(1-sz),sz,inner);return svgW('0 0 100 100',inner,'a31xfr g31round')}};
 G.ROUND31=ROUND31;

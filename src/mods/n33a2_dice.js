@@ -73,10 +73,13 @@ const talking=()=>document.body.classList.contains('speaking');
 /* ================= 3. 動物的關節：把圓潤全身的圖拆成 影子、腳、身體（尾巴、衣服）、手、頭 ================= */
 const NK={frog:[0,'#7FD89A'],bunny:[0,'#F4F0FE'],bear:[0,'#C98A5E'],kitten:[0,'#FFC78A'],monkey:[5,'#A97B50',50,12,6],elephant:[8.5,'#BFCBF0'],pig:[2,'#FFC2D2'],cow:[4,'#F4F0FA'],duck:[0,'#FFE98B'],mouse:[5,'#CFC7E4'],sloth:[5,'#C2AD94']};
 const NSV='http://www.w3.org/2000/svg';const RC={};
-function rigSVG(k){if(RC[k])return RC[k].replace(/§/g,uid('r'));let src='';try{const f=()=>roundBody(k,'stand');src=String((window.NECK33?NECK33.raw(f):f())||'')}catch(e){}if(!src)return '';
+function rigSVG(k){if(RC[k])return RC[k].replace(/§/g,uid('r'));let src='';if(window.CAST5&&CAST5.wired&&CAST5.has(k))try{src=CAST5.draw(k==='elephant'?'elephantP':k,'stand',{plain:1})}catch(e){}if(!src)try{const f=()=>roundBody(k,'stand');src=String((window.NECK33?NECK33.raw(f):f())||'')}catch(e){}if(!src)return '';
  if(k==='elephant')src=src.replace(/#F2F5FC/g,'#C3CDEA').replace(/#D6DEF2/g,'#A9B6DC').replace(/(<stop offset="0" stop-color=")#FFFFFF("\/><stop offset="1" stop-color="#A9B6DC")/,'$1#D3DCF4$2');   // 大象：不穿太空衣的樣子
  const t=document.createElement('template');t.innerHTML=src.trim();const s=t.content.firstElementChild,D=s.ownerDocument;const G=n=>{const g=D.createElementNS(NSV,'g');g.setAttribute('class','j-'+n);return g};
- const g={sh:G('sh'),lL:G('lL'),lR:G('lR'),bd:G('bd'),hd:G('hd'),aL:G('aL'),aR:G('aR')};const bird=k==='duck',pen=k==='penguin';let seenLeg=false;const kids=[...s.children];const A=(e,n)=>e.getAttribute(n)||'';
+ const g={sh:G('sh'),lL:G('lL'),lR:G('lR'),bd:G('bd'),hd:G('hd'),aL:G('aL'),aR:G('aR')};
+ // 新畫風（hero/cast5）：每個部位已經包好，照名字拿，頭、手、腳都接在一起
+ if(s.querySelector('.z5j-bd')){[...s.children].forEach(e=>{const m=/z5j-(sh|lL|lR|tl|bd|aL|aR|hd)\b/.exec(e.getAttribute('class')||''),q=m?m[1]:e.tagName.toLowerCase()==='defs'?'':'bd';if(!q)return;if(q==='hd')e.removeAttribute('transform');g[q==='tl'?'bd':q].appendChild(e)});const up=G('up'),rt=G('rt');[g.bd,g.aL,g.aR,g.hd].forEach(x=>up.appendChild(x));[g.lL,g.lR,up].forEach(x=>rt.appendChild(x));s.appendChild(g.sh);s.appendChild(rt);let h=s.innerHTML;const ids=[...new Set([...h.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]))];ids.forEach((id,i)=>{h=h.split(`id="${id}"`).join(`id="§${i}"`).split(`url(#${id})`).join(`url(#§${i})`)});RC[k]=h;return h.replace(/§/g,uid('r'))}
+ const bird=k==='duck',pen=k==='penguin';let seenLeg=false;const kids=[...s.children];const A=(e,n)=>e.getAttribute(n)||'';
  let eln=0;kids.forEach((e,i)=>{const d=A(e,'d'),cx=+A(e,'cx'),cy=+A(e,'cy'),tg=e.tagName.toLowerCase(),f=A(e,'fill');
   if(tg==='defs'){return}
   if(tg==='ellipse'&&cy>95)return g.sh.appendChild(e);

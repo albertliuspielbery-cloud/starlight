@@ -13,7 +13,11 @@ const E=(x,y,a,b,f,ex='')=>`<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(a)}" ry="
 const op=o=>` opacity="${o}"`,mir=(s,w=100)=>`<g transform="translate(${w} 0) scale(-1 1)">${s}</g>`,G=(c,x,y,s)=>`<g class="${c}" style="transform-origin:${x}px ${y}px">${s}</g>`,cl=(I,d,s)=>`<g clip-path="${I.clip(d)}">${s}</g>`;
 const eye=(I,x,y,rx,ry,c)=>E(x,y,rx,ry,I.L([[0,'#1E1424'],[.5,c[0]],[1,c[1]]]))+E(x,y+.2,rx*.5,ry*.52,'#150C1A',op(.75))+E(x,y+ry*.55,rx*.72,ry*.36,I.R([[0,c[2],.95],[.65,c[2],.4],[1,c[2],0]],.5,.55,.55))+S(`M${n(x-rx*.86)} ${n(y-ry*.5)}Q${x} ${n(y-ry*1.12)} ${n(x+rx*.86)} ${n(y-ry*.5)}`,'#1E1424',1.1,.9)+C(x+rx*.36,y-ry*.36,rx*.42,'#fff')+C(x-rx*.36,y+ry*.42,rx*.2,'#fff',op(.9));
 const blush=(I,x,y,a=6,b=3.8,c='#FF7F92')=>E(x,y,a,b,I.R([[0,c,.55],[.55,c,.26],[1,c,0]],.5,.5,.5));
-const eyes=(I,x1,x2,y,rx,ry,c,ex='')=>G('blink',(x1+x2)/2,y,eye(I,x1,y,rx,ry,c)+eye(I,x2,y,rx,ry,c)+ex);
+// 表情：XS.e＝'closed'（閉眼）、'happy'（笑瞇瞇）；XS.m＝'open'（張嘴）、'sad'。只有遊戲裡的角色用（hero/cast5.js 畫之前設、畫完清掉），寵物不受影響
+const XS={e:'',m:''};
+const shut=(x,y,rx,c)=>S(XS.e==='happy'?`M${n(x-rx*.98)} ${n(y+rx*.5)}Q${n(x)} ${n(y-rx*1.15)} ${n(x+rx*.98)} ${n(y+rx*.5)}`:`M${n(x-rx*.98)} ${n(y-rx*.1)}Q${n(x)} ${n(y+rx*1.2)} ${n(x+rx*.98)} ${n(y-rx*.1)}`,c[0],2.3);
+const eyes=(I,x1,x2,y,rx,ry,c,ex='')=>XS.e?G('z5sht',(x1+x2)/2,y,shut(x1,y,rx,c)+shut(x2,y,rx,c)):G('blink',(x1+x2)/2,y,eye(I,x1,y,rx,ry,c)+eye(I,x2,y,rx,ry,c)+ex);
+const openMo=(y,c)=>P(`M44.2 ${n(y-.6)}Q50 ${n(y+2)} 55.8 ${n(y-.6)}C56.2 ${n(y+4.6)} 53.8 ${n(y+7)} 50 ${n(y+7)}C46.2 ${n(y+7)} 43.8 ${n(y+4.6)} 44.2 ${n(y-.6)}Z`,'#7A2C3E')+P(`M46.4 ${n(y+4.6)}C47.2 ${n(y+3)} 52.8 ${n(y+3)} 53.6 ${n(y+4.6)}C53 ${n(y+6.4)} 51.6 ${n(y+7)} 50 ${n(y+7)}C48.4 ${n(y+7)} 47 ${n(y+6.4)} 46.4 ${n(y+4.6)}Z`,'#FF8FA6')+S(`M44.2 ${n(y-.6)}Q50 ${n(y+2)} 55.8 ${n(y-.6)}`,c,1.3);
 const SHA='#3A2A5A',OL=' stroke="#C6B8EA" stroke-width=".9" stroke-linejoin="round"';
 /* ---------- 坐著的身體（正面）：o={l,b,d 毛色 亮/中/暗, w1,w2 胸口和腳掌, ln 線, foot 腳掌色, marks 花紋（只畫在身體裡）} ---------- */
 const SB='M37.5 57C30.5 65 26.5 76 27 85.5C27.4 92.8 33 95.9 50 95.9C67 95.9 72.6 92.8 73 85.5C73.5 76 69.5 65 62.5 57Z';
@@ -33,7 +37,7 @@ const wsk=(c,o=.65)=>S('M33.5 51.5L19 49M33.3 54.3L18.5 55.5M34 57L21 61.5M66.5 
 const RH='M50 16C66.5 16 77.5 26 77.5 40C77.5 55 66 64.4 50 64.4C34 64.4 22.5 55 22.5 40C22.5 26 33.5 16 50 16Z';
 const CH='M50 16.5C67 16.5 78.3 26.8 78.6 40.5C78.7 45.3 80.3 48 82.2 50.3C79.6 50.3 77.8 51.3 76.5 53C76.9 54.3 77 55.5 76.7 57C75 56.3 73.5 56.5 72.3 57.5C67.5 62.5 59.8 64.6 50 64.6C40.2 64.6 32.5 62.5 27.7 57.5C26.5 56.5 25 56.3 23.3 57C23 55.5 23.1 54.3 23.5 53C22.2 51.3 20.4 50.3 17.8 50.3C19.7 48 21.3 45.3 21.4 40.5C21.7 26.8 33 16.5 50 16.5Z';
 const head=s=>`<g class="pbhead">${s}</g>`,ears=(s,x=36,y=26)=>G('z5eL',x,y,s)+G('z5eR',100-x,y,mir(s)),F1=s=>`<g class="z5f1">${s}</g>`,F2=s=>`<g class="z5f2">${s}</g>`;
-const smile=(c,y=53.6,w=1.35)=>S(`M50 ${n(y-1.6)}V${y}M50 ${y}C49.2 ${n(y+3)} 45.3 ${n(y+3.4)} 44 ${n(y+.7)}M50 ${y}C50.8 ${n(y+3)} 54.7 ${n(y+3.4)} 56 ${n(y+.7)}`,c,w);
+const smile=(c,y=53.6,w=1.35)=>XS.m==='open'?openMo(y,c):S(`M50 ${n(y-1.6)}V${y}M50 ${y}C49.2 ${n(y+3)} 45.3 ${n(y+3.4)} 44 ${n(y+.7)}M50 ${y}C50.8 ${n(y+3)} 54.7 ${n(y+3.4)} 56 ${n(y+.7)}`,c,w);
 const gl=S('M30.5 27.5C33.5 22.8 38 20.3 42.5 19.8','#fff',2.6,.55);
 const ART={},DEFS={};
 const HD={};const fam=(k,o)=>{HD[k]=o.head;const T=o.tail;ART[k]=I=>({vb:'0 0 100 100',back:'',main:sit(I,o,T(I),o.to)+head(o.head(I)),type:'sit'});DEFS[k]={view:'front',gait:'step',cx:50,ground:97,look:6,walk:walk(o,flip(T,o.wdx||96,o.wdy||-20)),wrap:[['legA','.z5pl',42,95],['legB','.z5pr',58,95],['sit','.pbbody'],['tail','.'+o.to[2].split(' ')[0]],['head','.g7hd'],['earL','.z5eL'],['earR','.z5eR'],['face','.blink'],['face','.z5f1',50,64],['face','.z5f2',50,60]]}};
@@ -323,7 +327,7 @@ const GOLD=u=>`<defs><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><sto
 /* svg(kind,a,acc)：acc 只有側面、配件直接畫在頭上的那幾隻才用（獨角獸、狐狸、月兔、天鵝、恐龍、飛龍） */
 const svg=(k,a,acc)=>{const I=mk();let o=null,d='';if(acc){const u=nid();let x='';try{x=petAcc(acc,u)||''}catch(e){}d=GOLD(u);o=acc==='pcape'?{cape:x}:{hat:x,top:ACCHEAD.includes(acc)?1:0,hd:/^(p19|pacc26|pbow)/.test(acc)?0:ACCHEAD.includes(acc)}}
  const r=ART[k](I,o||{});return `<svg viewBox="${r.vb}"${a?' '+a:''} aria-hidden="true">${d}${I.def()}${r.main}</svg>`};
-return {ART,DEFS,HD,mk,svg,get off(){return OFF},set off(v){OFF=v},on:k=>!OFF&&!!ART[k],h:{P,S,E,C,G,op,mir,eye,eyes,blush,cl,SHA}}})();
+return {ART,DEFS,HD,XS,openMo,mk,svg,get off(){return OFF},set off(v){OFF=v},on:k=>!OFF&&!!ART[k],h:{P,S,E,C,G,op,mir,eye,eyes,blush,cl,SHA}}})();
 /* ---- 接到遊戲 ---- */
 const P5OLD={penguin:()=>ICONART['🐧'],pigeon:()=>animal('pigeon','')},P5NOD=['unicorn','fox','moonrabbit','swan','dino','dragon'];
 // 1) 配件另外疊上去的寵物（含小鴿子、企鵝、海豚、青鳥）：圖庫換成「每次現畫」，外面的配件、成長、動作照舊
