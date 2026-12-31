@@ -372,8 +372,12 @@ const TP={
 "p_keep":"照片放進我的家的收藏櫃了！",
 "p_rainbow":"下過雨，天上有彩虹！","p_balloon":"今天動物園好熱鬧！","p_sunset":"太陽要下山了，天空好漂亮！"
 };
-function personSVG(r){const skin='#FFE4D4';const hair=pick(['#5A3A2A','#3A2A2A','#8A5A3A','#2A2A3A']);const top=pick(['#FF8FAB','#7AC8FF','#FFC24D','#9AD884','#C8A8FF','#FF9A6A']);const kid=r<.5;const s=kid?.75:1;const u=uid('pp');
- let g=`<g transform="scale(${s})"><ellipse cx="0" cy="0" rx="14" ry="3.4" fill="#3A2A5A" opacity=".14"/>
+function personSVG(r){const skin='#FFE4D4';const hair=pick(['#5A3A2A','#3A2A2A','#8A5A3A','#2A2A3A']);const top=pick(['#FF8FAB','#7AC8FF','#FFC24D','#9AD884','#C8A8FF','#FF9A6A']);const kid=r<.5;const s=kid?.75:1;const u=uid('pp');let g='',m5='';
+ // 新畫風：跟場景裡的小朋友同一套，腳還是一前一後地走
+ if(window.MK5&&!window.C5off&&typeof window.__MK31==='function')try{const m=window.__MK31('human',{cl:top,hc:hair,hairS:pick(['boy','pony','twin','bob','boy2']),adult:kid?0:1,noleg:1,happy:Math.random()<.4?1:0}),y0=kid?-15:-23,pc=pick(['#5A6AA8','#6A5A8E','#4E7A8E','#8A6A52']);m5=m.slice(m.indexOf('>')+1,m.lastIndexOf('</svg>')).replace(/<ellipse cx="50" cy="96"[^>]*\/>/,'');
+  const lg=(x,b)=>`<g class="z9leg${b?' b':''}"><path d="M${x} ${y0}H${x+7}V-4C${x+7} -2.6 ${x} -2.6 ${x} -4Z" fill="${pc}"/><path d="M${x+4.6} ${y0}H${x+7}V-4H${x+5}Z" fill="#1E1A3A" opacity=".16"/><path d="M${x-.8} -2.4C${x-.8} -5 ${x+1.6} -5.6 ${x+4} -5.4C${x+7} -5.2 ${x+9.4} -3.6 ${x+9.4} -1.4C${x+9.4} -.2 ${x+8.6} 0 ${x+7.6} 0H${x}C${x-.6} 0 ${x-.8} -1.2 ${x-.8} -2.4Z" fill="#4A3E5E"/></g>`;
+  g=`<g transform="scale(${s*1.12})"><ellipse cx="0" cy="0" rx="15" ry="3.4" fill="#3A2A5A" opacity=".14"/>${lg(-8)}${lg(1,1)}<g transform="translate(-50 -94)">${m5}</g>`}catch(e){console.log('person5',e);m5=''}
+ if(!m5)g=`<g transform="scale(${s})"><ellipse cx="0" cy="0" rx="14" ry="3.4" fill="#3A2A5A" opacity=".14"/>
   <g class="z9leg"><rect x="-7" y="-22" width="6" height="22" rx="3" fill="#5A6AA8"/></g><g class="z9leg b"><rect x="1" y="-22" width="6" height="22" rx="3" fill="#5A6AA8"/></g>
   <path d="M-12 -24 Q-12 -50 0 -50 Q12 -50 12 -24 Q0 -18 -12 -24Z" fill="${top}"/><path d="M-6 -46 Q0 -42 6 -46" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/>
   <circle cx="0" cy="-62" r="13" fill="${skin}"/><path d="M-13 -62 Q-12 -78 0 -77 Q13 -78 13 -62 Q8 -70 -2 -69 Q-9 -68 -13 -62Z" fill="${hair}"/>
@@ -400,7 +404,7 @@ function zooLife(svg,theme){if(!svg||svg.dataset.z9)return;svg.dataset.z9=1;cons
 function zooPreview(){const Z=window.ZOO8,PT=window.__photo8T;if(!Z||!PT)return '';let R=null;try{R=PT.makeRound('e')}catch(e){}const M=R?R.M:[];const VY0=200;
  const mem=m=>{const s=m.size/100,tx=m.flip?m.x+m.size/2:m.x-m.size/2,ty=m.y-m.size*.95;let inner=Z.draw(m.sp,m.st);if(m.wl){const id=uid('pw');inner=`<defs><clipPath id="${id}"><rect x="-20" y="-20" width="140" height="${m.wl+20}"/></clipPath></defs><g clip-path="url(#${id})">${inner}</g>`}
   return `<g class="z8a" transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${(m.flip?-s:s).toFixed(4)} ${s.toFixed(4)})">${inner}</g>`};
- const K=Z.KEEP;const ms=M.slice().sort((a,b)=>a.y-b.y);
+ const K=Z.KEEP;const q8=document.querySelector('#ph8st'),far=700+(q8&&q8.clientHeight>60?q8.clientWidth/q8.clientHeight:2.7)*800*1.42+320;const ms=M.filter(m=>m.x<far).sort((a,b)=>a.y-b.y);   // 開始畫面只看得到左邊一段，右邊的不用畫
  return `<svg class="ph9pv" viewBox="0 ${VY0} ${Z.W} ${Z.H-VY0}" preserveAspectRatio="xMinYMin meet">${Z.bg()}${ms.map(mem).join('')}<g class="z8kp" transform="translate(${K.x-K.size/2} ${K.y-K.size*.95}) scale(${K.size/100})">${Z.keeper()}</g>${Z.front()}</svg>`}
 const phIc=(sps,n)=>{let s='';try{s=sps.map((sp,i)=>`<g transform="translate(${6+i*34} ${i%2?18:10}) scale(.5)">${ZOO8.draw(sp,'stand')}</g>`).join('')}catch(e){}
  return `<svg viewBox="0 0 120 92" aria-hidden="true"><rect x="2" y="4" width="116" height="74" rx="14" fill="#DFF3FF"/><path d="M2 60 Q60 50 118 60 V64 Q118 78 104 78 H16 Q2 78 2 64Z" fill="#B6E39A"/>${s}${Array.from({length:3},(_,i)=>`<circle cx="${44+i*16}" cy="86" r="5" fill="${i<n?'#FFC24D':'#E6E0F4'}"/>`).join('')}</svg>`};

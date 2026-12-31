@@ -145,8 +145,13 @@ function body33(k,pose){try{
  const r=RB0&&RB0(k,pose||'wave');if(r)return r;
 }catch(e){console.log('body33',k,e)}try{return String(__ev('animal('+JSON.stringify(k)+')'))}catch(e){return ''}}
 const RB0=window.roundBody||null;
-function dexFix(){try{const L=document.querySelectorAll('#dbody .dcard[data-k]');L.forEach(d=>{const q=d.querySelector('.dpic');if(!q||q.dataset.b33)return;const k=d.dataset.k;const h=body33(k,'stand');if(!h)return;
- q.dataset.b33='1';d.classList.add('dc33');q.innerHTML=(d.classList.contains('unk')?'':hab(k))+`<span class="db33${SEA[k]&&HAB[k]==='sea'?' sw':''}">${h}</span>`})}catch(e){console.log('dex33',e)}}
+// 7.5.0：先畫看得到的，下面的捲到附近才畫（七十幾隻一次畫完，舊 iPad 會等很久）
+let DXF=null;
+function dexFix(){try{if(DXF){DXF.disconnect();DXF=null}const L=[...document.querySelectorAll('#dbody .dcard[data-k]')];const fill=d=>{const q=d.querySelector('.dpic');if(!q||q.dataset.b33)return;const k=d.dataset.k;const h=body33(k,'stand');if(!h){if(!q.firstElementChild)q.innerHTML=__ev('animal')(k);return}
+ q.dataset.b33='1';q.innerHTML=(d.classList.contains('unk')?'':hab(k))+`<span class="db33${SEA[k]&&HAB[k]==='sea'?' sw':''}">${h}</span>`};
+ L.forEach(d=>{if(d.querySelector('.dpic'))d.classList.add('dc33')});if(typeof IntersectionObserver!=='function'){L.forEach(fill);return}
+ const T=L.map(d=>d.getBoundingClientRect().top),far=[];L.forEach((d,i)=>{if(T[i]<innerHeight*1.1)fill(d);else far.push(d)});if(!far.length)return;
+ DXF=new IntersectionObserver(E=>E.forEach(x=>{if(!x.isIntersecting)return;try{DXF.unobserve(x.target)}catch(e){}fill(x.target)}),{rootMargin:'800px 0px'});far.forEach(d=>DXF.observe(d))}catch(e){console.log('dex33',e)}}
 // 省電：68 隻不要一起動。看不到的格子完全不動；看得到的每 4 秒輪流 3 隻眨眨眼（點一下照樣會跳）
 let DXT=0,DXO=null;
 function dexCalm(){try{clearInterval(DXT);if(DXO)DXO.disconnect();DXO=null;const L=[...document.querySelectorAll('#dbody .dcard.dc33')];if(!L.length)return;const on=new Set();

@@ -203,7 +203,7 @@ window.__photo8T={QS,T,layout,build,judge,solve,makeRound,FW,FH};
 /* ---------- 畫面 ---------- */
 const DN={easy:'e',mid:'m',hard:'h'};
 let pTok=0,VS={diff:null},G=null,BG=null,FR=null;
-const keeperFace=`<svg viewBox="22 8 56 44" aria-hidden="true">${Z.keeper()}</svg>`;
+const keeperFace=()=>`<svg viewBox="${window.CAST5&&CAST5.wired?'23 4 54 54':'22 8 56 44'}" aria-hidden="true">${Z.keeper()}</svg>`;
 const ICS={
  shut:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="18" width="48" height="34" rx="8" fill="#5A6AA8"/><rect x="18" y="11" width="16" height="10" rx="3" fill="#5A6AA8"/><circle cx="32" cy="35" r="12" fill="#BFE6FF" stroke="#FFFFFF" stroke-width="4"/><circle cx="36" cy="31" r="3.4" fill="#fff"/><circle cx="48" cy="25" r="2.6" fill="#FFD84D"/></svg>`,
  flash:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M36 8 L18 36 H30 L24 56 L46 26 H34Z" fill="#FFD84D" stroke="#C8962A" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="32" r="26" fill="none" stroke="#E84A4A" stroke-width="5"/><path d="M14 14 L50 50" stroke="#E84A4A" stroke-width="5" stroke-linecap="round"/></svg>`,
@@ -211,9 +211,12 @@ const ICS={
  R:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
  spk:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4Z" fill="currentColor"/><path d="M16 9 Q18 12 16 15 M18.6 6.6 Q22.4 12 18.6 17.4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
  album:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="44" height="46" rx="5" fill="#FF8FC8"/><rect x="8" y="10" width="7" height="46" rx="3" fill="#E0609A"/><rect x="20" y="17" width="26" height="22" rx="2" fill="#FFF8EC"/><circle cx="28" cy="25" r="3.4" fill="#FFD24D"/><path d="M21 37 L29 29 L34 33 L39 27 L45 37Z" fill="#6FD39A"/></svg>`};
-function memberSVG(m,photo){const s=m.size/100;const tx=m.flip?m.x+m.size/2:m.x-m.size/2,ty=m.y-m.size*.95;
- let inner=Z.draw(m.sp,m.st);
- if(m.wl){const id='z8w'+m.i;inner=`<defs><clipPath id="${id}"><rect x="-20" y="-20" width="140" height="${m.wl+20}"/></clipPath></defs><g clip-path="url(#${id})">${inner}</g><path d="M2 ${m.wl} q12 -4 24 0 q12 4 24 0 q12 -4 24 0 q12 4 24 0" stroke="#FFFFFF" stroke-width="2.6" fill="none" opacity=".75" stroke-linecap="round"/>`}
+// 7.5.0：離鏡頭很遠的動物先不畫（LZ＝一開始看得到的右邊界），拖過去的時候才畫；拍照只畫照片裡的
+let LZ=0;
+function memberIn(m){let inner=Z.draw(m.sp,m.st);
+ if(m.wl){const id='z8w'+m.i;inner=`<defs><clipPath id="${id}"><rect x="-20" y="-20" width="140" height="${m.wl+20}"/></clipPath></defs><g clip-path="url(#${id})">${inner}</g><path d="M2 ${m.wl} q12 -4 24 0 q12 4 24 0 q12 -4 24 0 q12 4 24 0" stroke="#FFFFFF" stroke-width="2.6" fill="none" opacity=".75" stroke-linecap="round"/>`}return inner}
+function memberSVG(m,photo){if(photo&&photo.w&&(m.x+m.size<photo.x||m.x-m.size>photo.x+photo.w))return '';const s=m.size/100;const tx=m.flip?m.x+m.size/2:m.x-m.size/2,ty=m.y-m.size*.95;
+ const far=!photo&&LZ&&m.x>LZ,inner=far?'<g class="z8in" data-z="1"></g>':memberIn(m);
  return `<g class="z8a" data-i="${m.i}" transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${(m.flip?-s:s).toFixed(4)} ${s.toFixed(4)})">${photo?'':'<ellipse class="z8halo" cx="50" cy="56" rx="54" ry="50" fill="url(#z8glowg)"/>'}${inner}</g>`}
 function sceneInner(M,photo){const K=Z.KEEP,ks=K.size/100;
  const ms=M.slice().sort((a,b)=>a.y-b.y);
@@ -226,7 +229,7 @@ SCREENS.photo8=function(){const g0=gate();if(g0==='ch'||g0==='app'){setTimeout((
  if(!VS.diff)VS.diff=DN[S.diff]?S.diff:'easy';
  screen.innerHTML=`<div class="ph8${calm?' calm':''}"><div class="phead"><button class="btn2 small" id="pback">回遊樂園</button><h2 class="gtitle">小小攝影師</h2><span class="phsp"></span></div>
   <div class="ph8stage" id="ph8st"><div class="ph8world" id="ph8w"></div>
-   <div class="ph8q" id="ph8q" hidden><span class="ph8kp">${keeperFace}</span><p id="ph8qt"></p><button class="ph8rep" id="ph8rep" type="button" aria-label="再聽一次">${ICS.spk}</button></div>
+   <div class="ph8q" id="ph8q" hidden><span class="ph8kp">${keeperFace()}</span><p id="ph8qt"></p><button class="ph8rep" id="ph8rep" type="button" aria-label="再聽一次">${ICS.spk}</button></div>
    <div class="ph8vf" id="ph8vf" hidden><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b class="ph8x"></b><span class="ph8dark"></span><span class="ph8dev"></span></div>
    <button class="ph8arr l" id="ph8l" type="button" aria-label="往左看">${ICS.L}</button><button class="ph8arr r" id="ph8r" type="button" aria-label="往右看">${ICS.R}</button>
    <p class="ph8tip" id="ph8tip"></p><div class="ph8map" id="ph8map" aria-hidden="true"></div></div>
@@ -249,7 +252,9 @@ SCREENS.photo8=function(){const g0=gate();if(g0==='ch'||g0==='app'){setTimeout((
  sayR([T.v_menu]);
  /* --- 場景大小、平移 --- */
  const maxPan=()=>Math.max(0,Z.W*k-st.clientWidth);
- const setPan=(p,smooth)=>{pan=Math.max(0,Math.min(maxPan(),p));wEl.style.transition=smooth&&!calm?'transform .45s ease':'none';wEl.style.transform=`translateX(${(-pan).toFixed(1)}px)`;drawMap()};
+ // 看不到的動物先藏起來（一次只畫畫面附近的，拖動才順）
+ let culT=0;const cull=late=>{if(!G||!G.M)return;const a=pan/k-460,b=(pan+st.clientWidth)/k+460;let off=0;wEl.querySelectorAll('.z8a').forEach(g=>{const m=G.M.find(x=>String(x.i)===g.dataset.i);if(!m)return;const on=m.x>a&&m.x<b,h=g.style.display==='none';if(on){const q=g.querySelector('.z8in[data-z]');if(q){q.removeAttribute('data-z');q.innerHTML=memberIn(m)}}if(on&&h)g.style.display='';else if(!on&&!h){if(late)off=1;else g.style.display='none'}});clearTimeout(culT);if(off)culT=setTimeout(()=>{if(live())cull()},700)};
+ const setPan=(p,smooth)=>{pan=Math.max(0,Math.min(maxPan(),p));cull(1);wEl.style.transition=smooth&&!calm?'transform .45s ease':'none';wEl.style.transform=`translateX(${(-pan).toFixed(1)}px)`;drawMap()};
  const vfW=()=>FW*k,vfH=()=>FH*k;
  const setVF=(x,y)=>{vfx=Math.max(0,Math.min(st.clientWidth-vfW(),x));vfy=Math.max(0,Math.min(st.clientHeight-vfH(),y));vf.style.left=vfx.toFixed(1)+'px';vf.style.top=vfy.toFixed(1)+'px'};
  function fit(){if(!G)return;const cxW=(pan+st.clientWidth/2)/k;const fxW=(vfx+pan)/k,fyW=vfy/k+VY0;
@@ -257,7 +262,7 @@ SCREENS.photo8=function(){const g0=gate();if(g0==='ch'||g0==='app'){setTimeout((
   const s=wEl.querySelector('svg');if(s){s.setAttribute('width',wpx.toFixed(1));s.setAttribute('height',st.clientHeight)}
   vf.style.width=vfW().toFixed(1)+'px';vf.style.height=vfH().toFixed(1)+'px';
   setPan(cxW*k-st.clientWidth/2);setVF(fxW*k-pan,(fyW-VY0)*k)}
- function render(){wEl.innerHTML=`<svg viewBox="0 ${VY0} ${Z.W} ${VH}" preserveAspectRatio="xMinYMin meet">${sceneInner(G.M)}</svg>`;k=st.clientHeight/VH;
+ function render(){LZ=st.clientWidth/(st.clientHeight/VH)+460;wEl.innerHTML=`<svg viewBox="0 ${VY0} ${Z.W} ${VH}" preserveAspectRatio="xMinYMin meet">${sceneInner(G.M)}</svg>`;k=st.clientHeight/VH;
   const wpx=Z.W*k;wEl.style.width=wpx.toFixed(1)+'px';const s=wEl.querySelector('svg');s.setAttribute('width',wpx.toFixed(1));s.setAttribute('height',st.clientHeight);
   vf.style.width=vfW().toFixed(1)+'px';vf.style.height=vfH().toFixed(1)+'px'}
  const frameW=()=>({x:(vfx+pan)/k,y:vfy/k+VY0,w:FW,h:FH});
@@ -335,7 +340,7 @@ SCREENS.photo8=function(){const g0=gate();if(g0==='ch'||g0==='app'){setTimeout((
   vf.classList.remove('dev');next(false)}
  // 把取景框裡的畫面畫成小照片（canvas → JPEG，約 6～12KB）
  function photo(fr){return new Promise((res,rej)=>{const W2=240,H2=200;
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W2}" height="${H2}" viewBox="${fr.x.toFixed(1)} ${fr.y.toFixed(1)} ${fr.w} ${fr.h}" preserveAspectRatio="xMidYMid slice">${sceneInner(G.M,1)}</svg>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W2}" height="${H2}" viewBox="${fr.x.toFixed(1)} ${fr.y.toFixed(1)} ${fr.w} ${fr.h}" preserveAspectRatio="xMidYMid slice">${sceneInner(G.M,fr)}</svg>`;
   const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const img=new Image();
   img.onload=()=>{try{const c=document.createElement('canvas');c.width=W2;c.height=H2;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W2,H2);x.drawImage(img,0,0,W2,H2);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.66))}catch(e){URL.revokeObjectURL(u);rej(e)}};
   img.onerror=e=>{URL.revokeObjectURL(u);rej(e)};img.src=u})}

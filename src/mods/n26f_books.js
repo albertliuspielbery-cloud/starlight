@@ -58,7 +58,7 @@ function wear(o,u){let d='';
  if(o.apron)d+=`<path d="M40 58 H60 V82 Q50 87 40 82Z" fill="${o.apron}"/><path d="M40 58 Q50 54 60 58" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M44 68 H56" stroke="#fff" stroke-width="1.2" opacity=".7"/>`;
  if(o.shawl)d+=`<path d="M34 54 Q50 72 66 54 Q64 64 50 69 Q36 64 34 54Z" fill="${o.shawl}"/><circle cx="50" cy="66" r="2" fill="#FFE27A"/>`;
  return d}
-function round26(k,pose,o){o=o||{};if(window.CAST5&&CAST5.wired&&CAST5.has(k)&&k!=='dog'&&k!=='pig')try{return `<svg viewBox="0 0 100 100" aria-hidden="true" overflow="visible" class="r26 r26${k} c5">${CAST5.inner(k,pose||'down',Object.assign({plain:1},o,o.coat?{armC:null}:{}))}</svg>`}catch(e){console.log('r26 c5',k,e)}const p=PAL[k]||PAL.bunny;const u=uid(k.slice(0,3));const P=POSE[pose]||POSE.down;
+function round26(k,pose,o){o=o||{};if(window.CAST5&&CAST5.wired&&CAST5.has(k)&&k!=='dog'&&k!=='pig')try{return `<svg viewBox="0 0 100 100" aria-hidden="true" overflow="visible" class="r26 r26${k} c5">${CAST5.inner(k,pose||'down',Object.assign({plain:1,hatF:o.cap?null:(CAST5.DOGHAT||{})[k]},o,{item:''},o.coat?{armC:null}:{}))}</svg>`}catch(e){console.log('r26 c5',k,e)}const p=PAL[k]||PAL.bunny;const u=uid(k.slice(0,3));const P=POSE[pose]||POSE.down;
  const armC=o.coat||o.armC||p.c,pawC=p.paw||p.belly||p.c;const foot=p.foot||p.c2;
  const arm=(s,h)=>{const [x0,y0]=SH[s];const [x1,y1]=h;const ex=s?Math.max(x0,x1)+(pose==='hip'?8:3):Math.min(x0,x1)-(pose==='hip'?8:3),ey=(y0+y1)/2;
   const path=(pose==='hip'||pose==='up')?`M${x0} ${y0} Q${N(ex)} ${N(ey)} ${x1} ${y1}`:`M${x0} ${y0} L${x1} ${y1}`;

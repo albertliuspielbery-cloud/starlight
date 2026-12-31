@@ -15,7 +15,7 @@ const eye=(I,x,y,rx,ry,c)=>E(x,y,rx,ry,I.L([[0,'#1E1424'],[.5,c[0]],[1,c[1]]]))+
 const blush=(I,x,y,a=6,b=3.8,c='#FF7F92')=>E(x,y,a,b,I.R([[0,c,.55],[.55,c,.26],[1,c,0]],.5,.5,.5));
 // 表情：XS.e＝'closed'（閉眼）、'happy'（笑瞇瞇）；XS.m＝'open'（張嘴）、'sad'。只有遊戲裡的角色用（hero/cast5.js 畫之前設、畫完清掉），寵物不受影響
 const XS={e:'',m:''};
-const shut=(x,y,rx,c)=>S(XS.e==='happy'?`M${n(x-rx*.98)} ${n(y+rx*.5)}Q${n(x)} ${n(y-rx*1.15)} ${n(x+rx*.98)} ${n(y+rx*.5)}`:`M${n(x-rx*.98)} ${n(y-rx*.1)}Q${n(x)} ${n(y+rx*1.2)} ${n(x+rx*.98)} ${n(y-rx*.1)}`,c[0],2.3);
+const shut=(x,y,rx,c)=>S(XS.e==='happy'?`M${n(x-rx*.98)} ${n(y+rx*.5)}Q${n(x)} ${n(y-rx*1.15)} ${n(x+rx*.98)} ${n(y+rx*.5)}`:`M${n(x-rx*.98)} ${n(y-rx*.1)}Q${n(x)} ${n(y+rx*1.2)} ${n(x+rx*.98)} ${n(y-rx*.1)}`,c[3]||c[0],2.3);
 const eyes=(I,x1,x2,y,rx,ry,c,ex='')=>XS.e?G('z5sht',(x1+x2)/2,y,shut(x1,y,rx,c)+shut(x2,y,rx,c)):G('blink',(x1+x2)/2,y,eye(I,x1,y,rx,ry,c)+eye(I,x2,y,rx,ry,c)+ex);
 const openMo=(y,c)=>P(`M44.2 ${n(y-.6)}Q50 ${n(y+2)} 55.8 ${n(y-.6)}C56.2 ${n(y+4.6)} 53.8 ${n(y+7)} 50 ${n(y+7)}C46.2 ${n(y+7)} 43.8 ${n(y+4.6)} 44.2 ${n(y-.6)}Z`,'#7A2C3E')+P(`M46.4 ${n(y+4.6)}C47.2 ${n(y+3)} 52.8 ${n(y+3)} 53.6 ${n(y+4.6)}C53 ${n(y+6.4)} 51.6 ${n(y+7)} 50 ${n(y+7)}C48.4 ${n(y+7)} 47 ${n(y+6.4)} 46.4 ${n(y+4.6)}Z`,'#FF8FA6')+S(`M44.2 ${n(y-.6)}Q50 ${n(y+2)} 55.8 ${n(y-.6)}`,c,1.3);
 const SHA='#3A2A5A',OL=' stroke="#C6B8EA" stroke-width=".9" stroke-linejoin="round"';

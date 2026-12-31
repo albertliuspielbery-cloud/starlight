@@ -25,12 +25,15 @@ const MAPF={sloth:e=>SP.slothHang('stand',FQ(e)),monkey:e=>SP.monkeyUp('up',FQ(e
 if(G.SLOTH36)G.SLOTH36=(e,a)=>`<svg viewBox="0 0 100 100" ${a||''} aria-hidden="true">${SP.slothHang('stand',FQ(e))}</svg>`;
 /* ---------- 3. animal() 的圖：頭（小圖）和整隻的 ---------- */
 try{const AN0=G.__ev?G.__ev('AN'):null;if(AN0){const def=(k,g)=>{const d=Object.getOwnPropertyDescriptor(AN0,k);if(d&&d.configurable===false)return;const old=()=>d?(d.get?d.get.call(AN0):d.value):'';Object.defineProperty(AN0,k,{configurable:true,enumerable:true,get(){try{return g()||old()}catch(e){console.log('cast5 an',k,e);return old()}},set(){}})};
- const DOGHAT={dogshiba:I=>HAT.helmet(I,'#FFD04A',{st:'#FF9A3E'}),dogcorgi:I=>CF.dogcorgi.hat(I),doghusky:I=>HAT.helmet(I,'#FFD04A',{st:'#A86AE0'}),dogdach:I=>HAT.cap(I,'#5AAEEA'),dogfu:I=>HAT.cap(I,'#7A4E2A'),dogpoodle:I=>P('M33 20L36 5.6Q50 1.6 64 5.6L67 20Q50 15 33 20Z',g2(I,'#FFFFFF','#E3E8F4'),' stroke="#C9D2E8" stroke-width=".7"')+P(heart(50,11.6,4),'#FF8FB0')};
+ const DOGHAT={dogshiba:I=>HAT.helmet(I,'#FFD04A',{st:'#FF9A3E'}),dogcorgi:I=>CF.dogcorgi.hat(I),doghusky:I=>HAT.helmet(I,'#FFD04A',{st:'#A86AE0'}),dogdach:I=>HAT.cap(I,'#5AAEEA'),dogfu:I=>HAT.cap(I,'#3F5FB0'),dogpoodle:I=>P('M33 20L36 5.6Q50 1.6 64 5.6L67 20Q50 15 33 20Z',g2(I,'#FFFFFF','#E3E8F4'),' stroke="#C9D2E8" stroke-width=".7"')+P(heart(50,11.6,4),'#FF8FB0')};
+ K.DOGHAT=DOGHAT;
  Object.keys(K.HK).forEach(k=>{if(!(k in AN0)||['elephant','hen','sheep','penguin','pigeon','monkey','sloth','polarbear'].includes(k))return;def(k,()=>K.headIn(k,DOGHAT[k]?{hat:DOGHAT[k]}:{}))});
  ['shiba','corgi','poodle','dach','husky','fu'].forEach(x=>{if('pup'+x in AN0)def('pup'+x,()=>K.headIn('dog'+x))});
  def('elephant',()=>K.inner('elephantP','stand'));
  [['bird','stand'],['snowman','stand'],['star','stand'],['bee','stand'],['penguin','stand'],['dino','stand'],['hen','stand',{plain:1}],['sheep','stand',{plain:1}],['pigeon','stand'],['polarbear','stand'],['turtle','stand',{plain:1}]].forEach(([k,p,q])=>{if(k in AN0)def(k,()=>K.inner(k,p,q))});
- [['dogs']].forEach(()=>{})}}catch(e){console.log('cast5 AN',e)}
+ // 海裡的、蝴蝶：跟故事裡游泳的是同一張
+ const SV=s=>{const m=/^<svg[^>]*>([\s\S]*)<\/svg>$/.exec(String(s||'').trim());return m?m[1]:''};
+ ['fish','octopus','crab','butterfly'].forEach(k=>{if(k in AN0&&G.SEA33)def(k,()=>SV(G.SEA33.draw(k)))});if('salmon' in AN0)def('salmon',()=>one(I=>K.FISH.salmon(I)))}}catch(e){console.log('cast5 AN',e)}
 CF.elephantP={h:'elephantA',c:'#BECBEC',c2:'#7F90C4',belly:'#EAF0FC',paw:'#D3DDF4',foot:'#93A3D4',tail:'ele',fur:0,hs:.6,hy:33.6};
 /* ---------- 4. 第 12～21 章的故事角色（biped／standing）、量身高題的全身 ---------- */
 const ARM={down:[[28.4,75.6],[71.6,75.6]],wave:[[28.4,75.6],[76,45]],hold:[[43.4,72],[56.6,72]],side:[[28.4,75.6],[73,70]],up:[[22,41],[78,41]],sideL:[[27,70],[71.6,75.6]],stop:[[28.4,75.6],[75.4,49]]},PMAP={down:'stand',wave:'wave',hold:'hold',side:'side',up:'up',sideL:'side',stop:'stop'};
@@ -76,6 +79,27 @@ if(PR&&CH){const at=(x,y,k,s)=>`<g transform="translate(${x} ${y}) scale(${k}) t
 /* ---------- 5. 媽媽、保育員阿森 ---------- */
 {const M=G.B31MK;if(M){const m0=M.mom;M.mom=p=>{try{return `<svg viewBox="0 0 100 100" aria-hidden="true" class="b31mom c5">${SP.mom29(p||'stand',{happy:p==='happy'})}</svg>`}catch(e){return m0(p)}};M.momHead=K.momHead;M.keeper=p=>K.draw('keeper44',p||'stand');M.keeperHead=()=>K.draw('keeper44','stand').replace(/viewBox="[^"]*"/,'viewBox="20 0 60 60"')}
  const W=G.W29ART;if(W){W.momSVG=p=>G.B31MK?G.B31MK.mom(p):K.draw('mom29',p);W.momHead=K.momHead;W.keeperSVG=p=>K.draw('keeper44',p||'stand')}}
+/* ---------- 6. 動物園（小小攝影師、第 44 章、貼紙） ---------- */
+{const Z8=G.ZOO8,N8=G.ZOO5;if(Z8&&N8){const d0=Z8.draw,ZC={};let ZU=0;
+ // 同一種動物、同一個樣子只算一次，每次拿的時候換掉漸層的名字
+ Z8.draw=(k,p)=>{if(N8.has(k))try{const q=k+(p||'stand');let s=ZC[q];if(!s){s=N8.draw(k,p);const ids=[...new Set([...s.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]))];ids.forEach((id,i)=>{s=s.split(` id="${id}"`).join(` id="§${i}"`).split(`url(#${id})`).join(`url(#§${i})`)});ZC[q]=s}return s.replace(/§/g,'z8'+(++ZU).toString(36)+'_')}catch(e){console.log('zoo5',k,p,e)}return d0(k,p)};Z8.svg=(k,p,a='')=>`<svg viewBox="0 0 100 100" ${a} aria-hidden="true">${Z8.draw(k,p)}</svg>`;Z8.keeper=()=>K.inner('keeper44','stand')}}
+/* ---------- 7. 小圖示（題目、字卡、清單）：動物跟角色同一套 ---------- */
+{const I5=G.ICON5,Z5=G.ZOO5,X=G.__ev?G.__ev('ICONART'):null;if(I5&&Z5&&X){const SV=s=>{const m=/<svg[^>]*>([\s\S]*)<\/svg>\s*$/.exec(String(s||'').trim());return m?m[1]:''},SEA=G.SEA33,pet=k=>{const s=X['pet:'+k];if(!s)return null;const vb=(/viewBox="([^"]+)"/.exec(s)||[])[1]||'0 0 100 100';return [SV(s),vb]};
+ const c=(k,p,q)=>()=>[K.inner(k,p||'stand',Object.assign({plain:1,calm:1,nomo:1},q||{})),'5 3 90 95'],z=(k,p)=>()=>[Z5.draw(k,p||'stand'),'0 2 100 96'],l=k=>()=>[I5.inner(k),'0 0 100 100'],sea=k=>()=>[SV(SEA.draw(k)),'0 0 100 100'],an=k=>()=>[SV(G.__ev('animal')(k)),'5 3 90 95'];
+ const gold=s=>s.replace(/#C4F0FF/g,'#FFE0A8').replace(/#5FBDF2/g,'#FF9E4E').replace(/#2E86D8/g,'#E0621E').replace(/#FFD56A/g,'#FFEFC0').replace(/#FF9A5C/g,'#FFC070').replace(/#CFEFFF/g,'#FFF0D6').replace(/#2566A8/g,'#A8481A');
+ const M={'🐿️':c('squirrel'),'🐿':c('squirrel'),'🐰':c('bunny'),'🐇':c('bunny','wave'),'🦔':c('hedgehog'),'🦆':c('duck'),'🐸':c('frog'),'🐱':()=>pet('kitty'),'🐈':c('kitten'),'🐶':()=>pet('puppy'),'🐕':()=>[K.bodyFit('dog','stand',{fitF:()=>({}),calm:1,nomo:1}),'5 3 90 95'],'🐷':()=>pet('piggy'),'🐖':()=>[K.bodyFit('pig','stand',{fitF:()=>({}),calm:1,nomo:1}),'5 3 90 95'],
+  '🦋':sea('butterfly'),'🐙':sea('octopus'),'🦀':sea('crab'),'🐟':sea('fish'),'🐠':()=>[gold(SV(SEA.draw('fish'))),'0 0 100 100'],'🐳':sea('whale'),'🐋':sea('whale'),'🐌':()=>[SV(SEA.extra.snail()),'0 0 100 100'],'🐬':()=>pet('dolphin'),'🐦':()=>pet('bluebird'),'🐧':c('penguin'),'🐻':c('bear'),'🐭':c('mouse'),'🐀':c('ratZ'),'🐹':an('hamster31'),
+  '🐮':c('cow'),'🐄':l('cowside'),'🐔':c('hen'),'🐓':c('roosterZ'),'🐥':c('chickZ'),'🐤':c('chickZ','wave'),'🐣':l('hatch'),'🐼':c('pandaZ','sit'),'🦊':c('foxZ'),'🦁':c('lion'),'🐯':c('tigerZ'),'🐅':c('tigerZ'),'🐵':c('monkey'),'🐒':c('monkey','wave'),'🐘':c('elephantP'),'🦒':z('giraffe'),'🐢':z('turtle'),'🐑':c('sheep'),'🐏':c('ramZ'),'🐴':c('horseZ'),'🐎':l('horse'),
+  '🐝':()=>[K.inner('bee','stand'),'2 0 96 98'],'🐞':()=>[K.inner('ladybug','stand'),'4 2 92 96'],'🦖':l('trex'),'🦓':z('zebra'),'🐫':()=>[K.inner('camel54','stand',{plain:1}),'0 2 100 96'],'🦩':z('flamingo'),'🦛':z('hippo'),'🦘':z('kangaroo'),'🐛':l('caterpillar'),'🐜':l('ant'),'🕷️':l('spider'),'🐍':l('snake'),'🦎':l('cham'),'🐊':z('crocodile'),'🦇':l('bat'),'🐻‍❄️':c('polarbear'),'🦅':c('eagleZ','up'),'🕊️':l('dove'),'🦐':l('shrimp'),'🐉':l('dragon'),'🦟':l('mosquito'),
+  '🦢':()=>{const s=G.PET5.svg('swan');return [SV(s),(/viewBox="([^"]+)"/.exec(s)||[])[1]||'0 0 100 100']},
+  '⛄':()=>[K.inner('snowman','stand'),'2 0 96 98'],'☃️':()=>[K.inner('snowman','stand'),'2 0 96 98'],'🧸':()=>pet('teddy'),
+  'i:tadpole':l('tadpole'),'i:gull':l('gull'),'i:s31piggy':()=>[K.inner('dongdong','stand'),'0 4 100 94'],'i:s31piggy5':l('piggy5'),'i:s51camel':()=>[K.inner('camel54','stand',{plain:1}),'0 2 100 96'],'i:s51fennec':c('fennecZ'),'i:s51lizard':l('lizard'),'i:s51zebra':z('zebra'),'i:s51lion':c('lion'),'i:s51giraffe':z('giraffe'),'i:s51elephant':c('elephantP'),'i:s51penguin':c('penguin'),'i:s51monkey':c('monkey'),'i:s51frog':c('frog'),'i:s51toucan':l('toucan'),'i:s51fox':c('foxW'),'i:b31_bear':c('bear','wave'),'i:s46f25teddy':()=>pet('teddy'),'i:zm22cham':l('frame')};
+ let UI=0;const CC={},GEN={};Object.keys(M).forEach(k=>{if(!(k in X))return;const d=Object.getOwnPropertyDescriptor(X,k);if(d&&d.configurable===false)return;const old=d&&d.get?d.get.call(X):X[k];
+  const make=()=>{let r=null;try{r=M[k]()}catch(e){console.log('icon5',k,e)}if(!r||!r[0]||r[0].length<60)return old;let h=r[0].replace(/\sdata-an="[^"]*"/g,'');const ids=[...new Set([...h.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]))];ids.forEach((id,i)=>{h=h.split(` id="${id}"`).join(` id="§${i}"`).split(`url(#${id})`).join(`url(#§${i})`)});return `<svg viewBox="${r[1]}" aria-hidden="true">${h}</svg>`};
+  GEN[k]=()=>{const s=CC[k]||(CC[k]=make());return s===old?old:s.replace(/§/g,'i5'+(++UI).toString(36)+'_')};Object.defineProperty(X,k,{configurable:true,enumerable:true,get:GEN[k],set(){}})});   // 後面才裝的舊圖示不會蓋掉新的
+ // 第九季題目的小物件（64×64）：動物也換
+ const O51=G.OBJ51;if(O51)Object.keys(M).filter(k=>/^i:s51/.test(k)).forEach(k=>{const n=k.slice(5);const d=Object.getOwnPropertyDescriptor(O51,n);if(!d||d.configurable===false)return;Object.defineProperty(O51,n,{enumerable:true,configurable:true,get(){const m=/^<svg viewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>$/.exec(String(GEN[k]?GEN[k]():''));if(!m)return d.get?d.get.call(O51):d.value;const v=m[1].split(' ').map(Number),q=64/Math.max(v[2],v[3]);return `<g transform="translate(${((64-v[2]*q)/2).toFixed(2)} ${((64-v[3]*q)/2).toFixed(2)}) scale(${q.toFixed(4)}) translate(${-v[0]} ${-v[1]})">${m[2]}</g>`}})});
+ G.__ICON5map=Object.keys(M)}}
 K.wired=1;
 })()}catch(e){console.log('cast5w',e)}
 }).toString()+')()')})();

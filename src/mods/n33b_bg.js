@@ -53,7 +53,7 @@ const flower=(x,y,s,c)=>T(x,y,s,SL('M0 0 V-10','#5DAA5A',1.6)+[0,72,144,216,288]
 const flowersRow=(W,H,y,s,seed,k=10,cols=['#FF9AB8','#FFCB4D','#B8A4F4','#FFFFFF'])=>{const r=rng(seed);let d='';s*=1.7;k=Math.round(k*1.4);for(let i=0;i<k;i++){const x=-300+r()*(W+600);if(x>W*.3&&x<W*.7)continue;d+=flower(x,y+r()*20*s,s*(.8+r()*.5),cols[i%cols.length])+tuft(x+12*s,y+14*s+r()*10*s,s)}return d};
 const butterfly=(x,y,s,c,dl=0)=>(s*=1.6,0)||`<g${A('a31xbf',dl,7+dl)}>${T(x,y,s,E(-4,-2,4.4,3.4,c,' transform="rotate(-25 -4 -2)"')+E(4,-2,4.4,3.4,c,' transform="rotate(25 4 -2)"')+E(-3,3,3,2.2,lt(c,.3))+E(3,3,3,2.2,lt(c,.3))+R(-.7,-4,1.4,8,'#5A4A6A',.7))}</g>`;
 // 小動物路人（圓潤全身，很小，左右慢慢走、會眨眼）
-const critter=(x,y,s,kind,c,o={})=>{s*=1.9;const ear=kind==='bunny'?E(-4,-30,2.6,7,c)+E(4,-30,2.6,7,c)+E(-4,-30,1.2,4.6,'#FFC8D4')+E(4,-30,1.2,4.6,'#FFC8D4'):kind==='cat'?P('M-9 -24 L-7 -32 L-2 -27Z M9 -24 L7 -32 L2 -27Z',c):C(-7,-26,3.4,c)+C(7,-26,3.4,c);
+const critter=(x,y,s,kind,c,o={})=>{if(window.MK5&&!window.C5off&&typeof window.__MK31==='function')try{const cs=['#7EC6F0','#FF9AB8','#FFD95A','#8AD6AC','#B8A4F4'],m=window.__MK31(kind==='bunny'||kind==='cat'?kind:'bear',{c,cl:o.bag||cs[Math.abs(Math.round(x*7+y))%5],headX:o.hat?`<path d="M36.6 27.4C38 18.6 43.4 14.6 50 14.6C56.6 14.6 62 18.6 63.4 27.4C56 24.4 44 24.4 36.6 27.4Z" fill="${o.hat}"/>`:''}),i=m.indexOf('>')+1,j=m.lastIndexOf('</svg>'),q=s*.8;const g=`<g transform="translate(${n(x)} ${n(y)}) scale(${q.toFixed(3)}) translate(-50 -95)">${m.slice(i,j)}</g>`;return o.walk===false?g:`<g${A('a31xwk',-(o.dl||0),o.du||18)}>${g}</g>`}catch(e){console.log('critter5',e)}s*=1.9;const ear=kind==='bunny'?E(-4,-30,2.6,7,c)+E(4,-30,2.6,7,c)+E(-4,-30,1.2,4.6,'#FFC8D4')+E(4,-30,1.2,4.6,'#FFC8D4'):kind==='cat'?P('M-9 -24 L-7 -32 L-2 -27Z M9 -24 L7 -32 L2 -27Z',c):C(-7,-26,3.4,c)+C(7,-26,3.4,c);
  const body=E(-3,-1,3,1.6,dk(c,.15))+E(3,-1,3,1.6,dk(c,.15))+E(0,-8,8,8,c)+E(0,-6,4.6,4.4,'#FFF6EA',' opacity=".8"')+(o.bag?R(5,-12,6,7,o.bag,2):'')+ear+C(0,-20,9,c)+hi(-3,-25,3,1.6,.4)+
   `<g class="blink" style="transform-box:fill-box;transform-origin:50% 50%">${C(-3.2,-20,1.3,'#2A1E36')+C(3.2,-20,1.3,'#2A1E36')}</g>`+cheek(-5.6,-17,1.6,.6)+cheek(5.6,-17,1.6,.6)+smile(0,-17,1.6,1.2,'#5A2A3A',.8)+(o.hat?P('M-8 -27 Q0 -34 8 -27Z',o.hat):'');
  const inner=T(x,y,s,shd(0,0,8,1.6)+body);return o.walk===false?inner:`<g${A('a31xwk',-(o.dl||0),o.du||18)}>${inner}</g>`};
@@ -194,7 +194,7 @@ function hairMK(st,hc,hy){const cap=`M34 ${hy-1} Q32.6 ${hy-20} 50 ${hy-19.6} Q6
 // 'back' 不再畫純背面，改成斜側面（看得到眼睛和臉）；o.adult 大人比例（頭小一點、身體和腿長一點）；o.faceX 畫在臉的底色（眼睛下面）；o.noEyes 自己畫眼睛；o.backX 畫在最後面（變色龍的背鰭）
 function MK(kind,o={}){let pose=o.pose||'stand';
  if(pose==='back'){pose=o.sitb?'sit':(o.cheer?'wave':'stand');o=Object.assign({},o,{look:(o.look||1)*1.5,arms:o.cheer&&o.sitb?'wave':o.arms})}
- const [c,c2]=o.c?[o.c,dk(o.c,.15)]:(MKC[kind]||MKC.bear);const cl=o.cl||'#7EC6F0',cl2=dk(cl,.16);
+ const M5=window.MK5&&!window.C5off?window.MK5:null,[c,c2]=o.c?[o.c,dk(o.c,.15)]:(MKC[kind]||MKC.bear);const cl=o.cl||'#7EC6F0',cl2=dk(cl,.16);
  const sit=pose==='sit',ad=!!o.adult&&!sit,K=.86;const by=sit?6:0,bA=ad?-10:0,b2=by+bA;
  const [gF,dF]=shareId('mf'+c+c2+b2,'mf'),[gH,dH]=shareId('mh'+c+c2+b2+(ad?1:0),'mh'),[gC,dC]=shareId('mc'+cl,'mc'),[cp,dP]=shareId('mk'+b2,'mk');
  const hc0=[44,26+b2,64],hcH=ad?[50+(44-50)/K,(52+by)+((26+b2)-(52+by)-bA)/K,64/K]:hc0;
@@ -202,11 +202,12 @@ function MK(kind,o={}){let pose=o.pose||'stand';
  const df=(dF?`<radialGradient id="${gF}" gradientUnits="userSpaceOnUse" cx="${n(hc0[0])}" cy="${n(hc0[1])}" r="${n(hc0[2])}">${FS}</radialGradient>`:'')+(dH?`<radialGradient id="${gH}" gradientUnits="userSpaceOnUse" cx="${n(hcH[0])}" cy="${n(hcH[1])}" r="${n(hcH[2])}">${FS}</radialGradient>`:'')+(dC?lg(gC,[[0,lt(cl,.12)],[1,cl2]]):'');
  let s=(df?`<defs>${df}</defs>`:'')+shd(50,96,sit?24:20,3.2);
  if(o.backX)s+=o.backX;
- const tail={cat:SL('M62 84 Q78 84 75 68',c,3.8),bunny:C(68,84,5,'#FFFFFF'),piglet:SL('M66 82 q7 -2 5 -7 q-4 -2 -2 3',c2,2),mouse:SL('M62 86 Q80 92 78 74 Q77 68 73 70',c2,2.4),puppy:SL('M64 82 Q74 78 72 68',c,3.8),bear:C(66,84,4,c2),chick:'',lamb:C(66,82,4.6,c)}[kind]||'';
+ const tail=M5?M5.tail(kind,c,c2):{cat:SL('M62 84 Q78 84 75 68',c,3.8),bunny:C(68,84,5,'#FFFFFF'),piglet:SL('M66 82 q7 -2 5 -7 q-4 -2 -2 3',c2,2),mouse:SL('M62 86 Q80 92 78 74 Q77 68 73 70',c2,2.4),puppy:SL('M64 82 Q74 78 72 68',c,3.8),bear:C(66,84,4,c2),chick:'',lamb:C(66,82,4.6,c)}[kind]||'';
  const tail2=o.tailX!=null?o.tailX:tail;
  if(tail2)s+=`<g class="a31xtl" style="transform-box:fill-box;transform-origin:0% 100%">${tail2}</g>`;
  // 腳（大人穿長褲）
- if(sit)s+=E(41,90,7,4.6,c2)+E(59,90,7,4.6,c2)+E(36,91,3.4,3.4,dk(c2,.08))+E(64,91,3.4,3.4,dk(c2,.08));
+ if(M5&&sit);else if(sit)s+=E(41,90,7,4.6,c2)+E(59,90,7,4.6,c2)+E(36,91,3.4,3.4,dk(c2,.08))+E(64,91,3.4,3.4,dk(c2,.08));
+ else if(M5)s+=o.noleg?'':M5.legs(c2,ad?(o.pants||'#6A78A8'):c2,ad?72:80,o.shoe||(ad?'#5A4A5A':''));
  else{const ly=ad?72:80,lc=ad?(o.pants||'#6A78A8'):c2;s+=R(40,ly,8.4,92-ly,lc,4.2)+R(51.6,ly,8.4,92-ly,lc,4.2)+E(44,92.6,5.6,2.8,o.shoe||dk(c2,.12))+E(56,92.6,5.6,2.8,o.shoe||dk(c2,.12))+hi(42,91.8,1.8,.7,.35)+hi(54,91.8,1.8,.7,.35)}
  // 身體：毛色／膚色和頭同一個漸層；肩膀一路接到頭下面
  const bd=`M37 ${53+b2} Q40 ${45+b2} 50 ${45+b2} Q60 ${45+b2} 63 ${53+b2} Q71 ${58+b2} 70.6 ${71+b2} Q70.4 ${88.4+b2} 50 ${88.8+b2} Q29.6 ${88.4+b2} 29.4 ${71+b2} Q29 ${58+b2} 37 ${53+b2}Z`;
@@ -215,7 +216,7 @@ function MK(kind,o={}){let pose=o.pose||'stand';
  const ny=64+b2;
  const sw=ad?[29.6,44.4,55.6,70.4]:[38.2,43.8,56.2,61.8];   // 背心（小朋友、動物）／短袖（大人）：肩帶蓋過肩膀，領口在胸口
  s+=`<g clip-path="url(#${cp})">`+P(`M20 ${ny+3} H${sw[0]} V${40+b2} H${sw[1]} V${ny-1.6} Q50 ${ny+4.4} ${sw[2]} ${ny-1.6} V${40+b2} H${sw[3]} V${ny+3} H80 V100 H20Z`,`url(#${gC})`)+
-  SL(`M${sw[1]} ${ny-1.6} Q50 ${ny+4.4} ${sw[2]} ${ny-1.6}`,lt(cl,.45),1.6)+hi(35,ny+9,1.8,6,.3)+hi((sw[0]+sw[1])/2-1,50+b2,1,4,.35,0)+'</g>';
+  SL(`M${sw[1]} ${ny-1.6} Q50 ${ny+4.4} ${sw[2]} ${ny-1.6}`,lt(cl,.45),1.6)+(M5?M5.cloth(cl,ny,b2,sw,o.pat||o.item||o.hold||o.prop||o.skirt||ad):'')+hi(35,ny+9,1.8,6,.3)+hi((sw[0]+sw[1])/2-1,50+b2,1,4,.35,0)+'</g>'+(M5?M5.neck(c2,(ad?42:51)+b2,M5.lum(c))+(sit?M5.sit(c,c2):''):'');
  if(o.skirt)s+=P(`M33 ${77+b2} Q50 ${75+b2} 67 ${77+b2} L71 ${89+b2} Q50 ${94+b2} 29 ${89+b2}Z`,o.skirt)+SL(`M30.6 ${88+b2} Q50 ${93+b2} 69.4 ${88+b2}`,'#FFFFFF',1.2,' opacity=".6"');
  s+=o.pat==='star'?P(star5(56,74+b2,2.6),'#FFFFFF',' opacity=".9"'):o.pat==='dot'?[[44,72],[55,76],[48,82]].map(([a,b])=>C(a,b+b2,1.6,'#FFFFFF',' opacity=".8"')).join(''):'';
  // 手（上段是毛色／膚色，從肩膀出來）
@@ -243,26 +244,28 @@ function MK(kind,o={}){let pose=o.pose||'stand';
   mouse:()=>C(33,hy-12,8,c)+C(67,hy-12,8,c)+C(33,hy-12,5,'#FFC8D4')+C(67,hy-12,5,'#FFC8D4'),chick:()=>SL(`M50 ${hy-16} q-2 -6 2 -8 M50 ${hy-16} q3 -5 6 -4`,c2,1.6),
   lamb:()=>E(32,hy-2,6,3,c2,' transform="rotate(20 32 '+(hy-2)+')"')+E(68,hy-2,6,3,c2,' transform="rotate(-20 68 '+(hy-2)+')"')};
  const [hb,hf]=kind==='human'?hairMK(o.hairS||HAIRS31[hsum31(cl+kind)%5],o.hc||HAIRC31[hsum31(cl)%4],hy):['',''];
- h+=hb+(o.ear!=null?o.ear:(ears[kind]||ears.bear)());
+ h+=hb+(o.ear!=null?o.ear:M5?M5.ear(kind,hy,gH,c,c2):(ears[kind]||ears.bear)());
  if(o.under)h=o.under+h;
- h+=C(50,hy,16,`url(#${gH})`)+hi(44,hy-9,4.4,2,.45,-20);
+ if(M5)h+=M5.head(kind,hy,gH,c,c2)+(o.ear==null||kind==='lamb'?M5.over(kind,hy,gH,c,c2):'');
+ else{h+=C(50,hy,16,`url(#${gH})`)+hi(44,hy-9,4.4,2,.45,-20);
  if(kind==='lamb')h+=[[38,hy-12],[44,hy-15],[50,hy-16],[56,hy-15],[62,hy-12]].map(([x,y])=>C(x,y,4,'#FFFFFF')).join('');
- if(kind==='puppy'&&o.ear==null)h+=E(34,hy-2,5,9,'#B8885A',' transform="rotate(18 34 '+hy+')"')+E(66,hy-2,5,9,'#B8885A',' transform="rotate(-18 66 '+hy+')"');
+ if(kind==='puppy'&&o.ear==null)h+=E(34,hy-2,5,9,'#B8885A',' transform="rotate(18 34 '+hy+')"')+E(66,hy-2,5,9,'#B8885A',' transform="rotate(-18 66 '+hy+')"')}
  if(o.faceX)h+=o.faceX;
  {const h0=h.length;
-  if(kind==='cat')h+=SL(`M46 ${hy-14} v4 M50 ${hy-15} v5 M54 ${hy-14} v4`,c2,1.6);
-  if(kind==='bear'||kind==='puppy')h+=E(50,hy+6,7,5,lt(c,.4));
+  if(M5)h+=M5.stripe(kind,hy,c2)+(o.faceX?'':M5.muz(kind,hy,c));else{if(kind==='cat')h+=SL(`M46 ${hy-14} v4 M50 ${hy-15} v5 M54 ${hy-14} v4`,c2,1.6);
+  if(kind==='bear'||kind==='puppy')h+=E(50,hy+6,7,5,lt(c,.4))}
   // 眼睛一定看得到（開心也是睜眼）
   if(!o.noEyes)h+=o.happy?eye(44,hy-.4,2.6,3.1)+eye(56,hy-.4,2.6,3.1):`<g class="blink" style="transform-box:fill-box;transform-origin:50% 50%">${eye(44,hy,2.4,2.9)}${eye(56,hy,2.4,2.9)}</g>`;
   h+=cheek(39.6,hy+5,2.4,.6)+cheek(60.4,hy+5,2.4,.6);
-  if(kind==='piglet')h+=E(50,hy+5,4.4,3,c2)+C(48.6,hy+5,.9,'#C86A84')+C(51.4,hy+5,.9,'#C86A84');
+  if(M5)h+=M5.nose(kind,hy,c,c2)+(o.mouth==='sad'&&o.tear?P(`M${57} ${hy+3} q2.4 4.6 0 7 q-2.4 -2.4 0 -7z`,'#7EC6F0'):'')+M5.mouth(kind,hy,o.mouth==='sad'?'sad':o.mouth==='o'?'o':pose==='clap'||o.happy||pose==='play'&&o.prop!=='flute'?'open':'',pose==='play'&&o.prop==='flute')+M5.whisk(kind,hy);
+  else{if(kind==='piglet')h+=E(50,hy+5,4.4,3,c2)+C(48.6,hy+5,.9,'#C86A84')+C(51.4,hy+5,.9,'#C86A84');
   else if(kind==='chick')h+=P(`M47 ${hy+4} L53 ${hy+4} L50 ${hy+8}Z`,'#FF9A3A');
   else if(kind==='human')h+=E(50,hy+4,1.2,.9,'#E8A898');
   else h+=E(50,hy+4,1.8,1.3,kind==='bunny'||kind==='mouse'?'#FF8FA8':'#5A3A3A');
   if(o.mouth==='sad')h+=SL(`M47 ${hy+9} Q50 ${hy+6.6} 53 ${hy+9}`,'#5A3A3A',1.2)+(o.tear?P(`M${57} ${hy+2} q2 4 0 6 q-2 -2 0 -6z`,'#7EC6F0'):'');
   else if(o.mouth==='o')h+=E(50,hy+8,1.8,2,'#6A2A3A');
   else if(kind!=='chick')h+=(pose==='clap'||o.happy||pose==='play'&&o.prop!=='flute')?openM(50,hy+8,2,1.8):pose==='play'&&o.prop==='flute'?'':smile(50,hy+8,2,1.4,'#5A3A3A',1.1);
-  if(kind==='cat'||kind==='mouse')h+=SL(`M40 ${hy+5} l-6 -1 M40 ${hy+7} l-6 1 M60 ${hy+5} l6 -1 M60 ${hy+7} l6 1`,'#FFFFFF',.7,' opacity=".9"');
+  if(kind==='cat'||kind==='mouse')h+=SL(`M40 ${hy+5} l-6 -1 M40 ${hy+7} l-6 1 M60 ${hy+5} l6 -1 M60 ${hy+7} l6 1`,'#FFFFFF',.7,' opacity=".9"')}
   if(o.look){h=h.slice(0,h0)+`<g transform="translate(${n(o.look*3.6)} 0)">${h.slice(h0)}</g>`}}
  h+=hf;
  if(o.hat)h+=o.hat==='crown'?P(`M40 ${hy-12} L42 ${hy-20} L46 ${hy-15} L50 ${hy-22} L54 ${hy-15} L58 ${hy-20} L60 ${hy-12}Z`,'#FFCB4D'):o.hat==='bow'?P(`M56 ${hy-14} q6 -6 10 -1 q-4 4 -10 1z M56 ${hy-14} q6 6 10 1 q-4 -4 -10 -1z`,'#FF8FB8')+C(57,hy-14,1.8,'#FF6FA0'):
