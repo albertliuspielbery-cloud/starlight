@@ -1,36 +1,29 @@
-Three new friends join the adventure, and the mazes get bigger.
+We redrew the artwork across the whole game and fixed a few small things.
 
-THREE NEW FRIENDS
-• Mia loves making things, Leo loves stargazing, and Ruby loves to run. They join in from Chapter 2
-• Kids meet them in stories, questions, mini-games, and at home, and each brings a small gift
+ANIMALS AND PEOPLE
+• More than 100 animals have a new look in stories, questions and mini-games, including the zoo, the ocean and the animal guide
+• Families, teachers, firefighters and classmates have been redrawn too
 
-MAZE ADVENTURE
-• 30 levels through forest, sea, candy, snow, and stars, with a new path every time
-• Every fifth level is a maze bigger than the screen. Later ones add stairs and deliveries in order
-• Tap the pet any time to see the way, so no one gets stuck
-• Mazes also appear in the story chapters
+OUTFITS AND DRESSING ROOM
+• All 84 princess outfits and 72 prince outfits have new artwork
+• Hats, wings, capes, props and pet accessories are redrawn and easier to see when worn
+• The dressing room has a new clothes rack, mirror and shelves
 
-WISH STARS
-• When your child eats well, is polite, or tidies up, send wish stars from the Parents' Area, up to three a day
-• Nine colors for nine good habits. Stars hang in your child's room and in the collection cabinet, and ten make a constellation
+STORIES AND HOME
+• New scenes for Chapters 51–60
+• New furniture and decorations in the bedroom, living room and study
+• Fresh home decorations for six holidays: Lunar New Year, Lantern Festival, Dragon Boat Festival, Mid-Autumn Festival, Halloween and Christmas
 
-A NEW LOOK, DAY AND NIGHT
-• The home screen has a new castle, garden, and little village
-• Your child's house has been redrawn: the doors, windows, display cabinet, pet house, and little farm
-• The park menus are easier to read, with a new picture for every game
-• The home screen, park, world map, and house change from morning to night with the clock. Parents can also keep it on day or night
+QUESTIONS AND MINI-GAMES
+• Over 500 small pictures in questions and answers are redrawn, so they are easier to recognize
+• New backgrounds for the rocket flight, travel map, craft workshop, little farm and more
 
-REDRAWN HEROES AND PETS
-• The princess, the prince, and 31 pets have new artwork, with softer hair, brighter eyes, and finer outfits
-• Story text and questions sit on a clearer background, so they are easier to read
+COLORING BOOK AND CERTIFICATES
+• 101 coloring pages have new line art, and finished pages are kept
+• New artwork for 14 certificates, the new-friend cards and the opening screen
 
-ICLOUD BACKUP
-• Keep playing on a new iPhone or iPad, or after reinstalling
-• Off by default. A parent turns it on in the Parents' Area, and the data stays in your own iCloud, where we can't see it
-
-ALSO NEW
-• Six coloring pages and a paper puppet craft with all five friends
-• Goggles, round glasses, and a headband to wear
-• When kids play as the prince, the princess now joins the story too
-• A fix for the prince's outfits and hats changing back when the app reopens
-• Fixes for story captions and for characters cut off on phones held sideways
+FIXES
+• The first country in the passport game no longer keeps the airport background
+• Buttons for the daily visitor are no longer cut off on phones held sideways
+• Coats and short skirts keep their shape while dancing and spinning
+• Some questions said "princess" when playing as the prince

@@ -1,8 +1,8 @@
 # 雲端用：核對 App Store Connect 上的截圖、宣傳影片跟 repo 一樣。缺的補傳、不對的換掉、順序排好。**不會送審。**
 # 2026-12-31 星光工作室 Starlight Studio（著作權與 IP 屬於星光工作室）
 # 起因：Apple 伺服器回 500 時，「App Store 上架資料」會漏傳一兩張，整批重傳要半小時、又可能再漏。
-# 用法：python3 ci_shots.py 3.4 check   只列出哪裡不一樣，什麼都不改
-#       python3 ci_shots.py 3.4 fix     補好、排好；最後還有不一樣就失敗（後面的步驟不會跑）
+# 用法：python3 ci_shots.py 3.5 check   只列出哪裡不一樣，什麼都不改
+#       python3 ci_shots.py 3.5 fix     補好、排好；最後還有不一樣就失敗（後面的步驟不會跑）
 # 需要環境變數：ASC_KEY_ID、ASC_ISSUER_ID、ASC_KEY_P8
 import os, sys, json, time, glob, hashlib, urllib.request, urllib.error
 
